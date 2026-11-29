@@ -129,7 +129,9 @@ what was saved of them is dropped at the next login.
   (`recipeTaughtBy`, `recipeCostLines`, from Data.lua's field 10).
 - **Depth and your own sell-through** (2026-11-15): each scan keeps the price of the 10th, 50th and
   200th cheapest unit per item, and Holdings values a lot at the tier it reaches, not the one cheapest
-  listing. Expired and cancelled auctions taken from the mail go in the ledger, so an item's page says
+  listing: 200 or more units at the 200th unit's price, 50 at the 50th, 10 at the 10th, fewer at the
+  cheapest listing (fixed 2026-11-29, app 0.6.43: it had used the tier at or above the lot, so two
+  Plans: Heartseeker read "sells under 19g 97s" with the cheapest at 13g). Expired and cancelled auctions taken from the mail go in the ledger, so an item's page says
   what share of what you post sells and how fast. `docs/forever/observer-handoff-2026-11-10.md`,
   "Depth and sell-through".
 - **Holdings** (2026-11-14): what you hold across your characters, what you paid, and where the price

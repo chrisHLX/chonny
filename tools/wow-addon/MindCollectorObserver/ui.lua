@@ -1392,11 +1392,15 @@ local function depthLine(id)
 end
 
 -- The price a lot of n could be sold under: the deepest tier the lot reaches, else the cheapest listing.
+-- A lot reaches a tier when it holds at least that many units (29 Nov): it was the tier at or above the
+-- lot, so two Plans: Heartseeker read "sells under 19g 97s", the 10th unit's price, with the cheapest at
+-- 13g, and a lot of 60 was priced at the 200th unit.
 local function sellPriceFor(n, d, floor)
     if not d then return floor, nil end
-    if n <= 10 then return d[1] or floor, 10 end
-    if n <= 50 then return d[2] or d[1] or floor, d[2] and 50 or 10 end
-    return d[3] or d[2] or d[1] or floor, d[3] and 200 or d[2] and 50 or 10
+    if n >= 200 and d[3] then return d[3], 200 end
+    if n >= 50 and d[2] then return d[2], 50 end
+    if n >= 10 and d[1] then return d[1], 10 end
+    return floor, nil
 end
 
 -- The positions, most worth first, and the totals: worth (items with a price), paid (units with a
