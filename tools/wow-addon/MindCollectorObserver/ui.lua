@@ -1161,6 +1161,42 @@ local function knownRecipe(spell)
     if ok and info then return info.learned end
 end
 
+-- Which of your characters know each recipe (1 Dec, DB.chars from main.lua), by recipe spell: rebuilt
+-- only when a character's list changes, so a row asks a table, not the game.
+local knownIdx, knownIdxAt = {}, -1
+local function knownBy(spell)
+    if knownIdxAt ~= (ns.charsChanged or 0) then
+        knownIdx, knownIdxAt = {}, ns.charsChanged or 0
+        for name, c in pairs(ns.DB.chars or {}) do
+            for _, packed in pairs(c.known or {}) do
+                for id in packed:gmatch("%d+") do
+                    id = tonumber(id)
+                    knownIdx[id] = knownIdx[id] or {}
+                    table.insert(knownIdx[id], name)
+                end
+            end
+        end
+        for _, names in pairs(knownIdx) do table.sort(names) end
+    end
+    return knownIdx[spell]
+end
+
+-- "known", "known by Crypto-Shot", "known (and by Gabex)", or nil when none of your characters has it
+local function knownText(spell)
+    local me = ns.charName and ns.charName()
+    local mine, others = knownRecipe(spell) == true, {}
+    for _, name in ipairs(knownBy(spell) or {}) do
+        if name == me then mine = true else others[#others + 1] = name end
+    end
+    if #others == 0 then return mine and "known" or nil end
+    return color("ff40d060", (mine and "known (and by " or "known by ") .. table.concat(others, ", ") .. (mine and ")" or ""))
+end
+
+-- a profession's name, for one not in PROF_NAMES (Mining's smelting)
+local function profName(pid, fallback)
+    return (ns.PROF_NAMES and ns.PROF_NAMES[pid]) or fallback or (pid == 186 and "Mining") or ("profession " .. pid)
+end
+
 -- The recipes that give a point at your skill, cheapest per point first; and the ones a little above it.
 local function recipesFor(pid, rank)
     local now, soon = {}, {}
@@ -1510,6 +1546,12 @@ local function makeRow(i)
             if link then ChatEdit_InsertLink(link) end
             return
         end
+        -- a heading that opens and closes what's under it (Your other characters, Every recipe: 1 Dec)
+        if self.toggle then
+            self.toggle()
+            refresh()
+            return
+        end
         -- the Used at 60 section: its heading opens and closes it, a profession's heading opens that group
         if self.key == "e60" or (self.key and self.key:match("^e60:")) then
             ns.DB.e60Open = ns.DB.e60Open or {}
@@ -1533,7 +1575,7 @@ local function makeRow(i)
 end
 
 local function fillRow(r, key, icon, name, nameHex, value, sub, itemID, spellID)
-    r.key, r.itemID, r.spellID = key, itemID, spellID
+    r.key, r.itemID, r.spellID, r.toggle = key, itemID, spellID, nil
     r.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark")
     r.name:SetText(color(nameHex or "ffffffff", name or "?"))
     r.value:SetText(value or "")
@@ -1995,7 +2037,7 @@ local function drawList()
         end
     elseif tab == "prof" then
         local profs = professionsSorted()
-        list.note:SetText(#profs == 0 and "No professions yet. Learn one from a trainer." or "")
+        list.note:SetText(#profs == 0 and "This character has no professions. Your other characters and Every recipe are below." or "")
         for _, pr in ipairs(profs) do
             local pid, p = pr.id, pr.p
             local hasRecipes = ns.recipes and ns.recipes[pid]
@@ -2039,7 +2081,7 @@ local function drawList()
                         else
                             value = grey(x.missing > 0 and (x.missing .. " price" .. (x.missing == 1 and "" or "s") .. " unknown") or "no auction price")
                         end
-                        local bits = { knownRecipe(x.r[1]) == true and "known" or (sourceOf(x.r, p.name)) or "source unknown" }
+                        local bits = { knownText(x.r[1]) or (sourceOf(x.r, p.name)) or "source unknown" }
                         if x.p or x.usual then
                             table.insert(bits, "sells " .. sellsText(x.p, x.usual) .. ((x.r.yield or 1) > 1 and (" (makes " .. x.r.yield .. ")") or "")
                                 .. (x.p and x.p.q and (", " .. x.p.q .. " listed") or ""))
@@ -2056,7 +2098,6 @@ local function drawList()
                 for i = 1, sortByProfit() and 0 or math.min(#now, 60) do
                     local x = now[i]
                     local hex = skillColor(x.r, p.rank)
-                    local known = knownRecipe(x.r[1])
                     local value
                     if sortBySelling() and x.netPerPoint then
                         value = x.netPerPoint <= 0 and color("ff40d060", "earns " .. ns.money(-x.netPerPoint) .. " a point")
@@ -2065,7 +2106,7 @@ local function drawList()
                         value = x.perPoint and ("about " .. ns.money(x.perPoint) .. " a point")
                             or (x.missing > 0 and grey(x.missing .. " price" .. (x.missing == 1 and "" or "s") .. " unknown") or "")
                     end
-                    local how = known == true and "known" or (sourceOf(x.r, p.name)) or "source unknown"
+                    local how = knownText(x.r[1]) or (sourceOf(x.r, p.name)) or "source unknown"
                     if x.sell then how = how .. "  ·  sells " .. ns.money(x.sell / (1 - AH_CUT) / (x.r.yield or 1)) .. ((x.r.yield or 1) > 1 and (" (makes " .. x.r.yield .. ")") or "") end
                     if next(x.made) then how = how .. "  ·  makes its own " .. (function()
                         local t = {} for id in pairs(x.made) do table.insert(t, itemName(id)) end return table.concat(t, ", ") end)() end
@@ -2083,6 +2124,80 @@ local function drawList()
                     fillRow(rr, "soon:" .. pid, "Interface\\Icons\\INV_Misc_Book_09", "   Coming up", "ffaaaaaa", "",
                         "   " .. table.concat(names, ", "))
                     place(rr)
+                end
+            end
+        end
+        -- Your other characters (1 Dec, Chriso: "when we are on bank alts we can see what our mains are
+        -- able to craft"): each one's professions as last seen on them (DB.chars, main.lua), and under a
+        -- profession every recipe that character knows, most profit first, with its reagents. Closed
+        -- until clicked; a search opens the ones with a match.
+        local me = ns.charName and ns.charName()
+        ns.DB.charsOpen = ns.DB.charsOpen or {}
+        local alts = {}
+        for name, c in pairs(ns.DB.chars or {}) do
+            if name ~= me then
+                for pid, p in pairs(c.profs or {}) do
+                    if ns.recipes and ns.recipes[pid] then
+                        table.insert(alts, { name = name, pid = pid, p = p, at = c.at, set = ns.knownSet(c.known and c.known[pid]) })
+                    end
+                end
+            end
+        end
+        table.sort(alts, function(a, b)
+            if a.name ~= b.name then return a.name < b.name end
+            return profName(a.pid, a.p.name) < profName(b.pid, b.p.name)
+        end)
+        if #alts > 0 then
+            local open = ns.DB.charsOpen.all ~= false
+            n = n + 1
+            local h = rows[n] or makeRow(n)
+            fillRow(h, "chars", "Interface\\Icons\\INV_Misc_GroupNeedMore", "Your other characters", GOLD_HEX,
+                grey(open and "click to close" or "click to open"), "what each one can make, as it was when you last played them")
+            h.toggle = function() ns.DB.charsOpen.all = not open end
+            place(h)
+            for _, a in ipairs(open and alts or {}) do
+                local k = a.name .. ":" .. a.pid
+                local items, count = {}, 0
+                for idx, r in ipairs(ns.recipes[a.pid]) do
+                    if a.set[r[1]] then
+                        count = count + 1
+                        if matches(r[2]) then table.insert(items, { idx = idx, r = r }) end
+                    end
+                end
+                local aOpen = ns.DB.charsOpen[k] == true or (query ~= "" and #items > 0)
+                if query == "" or #items > 0 then
+                    n = n + 1
+                    local ph = rows[n] or makeRow(n)
+                    fillRow(ph, "char:" .. k, PROF_ICONS[a.pid] or "Interface\\Icons\\INV_Misc_QuestionMark",
+                        "   " .. a.name .. "  ·  " .. profName(a.pid, a.p.name), GOLD_HEX, (a.p.rank or 0) .. " / " .. (a.p.max or "?"),
+                        "   " .. (count > 0 and (count .. " recipe" .. (count == 1 and "" or "s") .. " known") or ("none seen yet: open the profession on " .. a.name))
+                        .. (a.at and ("  ·  as of " .. ns.shortDate(a.at)) or "") .. "  ·  " .. (aOpen and "click to close" or "click to open"))
+                    ph.toggle = function() ns.DB.charsOpen[k] = not aOpen end
+                    place(ph)
+                    if aOpen then
+                        local rank = a.p.rank or 0
+                        for _, x in ipairs(items) do
+                            x.cost, x.missing = recipeCost(x.r, a.pid, rank)
+                            x.net = sellValue(x.r)
+                            x.profit = x.missing == 0 and x.net and x.net - x.cost or nil
+                        end
+                        table.sort(items, function(x, y)
+                            if (x.profit ~= nil) ~= (y.profit ~= nil) then return x.profit ~= nil end
+                            if x.profit and y.profit and x.profit ~= y.profit then return x.profit > y.profit end
+                            return x.r[2] < y.r[2]
+                        end)
+                        for _, x in ipairs(items) do
+                            local r2 = x.r
+                            local value = x.profit and (x.profit >= 0 and color("ff40d060", "+" .. ns.money(x.profit) .. " a craft")
+                                or ("loses " .. ns.money(-x.profit))) or (x.missing == 0 and ("mats " .. ns.money(x.cost)) or grey("prices unknown"))
+                            local sub = reagentText(r2) .. (x.missing == 0 and ("  ·  mats " .. ns.money(x.cost)) or "")
+                            n = n + 1
+                            local rr = rows[n] or makeRow(n)
+                            fillRow(rr, "recipe:" .. a.pid .. ":" .. x.idx, (r2[7] > 0 and C_Item.GetItemIconByID(r2[7])) or C_Spell.GetSpellTexture(r2[1]),
+                                "      " .. r2[2], skillColor(r2, rank), value, "      " .. sub, r2[7] > 0 and r2[7] or nil, r2[1])
+                            place(rr)
+                        end
+                    end
                 end
             end
         end
@@ -2147,7 +2262,8 @@ local function drawList()
                         local value = x.profit and (x.profit >= 0 and color("ff40d060", "+" .. ns.money(x.profit) .. " a craft")
                             or ("loses " .. ns.money(-x.profit))) or (x.missing == 0 and ("costs " .. ns.money(x.cost)) or grey("prices unknown"))
                         local bits = { (my and r2[3] > rank) and color("ffff8040", "needs " .. r2[3]) or ("from " .. r2[3]) }
-                        if my and knownRecipe(r2[1]) == true then table.insert(bits, "known")
+                        local kt = knownText(r2[1])
+                        if kt then table.insert(bits, kt)
                         elseif r2[10] and r2[10] > 0 then table.insert(bits, recipeFrom(r2[10]) or "recipe item, source unknown")
                         else table.insert(bits, "trainer") end
                         if x.missing == 0 then table.insert(bits, "mats " .. ns.money(x.cost)) end
@@ -2157,6 +2273,82 @@ local function drawList()
                         fillRow(rr, "recipe:" .. pid .. ":" .. x.idx, (r2[7] > 0 and C_Item.GetItemIconByID(r2[7])) or C_Spell.GetSpellTexture(r2[1]),
                             "      " .. r2[2], hex, value, "      " .. table.concat(bits, "  ·  "), r2[7] > 0 and r2[7] or nil, r2[1])
                         place(rr)
+                    end
+                end
+            end
+        end
+        -- Every recipe (1 Dec, Chriso: "add all recipes to the professions tab ... on my bank account ... I
+        -- cant see what I need for a particular low level recipe"): all of Data.lua's recipes, by profession
+        -- and then the game's four skill brackets, each closed until clicked, with the reagents on the row.
+        -- A search opens whatever matches. Data.lua is in memory anyway: this costs only the rows drawn.
+        local BRACKETS = { { 1, 74, "Apprentice, 1 to 74" }, { 75, 149, "Journeyman, 75 to 149" },
+            { 150, 224, "Expert, 150 to 224" }, { 225, 100000, "Artisan, 225 and up" } }
+        ns.DB.everyOpen = ns.DB.everyOpen or {}
+        local searching = query ~= ""
+        local every, everyTotal = {}, 0
+        for pid, rl in pairs(ns.recipes or {}) do
+            local c = 0
+            for _, r in ipairs(rl) do if matches(r[2]) then c = c + 1 end end
+            if c > 0 then table.insert(every, { pid = pid, n = c }) everyTotal = everyTotal + c end
+        end
+        table.sort(every, function(a, b) return profName(a.pid) < profName(b.pid) end)
+        if everyTotal > 0 then
+            local open = ns.DB.everyOpen.all == true or searching
+            n = n + 1
+            local h = rows[n] or makeRow(n)
+            fillRow(h, "every", "Interface\\Icons\\INV_Misc_Book_11", "Every recipe", GOLD_HEX, grey(open and "click to close" or "click to open"),
+                searching and string.format("%s recipe%s match your search", commas(everyTotal), everyTotal == 1 and "" or "s")
+                or string.format("all %s recipes in %d professions and what each needs, for any character", commas(everyTotal), #every))
+            h.toggle = function() ns.DB.everyOpen.all = not open end
+            place(h)
+            for _, g in ipairs(open and every or {}) do
+                local pid = g.pid
+                local my = mine[pid]
+                local rank = my and my.rank or 0
+                local pOpen = ns.DB.everyOpen[pid] == true or searching
+                n = n + 1
+                local ph = rows[n] or makeRow(n)
+                fillRow(ph, "every:" .. pid, PROF_ICONS[pid] or "Interface\\Icons\\INV_Misc_QuestionMark", "   " .. profName(pid), GOLD_HEX,
+                    g.n .. " recipe" .. (g.n == 1 and "" or "s"),
+                    "   " .. (my and ("yours, " .. rank) or "not one of yours") .. "  ·  " .. (pOpen and "click to close" or "click to open"))
+                ph.toggle = function() ns.DB.everyOpen[pid] = not pOpen end
+                place(ph)
+                for bi, b in ipairs(pOpen and BRACKETS or {}) do
+                    local items = {}
+                    for idx, r in ipairs(ns.recipes[pid]) do
+                        if r[3] >= b[1] and r[3] <= b[2] and matches(r[2]) then table.insert(items, { idx = idx, r = r }) end
+                    end
+                    if #items > 0 then
+                        local bk = pid .. ":" .. bi
+                        local bOpen = ns.DB.everyOpen[bk] == true or searching
+                        n = n + 1
+                        local bh = rows[n] or makeRow(n)
+                        fillRow(bh, "every:" .. bk, "Interface\\Icons\\INV_Misc_Book_09", "      " .. b[3], "ffcccccc",
+                            #items .. " recipe" .. (#items == 1 and "" or "s"), "      " .. (bOpen and "click to close" or "click to open"))
+                        bh.toggle = function() ns.DB.everyOpen[bk] = not bOpen end
+                        place(bh)
+                        if bOpen then
+                            table.sort(items, function(x, y)
+                                if x.r[3] ~= y.r[3] then return x.r[3] < y.r[3] end
+                                return x.r[2] < y.r[2]
+                            end)
+                            for _, x in ipairs(items) do
+                                local r2 = x.r
+                                local cost, missing = recipeCost(r2, pid, rank)
+                                local hex = my and (r2[3] > rank and "ffaaaaaa" or skillColor(r2, rank)) or "ffffffff"
+                                local bits = { "from " .. r2[3], reagentText(r2) }
+                                local kt = knownText(r2[1])
+                                if kt then table.insert(bits, kt)
+                                elseif r2[10] and r2[10] > 0 then table.insert(bits, recipeFrom(r2[10]) or "recipe item, source unknown")
+                                else table.insert(bits, "trainer") end
+                                n = n + 1
+                                local rr = rows[n] or makeRow(n)
+                                fillRow(rr, "recipe:" .. pid .. ":" .. x.idx, (r2[7] > 0 and C_Item.GetItemIconByID(r2[7])) or C_Spell.GetSpellTexture(r2[1]),
+                                    "         " .. r2[2], hex, missing == 0 and ("mats " .. ns.money(cost)) or grey("prices unknown"),
+                                    "         " .. table.concat(bits, "  ·  "), r2[7] > 0 and r2[7] or nil, r2[1])
+                                place(rr)
+                            end
+                        end
                     end
                 end
             end
@@ -2699,7 +2891,9 @@ local function drawDetail()
     end
     if not selectedKey then
         local hint = tab == "prof" and { grey("Click a profession to see the recipes that give a point at your skill, cheapest per point first."), "",
-                grey("Used at 60, at the bottom: the consumables and enchants every profession makes for max level, whatever your skill, most profit first."), "",
+                grey("Your other characters: what each one knows, as it was when you last played them. Log in on each crafter once, and open their professions, to fill it."), "",
+                grey("Used at 60: the consumables and enchants every profession makes for max level, whatever your skill, most profit first."), "",
+                grey("Every recipe, at the bottom: all of them, by profession and skill, with what each needs. Type in the search box to find one."), "",
                 grey("A full auction house scan (Market tab, or /mco scan) prices every reagent at once.") }
             or tab == "movers" and { grey("The biggest price moves on the whole auction house between your last two full scans.") }
             or tab == "ledger" and { grey("What you made, bought and sold. Click a line for its details; click an item to see what each one cost and earned.") }
@@ -2748,6 +2942,21 @@ local function drawDetail()
             string.format("Turns yellow at %d, green at %d, grey at %d", r[4], math.floor((r[4] + r[5]) / 2), r[5]),
             "",
         }
+        -- which of your characters can make it (1 Dec), with their skill as last seen on them
+        local who, me = {}, ns.charName and ns.charName()
+        if knownRecipe(r[1]) == true then who[me or "you"] = true end
+        for _, name in ipairs(knownBy(r[1]) or {}) do who[name] = true end
+        local names = {}
+        for name in pairs(who) do
+            local c = ns.DB.chars and ns.DB.chars[name]
+            local p = c and c.profs and c.profs[pid]
+            table.insert(names, (name == me and "you" or name) .. (p and name ~= me and (" (" .. (p.rank or 0) .. ")") or ""))
+        end
+        table.sort(names)
+        if #names > 0 then
+            table.insert(lines, color("ff40d060", "Known by " .. table.concat(names, ", ")))
+            table.insert(lines, "")
+        end
         local _, sourceLines, point = sourceOf(r, mine and mine.name or ns.PROF_NAMES[pid])
         for _, l in ipairs(sourceLines) do table.insert(lines, l) end
         table.insert(lines, "")

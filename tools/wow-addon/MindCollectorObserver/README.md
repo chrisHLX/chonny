@@ -23,6 +23,27 @@ what was saved of them is dropped at the next login.
   is each reagent's cheapest auction listing you last saw, or your last full scan, or the vendor's
   price for vials, thread and spices. Click one for its reagents, what you have, the chance of a
   point, and what it makes. "Coming up" lists the next recipes within 30 points.
+- **Every recipe, and what your other characters know** (2026-12-01, app 0.6.44; Chriso: "on my bank
+  account ... I cant see what I need for a particular low level recipe", and "track what recipes we
+  know on each character so that when we are on bank alts we can see what our mains are able to
+  craft"). Two sections in Professions, under your own professions:
+  - **Your other characters**: each character's professions and skill as last seen on them, and under
+    one every recipe that character knows, most profit first, with its reagents. `DB.chars[name] =
+    {profs, known = {[pid] = "spell,spell,..."}, at, class}`, a few hundred bytes per profession.
+    `saveCharacter` (main.lua) checks Data.lua's recipes for this character's professions at login,
+    on a skill change, a recipe learned and a profession window opened (a few hundred lookups, a
+    moment after the last ask, never on a timer). A recipe counts as known when
+    `C_SpellBook.IsSpellKnown`, `IsPlayerSpell` or `C_TradeSkillUI.GetRecipeInfo(...).learned` says so:
+    **which of these works without the profession window open in Forever is not yet seen in game**, so a
+    check only adds to the list, and an empty check (before the game has the data) wipes nothing.
+    `/mco known` lists every character's counts. Recipe rows anywhere say "known by Crypto-Shot", and a
+    recipe's page "Known by ...".
+  - **Every recipe**: all of Data.lua's recipes (2,145 in nine professions), by profession and then the
+    game's brackets (1-74, 75-149, 150-224, 225 and up), each closed until clicked, with the skill it's
+    learned at, its reagents, the mats cost and who knows it or where it's got. The search box opens
+    whatever matches. Data.lua is in memory anyway, so it costs only the rows drawn.
+  Checked by loading the addon's own files in Lua 5.1 (Redis) with stand-ins for the game: login on a
+  crafter and then a bank alt, the sections drawn and clicked, the recipe page and a search.
 - **Where a recipe comes from** (2026-11-10). Trainer or recipe item is read from the client data
   exactly (the recipe item's "on learn" effect names its recipe; matching names missed "Recipe: Elixir
   of Ogre's Strength", which teaches "Elixir of Ogre Strength"). What a trainer recipe needs, and
@@ -188,7 +209,8 @@ scans you start; the addon never searches the auction house on its own.
 looks each), `prices` (a daily price history for those), `lastScan` (one price per item, with its
 name, from the last full scan), `prevScan` and `otherScans` (the scan before and the goblin house's,
 each packed into one string by `ns.packScan`, read with `ns.scanPrice` or `ns.prevScan`), `history`
-(every scan for 30 days, one string each), `profs` (your professions and skill), `items` (the
+(every scan for 30 days, one string each), `profs` (your professions and skill), `chars` (each
+character's professions and known recipes, 1 Dec), `items` (the
 `/mco items` sweep, reduced to its counts once the app has sent it).
 
 **Memory (2026-11-27).** The game reported 47 MB for the addon. A Lua table costs about five times its

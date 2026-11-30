@@ -125,12 +125,82 @@ local function myProfessions()
     return out
 end
 
+-- ---------------------------------------------------------------- what each character can make (1 Dec)
+-- Chriso: "track what recipes we know on each character so that when we are on bank alts we can see what
+-- our mains are able to craft". DB.chars[name] = {profs = {[pid] = {name, rank, max}}, known = {[pid] =
+-- "spell,spell,..."}, at}: one string of recipe spell ids per profession, a few hundred bytes. Checked
+-- against Data.lua's recipes for this character's professions at login, when a skill changes, when a
+-- recipe is learned and when a profession window opens: a few hundred lookups, nothing on a timer.
+-- Which call says "learned" without the profession window open isn't known for Forever, so a recipe
+-- counts when either says so, and a check only adds: a recipe isn't unlearned, and a check made before
+-- the game has the profession's data can't wipe what an earlier one found. A profession dropped goes.
+local function charName() return UnitName("player") or "?" end
+
+local function recipeLearned(spell)
+    local ok, known = pcall(C_SpellBook.IsSpellKnown, spell)
+    if ok and known then return true end
+    if IsPlayerSpell then
+        ok, known = pcall(IsPlayerSpell, spell)
+        if ok and known then return true end
+    end
+    if C_TradeSkillUI and C_TradeSkillUI.GetRecipeInfo then
+        local ok2, info = pcall(C_TradeSkillUI.GetRecipeInfo, spell)
+        if ok2 and info and info.learned then return true end
+    end
+    return false
+end
+
+-- this character's known recipe spells as a set, from the saved strings (ui.lua reads others' the same way)
+local function knownSet(packed)
+    local set = {}
+    for id in (packed or ""):gmatch("%d+") do set[tonumber(id)] = true end
+    return set
+end
+ns.knownSet = knownSet
+
+local function saveCharacter()
+    if not DB then return end
+    DB.chars = DB.chars or {}
+    local me = charName()
+    local c = DB.chars[me] or {}
+    local profs, known = {}, {}
+    for pid, p in pairs(myProfessions()) do
+        profs[pid] = { name = p.name, rank = p.rank, max = p.max }
+        local set = knownSet(c.known and c.known[pid])
+        for _, r in ipairs(ns.recipes and ns.recipes[pid] or {}) do
+            if not set[r[1]] and recipeLearned(r[1]) then set[r[1]] = true end
+        end
+        local ids = {}
+        for id in pairs(set) do ids[#ids + 1] = id end
+        table.sort(ids)
+        known[pid] = table.concat(ids, ",")
+    end
+    c.profs, c.known, c.at = profs, known, time()
+    c.class = select(2, UnitClass("player"))
+    DB.chars[me] = c
+    ns.charsChanged = (ns.charsChanged or 0) + 1
+end
+ns.charName = charName
+
+-- one check at a time, a moment after the last thing that asked (skill-ups come in runs)
+local charQueued
+local function queueCharacter(delay)
+    if charQueued then return end
+    charQueued = true
+    C_Timer.After(delay or 2, function()
+        charQueued = false
+        saveCharacter()
+        if ns.refresh then ns.refresh() end
+    end)
+end
+
 -- Your professions as they are now, kept for the Professions tab and the desktop app.
 local function saveProfessions()
     if not DB then return end
     local out = {}
     for id, p in pairs(myProfessions()) do out[id] = { name = p.name, rank = p.rank, max = p.max } end
     DB.profs, DB.profsAt = out, time()
+    queueCharacter()
     if ns.refresh then ns.refresh() end
 end
 ns.myProfessions = myProfessions
@@ -1278,6 +1348,9 @@ ev:RegisterEvent("MERCHANT_UPDATE")
 ev:RegisterEvent("BAG_UPDATE_DELAYED")
 ev:RegisterEvent("BANKFRAME_OPENED")
 ev:RegisterEvent("BANKFRAME_CLOSED")
+ev:RegisterEvent("NEW_RECIPE_LEARNED")
+ev:RegisterEvent("TRADE_SKILL_SHOW")
+ev:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
 
 local talentCheckQueued
 ev:SetScript("OnEvent", function(_, event, ...)
@@ -1357,6 +1430,9 @@ ev:SetScript("OnEvent", function(_, event, ...)
         if p then ledger({ k = "post", i = p.i, n = C_Item.GetItemNameByID(p.i) or ("item " .. p.i), q = p.q, c = 0, unit = p.unit }) end
     elseif event == "SKILL_LINES_CHANGED" then
         if DB then saveProfessions() end
+    elseif event == "NEW_RECIPE_LEARNED" or event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_LIST_UPDATE" then
+        -- a profession window has the game's full list for it: a second look, after it fills
+        if DB then queueCharacter(1) end
     elseif event == "TRAINER_SHOW" or event == "TRAINER_UPDATE" then
         -- the list fills a moment after the window opens; UPDATE comes often, so one read waits at a time
         if not trainerQueued then
@@ -1453,7 +1529,26 @@ SlashCmdList.MINDCOLLECTOROBSERVER = function(msg)
     elseif cmd == "tip" then
         DB.tipOff = not DB.tipOff
         say("item tooltips " .. (DB.tipOff and "no longer show" or "now show") .. " auction house prices.")
+    elseif cmd == "known" then
+        -- what each character is recorded as knowing (1 Dec): checked now for this one
+        saveCharacter()
+        local names = {}
+        for name in pairs(DB.chars or {}) do names[#names + 1] = name end
+        table.sort(names)
+        if #names == 0 then say("no characters recorded yet.") end
+        for _, name in ipairs(names) do
+            local c = DB.chars[name]
+            local bits = {}
+            for pid, p in pairs(c.profs or {}) do
+                local n = select(2, (c.known and c.known[pid] or ""):gsub("%d+", ""))
+                local of = ns.recipes and ns.recipes[pid] and #ns.recipes[pid]
+                bits[#bits + 1] = string.format("%s %d: %d%s known", p.name or PROF_NAMES[pid] or pid, p.rank or 0, n, of and (" of " .. of) or "")
+            end
+            table.sort(bits)
+            say(string.format("%s (%s): %s", name, c.at and shortDate(c.at) or "?", #bits > 0 and table.concat(bits, ", ") or "no professions"))
+        end
+        refresh()
     else
-        say("/mco (window), /mco scan, /mco items (read every weapon and armour from the game, once a patch), /mco tip (prices on item tooltips on/off), /mco mem (memory used), /mco why <text>, /mco min <seconds>, /mco clear (map points)")
+        say("/mco (window), /mco scan, /mco items (read every weapon and armour from the game, once a patch), /mco tip (prices on item tooltips on/off), /mco known (each character's recipes), /mco mem (memory used), /mco why <text>, /mco min <seconds>, /mco clear (map points)")
     end
 end
