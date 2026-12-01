@@ -50,7 +50,7 @@ class ClassLibraryService
     private const GROUP_ROWS = ['rotation' => 14, 'other' => 8, 'pet' => 6];
 
     /** More casts a minute than one a second (a hasted global cooldown): the game cast it, not the player. */
-    private const FASTEST_PRESS = 60;
+    public const FASTEST_PRESS = 60;
 
     /** Under this many minutes free to act, a player's presses a minute are not shown. */
     private const MIN_FREE_MINUTES = 1.0;

@@ -24,6 +24,8 @@ spells); **clean data** (accurate, current spells, abilities, talents, mechanics
 players they meet, and show what happened and where they stand. Coaching is a prospect, not the
 claim (Chriso, 2026-10-18), so no "coach" copy. Where a page does name something to work on, it leads
 with what decides games (damage, defensive use, crowd control; `ImprovementService::PRIORITY`).
+**Next (2026-12-01):** players own the games they record; tools read the games a person picks for
+each side (`docs/tools.md`).
 
 **Validation is part of the product.** A read has three separate tests: is it right, does it change
 what the player does, does that change improve results. A rating gain proves none of them.
@@ -54,6 +56,7 @@ question). `Grep` for `^##` or a spell, player or date, then `Read` with an offs
 | **Quizzes, modules, diagnostics** (dormant) | `system-integration.md`, rules 35–38 | `docs/architecture.md`, "Dormant"; `docs/archive/` |
 | **WoW: Forever**: the Auction House addon (Observer in code), /ask, market data | `docs/forever/observer-handoff-2026-11-10.md` | The addon's README, `docs/forever/market-research-2026-11-07.md` |
 | **WoW: Forever PvP Guides**, its class abilities | `docs/forever/pvp-guides.md` | `forever:abilities` rebuilds `data/forever/abilities.json` |
+| **Tools on the data**: compare two players, gather a set of games, a new tool | `docs/tools.md` | `VISION.md`, "Data and the tools that read it"; `app/Tools/` |
 | **Product, usage, pricing** | `VISION.md`, `monetisation-read.md` | |
 | **How something fits together** | `docs/architecture.md` | |
 | **A scheduled or background task**, the daily check email | `docs/automation.md` | `DEPLOY.md` for the cron lines |
@@ -116,6 +119,7 @@ php -d memory_limit=2G artisan wow:go-cooldowns  # what each spec presses in its
 php -d memory_limit=2G artisan wow:refresh-kits  # stored rounds' buttons, after a talent-resolution change
 php artisan wow:translate-spell-names            # Chinese/Korean names in stored rounds -> English (docs/international.md)
 php -d memory_limit=3G artisan wow:population    # data/population/norms.json; --fresh after VERSION changes
+php -d memory_limit=2G artisan wow:compare A B --bracket=3v3 --with=feral --list   # two players of one spec, on the games you pick
 ```
 
 **Guides:** `guides:author {path}` with `--dry-run` first; `guides:export-feedback` on the server before

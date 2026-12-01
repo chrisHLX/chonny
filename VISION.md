@@ -159,6 +159,87 @@ watch what people do, not what they say: do they search their own matchup, watch
 come back, share links to moments, upload their own? If they do, invest in recording, uploading,
 analysis and a larger library. Don't charge for the library early; its value depends on people using it.
 
+## Data and the tools that read it (2026-12-01)
+
+**Players own the game data they record; tools read it.** Every arena game and Auction House scan a
+player records is theirs: kept private until they share it, without their name or under it, and theirs
+to download or delete. Tools work on what's shared: comparing two players, how a team sets up a kill,
+how someone does their burst, how people make gold in Forever. Anyone could build a tool; the data
+stays the players'. Chriso sees this relationship, not guides and matchups, as what to advertise.
+
+- **Comparison runs both ways, and the person running a tool picks what's compared.** A 1900 Priest
+  reads a Gladiator's games; a Gladiator reads a 1900 Priest's to give feedback. Your own games are only
+  useful against something, so every upload is something for someone else. That's the reason to reward
+  uploads with credits.
+- **A tool never picks its own games.** Each tool is a box: open it, gather the games for each side,
+  run it. A set can skew a read (a Priest beside a Feral purges more), so each side shows what it holds
+  before the result.
+- **Two kinds of tool:** gatherers build a set of games (a comp, a rating band, the same situation as
+  mine), readers run on sets (compare two players).
+- **Credits:** free on your own games, paid on other players', paid to the players whose games were
+  read. Kept inside MindCollector; no blockchain to start.
+
+**How ownership works (decided 2026-12-01).** The point is the matches, not the other players in them.
+
+- **You own what you record.** A player can do whatever they want with the games they record, the
+  other five players included: keep them, download them, trade them.
+- **A match can have several recordings.** Each combat log sees the match from one seat, so when two
+  players record the same match, those are two recordings, not copies, and together they show more.
+- **Credits follow the recorder, never the uploader.** The log says whose game client wrote it.
+  Bought or copied games are yours to use, but they earn nothing on MindCollector, so reselling a copy
+  here gets the reseller nothing. Copies outside MindCollector can't be stopped, and don't need to be:
+  what's worth paying for is fresh games, verified games and reads, and a copy is none of those.
+- **A read pays per match, split between its recorders.** Nobody pays twice for one game, a later
+  recorder takes nothing already earned, and a second recording verifies the game is genuine.
+- **New players find their games already here**, recorded by the people they played with and
+  against, and earn a share by recording their own.
+
+The first tool, comparing two players of one spec, what its first run taught, and ownership in full:
+`docs/tools.md`. Not built yet: joining two uploaders' recordings of the same match into one match.
+
+### The same direction, told as a story
+
+Chriso asked for it told the way a narrator would, and kept it (2026-12-01):
+
+> Every night, somewhere, a player sits down and queues for arena. Three against three. And when the
+> gates open, something remarkable happens that nobody ever sees: every spell, every cooldown, every
+> mistake is written down. The combat log remembers what the player forgets.
+>
+> For years those records were thrown away.
+>
+> MindCollector began with a simple idea: keep them. Read a player's own games and show them what
+> really happened. But a record on its own is a lonely thing. You can't know whether you're fast or
+> slow, careful or reckless, until you have something to hold yourself against.
+>
+> That's where the story turns.
+>
+> Each game a player records belongs to them. It stays private until they decide to share it, with
+> their name or without it, and they can take it back whenever they like. And when they do share it,
+> it becomes something more: a mirror for someone else. A 1900 Priest can watch how a Gladiator spends
+> Power Infusion. A Gladiator can look at a 1900 Priest's games and tell them what they're missing.
+> The comparison runs both ways, and the player chooses who stands on each side.
+>
+> Around this data grows a second kind of thing: the tools. Some gather games, some read them. One
+> finds every game against a Rogue and Mage. Another lays two Priests side by side. Anyone could build
+> one. The tools come and go, but the data stays with the players who made it.
+>
+> And there's a lesson the very first tool taught us. On the surface, one Priest purged eight times as
+> often as the other. A tool that picked its own games would have called that a difference in skill.
+> But when we compared only games where both healed beside a Feral, the gap was gone. It was the
+> company he kept, not the player. So no tool here picks its own games. The person running it does.
+> They open the box, choose the games for each side, and only then press run.
+>
+> When someone's games help another player, the owner earns credits for it. Your own games are free
+> to read. Reading anyone else's costs credits, and those credits go back to the players who shared.
+>
+> There are questions still unanswered. When you record a game, who owns the other five people in it?
+> Those answers will come.
+>
+> But the direction is clear. A game's history kept by the people who played it, shared on their
+> terms, and read by tools built by anyone.
+>
+> And somewhere tonight, the gates open again.
+
 ## The current focus
 
 Getting the spell data confidently correct — accurate cooldowns, charges, talent modifiers, CC durations, and mechanics, presented cleanly. Every `(varies)`, every unresolved `$s1`/`${...}` token, every duplicate spell row, every missing icon is a defect to close, not a limitation to accept. Where a real value genuinely cannot be computed yet, the answer is to get the data — never to ship a placeholder, and never to fabricate a number.
@@ -182,4 +263,5 @@ Sections in `CLAUDE.md` and elsewhere describing the older learning-platform dir
 5. **A coach for one player (2026-10-02)** — the player's own games read against the players they meet, through the spell data, the arena model and the desktop app. Diagnostics return (stage 2), now with evidence from the combat log rather than self-report.
 6. **A platform for more than one game (2026-10-17)** — the same coach, game by game: WoW arena open, StarCraft II next, League of Legends shown as coming.
 7. **Improvement as a validated feedback loop (2026-10-23)** — the coach is judged by whether its reads are right, change what a player does, and improve results, not by how good its explanations sound. The reasoning behind it becomes Training, a section across every game.
-8. **A library of how arena is played (current, 2026-10-26)** — the best players' games made searchable by competitive situation, with their timelines and video; a player's own analysis is how the library fills. To be proved with about a hundred high-rated games before more is built.
+8. **A library of how arena is played (2026-10-26)** — the best players' games made searchable by competitive situation, with their timelines and video; a player's own analysis is how the library fills. To be proved with about a hundred high-rated games before more is built.
+9. **Data players own, tools that read it (current, 2026-12-01)** — the library becomes the players' own data, shared on their terms; tools (built by anyone) read the games a person picks, and credits pay the players whose games were read. The first tool compares two players of one spec (`docs/tools.md`).

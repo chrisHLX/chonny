@@ -45,6 +45,7 @@ row is relabelled in place"), that is the old 790KB CLAUDE.md: search
 | `docs/training.md` | current | Training (`/training`): lessons, notes that come back, the reasoning check, claims; how to write a lesson. |
 | `.claude/skills/review-games/SKILL.md` | current | The project skill for "look at my games". |
 | `docs/vision-experiment.md` | open experiment | Reading a game from the screen, and the [READ]/[INFER]/[PRIOR]/[UNKNOWN] protocol. n=1. |
+| `docs/tools.md` | current | Tools on the data: game sets (gatherers) and tools that read them (readers), where the code sits, the compare tool (`wow:compare`), what its first run taught, how to add a tool. |
 | `docs/achievements.md` | proposal | Achievements for improving, not grinding. Not built. |
 | `docs/ai/ask-about-this-game.md` | proposal | A model answering from stored measurements. Not built. |
 | `docs/plan-overlay.md` | proposal | A player's plan held against a played game, each teammate seeing their own part, the cooldown feedback loop, and where AI fits: the research, the design and the build order. Prototypes only (`tools/match-review/planread.php`, `cdaudit.php`). |
