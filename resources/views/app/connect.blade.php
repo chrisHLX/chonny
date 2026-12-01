@@ -30,7 +30,7 @@
                 <button type="submit" class="btn-primary w-full sm:w-auto !px-12 !py-4 !text-[17px]">Connect this PC</button>
             </form>
             <p class="text-[12.5px] text-ink-subtle mt-5">
-                Only if you opened this from the MindCollector app on your own PC. It replaces any app key you made before.
+                Only if you opened this from the MindCollector app on your own PC. Any other computer you've connected stays connected.
             </p>
         @endif
     </div>

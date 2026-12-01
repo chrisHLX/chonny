@@ -38,10 +38,47 @@ class CoachTest extends TestCase
         $key = session('coach_key');
 
         $this->assertMatchesRegularExpression('/^mc_[A-Za-z0-9]{40}$/', $key);
-        $this->assertSame(hash('sha256', $key), $user->fresh()->coach_token_hash);
+        $this->assertSame(hash('sha256', $key), \DB::table('coach_keys')->where('user_id', $user->id)->value('hash'));
         $this->assertTrue(User::forCoachToken($key)->is($user));
         $this->actingAs($user)->get(route('coach'))->assertOk()->assertSee($key);
-        $this->actingAs($user)->get(route('coach'))->assertOk()->assertDontSee($key);
+        $this->actingAs($user)->get(route('coach'))->assertOk()->assertDontSee($key)->assertSee('One computer is connected');
+    }
+
+    /** Connecting a laptop cut off the PC's games and prices while the account held one key (2026-12-01). */
+    public function test_each_computer_keeps_its_own_key_until_the_oldest_drops_off(): void
+    {
+        $user = User::factory()->create();
+        $keys = [];
+        for ($i = 0; $i < User::COACH_KEYS; $i++) {
+            $keys[] = $user->issueCoachToken();
+        }
+        foreach ($keys as $key) {
+            $this->assertTrue(User::forCoachToken($key)->is($user));
+        }
+
+        $newest = $user->issueCoachToken();
+        $this->assertNull(User::forCoachToken($keys[0]));
+        $this->assertTrue(User::forCoachToken($keys[1])->is($user));
+        $this->assertTrue(User::forCoachToken($newest)->is($user));
+        $this->assertSame(User::COACH_KEYS, $user->coachKeyCount());
+        $this->withHeader('Authorization', 'Bearer '.$keys[1])->getJson('/api/coach/index')->assertOk();
+    }
+
+    public function test_disconnecting_every_computer_removes_every_key(): void
+    {
+        $user = User::factory()->create();
+        $pc = $user->issueCoachToken();
+        $laptop = $user->issueCoachToken();
+        $other = User::factory()->create();
+        $theirs = $other->issueCoachToken();
+
+        $this->actingAs($user)->post(route('coach.keys.forget'))->assertRedirect(route('coach'));
+
+        $this->assertNull(User::forCoachToken($pc));
+        $this->assertNull(User::forCoachToken($laptop));
+        $this->assertNull($user->fresh()->coach_token_at);
+        $this->assertTrue(User::forCoachToken($theirs)->is($other));
+        $this->withHeader('Authorization', 'Bearer '.$pc)->getJson('/api/coach/index')->assertStatus(401);
     }
 
     public function test_an_upload_without_a_good_key_is_refused(): void

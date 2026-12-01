@@ -245,7 +245,7 @@
             @if ($newKey)
                 <div class="linear-card p-4 border-gold-muted">
                     <p class="text-[14px] text-ink font-bold">Your app key</p>
-                    <p class="text-[13px] text-ink-muted mt-1">Paste it into the MindCollector app under Settings. We only show it once, and making a new key stops this one working.</p>
+                    <p class="text-[13px] text-ink-muted mt-1">Paste it into the MindCollector app under Settings. We only show it once.</p>
                     <p class="mt-2 font-mono text-[13px] text-gold-light select-all break-all">{{ $newKey }}</p>
                 </div>
             @endif
@@ -255,17 +255,26 @@
                 <div class="flex-1">
                     <p class="text-[14px] text-ink font-bold">Or make a key by hand</p>
                     <p class="text-[13px] text-ink-muted">
-                        @if ($hasKey)
-                            You made a key {{ \Illuminate\Support\Carbon::parse($keyMadeAt)->diffForHumans() }}. Making a new one replaces it.
+                        @if ($keyCount > 0)
+                            {{ $keyCount === 1 ? 'One computer is' : $keyCount.' computers are' }} connected, the last {{ \Illuminate\Support\Carbon::parse($keyMadeAt)->diffForHumans() }}. Each keeps its own key, up to {{ \App\Models\User::COACH_KEYS }}.
                         @else
                             The app connects itself when you click Connect in it. A key here is only for setting it up by hand.
                         @endif
                     </p>
+                    @if ($keysStatus)
+                        <p class="text-[13px] text-gold-light mt-1">{{ $keysStatus }}</p>
+                    @endif
                 </div>
                 <form method="POST" action="{{ route('coach.key') }}">
                     @csrf
-                    <button type="submit" class="btn-secondary text-[13px]">{{ $hasKey ? 'Make a new key' : 'Make a key' }}</button>
+                    <button type="submit" class="btn-secondary text-[13px]">Make a key</button>
                 </form>
+                @if ($keyCount > 0)
+                    <form method="POST" action="{{ route('coach.keys.forget') }}" onsubmit="return confirm('Disconnect every computer? Each will need to connect again.')">
+                        @csrf
+                        <button type="submit" class="btn-secondary text-[13px]">Disconnect every computer</button>
+                    </form>
+                @endif
             </div>
 
             {{-- The shared averages, and the way out of them (2026-10-12). --}}

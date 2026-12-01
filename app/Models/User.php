@@ -8,6 +8,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -44,21 +45,42 @@ class User extends Authenticatable implements MustVerifyEmail
         'youtube_token',
     ];
 
+    /** Keys kept per account: one per computer, the oldest dropped past this (coach_keys migration). */
+    public const COACH_KEYS = 5;
+
     /**
-     * A new key for the desktop app to upload this player's games with (/api/coach), replacing any
-     * earlier one. Returned once; only its hash is stored.
+     * A new key for the desktop app (/api/coach), alongside the ones already made, so connecting a
+     * second computer leaves the first connected (2026-12-01). Returned once; only its hash is stored.
      */
     public function issueCoachToken(): string
     {
         $token = 'mc_'.\Illuminate\Support\Str::random(40);
-        $this->forceFill(['coach_token_hash' => hash('sha256', $token), 'coach_token_at' => now()])->save();
+        DB::table('coach_keys')->insert(['user_id' => $this->id, 'hash' => hash('sha256', $token), 'created_at' => now()]);
+        $keep = DB::table('coach_keys')->where('user_id', $this->id)->orderByDesc('id')->limit(self::COACH_KEYS)->pluck('id');
+        DB::table('coach_keys')->where('user_id', $this->id)->whereNotIn('id', $keep)->delete();
+        $this->forceFill(['coach_token_at' => now()])->save();
 
         return $token;
     }
 
+    /** How many computers hold a key to this account. */
+    public function coachKeyCount(): int
+    {
+        return DB::table('coach_keys')->where('user_id', $this->id)->count();
+    }
+
+    /** Every key gone: each connected computer has to connect again. */
+    public function forgetCoachKeys(): void
+    {
+        DB::table('coach_keys')->where('user_id', $this->id)->delete();
+        $this->forceFill(['coach_token_hash' => null, 'coach_token_at' => null])->save();
+    }
+
     public static function forCoachToken(?string $token): ?self
     {
-        return $token ? static::where('coach_token_hash', hash('sha256', $token))->first() : null;
+        $id = $token ? DB::table('coach_keys')->where('hash', hash('sha256', $token))->value('user_id') : null;
+
+        return $id ? static::find($id) : null;
     }
 
     /**

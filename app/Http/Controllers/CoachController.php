@@ -59,6 +59,8 @@ class CoachController extends Controller
             'mirrors' => app(LobbyReviewService::class)->index($user),
             'hasKey' => $user->coach_token_at !== null,
             'keyMadeAt' => $user->coach_token_at,
+            'keyCount' => $user->coachKeyCount(),
+            'keysStatus' => session('keys_status'),
             'newKey' => session('coach_key'),
             'pooled' => $user->pool_opt_out_at === null,
             // Linking YouTube for the app's uploads (2026-10-26); hidden until the site has its client.
@@ -101,10 +103,18 @@ class CoachController extends Controller
             : 'Done. Your games count towards the shared averages again.');
     }
 
-    /** A new key for the desktop app, shown once; it replaces any earlier key. */
+    /** A new key for the desktop app, shown once; keys already made keep working (2026-12-01). */
     public function key(Request $request)
     {
         return redirect()->route('coach')->with('coach_key', $request->user()->issueCoachToken());
+    }
+
+    /** Every computer's key removed, for a lost or shared PC: each has to connect again. */
+    public function forgetKeys(Request $request)
+    {
+        $request->user()->forgetCoachKeys();
+
+        return redirect()->route('coach')->with('keys_status', 'Done. No computer is connected to your account now.');
     }
 
     /**
