@@ -1411,46 +1411,19 @@ local function listingLines(id, lines, stats)
     if t.hours then table.insert(lines, grey("usually sells within about " .. hoursText(t.hours) .. " of posting")) end
 end
 
--- The depth in your last scan: {price of the 10th cheapest unit, of the 50th, of the 200th}, or nil.
-local function depthNow(id)
-    local last = ns.DB.lastScan
-    local v = last and last.prices and last.prices[id]
-    return v and v.d, last and last.t
-end
-
--- "Depth: 10 units under 2s 1c · 50 under 2s 38c · 200 under 2s 90c (3 min ago)"
-local function depthLine(id)
-    local d, at = depthNow(id)
-    if not d then return nil end
-    local tiers, bits = { 10, 50, 200 }, {}
-    for i = 1, 3 do if d[i] then table.insert(bits, tiers[i] .. " units under " .. ns.money(d[i])) end end
-    return color(GOLD_HEX, "Depth") .. "  " .. table.concat(bits, "  ·  ") .. grey("  (" .. when(at) .. ")")
-end
-
--- The price a lot of n could be sold under: the deepest tier the lot reaches, else the cheapest listing.
--- A lot reaches a tier when it holds at least that many units (29 Nov): it was the tier at or above the
--- lot, so two Plans: Heartseeker read "sells under 19g 97s", the 10th unit's price, with the cheapest at
--- 13g, and a lot of 60 was priced at the 200th unit.
-local function sellPriceFor(n, d, floor)
-    if not d then return floor, nil end
-    if n >= 200 and d[3] then return d[3], 200 end
-    if n >= 50 and d[2] then return d[2], 50 end
-    if n >= 10 and d[1] then return d[1], 10 end
-    return floor, nil
-end
-
 -- The positions, most worth first, and the totals: worth (items with a price), paid (units with a
--- cost), gold (every character), and how many characters have been seen.
+-- cost), gold (every character, mail included), and how many characters have been seen. Worth is the
+-- cheapest listing in the scans (1 Dec, Chriso: no depth pricing, just the cheapest listed).
 local function holdings()
     local totals, chars = {}, 0
     for char, h in pairs(ns.DB.holdings or {}) do
         chars = chars + 1
-        for _, part in ipairs({ { "bags", h.bags }, { "bank", h.bank } }) do
+        for _, part in ipairs({ { "bags", h.bags }, { "bank", h.bank }, { "mail", h.mail } }) do
             for id, c in pairs(part[2] or {}) do
                 local t = totals[id]
                 if not t then t = { n = 0, by = {} }; totals[id] = t end
                 t.n = t.n + c
-                t.by[char] = t.by[char] or { bags = 0, bank = 0 }
+                t.by[char] = t.by[char] or { bags = 0, bank = 0, mail = 0 }
                 t.by[char][part[1]] = t.by[char][part[1]] + c
             end
         end
@@ -1461,25 +1434,21 @@ local function holdings()
         local b = basis[id]
         local known = b and math.max(0, math.min(t.n, b.units - b.sold)) or 0
         local avg = b and b.units > 0 and b.paid / b.units or nil
-        if t.n >= HOLD_MIN or known > 0 then
+        -- anything with a price counts however few you hold (1 Dec, Cbags: under five didn't show)
+        local p = ns.latestPrice(id)
+        if t.n >= HOLD_MIN or known > 0 or (p and p.min) then
             sum.items = sum.items + 1
             if matches(itemName(id)) then
-                local p = ns.latestPrice(id)
-                -- worth at the depth the lot reaches (the 200th unit's price for a big stack), not the
-                -- one cheapest listing, when the last scan has it
-                local d = depthNow(id)
-                local sellAt, tier = sellPriceFor(t.n, d, p and p.min)
-                local worth = sellAt and sellAt * t.n * (1 - AH_CUT) or nil
+                local worth = p and p.min and p.min * t.n * (1 - AH_CUT) or nil
                 local paid = avg and known > 0 and avg * known or nil
                 if worth then sum.worth = sum.worth + worth end
                 if paid then sum.paid = sum.paid + paid end
                 table.insert(out, { id = id, n = t.n, by = t.by, known = known, avg = avg, paid = paid,
-                    now = p and p.min, listed = p and p.q, at = p and p.t, worth = worth, sellAt = sellAt, tier = tier,
-                    st = stats[id] })
+                    now = p and p.min, listed = p and p.q, at = p and p.t, worth = worth, st = stats[id] })
             end
         end
     end
-    for _, h in pairs(ns.DB.holdings or {}) do sum.gold = sum.gold + (h.gold or 0) end
+    for _, h in pairs(ns.DB.holdings or {}) do sum.gold = sum.gold + (h.gold or 0) + (h.mailGold or 0) end
     table.sort(out, function(a, b)
         if (a.worth ~= nil) ~= (b.worth ~= nil) then return a.worth ~= nil end
         if a.worth and b.worth and a.worth ~= b.worth then return a.worth > b.worth end
@@ -2356,7 +2325,7 @@ local function drawList()
     elseif tab == "hold" then
         local hs, sum = holdings()
         list.note:SetText(sum.chars == 0 and "Nothing recorded yet: it fills in a moment after you log in, and the bank when you open it."
-            or (#hs == 0 and query == "" and string.format("Nothing held in bulk yet: %d or more of an item, or any you bought or made since the ledger began.", HOLD_MIN)) or "")
+            or (#hs == 0 and query == "" and string.format("Nothing held yet with a price: scan the auction house. Items with no price show from %d up.", HOLD_MIN)) or "")
         n = n + 1
         local r = rows[n] or makeRow(n)
         local bits = {}
@@ -2370,12 +2339,12 @@ local function drawList()
             local x = hs[i]
             n = n + 1
             r = rows[n] or makeRow(n)
-            local value = x.worth and (ns.money(x.worth) .. (x.avg and x.sellAt and ("  " .. changeText(x.avg, x.sellAt)) or "")) or grey("no price yet")
+            local value = x.worth and (ns.money(x.worth) .. (x.avg and x.now and ("  " .. changeText(x.avg, x.now)) or "")) or grey("no price yet")
             -- four things at a glance; how many have a known cost, and which characters hold it, are
             -- on the item's page (a longer row was cut off at the window's width, 15 Nov)
             local sub = { commas(x.n) .. " held" }
             if x.avg then table.insert(sub, "paid ~" .. ns.money(x.avg) .. (x.known < x.n and " (some)" or "")) end
-            if x.sellAt then table.insert(sub, (x.tier and ("sells under " .. ns.money(x.sellAt)) or ("now " .. ns.money(x.sellAt)))) end
+            if x.now then table.insert(sub, "cheapest " .. ns.money(x.now)) end
             if x.st and x.st.rate then table.insert(sub, string.format("%.0f%% of what you post sells", x.st.rate * 100)) end
             fillRow(r, "hold:" .. x.id, C_Item.GetItemIconByID(x.id), itemName(x.id), nameColor({ kind = "item", id = x.id }),
                 value, table.concat(sub, "  ·  "), x.id)
@@ -3015,15 +2984,26 @@ local function drawDetail()
             (sum.worth > 0 and sum.paid > 0) and ("Difference: " .. signedMoney(sum.worth - sum.paid) .. grey("  (worth less paid, over the units with a known cost)")) or "",
             "",
         }
-        for char, h in pairs(ns.DB.holdings or {}) do
-            local nb, nk = 0, 0
+        local names = {}
+        for char in pairs(ns.DB.holdings or {}) do table.insert(names, char) end
+        table.sort(names)
+        for _, char in ipairs(names) do
+            local h = ns.DB.holdings[char]
+            local nb, nk, nm = 0, 0, 0
             for _, c in pairs(h.bags or {}) do nb = nb + c end
             for _, c in pairs(h.bank or {}) do nk = nk + c end
-            table.insert(lines, string.format("%s  ·  %s  ·  %d items in bags%s", char, ns.money(h.gold or 0), nb,
-                h.bankAt and string.format(", %d in the bank (as of %s)", nk, when(h.bankAt)) or ", bank not seen yet"))
+            for _, c in pairs(h.mail or {}) do nm = nm + c end
+            local gold = (h.gold or 0) + (h.mailGold or 0)
+            table.insert(lines, string.format("%s  ·  %s  ·  %d in bags%s%s", char, ns.money(gold), nb,
+                h.bankAt and string.format(", %d in the bank (%s)", nk, when(h.bankAt)) or ", bank not seen yet",
+                h.mailAt and string.format(", %d in the mail (%s)", nm, when(h.mailAt))
+                    or (nm > 0 and string.format(", %d sent by mail", nm) or ", mailbox not seen yet")))
+            if (h.mailMore or 0) > 0 then
+                table.insert(lines, grey(string.format("  %d more mails wait behind the 50 the mailbox shows: take some and open it again to count them", h.mailMore)))
+            end
         end
         table.insert(lines, "")
-        table.insert(lines, grey(string.format("Counted: anything you hold %d or more of, and anything you bought or made since the ledger began. Bags update as they change; the bank when you open it.", HOLD_MIN)))
+        table.insert(lines, grey(string.format("Counted: bags, bank and mailbox on every character you've logged in with this addon. Anything with a price counts; without one, from %d up or bought or made since the ledger began. Bags update as they change, the bank and mailbox when you open them, and mail to your own characters as you send it. Worth is the cheapest listing after the 5%% cut.", HOLD_MIN)))
         setDetail("Interface\\Icons\\INV_Misc_Coin_02", "Everything you hold", GOLD_HEX, lines, nil, false)
         return
     end
@@ -3037,8 +3017,9 @@ local function drawDetail()
         local lines = { grey("Holding"), "", string.format("Held: %d", x.n) }
         for char, c in pairs(x.by) do
             local h = ns.DB.holdings[char]
-            table.insert(lines, grey(string.format("  %s: %d in bags%s", char, c.bags,
-                c.bank > 0 and string.format(", %d in the bank (as of %s)", c.bank, when(h and h.bankAt)) or "")))
+            table.insert(lines, grey(string.format("  %s: %d in bags%s%s", char, c.bags,
+                c.bank > 0 and string.format(", %d in the bank (as of %s)", c.bank, when(h and h.bankAt)) or "",
+                c.mail > 0 and string.format(", %d in the mail%s", c.mail, h and h.mailAt and (" (as of " .. when(h.mailAt) .. ")") or "") or "")))
         end
         table.insert(lines, "")
         if x.avg then
@@ -3049,12 +3030,8 @@ local function drawDetail()
         end
         if x.now then
             table.insert(lines, "Cheapest listing: " .. ns.money(x.now) .. (x.listed and ("  (" .. commas(x.listed) .. " listed, " .. when(x.at) .. ")") or ""))
-            local depth = depthLine(id)
-            if depth then table.insert(lines, depth) end
-            if x.avg then table.insert(lines, "Since you paid: " .. changeText(x.avg, x.sellAt)) end
-            table.insert(lines, "Worth about " .. ns.money(x.worth) .. (x.tier
-                and string.format(" sold under the %dth cheapest unit (%s), after the 5%% cut", x.tier, ns.money(x.sellAt))
-                or " at the cheapest listing after the 5% cut" .. (x.n >= 50 and grey("; a lot this size sold at once won't hold it") or "")))
+            if x.avg then table.insert(lines, "Since you paid: " .. changeText(x.avg, x.now)) end
+            table.insert(lines, "Worth about " .. ns.money(x.worth) .. " at the cheapest listing after the 5% cut")
             if x.paid and x.known == x.n then table.insert(lines, "Difference: " .. signedMoney(x.worth - x.paid)) end
         else
             table.insert(lines, grey("No price yet: open it in the auction house, or scan."))
@@ -3078,8 +3055,6 @@ local function drawDetail()
         if v then table.insert(lines, "Now: " .. ns.money(v[1]) .. "  (" .. v[2] .. " listed)") end
         if o then table.insert(lines, "Before: " .. ns.money(o[1]) .. "  (" .. o[2] .. " listed)") end
         if v and o then table.insert(lines, "Change: " .. changeText(o[1], v[1])) end
-        local depth = depthLine(id)
-        if depth then table.insert(lines, depth) end
         local trade = tradeLine(id)
         if trade then table.insert(lines, (trade:gsub("^%l", string.upper))) end
         teachesLines(id, lines)
@@ -3119,8 +3094,6 @@ local function drawDetail()
         if first and cur then table.insert(lines, "Change: " .. changeText(first.p, cur.min)) end
         local have = C_Item.GetItemCount(s.id, true)
         if have and have > 0 then table.insert(lines, "You have " .. have) end
-        local depth = depthLine(s.id)
-        if depth then table.insert(lines, depth) end
         local trade = tradeLine(s.id)
         if trade then table.insert(lines, (trade:gsub("^%l", string.upper))) end
         teachesLines(s.id, lines)
@@ -3514,8 +3487,8 @@ end
 -- ---------------------------------------------------------------- prices on every item tooltip (15 Nov)
 -- Chriso: "when you hover an item it tells you what it last sold at in the AH". A scan sees listings,
 -- not sales, so the tooltip gives the nearest things: the cheapest listing at the last scan and how
--- many were listed, the usual price over your scans and where the price sits against it, the
--- 50-unit depth, and what you last sold it for yourself. Three lines at most; /mco tip turns it off.
+-- many were listed, the usual price over your scans and where the price sits against it, and
+-- what you last sold it for yourself. Three lines at most; /mco tip turns it off.
 
 local function tooltipLines(id)
     local out = {}
@@ -3529,8 +3502,7 @@ local function tooltipLines(id)
         table.insert(out, color(GOLD_HEX, "AH  ") .. table.concat(bits, "  ·  "))
     end
     local usual, n, from = usualPrice(id)
-    local d = depthNow(id)
-    if usual or (d and d[2]) then
+    if usual then
         local bits = {}
         if usual then
             local vs = p and p.min and (p.min - usual) / usual
@@ -3538,7 +3510,6 @@ local function tooltipLines(id)
             table.insert(bits, from == "pool" and string.format("usual %s over %d readings this week%s", ns.money(usual), n, against)
                 or string.format("usual %s over %d scans%s", ns.money(usual), n, against))
         end
-        if d and d[2] then table.insert(bits, "50 units under " .. ns.money(d[2])) end
         table.insert(out, grey(table.concat(bits, "  ·  ")))
     end
     local trade = tradeLine(id)

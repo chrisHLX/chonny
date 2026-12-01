@@ -1137,7 +1137,7 @@ local function mailReturned(index)
     if mailTaken[key] and GetTime() - mailTaken[key] < 5 then return end
     mailTaken[key] = GetTime()
     local name, id, q = nil, 0, 0
-    for slot = 1, (ATTACHMENTS_MAX_RECEIVE or 16) do
+    for slot = 1, (tonumber(ATTACHMENTS_MAX_RECEIVE) or 16) do
         local n, itemID, _, count = GetInboxItem(index, slot)
         if n then name, id, q = n, itemID or id, q + (count or 1) end
     end
@@ -1277,6 +1277,30 @@ local function bankItems(into)
     end
 end
 
+-- What's in this character's mailbox, while it's open (1 Dec, Cbags: Holdings wasn't showing
+-- everything, and a bank alt's mail never counted). Every attachment and the gold on each mail; a COD
+-- mail isn't yours until paid, so it's left out. The inbox shows 50 at most: `more` is how many wait
+-- behind them, said on the Holdings page.
+local function readMailbox(mine)
+    local items, gold = {}, 0
+    local shown, total = 0, 0
+    if GetInboxNumItems then shown, total = GetInboxNumItems() end
+    for i = 1, shown or 0 do
+        local _, _, _, _, money, cod, _, itemCount = GetInboxHeaderInfo(i)
+        if not cod or cod == 0 then
+            gold = gold + (money or 0)
+            if itemCount and itemCount > 0 then
+                for a = 1, (tonumber(ATTACHMENTS_MAX_RECEIVE) or 16) do
+                    local _, id, _, count = GetInboxItem(i, a)
+                    if id then items[id] = (items[id] or 0) + (count or 1) end
+                end
+            end
+        end
+    end
+    mine.mail, mine.mailGold, mine.mailAt = items, gold, time()
+    mine.mailMore = math.max(0, (total or 0) - (shown or 0))
+end
+
 local function recordHoldings()
     holdQueued = false
     if not DB then return end
@@ -1285,22 +1309,67 @@ local function recordHoldings()
     if not me then return end
     local mine = DB.holdings[me] or {}
     DB.holdings[me] = mine
-    mine.bags = bagCounts()
+    -- The bags walk only finds which items there are; the counts are the game's own (GetItemCount
+    -- without the bank), so it can't matter which bag ids are the bank's in this client (1 Dec: Forever's
+    -- bank bags start at 5, which the walk could also read as a bag of yours while the bank was open,
+    -- and those items went missing from both once it closed).
+    local found = bagCounts()
+    local bags = {}
+    for id in pairs(found) do
+        local n = C_Item.GetItemCount(id) or 0
+        if n > 0 then bags[id] = n end
+    end
+    mine.bags = bags
     if bankOpen then
         local known = {}
-        for id in pairs(mine.bags) do known[id] = true end
+        for id in pairs(found) do known[id] = true end
         for id in pairs(mine.bank or {}) do known[id] = true end
         for id in pairs(DB.tracked or {}) do known[id] = true end
         for _, e in ipairs(DB.ledger or {}) do if e.i and e.i > 0 then known[e.i] = true end end
         bankItems(known)
         local bank = {}
         for id in pairs(known) do
-            local inBank = (C_Item.GetItemCount(id, true) or 0) - (mine.bags[id] or 0)
+            local inBank = (C_Item.GetItemCount(id, true) or 0) - (C_Item.GetItemCount(id) or 0)
             if inBank > 0 then bank[id] = inBank end
         end
         mine.bank, mine.bankAt = bank, time()
     end
+    if mailOpen then readMailbox(mine) end
     mine.t, mine.gold = time(), GetMoney()
+    if ns.refresh then ns.refresh() end
+end
+
+-- Mail to one of your own characters counts in theirs the moment it's sent, so it doesn't vanish from
+-- Holdings until they open their mailbox (which then reads it afresh). Only characters this addon has
+-- seen on this account; anyone else is a sale or a gift, gone from yours.
+local pendingSend
+if SendMail then
+    hooksecurefunc("SendMail", function(to)
+        pendingSend = nil
+        if type(to) ~= "string" or to == "" or not (DB and DB.holdings) then return end
+        local name = to:gsub("%-.*$", ""):lower()
+        local who
+        for char in pairs(DB.holdings) do if char:lower() == name then who = char end end
+        if not who or who == UnitName("player") then return end
+        local items = {}
+        for i = 1, (tonumber(ATTACHMENTS_MAX_SEND) or 12) do
+            local _, id, _, count = GetSendMailItem(i)
+            if id then items[id] = (items[id] or 0) + (count or 1) end
+        end
+        pendingSend = { who = who, items = items, gold = GetSendMailMoney and GetSendMailMoney() or 0,
+            cod = GetSendMailCOD and GetSendMailCOD() or 0 }
+    end)
+end
+
+local function mailSent()
+    local p = pendingSend
+    pendingSend = nil
+    if not p or p.cod > 0 then return end
+    local h = DB.holdings[p.who]
+    if not h then return end
+    h.mail = h.mail or {}
+    for id, c in pairs(p.items) do h.mail[id] = (h.mail[id] or 0) + c end
+    h.mailGold = (h.mailGold or 0) + p.gold
     if ns.refresh then ns.refresh() end
 end
 
@@ -1338,6 +1407,8 @@ ev:RegisterEvent("AUCTION_HOUSE_PURCHASE_COMPLETED")
 ev:RegisterEvent("MAIL_SHOW")
 ev:RegisterEvent("MAIL_INBOX_UPDATE")
 ev:RegisterEvent("MAIL_CLOSED")
+ev:RegisterEvent("MAIL_SEND_SUCCESS")
+ev:RegisterEvent("MAIL_FAILED")
 ev:RegisterEvent("MERCHANT_CLOSED")
 ev:RegisterEvent("PLAYER_MONEY")
 ev:RegisterEvent("AUCTION_HOUSE_AUCTION_CREATED")
@@ -1408,8 +1479,13 @@ ev:SetScript("OnEvent", function(_, event, ...)
     elseif event == "MAIL_SHOW" then
         mailOpen = true
         snapshotMail(true)
+        queueHoldings()
     elseif event == "MAIL_INBOX_UPDATE" then
-        if mailOpen then snapshotMail() end
+        if mailOpen then snapshotMail() queueHoldings() end
+    elseif event == "MAIL_SEND_SUCCESS" then
+        mailSent()
+    elseif event == "MAIL_FAILED" then
+        pendingSend = nil
     elseif event == "MAIL_CLOSED" then
         mailOpen = false
         invoices = {}

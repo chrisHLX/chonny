@@ -142,24 +142,32 @@ what was saved of them is dropped at the next login.
   reasons still show on the looks they were given for.
 - **Prices on every item tooltip** (2026-11-15): bags, auction house, chat links. Up to three lines:
   the cheapest listing at the last scan with how many were listed; the usual price (median over your
-  scans, from three up) with "now N% over/under" past 5%, and the 50-unit depth; and what you last sold
-  it for yourself. `/mco tip` turns it off (`DB.tipOff`). A scan sees listings, not sales, which is why
+  scans, from three up) with "now N% over/under" past 5%; and what you last sold it for yourself (the
+  50-unit depth was dropped on 2026-12-01). `/mco tip` turns it off (`DB.tipOff`). A scan sees listings, not sales, which is why
   the words are "cheapest listed", never "sold for". **A recipe item** (in your bags, at a vendor, on
   the auction house) also says what it teaches, each reagent's price now, the total, what the product
   sells for and the profit a craft after the cut; the same block is on its page in the window
   (`recipeTaughtBy`, `recipeCostLines`, from Data.lua's field 10).
-- **Depth and your own sell-through** (2026-11-15): each scan keeps the price of the 10th, 50th and
-  200th cheapest unit per item, and Holdings values a lot at the tier it reaches, not the one cheapest
-  listing: 200 or more units at the 200th unit's price, 50 at the 50th, 10 at the 10th, fewer at the
-  cheapest listing (fixed 2026-11-29, app 0.6.43: it had used the tier at or above the lot, so two
-  Plans: Heartseeker read "sells under 19g 97s" with the cheapest at 13g). Expired and cancelled auctions taken from the mail go in the ledger, so an item's page says
+- **Depth and your own sell-through** (2026-11-15): each scan still keeps the price of the 10th, 50th
+  and 200th cheapest unit per item (`v.d`, sent with the scan), but nothing in the window shows or
+  prices by it since 2026-12-01 (app 0.6.45, Chriso: "get rid of the depth of prices just show the
+  cheapest listed"). Holdings had valued a lot at the tier it reached. Expired and cancelled auctions taken from the mail go in the ledger, so an item's page says
   what share of what you post sells and how fast. `docs/forever/observer-handoff-2026-11-10.md`,
   "Depth and sell-through".
 - **Holdings** (2026-11-14): what you hold across your characters, what you paid, and where the price
-  is now, like a stock app's positions. Bags are read as they change, the bank while it's open, gold
-  always (`DB.holdings[character]`). Paid is the ledger's average per unit for what you bought or made
-  since it began; the rest is said to be unknown. Worth is the cheapest listing after the 5% cut.
-  Rows: five or more held, or any with a cost known; a total row on top with gold per character.
+  is now, like a stock app's positions. Bags are read as they change, the bank and mailbox while
+  they're open, gold always (`DB.holdings[character]`: bags, bank, mail, mailGold). Paid is the
+  ledger's average per unit for what you bought or made since it began; the rest is said to be
+  unknown. Worth is the cheapest listing after the 5% cut. Rows: anything with a price, however few;
+  without one, five or more held or any with a cost known. A total row on top with gold per character.
+  **Mail and the bank (2026-12-01, app 0.6.45; Cbags: it wasn't showing everything).** The mailbox
+  wasn't read at all: now every attachment and the gold on each mail count, COD mail left out, and
+  the 50-mail inbox limit is said on the total's page. Mail sent to one of your own characters (one
+  the addon has seen) counts in theirs the moment it's sent, until they open their mailbox. Counts
+  come from `GetItemCount` (with and without the bank); walking bags only finds which items there
+  are. Forever's bank bags start at bag 5, which the walk (bags 0 to `NUM_TOTAL_EQUIPPED_BAG_SLOTS`)
+  could read as yours while the bank was open, so its items went missing from both once it closed.
+  Items under five with a price didn't show either.
   `docs/forever/observer-handoff-2026-11-10.md`, "Holdings", has the rules and the test.
 - **Prices by time of day** (2026-11-14): on an item's page, its typical price and listings in each
   four-hour block of your clock; on the Market tab's panel, the whole house per block against each
