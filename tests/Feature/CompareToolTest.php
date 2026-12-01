@@ -9,6 +9,7 @@ use App\Models\Specialization;
 use App\Models\User;
 use App\Tools\CompareTool;
 use App\Tools\GameSet;
+use App\Tools\SameSituation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use InvalidArgumentException;
 use Tests\TestCase;
@@ -38,13 +39,13 @@ class CompareToolTest extends TestCase
     }
 
     /** A round with $priest healing beside a teammate of $mate's spec, a minute free to act. */
-    private function store(string $id, string $priest, array $mate, array $casts, bool $won = true, string $at = '2026-10-07 20:00:00'): void
+    private function store(string $id, string $priest, array $mate, array $casts, bool $won = true, string $at = '2026-10-07 20:00:00', int $mmr = 2000): void
     {
         ArenaRound::create([
             'user_id' => $this->user->id, 'match_id' => $id, 'lobby_id' => $id, 'roster_key' => 'x', 'sequence' => 1,
             'bracket' => '3v3', 'played_at' => $at,
             'payload' => ['metadata' => ['durationInSeconds' => 60], 'analysis' => [
-                'version' => 19, 'won' => $won, 'mmr' => ['us' => 2000, 'them' => 2000],
+                'version' => 19, 'won' => $won, 'mmr' => ['us' => $mmr, 'them' => $mmr],
                 'players' => [
                     ['guid' => "P-$priest", 'name' => "$priest-Realm-US", 'specExternalId' => 256, 'classSlug' => 'priest', 'side' => 'us', 'healer' => true, 'logger' => true, 'ilvl' => 340],
                     ['guid' => "M-$id", 'name' => "Mate$id-Realm-US", 'specExternalId' => $mate[0], 'classSlug' => $mate[1], 'side' => 'us', 'healer' => false, 'logger' => false],
@@ -93,6 +94,30 @@ class CompareToolTest extends TestCase
         $this->assertCount(0, (new GameSet('Ann', with: [64]))->rows());
     }
 
+    public function test_same_situation_keeps_what_both_played_paired_by_rating(): void
+    {
+        $this->store('01', 'Ann', [103, 'druid'], ['Penance' => 10], true, '2026-10-07 20:00:00', 2000);
+        $this->store('02', 'Ann', [103, 'druid'], ['Penance' => 10], true, '2026-10-07 21:00:00', 2400);
+        $this->store('03', 'Ann', [64, 'mage'], ['Penance' => 10], true, '2026-10-07 22:00:00', 2390);
+        $this->store('04', 'Bob', [103, 'druid'], ['Penance' => 8], true, '2026-10-08 20:00:00', 2390);
+        $id = fn (string $match) => ArenaRound::where('match_id', $match)->value('id');
+
+        ['sets' => [$ann, $bob], 'report' => $report] = (new SameSituation(['teammates']))->gather(new GameSet('Ann'), new GameSet('Bob'));
+
+        $this->assertSame([$id('02')], $ann->rows()->pluck('arena_round_id')->all(), 'the Feral round nearest in rating; the Frost Mage one is a situation Bob never played');
+        $this->assertSame([$id('04')], $bob->rows()->pluck('arena_round_id')->all());
+        $this->assertSame(['with Feral Druid' => 1], $report['situations']);
+        $this->assertSame([3, 1], $report['from']);
+        $this->assertSame(10, $report['medianMmrGap']);
+
+        ['sets' => [$ann], 'report' => $report] = (new SameSituation(['teammates'], mmrGap: 5))->gather(new GameSet('Ann'), new GameSet('Bob'));
+        $this->assertSame(0, $report['kept']);
+        $this->assertCount(0, $ann->rows(), 'nothing kept means no rounds, not every round');
+
+        $this->expectException(InvalidArgumentException::class);
+        new SameSituation(['healers']);
+    }
+
     public function test_specs_are_read_as_people_type_them(): void
     {
         $this->assertSame([103, 256], GameSet::parseSpecs('Feral, discipline-priest'));
@@ -111,5 +136,9 @@ class CompareToolTest extends TestCase
             ->expectsOutputToContain('Compare two players: Discipline Priest')
             ->assertSuccessful();
         $this->artisan('wow:compare', ['first' => 'Ann', 'second' => 'Bob', '--with' => 'frost'])->assertFailed();
+        $this->artisan('wow:compare', ['first' => 'Ann', 'second' => 'Bob', '--match' => 'teammate-classes,opponent-dps'])
+            ->expectsOutputToContain('Kept 1 of 1 rounds for Ann-Realm-US and 1 of 1 for Bob-Realm-US, in 1 situations both played')
+            ->assertSuccessful();
+        $this->artisan('wow:compare', ['first' => 'Ann', 'second' => 'Bob', '--match' => 'healers'])->assertFailed();
     }
 }

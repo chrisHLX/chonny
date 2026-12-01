@@ -27,7 +27,7 @@ final class GameSet
      * @param  list<int>  $with  specs a teammate played, every one of them (external spec ids)
      * @param  list<int>  $against  specs an opponent played, every one of them
      * @param  list<int>  $exclude  arena round ids left out by hand
-     * @param  list<int>  $only  when not empty, only these arena round ids
+     * @param  list<int>|null  $only  when given, only these arena round ids (an empty list is no rounds)
      */
     public function __construct(
         public readonly string $character,
@@ -40,14 +40,14 @@ final class GameSet
         public readonly ?string $from = null,
         public readonly ?string $to = null,
         public readonly array $exclude = [],
-        public readonly array $only = [],
+        public readonly ?array $only = null,
     ) {}
 
-    /** The same filters for another character, or with the spec filled in. */
-    public function copy(?string $character = null, ?int $specId = null): self
+    /** The same filters for another character, with the spec filled in, or narrowed to the rounds named. */
+    public function copy(?string $character = null, ?int $specId = null, ?array $only = null): self
     {
         return new self($character ?? $this->character, $specId ?? $this->specId, $this->bracket, $this->with, $this->against,
-            $this->minMmr, $this->maxMmr, $this->from, $this->to, $this->exclude, $this->only);
+            $this->minMmr, $this->maxMmr, $this->from, $this->to, $this->exclude, $only ?? $this->only);
     }
 
     /** @return Collection<int, object> the character's arena_round_players rows, one a round, oldest first */
@@ -65,7 +65,7 @@ final class GameSet
             ->when($this->from, fn (Builder $q) => $q->where('p.played_at', '>=', $this->from))
             ->when($this->to, fn (Builder $q) => $q->where('p.played_at', '<', date('Y-m-d', strtotime($this->to.' +1 day'))))
             ->when($this->exclude, fn (Builder $q) => $q->whereNotIn('p.arena_round_id', $this->exclude))
-            ->when($this->only, fn (Builder $q) => $q->whereIn('p.arena_round_id', $this->only));
+            ->when($this->only !== null, fn (Builder $q) => $q->whereIn('p.arena_round_id', $this->only));
 
         foreach (['=' => $this->with, '!=' => $this->against] as $side => $specs) {
             foreach ($specs as $spec) {
@@ -83,25 +83,35 @@ final class GameSet
     }
 
     /**
-     * Who each row's character played with and against, as external spec ids, by arena round id.
+     * Who each row's character played with and against, as external spec ids, by arena round id;
+     * `againstDps` is the opponents without their healer.
      *
-     * @return array<int, array{with: list<int>, against: list<int>}>
+     * @return array<int, array{with: list<int>, against: list<int>, againstDps: list<int>}>
      */
     public static function rosters(Collection $rows): array
     {
         $mine = $rows->keyBy('arena_round_id');
         $out = [];
         foreach ($mine->keys()->chunk(500) as $ids) {
-            foreach (DB::table('arena_round_players')->whereIn('arena_round_id', $ids->all())->get(['arena_round_id', 'guid', 'side', 'spec_external_id']) as $p) {
+            foreach (DB::table('arena_round_players')->whereIn('arena_round_id', $ids->all())->get(['arena_round_id', 'guid', 'side', 'spec_external_id', 'healer']) as $p) {
                 $me = $mine[$p->arena_round_id];
                 if ($p->guid === $me->guid || ! $p->spec_external_id) {
                     continue;
                 }
-                $out[$p->arena_round_id][$p->side === $me->side ? 'with' : 'against'][] = (int) $p->spec_external_id;
+                $spec = (int) $p->spec_external_id;
+                if ($p->side === $me->side) {
+                    $out[$p->arena_round_id]['with'][] = $spec;
+
+                    continue;
+                }
+                $out[$p->arena_round_id]['against'][] = $spec;
+                if (! $p->healer) {
+                    $out[$p->arena_round_id]['againstDps'][] = $spec;
+                }
             }
         }
 
-        return array_map(fn ($r) => ['with' => $r['with'] ?? [], 'against' => $r['against'] ?? []], $out);
+        return array_map(fn ($r) => ['with' => $r['with'] ?? [], 'against' => $r['against'] ?? [], 'againstDps' => $r['againstDps'] ?? []], $out);
     }
 
     /** @var array<int, string>|null external spec id => "Feral Druid" */
@@ -112,6 +122,17 @@ final class GameSet
     {
         return self::$names ??= Specialization::with('gameClass')->whereNotNull('external_spec_id')->get()
             ->mapWithKeys(fn (Specialization $s) => [(int) $s->external_spec_id => trim($s->name.' '.($s->gameClass?->name ?? ''))])
+            ->all();
+    }
+
+    /** @var array<int, string>|null external spec id => "Druid" */
+    private static ?array $classes = null;
+
+    /** @return array<int, string> */
+    public static function specClasses(): array
+    {
+        return self::$classes ??= Specialization::with('gameClass')->whereNotNull('external_spec_id')->get()
+            ->mapWithKeys(fn (Specialization $s) => [(int) $s->external_spec_id => (string) ($s->gameClass?->name ?? '')])
             ->all();
     }
 

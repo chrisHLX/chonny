@@ -32,10 +32,42 @@ To the question "do we need tools that gather different kinds of games?": yes, t
   teammates' specs, opponents' specs, team MMR, dates, and rounds left out or named by hand.
 - **A reader runs on one or more game sets** and says what it found. The compare tool is the first.
 
+**Built: the same situation as mine** (`SameSituation`, `wow:compare --match`, 2026-12-01). It keeps
+only the situations both players played, and inside each one pairs their rounds one to one, closest
+team MMR first, so each side has the same number of rounds of each situation at as near the same
+rating as the games allow. What has to match is chosen:
+
+| `--match=` | A situation is |
+|---|---|
+| `teammates` | the same teammate specs |
+| `teammate-classes` | the same teammate classes |
+| `opponents` | the same opponent specs |
+| `opponent-classes` | the same opponent classes |
+| `opponent-dps` | the same opponent classes, their healer left out |
+
+Combine them with commas; `--mmr-gap=N` keeps only pairs within N team MMR. The stricter the match, the
+fewer rounds survive, so it always reports what it kept from how many, in how many situations, and how
+far apart the paired rounds were. A match nothing survives is an error, never an empty read.
+
+**What matching showed: trust the differences that survive every fair match.** Skylake against
+Vampembrace, Disc, 3v3, effects dispelled or purged and two presses, a free minute:
+
+| Matched on | Rounds a side | Team MMR | Dispelled or purged | Shadow Word: Pain | Power Infusion |
+|---|---|---|---|---|---|
+| Nothing | 265 / 38 | 2121 / 1978 | 1.41 / 3.03 | 4.21 / 2.74 | 1.44 / 0.66 |
+| `teammates` | 14 | 2126 / 2001 | 1.61 / 3.83 | 4.28 / 2.52 | 1.52 / 0.68 |
+| `teammate-classes,opponent-dps` | 12 | 2106 / 1991 | 1.12 / 0.51 | 4.13 / 2.79 | 1.19 / 0.80 |
+| `opponent-dps` | 32 | 2078 / 1978 | 1.57 / 1.87 | 4.35 / 2.80 | 1.38 / 0.73 |
+| `opponent-dps`, `--mmr-gap=50` | 13 | 1999 / 1998 | 1.05 / 2.02 | 4.35 / 2.70 | 1.43 / 0.75 |
+
+Dispels swing from twice as many to half as many depending on the match: they belong to the
+situation. Shadow Word: Pain and Power Infusion hold under every match, even at the same rating, so
+those are the player. All of these sets are small, so treat it as a difference to look at in the
+games, not a verdict. A reader that runs the comparison under several matches and marks which
+differences hold would make this automatic; not built.
+
 Gatherers worth building next, each a way of making two sides fair or finding the games worth reading:
 
-- **The same situation as mine.** Given my set, find the other player's rounds with the same teammates
-  or against the same comps, so a comparison reads like with like without picking by hand.
 - **Games against a comp**, across every player who shared theirs: "Disc Priest against Rogue Mage".
 - **The highest-rated games of a spec** in the shared pool.
 - **Games where something happened**: a go landed on the healer, a kill inside a minute, a trinket
@@ -50,6 +82,8 @@ not built yet: today a set is the filters on one command line.
 |---|---|
 | A game set: which rounds, picked how | `app/Tools/GameSet.php` (reads `arena_round_players`, so building a set decodes no payloads) |
 | What a tool is | `app/Tools/Tool.php`: a name, how many sets it reads, and `run()` returning data, not HTML |
+| What a gatherer is | `app/Tools/Gatherer.php`: takes game sets, returns narrower ones and a report of what it kept |
+| The same situation as mine | `app/Tools/SameSituation.php`, run by `wow:compare --match` |
 | Compare two players | `app/Tools/CompareTool.php`, run by `wow:compare`; tests in `tests/Feature/CompareToolTest.php` |
 
 There's no page yet. A page would show the tools as boxes, gather each side's games, and draw what
@@ -59,6 +93,7 @@ There's no page yet. A page would show the tools as boxes, gather each side's ga
 php -d memory_limit=2G artisan wow:compare Skylake Vampembrace --bracket=3v3
 php -d memory_limit=2G artisan wow:compare Skylake Vampembrace --bracket=3v3 --with=feral --list
 php -d memory_limit=2G artisan wow:compare Skylake Vampembrace --bracket=3v3 --exclude=512 --exclude=513
+php -d memory_limit=2G artisan wow:compare Skylake Vampembrace --bracket=3v3 --match=opponent-dps --mmr-gap=100 --list
 ```
 
 The filters apply to both players. `--list` prints each player's rounds with their comps, so you can

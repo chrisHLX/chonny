@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Tools\CompareTool;
 use App\Tools\GameSet;
+use App\Tools\SameSituation;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
 
@@ -13,6 +14,7 @@ use InvalidArgumentException;
  *   php -d memory_limit=2G artisan wow:compare Skylake Vampembrace --bracket=3v3
  *   php artisan wow:compare Skylake Vampembrace --bracket=3v3 --with=feral --list
  *   php artisan wow:compare Skylake Vampembrace --bracket=3v3 --exclude=812 --exclude=913
+ *   php artisan wow:compare Skylake Vampembrace --bracket=3v3 --match=teammate-classes,opponent-dps --mmr-gap=150
  *
  * The filters apply to both players. --list prints each one's rounds with their comps, so you can
  * see what a set holds and leave rounds out with --exclude.
@@ -31,6 +33,8 @@ class CompareGames extends Command
         {--from= : Played on or after, YYYY-MM-DD}
         {--to= : Played on or before, YYYY-MM-DD}
         {--exclude=* : A round id to leave out (from --list); repeat for more}
+        {--match= : Only the situations both played, paired by team MMR (SameSituation): teammates, teammate-classes, opponents, opponent-classes, opponent-dps; comma-separated}
+        {--mmr-gap= : With --match, paired rounds at most this far apart in team MMR}
         {--list : Print each player\'s rounds}
         {--json : The whole result as JSON}';
 
@@ -64,16 +68,60 @@ class CompareGames extends Command
 
             return self::FAILURE;
         }
-        $result = $tool->run($base->copy(specId: (int) $spec), $base->copy(character: (string) $this->argument('second'), specId: (int) $spec));
+        $sets = [$base->copy(specId: (int) $spec), $base->copy(character: (string) $this->argument('second'), specId: (int) $spec)];
+
+        $gathered = null;
+        if ($this->option('match')) {
+            try {
+                $gatherer = new SameSituation(
+                    array_map('trim', explode(',', (string) $this->option('match'))),
+                    $this->option('mmr-gap') !== null ? (int) $this->option('mmr-gap') : null,
+                );
+            } catch (InvalidArgumentException $e) {
+                $this->error($e->getMessage());
+
+                return self::FAILURE;
+            }
+            ['sets' => $sets, 'report' => $gathered] = $gatherer->gather(...$sets);
+            if ($gathered['kept'] === 0) {
+                $this->error('No situation both of them played, matching on '.implode(' and ', $gathered['match']).'. Loosen --match or --mmr-gap.');
+
+                return self::FAILURE;
+            }
+        }
+        $result = $tool->run(...$sets);
 
         if ($this->option('json')) {
-            $this->line(json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            $this->line(json_encode(['gathered' => $gathered] + $result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
             return self::SUCCESS;
         }
+        $gathered && $this->printGathered($gathered, $result['sides']);
         $this->print($result);
 
         return self::SUCCESS;
+    }
+
+    /** What the gatherer kept, before the comparison that rests on it. */
+    private function printGathered(array $g, array $sides): void
+    {
+        $this->newLine();
+        $this->info('  '.$g['gatherer'].': '.implode(' and ', $g['match']).($g['mmrGap'] !== null ? ", team MMR within {$g['mmrGap']}" : ''));
+        $this->line("    Kept {$g['kept']} of {$g['from'][0]} rounds for {$sides[0]['character']} and {$g['kept']} of {$g['from'][1]} for {$sides[1]['character']}, in "
+            .count($g['situations']).' situations both played'.($g['medianMmrGap'] !== null ? "; paired rounds were a median {$g['medianMmrGap']} team MMR apart." : '.'));
+        foreach (array_slice($g['situations'], 0, 8, true) as $situation => $n) {
+            $this->line("    $n  $situation");
+        }
+        if (count($g['situations']) > 8) {
+            $this->line('    and '.(count($g['situations']) - 8).' more');
+        }
+        if ($this->option('list')) {
+            $this->newLine();
+            $this->line('  <fg=yellow>Paired rounds</> (round id and team MMR for each, the situation)');
+            foreach ($g['pairs'] as $p) {
+                $this->line(sprintf('    %-6s %-5s  %-6s %-5s  %s', $p['a']['round'], $p['a']['mmr'] ?? '-', $p['b']['round'], $p['b']['mmr'] ?? '-', $p['situation']));
+            }
+        }
     }
 
     private function print(array $r): void
