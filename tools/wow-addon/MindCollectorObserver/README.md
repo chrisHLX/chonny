@@ -36,8 +36,15 @@ what was saved of them is dropped at the next login.
     `C_SpellBook.IsSpellKnown`, `IsPlayerSpell` or `C_TradeSkillUI.GetRecipeInfo(...).learned` says so:
     **which of these works without the profession window open in Forever is not yet seen in game**, so a
     check only adds to the list, and an empty check (before the game has the data) wipes nothing.
-    `/mco known` lists every character's counts. Recipe rows anywhere say "known by Crypto-Shot", and a
-    recipe's page "Known by ...".
+    `/mco known` lists every character's counts. Recipe rows anywhere say "you know this", "Crypto
+    knows this" or "you and Crypto know this" in green, or "none of yours know it" in grey followed by
+    where it's learned; a recipe's page "Known by ...". **Who knows what** (app 0.6.46, Chriso: "how am
+    i supposed to know what the thing means"): a row above Your other characters names every character
+    seen on the account (Holdings or `DB.chars`) whose recipes aren't recorded yet. Before it, "known
+    by" and a recipe's source shared one spot, so a recipe nobody knew looked the same as one whose
+    knower hadn't been recorded. Profession headings say "you have it, 245" or "this character doesn't
+    have it" (was "not one of yours"). The three helpers sit in one table, `recipeWho`, because the
+    list-drawing function is at Lua 5.1's 60-upvalue limit.
   - **Every recipe**: all of Data.lua's recipes (2,145 in nine professions), by profession and then the
     game's brackets (1-74, 75-149, 150-224, 225 and up), each closed until clicked, with the skill it's
     learned at, its reagents, the mats cost and who knows it or where it's got. The search box opens
