@@ -72,23 +72,44 @@ class V2WorkbenchTest extends TestCase
 
         Livewire::test(Workbench::class, ['characters' => ['Ann-Realm-US' => ['name' => 'Ann', 'spec' => 'Discipline Priest', 'games' => 2]]])
             ->assertSee('Gather games')->assertSee('Not built yet')
-            ->call('openTool', 'compare')
+            ->call('snap', 'gold')->assertSet('reader', '')
+            ->call('snap', 'compare')->assertSet('reader', 'compare')
+            ->call('openBench')
             ->assertSee('Pick who to compare first.')
-            ->call('openTool', 'how-people-make-gold')
-            ->assertSet('open', '')
             ->dispatch('v2-pick', character: 'Bob-Realm', spec: 256)
             ->assertSet('them', 'Bob-Realm')
             ->assertSet('yours', 0)
             ->assertSeeHtml('<b>Ann</b>: 2 rounds')
             ->call('toggleRound', $ann)
             ->assertSeeHtml('<b>Ann</b>: 1 round')
-            ->assertSee('1 left out')
+            ->assertSee('of 2 gathered')
             ->call('run')
             ->assertSee('Everything measured')
             ->assertSee('Presses a free minute')
             ->call('toggleRound', $ann)
             ->assertSet('stale', true)
             ->assertSee('Changed since you compared.');
+    }
+
+    public function test_gatherers_snapped_on_the_bench_narrow_the_games(): void
+    {
+        $this->turnOn();
+
+        Livewire::test(Workbench::class, ['characters' => ['Ann-Realm-US' => ['name' => 'Ann', 'spec' => 'Discipline Priest', 'games' => 2]]])
+            ->call('snap', 'rating')->call('snap', 'situation')->call('snap', 'compare')
+            ->assertSet('gather', ['rating', 'situation'])
+            ->assertSee('Games at my rating and Same situation as mine')
+            ->dispatch('v2-pick', character: 'Bob-Realm', spec: 256)
+            ->assertSee('of your median 2000 team MMR: 1900 to 2100')
+            ->call('toggleMatch', 'teammate-classes')->call('toggleMatch', 'opponent-dps')
+            ->assertSet('match', ['teammate-classes'])
+            ->assertSee('2 pairs in 1 situation')
+            ->call('toggleMatch', 'teammate-classes')
+            ->assertSet('match', ['teammate-classes'])
+            ->call('snap', 'rating')
+            ->assertSet('gather', ['situation'])
+            ->call('run')
+            ->assertSee('Everything measured');
     }
 
     public function test_your_games_is_three_tabs_only_when_v2_is_on(): void

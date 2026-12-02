@@ -31,11 +31,6 @@
         .v2-more > summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: #E8B84B; }
         .won { color: #6EE7B7; } .lost { color: #FCA5A5; }
         /* The shelf: tools as spellbook entries. Built ones lit and bordered in gold, the rest grey like an unlearned spell. */
-        .v2-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-        .v2-flow .stage { display: flex; align-items: center; gap: 10px; }
-        .v2-flow .stage b { display: block; font-size: 14px; color: #fff; }
-        .v2-flow .stage span { display: block; font-size: 12.5px; color: #8A8A8A; }
-        .v2-flow .arrow { color: #6B4E1A; font-size: 20px; }
         .v2-ico { width: 52px; height: 52px; border-radius: 8px; border: 1px solid #6B4E1A; box-shadow: inset 0 0 0 1px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.5); object-fit: cover; flex-shrink: 0; }
         .v2-ico.sm { width: 36px; height: 36px; }
         .v2-shelf-head { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 8px; }
@@ -56,18 +51,63 @@
         .v2-tag.open { background: #E8B84B; color: #000; }
         .v2-tag.soon { background: #262626; color: #8A8A8A; }
         .v2-tool.empty { border-style: dashed; background: transparent; }
+        .v2-tool.on { border-color: #C8952C; background: #1E170C; }
+        .v2-tool.on .v2-ico { border-color: #E8B84B; box-shadow: 0 0 12px rgba(232,184,75,.35); }
+        .v2-tag.ready { background: rgba(232,184,75,.12); color: #E8B84B; }
+        /* The bench: action-bar slots. */
+        .v2-bench { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+        .v2-bench .slot-group { display: flex; flex-direction: column; gap: 4px; }
+        .v2-bench .slot-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8A8A8A; }
+        .v2-bench .slots { display: flex; gap: 6px; }
+        .v2-bench .slot-sub { font-size: 12px; color: #8A8A8A; max-width: 380px; }
+        .v2-bench .arrow { color: #6B4E1A; font-size: 22px; }
+        .v2-bench button:disabled { opacity: .35; cursor: default; }
+        .v2-slot { width: 52px; height: 52px; border-radius: 8px; border: 1px dashed #4A3A1A; background: #0F0F0F; padding: 0; overflow: hidden; }
+        .v2-slot.full { border: 1px solid #E8B84B; box-shadow: 0 0 10px rgba(232,184,75,.3); animation: v2-snap .18s ease-out; }
+        .v2-slot.full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .v2-slot.full:hover { opacity: .7; }
+        @keyframes v2-snap { from { transform: scale(1.25); opacity: .3; } to { transform: scale(1); opacity: 1; } }
+        .v2-gatherer { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #232323; font-size: 13.5px; color: #fff; }
+        .v2-gatherer + .v2-sides { margin-top: 6px; }
         .v2-tool.empty .v2-ico { border-style: dashed; background: #121212; }
     </style>
 
     @if ($open === '')
         {{-- The shelf. --}}
         <div class="linear-card p-4 space-y-3">
-            <div class="v2-flow">
-                <div class="stage"><img class="v2-ico sm" src="/storage/spell-icons/ability_hunter_markedshot.jpg" alt=""><div><b>Gather games</b><span>Yours, a player's, a comp's, a rating's</span></div></div>
+            @php
+                $T = \App\Livewire\V2\Workbench::TOOLS;
+            @endphp
+            {{-- The bench: gatherers snapped in order, then the reader, then Open. --}}
+            <div class="v2-bench">
+                <div class="slot-group">
+                    <div class="slot-label">Gather</div>
+                    <div class="slots">
+                        @foreach ($gather as $g)
+                            <button type="button" class="v2-slot full" wire:click="snap('{{ $g }}')" title="{{ $T[$g]['name'] }}: click to take it off">
+                                <img src="/storage/spell-icons/{{ $T[$g]['icon'] }}" alt="{{ $T[$g]['name'] }}">
+                            </button>
+                        @endforeach
+                        <div class="v2-slot"></div>
+                    </div>
+                    <div class="slot-sub">{{ $gather ? collect($gather)->map(fn ($g) => $T[$g]['name'])->join(', ', ' and ') : 'Every game, unless you snap a Gather tool here' }}</div>
+                </div>
                 <span class="arrow">&rarr;</span>
-                <div class="stage"><img class="v2-ico sm" src="/storage/spell-icons/spell_holy_mindvision.jpg" alt=""><div><b>Read them</b><span>A tool runs on the games you gathered</span></div></div>
+                <div class="slot-group">
+                    <div class="slot-label">Read</div>
+                    <div class="slots">
+                        @if ($reader)
+                            <button type="button" class="v2-slot full" wire:click="snap('{{ $reader }}')" title="{{ $T[$reader]['name'] }}: click to take it off">
+                                <img src="/storage/spell-icons/{{ $T[$reader]['icon'] }}" alt="{{ $T[$reader]['name'] }}">
+                            </button>
+                        @else
+                            <div class="v2-slot"></div>
+                        @endif
+                    </div>
+                    <div class="slot-sub">{{ $reader ? $T[$reader]['name'] : 'Snap a Read tool here' }}</div>
+                </div>
                 <span class="arrow">&rarr;</span>
-                <div class="stage"><img class="v2-ico sm" src="/storage/spell-icons/inv_misc_scrollrolled03d.jpg" alt=""><div><b>See what's different</b><span>And which games show it</span></div></div>
+                <button type="button" class="btn-primary text-[13px]" wire:click="openBench" @disabled(! $reader)>Open</button>
             </div>
             <p class="text-[12.5px] text-ink-muted border-t border-line pt-3">
                 <span class="text-ink">You've recorded {{ number_format($recorded) }} games.</span>
@@ -81,13 +121,16 @@
             @endforeach
         </div>
 
-        @foreach (['gather' => ['Gather games', 'Build the set a tool reads'], 'read' => ['Read games', 'Run on the sets you gathered']] as $k => [$title, $sub])
+        @foreach (['gather' => ['Gather games', 'Narrow the games a tool reads; snap as many as you like'], 'read' => ['Read games', 'Run on what the gatherers kept; snap one']] as $k => [$title, $sub])
             @if (isset($tools[$k]))
                 <div class="v2-shelf-head"><b>{{ $title }}</b><span>{{ $sub }}</span></div>
                 <div class="v2-shelf">
                     @foreach ($tools[$k] as $t)
-                        @if ($t['open'])
-                            <button type="button" class="v2-tool ready" wire:click="openTool('{{ $t['open'] }}')">
+                        @php
+                            $on = in_array($t['key'], $gather, true) || $reader === $t['key'];
+                        @endphp
+                        @if ($t['built'])
+                            <button type="button" class="v2-tool ready {{ $on ? 'on' : '' }}" wire:click="snap('{{ $t['key'] }}')">
                         @else
                             <div class="v2-tool soon">
                         @endif
@@ -96,11 +139,17 @@
                                 <div class="name">{{ $t['name'] }}</div>
                                 <div class="what">{{ $t['what'] }}</div>
                                 <div class="foot">
-                                    <span class="v2-tag {{ $t['open'] ? 'open' : 'soon' }}">{{ $t['open'] ? 'Open' : 'Not built yet' }}</span>
+                                    @if (! $t['built'])
+                                        <span class="v2-tag soon">Not built yet</span>
+                                    @elseif ($on)
+                                        <span class="v2-tag open">On the bench</span>
+                                    @else
+                                        <span class="v2-tag ready">Click to snap on</span>
+                                    @endif
                                     @if (! empty($t['note']))<span>{{ $t['note'] }}</span>@endif
                                 </div>
                             </div>
-                        @if ($t['open'])
+                        @if ($t['built'])
                             </button>
                         @else
                             </div>
@@ -133,9 +182,16 @@
             $bracketName = ['3v3' => '3v3', '2v2' => '2v2', 'shuffle' => 'Solo Shuffle', '' => 'any bracket'][$bracket] ?? $bracket;
         @endphp
 
-        <div class="flex items-center gap-3">
-            <button type="button" class="text-[13px] text-gold hover:underline" wire:click="openTool('')">&larr; All tools</button>
-            <img class="v2-ico sm" src="/storage/spell-icons/spell_holy_mindvision.jpg" alt="">
+        @php
+            $T = \App\Livewire\V2\Workbench::TOOLS;
+        @endphp
+        <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="text-[13px] text-gold hover:underline mr-2" wire:click="shelf">&larr; All tools</button>
+            @foreach ($gather as $g)
+                <img class="v2-ico sm" src="/storage/spell-icons/{{ $T[$g]['icon'] }}" alt="" title="{{ $T[$g]['name'] }}">
+            @endforeach
+            @if ($gather)<span class="text-[#6B4E1A]">&rarr;</span>@endif
+            <img class="v2-ico sm" src="/storage/spell-icons/{{ $T['compare']['icon'] }}" alt="">
             <span class="text-[16px] font-bold text-ink">Compare two players</span>
         </div>
 
@@ -160,7 +216,7 @@
 
         {{-- 2. Which games. --}}
         <div class="linear-card p-4">
-            <div class="v2-step"><span class="num {{ $sides ? '' : 'off' }}">2</span><span class="name">Which games</span><span class="hint">Untick a round to leave it out</span></div>
+            <div class="v2-step"><span class="num {{ $sides ? '' : 'off' }}">2</span><span class="name">Which games</span><span class="hint">What the gatherers kept; untick a round to leave it out</span></div>
             @if (! $sides)
                 <p class="text-[13px] text-ink-subtle">Pick who to compare first.</p>
             @else
@@ -169,21 +225,69 @@
                         <button type="button" class="v2-chip {{ $bracket === $key ? 'on' : '' }}" wire:click="$set('bracket', '{{ $key }}')">{{ $label }}</button>
                     @endforeach
                 </div>
+                @if (! $gather)
+                    <p class="text-[12.5px] text-ink-subtle mb-3">Every game in this bracket. Snap a Gather tool on the shelf to narrow them.</p>
+                @endif
+                @foreach ($gather as $g)
+                    <div class="v2-gatherer">
+                        <img class="v2-ico sm" src="/storage/spell-icons/{{ $T[$g]['icon'] }}" alt="">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2"><b>{{ $T[$g]['name'] }}</b>
+                                <button type="button" class="text-[12px] text-ink-subtle hover:text-ink" wire:click="snap('{{ $g }}')">Take off</button></div>
+                            @if ($g === 'comp')
+                                <div class="flex flex-wrap gap-2 mt-1.5">
+                                    @forelse ($settings['comp']['comps'] ?? [] as $c)
+                                        <button type="button" class="v2-chip {{ $comp === $c['key'] ? 'on' : '' }}" wire:click="$set('comp', '{{ $comp === $c['key'] ? '' : $c['key'] }}')">
+                                            {{ $c['name'] }} <span class="font-normal opacity-70">{{ $c['a'] }} and {{ $c['b'] }}</span>
+                                        </button>
+                                    @empty
+                                        <span class="text-[12.5px] text-ink-subtle">No comp both of them met in these games.</span>
+                                    @endforelse
+                                </div>
+                                <p class="text-[12px] text-ink-subtle mt-1">{{ $comp === '' ? 'Pick a comp. Until then this keeps every game.' : 'Their DPS, with any healer.' }}</p>
+                            @elseif ($g === 'rating')
+                                <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                                    @foreach (\App\Livewire\V2\Workbench::BANDS as $b)
+                                        <button type="button" class="v2-chip {{ $band === $b ? 'on' : '' }}" wire:click="$set('band', {{ $b }})">Within {{ $b }}</button>
+                                    @endforeach
+                                    <span class="text-[12.5px] text-ink-muted">
+                                        @if ($settings['rating']['median'] ?? null)
+                                            of your median {{ $settings['rating']['median'] }} team MMR: {{ $settings['rating']['min'] }} to {{ $settings['rating']['max'] }}
+                                        @else
+                                            Your games here have no team MMR, so this keeps every game.
+                                        @endif
+                                    </span>
+                                </div>
+                            @elseif ($g === 'situation')
+                                <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                                    @foreach (['teammate-classes' => 'Same teammate classes', 'opponent-dps' => 'Same opponents'] as $k => $label)
+                                        <button type="button" class="v2-chip {{ in_array($k, $match, true) ? 'on' : '' }}" wire:click="toggleMatch('{{ $k }}')">{{ $label }}</button>
+                                    @endforeach
+                                    @if (isset($settings['situation']))
+                                        <span class="text-[12.5px] text-ink-muted">
+                                            {{ $settings['situation']['kept'] }} pair{{ $settings['situation']['kept'] === 1 ? '' : 's' }} in {{ $settings['situation']['situations'] }} situation{{ $settings['situation']['situations'] === 1 ? '' : 's' }}{{ $settings['situation']['gap'] !== null ? ', a median '.$settings['situation']['gap'].' MMR apart' : '' }}
+                                        </span>
+                                    @endif
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
                 <div class="v2-sides">
                     @foreach ($sides as $i => $side)
                         <details>
                             <summary>
                                 <b>{{ $side['name'] }}</b>: {{ $side['in'] }} round{{ $side['in'] === 1 ? '' : 's' }}
-                                @if (count($side['rounds']) > $side['in'])<span class="text-ink-subtle">, {{ count($side['rounds']) - $side['in'] }} left out</span>@endif
+                                @if ($side['gathered'] > $side['in'])<span class="text-ink-subtle"> of {{ $side['gathered'] }} gathered</span>@endif
                             </summary>
                             <div class="list">
                                 @forelse ($side['rounds'] as $r)
-                                    <label class="v2-round {{ $r['left'] ? 'dim' : '' }}" wire:key="r-{{ $i }}-{{ $r['round'] }}">
+                                    <label class="v2-round {{ $r['left'] || $r['unpaired'] ? 'dim' : '' }}" wire:key="r-{{ $i }}-{{ $r['round'] }}">
                                         <input type="checkbox" @checked(! $r['left']) wire:click="toggleRound({{ $r['round'] }})">
                                         <span>{{ \Illuminate\Support\Carbon::parse($r['played'])->format('j M') }}</span>
                                         <span class="{{ $r['won'] ? 'won' : 'lost' }}">{{ $r['won'] === null ? '?' : ($r['won'] ? 'Won' : 'Lost') }}</span>
                                         <span>{{ $r['mmr'] ?? '' }}</span>
-                                        <span class="sub">with {{ $r['with'] }} against {{ $r['against'] }}</span>
+                                        <span class="sub">with {{ $r['with'] }} against {{ $r['against'] }}{{ $r['unpaired'] && ! $r['left'] ? ', no pair' : '' }}</span>
                                     </label>
                                 @empty
                                     <p class="text-[12.5px] text-ink-subtle py-1">No {{ $own['spec'] }} rounds in {{ $bracketName }}.</p>

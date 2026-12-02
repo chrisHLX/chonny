@@ -46,14 +46,19 @@
     <div class="mx-auto space-y-3" style="max-width: 1500px"
          x-data="{
              tab: 'games', view: @js($start), file: @js($games[0]['file'] ?? null),
-             people: window.v2People, q: '', who: @js($people[0]['key'] ?? null),
-             shown() {
+             people: window.v2People, q: '', who: @js($people[0]['key'] ?? null), list: [], more: 0,
+             // Filtered once per keystroke, with each group's first row marked for its heading: worked out
+             // per row instead, 150 rows each filtering 505 people froze the tab.
+             filter() {
                  const q = this.q.trim().toLowerCase();
-                 return this.people.filter(p => (! q || (p.name + ' ' + p.realm + ' ' + p.lines.join(' ')).toLowerCase().includes(q)));
+                 const all = this.people.filter(p => ! q || (p.name + ' ' + p.realm + ' ' + p.lines.join(' ')).toLowerCase().includes(q));
+                 this.more = Math.max(0, all.length - 150);
+                 this.list = all.slice(0, 150).map((p, i, a) => ({ ...p, head: i === 0 || a[i - 1].group !== p.group }));
              },
              person() { return this.people.find(p => p.key === this.who) ?? null },
          }"
-         x-init="const h = location.hash;
+         x-init="filter(); $watch('q', () => filter());
+                 const h = location.hash;
                  if (['#upload', '#videos', '#youtube'].includes(h)) view = 'upload';
                  const m = h.match(/^#(game|improve)=([\w.-]+\.html)$/);
                  if (m && m[1] === 'game') { view = 'games'; file = m[2] }
@@ -133,17 +138,17 @@
             <div class="coach">
                 <div class="linear-card p-3 coach-list">
                     <input type="search" class="v2-search" x-model="q" placeholder="Find a player or a spec">
-                    <template x-for="(p, i) in shown().slice(0, 150)" :key="p.key">
+                    <template x-for="p in list" :key="p.key">
                         <div>
-                            <p class="v2-group" x-show="i === 0 || shown()[i - 1].group !== p.group" x-text="{ you: 'You', mate: 'Your teammates', met: 'Everyone else' }[p.group]"></p>
+                            <p class="v2-group" x-show="p.head" x-text="{ you: 'You', mate: 'Your teammates', met: 'Everyone else' }[p.group]"></p>
                             <button type="button" class="coach-item" :class="who === p.key && 'on'" @click="who = p.key">
                                 <span :style="'color: ' + p.color" x-text="p.name"></span> <span class="v2-realm" x-text="p.realm"></span>
                                 <span class="sub" x-text="p.lines[0] ?? ''"></span>
                             </button>
                         </div>
                     </template>
-                    <p x-show="shown().length > 150" class="text-[12.5px] text-ink-subtle p-2" x-text="'And ' + (shown().length - 150) + ' more. Search to find them.'"></p>
-                    <p x-show="shown().length === 0" class="text-[12.5px] text-ink-subtle p-2">Nobody by that name in your games.</p>
+                    <p x-show="more" class="text-[12.5px] text-ink-subtle p-2" x-text="'And ' + more + ' more. Search to find them.'"></p>
+                    <p x-show="list.length === 0" class="text-[12.5px] text-ink-subtle p-2">Nobody by that name in your games.</p>
                 </div>
 
                 <div x-show="person()">

@@ -139,15 +139,31 @@ it and work out the UX before it is released as one product.
 
   Nothing runs until Compare is pressed (3 to 8 seconds), and a change afterwards marks the result out
   of date instead of rerunning.
-- **The shelf** (2026-12-02, Chriso: "visualise the tools a little more like use some icons from wow
-  ... how would the tools page look with multiple tools for gathering and comparison like if it were a
-  market place"). Tools opens on a shelf, `Workbench::TOOLS`: a line showing gather, then read, then
-  what's different; one line on credits (free on games you recorded, paid to the recorders on anyone
-  else's, not live yet); then the tools as spellbook entries under **Gather games** and **Read games**,
-  each with a spell icon the site already hosts, and an empty **Made by players** slot. Built tools are
-  lit and open on a click (Same situation opens Compare, which runs it); the rest are greyed like an
-  unlearned spell and say "Not built yet". There are no prices, makers or use counts on the cards:
-  none of those exist yet, and made-up ones would read as real.
+- **The shelf and the bench** (2026-12-02, Chriso: "visualise the tools a little more like use some
+  icons from wow ... how would the tools page look with multiple tools for gathering and comparison
+  like if it were a market place", then "do the gather and read snapping"). Tools opens on a shelf,
+  `Workbench::TOOLS`, under a **bench** of action-bar slots: Gather, Read, Open.
+  - **The shelf:** the tools as spellbook entries under **Gather games** and **Read games**, each with
+    a spell icon the site already hosts, and an empty **Made by players** slot. Built tools are lit;
+    the rest are greyed like an unlearned spell and say "Not built yet". One line on credits: free on
+    games you recorded, paid to the recorders on anyone else's, not live yet. No prices, makers or use
+    counts: none exist yet, and made-up ones would read as real.
+  - **Snapping:** a click on a built card snaps it onto the bench, and another takes it off. Any number
+    of gatherers, one reader; Open runs the reader on what the gatherers kept. With no gatherer, the
+    reader gets every game in the bracket.
+  - **The gatherers built:** **Games against a comp** (offers the opponents' DPS both players met, most
+    shared first; their healer is free), **Games at my rating** (a band of 50, 100 or 200 either side of
+    your median team MMR in the bracket, both sides), **Same situation as mine** (SameSituation, on the
+    same teammate classes, the same opponents or both). The first two are filters and give the same
+    games in either order; Same situation always runs last, since it pairs what the others kept.
+    Which differences hold runs on what the filters kept, before pairing, since it does every pairing
+    itself.
+  - **The one reader built** is Compare. Each snapped gatherer's settings sit at the top of its step 2,
+    with Take off; rounds Same situation couldn't pair are dimmed and say so.
+  - **Seen on real games** (Skylake against Vampembrace, 3v3): within 100 of Skylake's median 2121,
+    Vampembrace keeps 6 rounds; within 200, 32, with Assassination Rogue + Fire Mage met 7 times by
+    each. Comparing those 7 and 7 says both samples are small and that no difference holds, which is
+    the honest answer.
 
 - **Seeing it:** `chonny.test` through Herd, or `php -S 127.0.0.1:8321 -t public tools/local-router.php`
   and `http://127.0.0.1:8321/wow/coach`. The router matters: plain `php -S` answers any address ending
@@ -159,8 +175,8 @@ it and work out the UX before it is released as one product.
 - **Its data** is the local database: Chriso's 858 rounds to 2026-11-02 at the time of writing. Newer
   games are only on the server.
 - **Not yet:** Your data (sharing, recordings, download), saved sets, the tools marked not built, credits. Players sends
-  ~170 KB of JSON for ~500 people and draws the first 150 that match; fine locally, to be paged
-  before release.
+  ~170 KB of JSON for ~500 people and draws the first 150 that match, filtering once a keystroke (worked
+  out per row, it froze the tab); to be paged before release.
 
 ## The compare tool
 
