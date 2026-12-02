@@ -84,10 +84,11 @@ not built yet: today a set is the filters on one command line.
 | What a tool is | `app/Tools/Tool.php`: a name, how many sets it reads, and `run()` returning data, not HTML |
 | What a gatherer is | `app/Tools/Gatherer.php`: takes game sets, returns narrower ones and a report of what it kept |
 | The same situation as mine | `app/Tools/SameSituation.php`, run by `wow:compare --match` |
+| Which differences hold | `app/Tools/WhatHolds.php`: the comparison over every game and under each fair match |
+| V2: three tabs, the Players list, the Compare steps | `resources/views/v2/index.blade.php`, `app/Support/V2.php` (`people()`), `app/Livewire/V2/Workbench.php`; tests in `tests/Feature/V2WorkbenchTest.php` |
 | Compare two players | `app/Tools/CompareTool.php`, run by `wow:compare`; tests in `tests/Feature/CompareToolTest.php` |
 
-There's no page yet. A page would show the tools as boxes, gather each side's games, and draw what
-`run()` returns. The command is the same thing on one line:
+The page is V2's Tools tab (below). The command is the same thing on one line:
 
 ```bash
 php -d memory_limit=2G artisan wow:compare Skylake Vampembrace --bracket=3v3
@@ -98,6 +99,68 @@ php -d memory_limit=2G artisan wow:compare Skylake Vampembrace --bracket=3v3 --m
 
 The filters apply to both players. `--list` prints each player's rounds with their comps, so you can
 see what a set holds and leave rounds out with `--exclude`. `--json` prints what a page would draw.
+
+## V2: the tools in the app, on Chriso's PC only (2026-12-02)
+
+The next MindCollector is built beside the current one and shown only on Chriso's PC, so he can use
+it and work out the UX before it is released as one product.
+
+- **On:** `MC_V2=true` in the local `.env` (`config/v2.php`). `App\Support\V2::on()` also requires
+  the local environment, so production never shows it whatever its `.env` says. Releasing V2 means
+  dropping that check once the rest is ready.
+- **Three things, not nine (2026-12-02, Chriso: "simplify it down to the 3 main components so a
+  user's attention is only contained to the 3 main things").** Your Games on the live site has nine
+  tabs. V2 has three, each a list on the left and a page on the right, and every page the nine show
+  has a home in one of them (`resources/views/v2/index.blade.php`; the controller picks it when
+  `V2::on()`, so the live template is untouched):
+
+  | V2 tab | Holds | From the live site's tabs |
+  |---|---|---|
+  | **Your games** | Games, Comps faced (3v3, 2v2 and Solo Shuffle together, by bracket), Upload | Games, Comps You've Faced, Shuffle, Same spec (a link under each game that has one), Upload, Videos (inside Upload) |
+  | **Players** | One row a person: you, your teammates, everyone else; search; their page; Compare | Improve (your rows), Teammates, Classes (the best of each spec you met), and V2's Players |
+  | **Tools** | Compare two players, in three steps | new |
+
+  Upload, keys, the shared averages, YouTube and videos are drawn by the same partials as the live
+  page (`resources/views/coach/partials/`), so a change to one reaches both.
+- **Players** (`V2::people()`): the four lists merged by name and realm, so a teammate who is also the
+  best of a spec is one row and opens the teammate page. Rows are grouped You, Your teammates,
+  Everyone else, with no filter chips: search covers names, realms and specs. A row with no page of
+  its own (most of "everyone else") still has Compare. Compare shows for each spec they played that you
+  play too.
+- **Tools** (`App\Livewire\V2\Workbench`): Compare two players as three numbered steps.
+  1. **Who:** one of your characters (a select, so the spec comes with it) against another player of
+     that spec (a name, with suggestions).
+  2. **Which games:** the bracket, and each side's rounds in a fold to untick any. There is no "what
+     has to match" control: WhatHolds runs every fair match itself.
+  3. **What's different:** the differences that hold in every fair match, measures first and presses
+     under one heading, the higher value in bold (more, which is not always better); then one line
+     naming what flips; then **Everything measured** folded away (all measures, each match's numbers,
+     presses, healing and damage by spell, defensives, PvP talents).
+
+  Nothing runs until Compare is pressed (3 to 8 seconds), and a change afterwards marks the result out
+  of date instead of rerunning.
+- **The shelf** (2026-12-02, Chriso: "visualise the tools a little more like use some icons from wow
+  ... how would the tools page look with multiple tools for gathering and comparison like if it were a
+  market place"). Tools opens on a shelf, `Workbench::TOOLS`: a line showing gather, then read, then
+  what's different; one line on credits (free on games you recorded, paid to the recorders on anyone
+  else's, not live yet); then the tools as spellbook entries under **Gather games** and **Read games**,
+  each with a spell icon the site already hosts, and an empty **Made by players** slot. Built tools are
+  lit and open on a click (Same situation opens Compare, which runs it); the rest are greyed like an
+  unlearned spell and say "Not built yet". There are no prices, makers or use counts on the cards:
+  none of those exist yet, and made-up ones would read as real.
+
+- **Seeing it:** `chonny.test` through Herd, or `php -S 127.0.0.1:8321 -t public tools/local-router.php`
+  and `http://127.0.0.1:8321/wow/coach`. The router matters: plain `php -S` answers any address ending
+  in `.html` itself, so every page in the frame is a Not Found. Your Games needs its pages built
+  locally first: `php -d memory_limit=3G artisan wow:game-cards --user=2 --dir="storage/app/coach/2"
+  --web` (about a minute). **Running the test suite deletes them:** `CoachTest` writes into
+  `storage/app/coach/{id}` and removes it, and test ids start at 1, so it wipes user 2's folder. Rebuild
+  after a test run.
+- **Its data** is the local database: Chriso's 858 rounds to 2026-11-02 at the time of writing. Newer
+  games are only on the server.
+- **Not yet:** Your data (sharing, recordings, download), saved sets, the tools marked not built, credits. Players sends
+  ~170 KB of JSON for ~500 people and draws the first 150 that match; fine locally, to be paged
+  before release.
 
 ## The compare tool
 

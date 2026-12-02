@@ -46,7 +46,7 @@ class CoachController extends Controller
         $service->refresh($videos);
         $videos->each(fn ($v) => $service->ensureSummary($v));
 
-        return view('coach.index', [
+        $data = [
             'built' => $index !== [],
             'games' => $games,
             'characters' => collect($index['characters'] ?? [])->sortByDesc('games')->values()->all(),
@@ -68,7 +68,20 @@ class CoachController extends Controller
             'youtube' => ['configured' => app(\App\Http\Services\YouTubeService::class)->availableTo($user), 'linked' => $user->youtube_linked_at !== null && $user->youtube_token !== null,
                 'invite' => app(\App\Http\Services\YouTubeService::class)->testersOnly($user)],
             'videos' => $videos,
-        ]);
+        ];
+
+        // V2, on Chriso's PC only (App\Support\V2, docs/tools.md): the same data in three tabs, Your
+        // games, Players and Tools, instead of nine.
+        if (\App\Support\V2::on()) {
+            return view('v2.index', $data + [
+                'allComps' => $comps->all(),
+                'people' => \App\Support\V2::people($index),
+                'mine' => $index['characters'] ?? [],
+                'sameSpec' => collect($data['mirrors'])->filter(fn ($m) => ($m['mirrors'] ?? 0) > 0)->pluck('id')->flip()->all(),
+            ]);
+        }
+
+        return view('coach.index', $data);
     }
 
     /** One page, from the viewer's own folder only. */

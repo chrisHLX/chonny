@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\LoadUserCredits::class,
             \App\Http\Middleware\SecurityHeaders::class,
+            // V2 on Chriso's PC only (config/v2.php): signs the local site in as his account.
+            \App\Http\Middleware\V2SignIn::class,
         ]);
 
         $middleware->validateCsrfTokens(except: [

@@ -80,76 +80,60 @@ final class CompareTool implements Tool
             'casts' => [], 'damage' => [], 'healing' => [], 'def' => [], 'merged' => [],
             'mmr' => [], 'ilvl' => [], 'talents' => [], 'brackets' => [], 'specs' => [], 'with' => [], 'against' => [], 'list' => []];
 
-        foreach ($byId->keys()->chunk(500) as $ids) {
+        // Each round's payload is decoded once per tool instance, however many reads use it.
+        $missing = $byId->filter(fn ($row, $id) => ! array_key_exists($id.'|'.$row->guid, $this->facts))->keys();
+        foreach ($missing->chunk(500) as $ids) {
             foreach (ArenaRound::whereIn('id', $ids->all())->lazyById(50) as $r) {
                 $row = $byId[$r->id];
-                $g = $row->guid;
-                $roster = $rosters[$r->id] ?? ['with' => [], 'against' => []];
-                $with = GameSet::compName($roster['with']);
-                $against = GameSet::compName($roster['against']);
+                $this->facts[$r->id.'|'.$row->guid] = $this->facts($r->payload['analysis'] ?? null, $row->guid, $row->side);
+            }
+        }
 
-                $t['rounds']++;
-                $t['won'] += (int) $row->won;
-                $t['brackets'][$row->bracket] = ($t['brackets'][$row->bracket] ?? 0) + 1;
-                $t['specs'][$row->spec_external_id] = ($t['specs'][$row->spec_external_id] ?? 0) + 1;
-                $t['with'][$with] = ($t['with'][$with] ?? 0) + 1;
-                $t['against'][$against] = ($t['against'][$against] ?? 0) + 1;
-                if ($row->mmr) {
-                    $t['mmr'][] = (int) $row->mmr;
-                }
-                if ($row->ilvl) {
-                    $t['ilvl'][] = (int) $row->ilvl;
-                }
-                foreach (json_decode((string) $row->pvp_talents, true) ?: [] as $pt) {
-                    $t['talents'][$pt] = ($t['talents'][$pt] ?? 0) + 1;
-                }
-                $t['list'][] = ['round' => $r->id, 'played' => substr((string) $row->played_at, 0, 16), 'bracket' => $row->bracket,
-                    'won' => $row->won === null ? null : (bool) $row->won, 'mmr' => $row->mmr ? (int) $row->mmr : null, 'with' => $with, 'against' => $against];
+        foreach ($byId as $id => $row) {
+            $roster = $rosters[$id] ?? ['with' => [], 'against' => []];
+            $with = GameSet::compName($roster['with']);
+            $against = GameSet::compName($roster['against']);
 
-                $a = $r->payload['analysis'] ?? null;
-                if (! $a) {
-                    continue;
-                }
-                $p = collect($a['players'] ?? [])->firstWhere('guid', $g);
-                $t['logger'] += ! empty($p['logger']) ? 1 : 0;
-                $t['name'] ??= $p['name'] ?? null;
-                $deaths = $a['deaths'] ?? [];
-                $t['diedFirst'] += ($deaths[0]['who'] ?? null) === $g ? 1 : 0;
-                $t['deaths'] += collect($deaths)->where('who', $g)->count();
+            $t['rounds']++;
+            $t['won'] += (int) $row->won;
+            $t['brackets'][$row->bracket] = ($t['brackets'][$row->bracket] ?? 0) + 1;
+            $t['specs'][$row->spec_external_id] = ($t['specs'][$row->spec_external_id] ?? 0) + 1;
+            $t['with'][$with] = ($t['with'][$with] ?? 0) + 1;
+            $t['against'][$against] = ($t['against'][$against] ?? 0) + 1;
+            if ($row->mmr) {
+                $t['mmr'][] = (int) $row->mmr;
+            }
+            if ($row->ilvl) {
+                $t['ilvl'][] = (int) $row->ilvl;
+            }
+            foreach (json_decode((string) $row->pvp_talents, true) ?: [] as $pt) {
+                $t['talents'][$pt] = ($t['talents'][$pt] ?? 0) + 1;
+            }
+            $t['list'][] = ['round' => (int) $id, 'played' => substr((string) $row->played_at, 0, 16), 'bracket' => $row->bracket,
+                'won' => $row->won === null ? null : (bool) $row->won, 'mmr' => $row->mmr ? (int) $row->mmr : null, 'with' => $with, 'against' => $against];
 
-                $h = $a['habits'][$g] ?? null;
-                $b = $a['breakdown'][$g] ?? null;
-                if (! $h || ! $b) {
-                    continue;
-                }
-                $t['measured']++;
-                $t['free'] += (float) ($h['free'] ?? 0);
-                $t['alive'] += (float) ($b['alive'] ?? 0);
-                $t['idle'] += (float) ($b['idle'] ?? 0);
-                $t['locked'] += (float) ($a['lockout'][$g] ?? 0);
-                $t['kicks'] += (int) ($h['kicks'] ?? 0);
-                $t['control'] += (int) ($h['control'] ?? 0);
-                foreach ($h['casts'] ?? [] as $spell => $n) {
-                    if (isset(self::SAME_BUTTON[$spell])) {
-                        $t['merged'][] = $spell;
-                        $spell = self::SAME_BUTTON[$spell];
-                    }
-                    $t['casts'][$spell] = ($t['casts'][$spell] ?? 0) + $n;
-                }
-                foreach (['damage' => 'damage', 'healing' => 'healing', 'absorbs' => 'healing'] as $kind => $into) {
-                    foreach ($b[$kind] ?? [] as $x) {
-                        $t[$into][$x['spell']] = ($t[$into][$x['spell']] ?? 0) + (float) $x['amount'];
-                    }
-                }
-                foreach ($a['defensives'][$row->side]['rows'] ?? [] as $d) {
-                    if (($d['who'] ?? null) === $g) {
-                        $t['def'][] = $d;
-                    }
-                }
-                foreach ($a['dispels'] ?? [] as $d) {
-                    $t['dispels'] += ($d['by'] ?? null) === $g ? 1 : 0;
+            $f = $this->facts[$id.'|'.$row->guid] ?? null;
+            if (! $f) {
+                continue;
+            }
+            $t['logger'] += $f['logger'];
+            $t['name'] ??= $f['name'];
+            $t['diedFirst'] += $f['diedFirst'];
+            $t['deaths'] += $f['deaths'];
+            if (! $f['measured']) {
+                continue;
+            }
+            $t['measured']++;
+            foreach (['free', 'alive', 'idle', 'locked', 'kicks', 'control', 'dispels'] as $k) {
+                $t[$k] += $f[$k];
+            }
+            foreach (['casts', 'damage', 'healing'] as $k) {
+                foreach ($f[$k] as $spell => $n) {
+                    $t[$k][$spell] = ($t[$k][$spell] ?? 0) + $n;
                 }
             }
+            array_push($t['def'], ...$f['def']);
+            array_push($t['merged'], ...$f['merged']);
         }
         $t['merged'] = array_values(array_unique($t['merged']));
         usort($t['list'], fn ($x, $y) => strcmp($x['played'], $y['played']));
@@ -181,6 +165,53 @@ final class CompareTool implements Tool
         ];
 
         return $t;
+    }
+
+    /** @var array<string, array|null> "round id|guid" => what that round says about that player */
+    private array $facts = [];
+
+    /** What one round says about one player: null when it was never measured. */
+    private function facts(?array $a, string $g, string $side): ?array
+    {
+        if (! $a) {
+            return null;
+        }
+        $p = collect($a['players'] ?? [])->firstWhere('guid', $g);
+        $deaths = $a['deaths'] ?? [];
+        $f = ['logger' => ! empty($p['logger']) ? 1 : 0, 'name' => $p['name'] ?? null, 'measured' => false,
+            'diedFirst' => ($deaths[0]['who'] ?? null) === $g ? 1 : 0, 'deaths' => collect($deaths)->where('who', $g)->count()];
+
+        $h = $a['habits'][$g] ?? null;
+        $b = $a['breakdown'][$g] ?? null;
+        if (! $h || ! $b) {
+            return $f;
+        }
+        $f += ['measured' => true, 'free' => (float) ($h['free'] ?? 0), 'alive' => (float) ($b['alive'] ?? 0), 'idle' => (float) ($b['idle'] ?? 0),
+            'locked' => (float) ($a['lockout'][$g] ?? 0), 'kicks' => (int) ($h['kicks'] ?? 0), 'control' => (int) ($h['control'] ?? 0),
+            'casts' => [], 'damage' => [], 'healing' => [], 'merged' => [], 'def' => [], 'dispels' => 0];
+        $f['measured'] = true;
+        foreach ($h['casts'] ?? [] as $spell => $n) {
+            if (isset(self::SAME_BUTTON[$spell])) {
+                $f['merged'][] = $spell;
+                $spell = self::SAME_BUTTON[$spell];
+            }
+            $f['casts'][$spell] = ($f['casts'][$spell] ?? 0) + $n;
+        }
+        foreach (['damage' => 'damage', 'healing' => 'healing', 'absorbs' => 'healing'] as $kind => $into) {
+            foreach ($b[$kind] ?? [] as $x) {
+                $f[$into][$x['spell']] = ($f[$into][$x['spell']] ?? 0) + (float) $x['amount'];
+            }
+        }
+        foreach ($a['defensives'][$side]['rows'] ?? [] as $d) {
+            if (($d['who'] ?? null) === $g) {
+                $f['def'][] = array_intersect_key($d, array_flip(['spell', 'hp', 'needed', 'outside']));
+            }
+        }
+        foreach ($a['dispels'] ?? [] as $d) {
+            $f['dispels'] += ($d['by'] ?? null) === $g ? 1 : 0;
+        }
+
+        return $f;
     }
 
     /** @return list<string> what could skew this read, in plain words */

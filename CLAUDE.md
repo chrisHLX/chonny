@@ -136,7 +136,7 @@ on a real DB, `queue:restart`) are confirm-first.
 That does not mean a page can't be checked:
 
 ```bash
-php -S 127.0.0.1:8321 -t public     # in the background, then Invoke-WebRequest the routes
+php -S 127.0.0.1:8321 -t public tools/local-router.php   # in the background; the router passes .html routes to Laravel
 ```
 
 Not `php artisan serve`, which failed to bind here. **Do this before calling a new page done.**
