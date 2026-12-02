@@ -40,6 +40,13 @@ and named in the subject ("all clear" otherwise):
 - **Disk space:** a warning under 15% free.
 - **HTTPS certificate:** days left.
 - **In the last 24 hours:** new accounts by name, arena rounds and Forever scans by player, the last deploy.
+- **Game cards** (from 2026-12-02): by player, the cards opened in the last 24 hours, the tabs pressed on
+  them and the timelines opened; then the tabs over the last 7 days, since a day is a handful of presses.
+  The card sends these itself (`TrackController::card`, `POST /api/coach/seen`) when it loads, when a
+  tab is pressed and when Timeline is pressed, in the app and on the site. They are stored as page views
+  (`card_open`, `card_tab` with the tab in `slot`, `card_timeline`) for the player whose game it is;
+  `referrer_host` is `app.mindcollector.invalid` for the app. The app reopening the last tab used is not
+  a press and isn't counted.
 
 API keys in logged URLs are hidden before mailing. `--dry-run` prints it, `--html` prints the email's
 HTML to look at, `--to=` sends it elsewhere. It's plain PHP on the server: no Claude, no PC.

@@ -178,4 +178,18 @@ class GameBasicsTest extends TestCase
         $this->assertNotNull($light);
         $this->assertSame('1 of 1', $light['value']);
     }
+
+    public function test_the_defensives_line_reads_the_players_own_games_up_to_this_one(): void
+    {
+        $row = fn (?array $own) => collect(collect(app(GameBasicsService::class)->forRounds([$this->decisionRound()], $own)['sections'])
+            ->firstWhere('title', 'Your answers to enemy goes')['rows'])->firstWhere('label', 'Enemy goes that met two or more of your big defensives down')['text'];
+
+        $text = $row(['one' => [20, 4], 'two' => [30, 12]]);
+        $this->assertStringContainsString('In your games up to this one, the enemy go killed 40% of the time with two or more big defensives down (12 of 30), 20% with one (4 of 20).', $text);
+        $this->assertStringNotContainsString('35', $text, "the figures once written from one player's games are gone");
+
+        $this->assertStringContainsString('killed 40% of the time with two or more big defensives down (12 of 30).', $row(['one' => [5, 1], 'two' => [30, 12]]), 'a side with too few goes is left out');
+        $this->assertStringNotContainsString('In your games', $row(['one' => [5, 1], 'two' => [3, 1]]), "with too few goes on both sides it says nothing of the player's own");
+        $this->assertStringNotContainsString('In your games', $row(null));
+    }
 }

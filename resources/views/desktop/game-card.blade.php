@@ -25,6 +25,18 @@
         }
         document.title = 'tab:' + name;
     }
+    // What gets used (2026-12-02): the card says when it's opened, which tab is pressed and when the
+    // timeline is opened (TrackController::card), in the app and on the site. Only the player's own
+    // card carries its game; a pooled card, a card read from disk and IE11 send nothing.
+    var CARD_GAME = @json($g['lobby'] ?? null);
+    function seen(what, tab) {
+        try {
+            if (!CARD_GAME || !navigator.sendBeacon || location.protocol === 'file:') { return; }
+            navigator.sendBeacon('/api/coach/seen', new URLSearchParams({ lobby: CARD_GAME, what: what, tab: tab || '' }));
+        } catch (e) { }
+    }
+    // A tab pressed: shown, and counted. showTab alone is the app reopening the last tab, not a press.
+    function clickTab(name) { showTab(name); seen('tab', name); }
     // The Kill targets box: your team's goes or the enemy's. A shuffle has one box a round.
     function ktShow(link, side) {
         var box = link.closest('.kt'), sides = box.querySelectorAll('.kt-side'), seg = link.parentNode.children, i;
@@ -53,7 +65,7 @@
 </head>
 {{-- The teams open first (2026-10-29): who was in the game, their titles and ratings, is what players
      come for. Moments sit right beside it, ahead of the rest. --}}
-<body onload="showTab('summary')">
+<body onload="showTab('summary'); seen('open')">
 
 {{-- ============================== header. A game (2026-10-30, Chriso: "the first thing you see is actually
      the layout of the red box"): one line with the result, both MMRs, how hard it was and the buttons, then
@@ -109,7 +121,7 @@
             @if ($hasButtons)
                 <div class="actions">
                     @if (! empty($g['watch']))
-                        <a class="primary" href="{{ $g['watch'] }}">@include('desktop.partials.icon', ['n' => 'play']) {{ ! empty($g['youtube']) ? 'Watch the video' : 'Timeline' }}</a>
+                        <a class="primary" href="{{ $g['watch'] }}" onclick="seen('timeline')">@include('desktop.partials.icon', ['n' => 'play']) {{ ! empty($g['youtube']) ? 'Watch the video' : 'Timeline' }}</a>
                     @endif
                     @if (! empty($g['youtube']))
                         {{-- Uploaded from the app (2026-10-28): the Watch button plays it with the timeline under it,
@@ -140,13 +152,13 @@
 
     @php $noteCount = count($g['notes']) + count($g['gameNotes']); @endphp
     <div class="tabs">
-        <a id="b-summary" onclick="showTab('summary')">Summary</a>
+        <a id="b-summary" onclick="clickTab('summary')">Summary</a>
         {{-- Basics, Moments and Notes are about the uploader's own play: not on a pooled card. --}}
-        @if (empty($g['pool']))<a id="b-moments" onclick="showTab('moments')">Moments @if (! empty($g['moments']))<span class="cnt">{{ count($g['moments']) }}</span>@endif</a>@endif
-        @if (empty($g['pool']))<a id="b-basics" onclick="showTab('basics')">Basics</a>@endif
-        <a id="b-damage" onclick="showTab('damage')">Damage &amp; healing</a>
-        <a id="b-numbers" onclick="showTab('numbers')">Numbers</a>
-        @if (empty($g['pool']))<a id="b-notes" onclick="showTab('notes')">Notes @if ($noteCount)<span class="cnt">{{ $noteCount }}</span>@endif</a>@endif
+        @if (empty($g['pool']))<a id="b-moments" onclick="clickTab('moments')">Moments @if (! empty($g['moments']))<span class="cnt">{{ count($g['moments']) }}</span>@endif</a>@endif
+        @if (empty($g['pool']))<a id="b-basics" onclick="clickTab('basics')">Basics</a>@endif
+        <a id="b-damage" onclick="clickTab('damage')">Damage &amp; healing</a>
+        <a id="b-numbers" onclick="clickTab('numbers')">Numbers</a>
+        @if (empty($g['pool']))<a id="b-notes" onclick="clickTab('notes')">Notes @if ($noteCount)<span class="cnt">{{ $noteCount }}</span>@endif</a>@endif
     </div>
 
     <div class="tab" id="t-summary">
@@ -290,11 +302,11 @@
     {{-- ============================== a shuffle lobby --}}
     @php $noteCount = count($g['gameNotes']) + collect($g['rounds'])->sum(fn ($r) => count($r['notes'])); @endphp
     <div class="tabs">
-        <a id="b-summary" onclick="showTab('summary')">Rounds</a>
-        <a id="b-moments" onclick="showTab('moments')">Moments @if (! empty($g['moments']))<span class="cnt">{{ count($g['moments']) }}</span>@endif</a>
-        <a id="b-basics" onclick="showTab('basics')">Basics</a>
-        <a id="b-damage" onclick="showTab('damage')">Damage &amp; healing</a>
-        <a id="b-notes" onclick="showTab('notes')">Notes @if ($noteCount)<span class="cnt">{{ $noteCount }}</span>@endif</a>
+        <a id="b-summary" onclick="clickTab('summary')">Rounds</a>
+        <a id="b-moments" onclick="clickTab('moments')">Moments @if (! empty($g['moments']))<span class="cnt">{{ count($g['moments']) }}</span>@endif</a>
+        <a id="b-basics" onclick="clickTab('basics')">Basics</a>
+        <a id="b-damage" onclick="clickTab('damage')">Damage &amp; healing</a>
+        <a id="b-notes" onclick="clickTab('notes')">Notes @if ($noteCount)<span class="cnt">{{ $noteCount }}</span>@endif</a>
     </div>
 
     <div class="tab" id="t-summary">

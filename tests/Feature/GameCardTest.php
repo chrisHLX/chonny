@@ -470,4 +470,16 @@ class GameCardTest extends TestCase
             @unlink($notes);
         }
     }
+
+    public function test_the_card_says_when_its_opened_and_which_tab_is_pressed(): void
+    {
+        $user = User::factory()->create();
+        $this->storeRound($user, 'm1', 'm1', '3v3', '2026-10-01 14:43:00', false, $this->threes());
+
+        $html = app(GameCardService::class)->build($user)['games']['m1']['html'];
+        $this->assertStringContainsString('var CARD_GAME = "m1"', $html, 'the card names its game');
+        $this->assertStringContainsString("onclick=\"clickTab('basics')\"", $html, 'a tab press is counted');
+        $this->assertStringContainsString("onload=\"showTab('summary'); seen('open')\"", $html);
+        $this->assertStringNotContainsString('onclick="showTab(', $html, 'every tab goes through clickTab');
+    }
 }

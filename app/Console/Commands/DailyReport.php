@@ -325,10 +325,52 @@ class DailyReport extends Command
             ->select('users.name', DB::raw('count(*) as n'))->groupBy('forever_scans.user_id', 'users.name')->orderByDesc('n')->get();
         $this->notes[] = ['Forever auction scans', $this->byPlayer($scans)];
 
+        $this->cards();
+
         $deployed = storage_path('app/deployed-commit.txt');
         if (is_file($deployed)) {
             $this->notes[] = ['Last deploy', Carbon::createFromTimestamp(filemtime($deployed))->diffForHumans()
                 .' ('.Str::limit(trim((string) file_get_contents($deployed)), 7, '').')'];
+        }
+    }
+
+    /**
+     * What players look at on their game cards (2026-12-02, Chriso: "set up in our failed jobs daily
+     * email something that shows what tabs the players look at"). The card says when it's opened,
+     * which tab is pressed and when the timeline is opened (TrackController::card): by player for the
+     * day, and the tabs over the week, since a day is a handful of presses. Bots left out.
+     */
+    private function cards(): void
+    {
+        $read = fn ($since) => DB::table('page_view_events')
+            ->whereIn('page', ['card_open', 'card_tab', 'card_timeline'])
+            ->where('page_view_events.created_at', '>=', $since)
+            ->where(fn ($q) => $q->where('is_bot', false)->orWhereNull('is_bot'))
+            ->leftJoin('users', 'users.id', '=', 'page_view_events.user_id')
+            ->select('page_view_events.user_id', 'users.name', 'page', 'slot', DB::raw('count(*) as n'))
+            ->groupBy('page_view_events.user_id', 'users.name', 'page', 'slot')->get();
+        $tabs = fn ($rows) => $rows->where('page', 'card_tab')->groupBy('slot')->map->sum('n')
+            // The most pressed first; a tie in the card's own order.
+            ->sortBy(fn ($n, $slot) => sprintf('%06d-%02d', 999999 - $n, (int) array_search($slot, array_keys(\App\Http\Controllers\TrackController::CARD_TABS))))
+            ->map(fn ($n, $slot) => (\App\Http\Controllers\TrackController::CARD_TABS[$slot] ?? $slot).' '.$n)->implode(', ');
+
+        $day = $read(now()->subDay());
+        $players = $day->groupBy('user_id')->map(function ($rows) use ($tabs) {
+            $opened = (int) $rows->where('page', 'card_open')->sum('n');
+            $timelines = (int) $rows->where('page', 'card_timeline')->sum('n');
+            $pressed = $tabs($rows);
+
+            return ($rows->first()->name ?: 'unnamed').': '.$opened.' opened'
+                .($pressed !== '' ? '; tabs '.$pressed : '; no tab pressed')
+                .($timelines ? '; '.Str::plural('timeline', $timelines, true) : '');
+        })->values();
+        $this->notes[] = ['Game cards', $players->isEmpty() ? 'none opened' : $players->implode(' · ')];
+
+        $week = $read(now()->subDays(7));
+        if ($week->isNotEmpty()) {
+            $pressed = $tabs($week);
+            $this->notes[] = ['Card tabs, last 7 days', ($pressed !== '' ? $pressed : 'none pressed')
+                .' ('.Str::plural('card', (int) $week->where('page', 'card_open')->sum('n'), true).' opened, '.Str::plural('timeline', (int) $week->where('page', 'card_timeline')->sum('n'), true).')'];
         }
     }
 

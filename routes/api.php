@@ -18,6 +18,9 @@ Route::get('/coach/app-version', [\App\Http\Controllers\AppDownloadController::c
 // Notes, Ctrl+Shift+M marks, and the players in the game being played, from the app (CoachAppController).
 Route::post('/coach/note', [\App\Http\Controllers\Api\CoachAppController::class, 'note'])->name('api.coach.note');
 Route::post('/coach/players', [\App\Http\Controllers\Api\CoachAppController::class, 'players'])->name('api.coach.players');
+// A game card opened, a tab on it pressed, its timeline opened, in the app or on the site (TrackController::card,
+// 2026-12-02). No key: the card names its game, and the game says whose it is.
+Route::post('/coach/seen', [\App\Http\Controllers\TrackController::class, 'card'])->middleware('throttle:120,1,card-seen')->name('api.coach.seen');
 // Uploading a game to the player's own YouTube channel (CoachYouTubeController, 2026-10-26).
 Route::post('/coach/youtube/prepare', [\App\Http\Controllers\Api\CoachYouTubeController::class, 'prepare'])->middleware('throttle:30,1,app-youtube')->name('api.coach.youtube.prepare');
 Route::post('/coach/youtube/uploaded', [\App\Http\Controllers\Api\CoachYouTubeController::class, 'uploaded'])->middleware('throttle:30,1,app-youtube')->name('api.coach.youtube.uploaded');

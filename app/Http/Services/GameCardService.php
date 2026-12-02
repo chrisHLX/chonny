@@ -68,7 +68,8 @@ class GameCardService
         // account. A card being drawn reads its own rounds in full, one game at a time.
         $this->summaries = [];
         $slim = ArenaRound::readSlim($user->id, fn (array $p) => isset($p['analysis']) ? [
-            'analysis' => ['players' => $p['analysis']['players'] ?? [], 'won' => $p['analysis']['won'] ?? false, 'dispels' => $p['analysis']['dispels'] ?? [], 'mmr' => $p['analysis']['mmr'] ?? null],
+            'analysis' => ['players' => $p['analysis']['players'] ?? [], 'won' => $p['analysis']['won'] ?? false, 'dispels' => $p['analysis']['dispels'] ?? [], 'mmr' => $p['analysis']['mmr'] ?? null,
+                'theirCover' => self::theirCover($p['analysis'])],
             'metadata' => ['durationInSeconds' => $p['metadata']['durationInSeconds'] ?? 0],
         ] : null);
         foreach ($slim as [$r, $summary]) {
@@ -89,6 +90,7 @@ class GameCardService
         }
 
         [$notesByRound, $notesByGame] = $this->attachNotes($lobbies, $notes);
+        $ownCover = $this->ownCover($lobbies);
 
         $code = $this->codeFingerprint();
         // Games the app uploaded to the player's YouTube channel (2026-10-28): the card and the list say so.
@@ -107,6 +109,7 @@ class GameCardService
                 $notesByGame[$lobby] ?? [],
                 $names->mapWithKeys(fn ($n) => [$n => $xp[$n] ?? null])->all(),
                 $videos[$lobby] ?? null,
+                $ownCover[$lobby] ?? null,
             ]));
             $shuffle = $rounds->count() > 1 || str_contains($rounds->first()->bracket, 'Shuffle');
             $first = $this->summary($rounds->first())['analysis'];
@@ -144,18 +147,74 @@ class GameCardService
 
                 continue;
             }
+            $this->own = $ownCover[$lobby] ?? null;
             $vm = $shuffle ? $this->shuffleModel($rounds, $xp, $notesByRound) : $this->gameModel($rounds->first(), $xp, $notesByRound);
             $vm['gameNotes'] = $this->gameNoteRows($notesByGame[$lobby] ?? []);
             // The website's cards (app and browser) open the game's timeline page; the local IE11
             // cards cannot draw it.
             $vm['watch'] = config('desktop.web_assets') ? "watch-{$lobby}.html" : null;
             $vm['youtube'] = $videos[$lobby] ?? null;
+            // The card says when it's opened and which tabs are pressed (TrackController::card).
+            $vm['lobby'] = $lobby;
 
             $games[$lobby]['html'] = view('desktop.game-card', ['g' => $vm])->render();
             $this->payloads = [];
         }
 
         return ['games' => $games, 'experience' => $xp, 'unfinished' => $unfinished];
+    }
+
+    /** The player's own record against enemy goes, up to the card being drawn (ownCover()). */
+    private ?array $own = null;
+
+    /**
+     * Each enemy go of a round that met your team's big defensives, as [how many were down, whether it
+     * killed one of you then or later]: what Improve counts in "Big defensives when the enemy go
+     * started" (ImprovementService, `cover`).
+     *
+     * @return list<array{0: int, 1: bool}>
+     */
+    private static function theirCover(array $analysis): array
+    {
+        $out = [];
+        foreach ($analysis['goes'] ?? [] as $g) {
+            if (($g['side'] ?? null) === 'them' && isset($g['cover']['bigDown'])) {
+                $out[] = [(int) $g['cover']['bigDown'], (bool) (($g['kill'] ?? false) || ($g['killLater'] ?? false))];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * How often the enemy go killed in the player's own games, with one and with two or more big
+     * defensives down, counting every game up to and including each one (2026-12-02). Until then the
+     * Basics line said "In your own games, ... 35-43% ... 17-22%", figures written from one player's
+     * games and shown to everyone. Up to each game, not all of them, so a new game never changes an
+     * older card and never redraws the player's history.
+     *
+     * @return array<string, array{one: array{0: int, 1: int}, two: array{0: int, 1: int}}> lobby => [goes, kills]
+     */
+    private function ownCover(\Illuminate\Support\Collection $lobbies): array
+    {
+        $first = $lobbies->map(fn ($rounds) => (string) $rounds->min('played_at'))->sort();
+        $one = [0, 0];
+        $two = [0, 0];
+        $out = [];
+        foreach ($first->keys() as $lobby) {
+            foreach ($lobbies[$lobby] as $r) {
+                foreach ($this->summary($r)['analysis']['theirCover'] ?? [] as [$down, $killed]) {
+                    if ($down === 1) {
+                        $one = [$one[0] + 1, $one[1] + (int) $killed];
+                    } elseif ($down >= 2) {
+                        $two = [$two[0] + 1, $two[1] + (int) $killed];
+                    }
+                }
+            }
+            $out[$lobby] = ['one' => $one, 'two' => $two];
+        }
+
+        return $out;
     }
 
     /** Drawing the website's pooled card (pooled()): no names, no player's own tabs. */
@@ -702,7 +761,7 @@ class GameCardService
      */
     private function basicsModel(array $analyses): ?array
     {
-        $b = $this->basics->forRounds($analyses);
+        $b = $this->basics->forRounds($analyses, $this->own);
         if (! $b) {
             return null;
         }

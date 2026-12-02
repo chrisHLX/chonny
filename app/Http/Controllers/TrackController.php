@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ArenaRound;
 use App\Models\PageViewEvent;
+use App\Support\BotDetector;
 use Illuminate\Http\Request;
 
 /**
@@ -37,6 +39,51 @@ class TrackController extends Controller
             // that's already "a page-scoped sub-identifier"). Surfaced by
             // Admin\PageUsage::getTabBreakdownProperty().
             PageViewEvent::log('wow_comps_tab', slot: $tab);
+        }
+
+        return response()->noContent();
+    }
+
+    /**
+     * The game card's tabs (resources/views/desktop/game-card.blade.php), by their ids. The label a
+     * player sees for `summary` is Summary on a 2v2 or 3v3 card and Rounds on a Solo Shuffle one.
+     */
+    public const CARD_TABS = ['summary' => 'Summary', 'moments' => 'Moments', 'basics' => 'Basics', 'damage' => 'Damage & healing', 'numbers' => 'Numbers', 'notes' => 'Notes'];
+
+    /**
+     * A game card, in the app or on the site (2026-12-02, Chriso: "add a measure to see what tabs
+     * people are pressing"). The card's script sends one of: `open` when it loads, `tab` when a tab
+     * is pressed (a press only: the app reopening the last tab used is not one), `timeline` when
+     * Timeline is pressed. Stored as page views (`card_open`, `card_tab` with the tab in `slot`,
+     * `card_timeline`) for the player whose game it is, found from the game: the app's page carries no
+     * key and needs none. `referrer_host` says where: app.mindcollector.invalid is the app. Read by
+     * the daily check email (ops:daily-report, "Game cards").
+     *
+     * Sent with navigator.sendBeacon, which posts form fields cross-origin without a preflight; the
+     * answer is never read. Confirmed on arrival: only a page that ran its script sends one.
+     */
+    public function card(Request $request)
+    {
+        try {
+            $lobby = (string) $request->input('lobby');
+            $what = (string) $request->input('what');
+            $tab = (string) $request->input('tab');
+            $valid = preg_match('/^[0-9a-f]{32}$/', $lobby) === 1
+                && in_array($what, ['open', 'tab', 'timeline'], true)
+                && ($what !== 'tab' || isset(self::CARD_TABS[$tab]));
+            $owner = $valid ? ArenaRound::where('lobby_id', $lobby)->orderBy('id')->value('user_id') : null;
+            if ($owner) {
+                (new PageViewEvent)->forceFill([
+                    'page' => 'card_'.$what,
+                    'slot' => $what === 'tab' ? $tab : null,
+                    'user_id' => $owner,
+                    'is_bot' => BotDetector::isBot($request->userAgent()),
+                    'referrer_host' => BotDetector::referrerHost($request->headers->get('referer')),
+                    'confirmed_at' => now(),
+                ])->save();
+            }
+        } catch (\Throwable $e) {
+            report($e);
         }
 
         return response()->noContent();

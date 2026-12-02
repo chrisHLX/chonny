@@ -98,4 +98,27 @@ class DailyReportTest extends TestCase
             ->expectsOutputToContain('Arena rounds uploaded: 0')
             ->assertSuccessful();
     }
+
+    public function test_the_game_cards_players_open_and_the_tabs_they_press_are_listed(): void
+    {
+        Http::fake(['*' => Http::response('ok')]);
+        $this->leaderboardSeen('us', now());
+        $this->leaderboardSeen('eu', now());
+        $muroto = User::factory()->create(['name' => 'Muroto']);
+        $seen = fn (string $page, ?string $slot = null, $at = null) => DB::table('page_view_events')->insert([
+            'page' => $page, 'slot' => $slot, 'user_id' => $muroto->id, 'is_bot' => false, 'created_at' => $at ?? now(),
+        ]);
+        $seen('card_open');
+        $seen('card_open');
+        $seen('card_tab', 'moments');
+        $seen('card_tab', 'basics');
+        $seen('card_tab', 'basics');
+        $seen('card_timeline');
+        $seen('card_tab', 'damage', now()->subDays(3));
+
+        $this->artisan('ops:daily-report', ['--dry-run' => true])
+            ->expectsOutputToContain('Game cards: Muroto: 2 opened; tabs Basics 2, Moments 1; 1 timeline')
+            ->expectsOutputToContain('Card tabs, last 7 days: Basics 2, Moments 1, Damage & healing 1 (2 cards opened, 1 timeline)')
+            ->assertSuccessful();
+    }
 }

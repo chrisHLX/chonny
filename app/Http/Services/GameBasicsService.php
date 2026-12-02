@@ -52,15 +52,24 @@ class GameBasicsService
 
     private ?array $norms = null;
 
+    /** Fewer enemy goes than this with a number of defensives down, and the player's own rate isn't said. */
+    private const OWN_MIN = 10;
+
+    /** The player's own record against enemy goes up to this game (forRounds()). */
+    private ?array $own = null;
+
     /** @var array<int, array<string, true>> spec id => names the spec can press */
     private array $pressable = [];
 
     /**
      * @param  array<int, array>  $analyses  the stored analyses of one game's rounds (one for 2v2/3v3)
+     * @param  array{one: array{0: int, 1: int}, two: array{0: int, 1: int}}|null  $own  enemy goes and the kills
+     *                                                                                   among them in the player's games up to this one (GameCardService::ownCover)
      * @return ?array{sections: array, spec: ?string, rounds: int}
      */
-    public function forRounds(array $analyses): ?array
+    public function forRounds(array $analyses, ?array $own = null): ?array
     {
+        $this->own = $own;
         $analyses = array_values(array_filter($analyses, fn ($a) => ($a['version'] ?? 0) >= 10 && isset($a['habits'])));
         if ($analyses === []) {
             return null;
@@ -139,6 +148,28 @@ class GameBasicsService
         ];
     }
 
+    /**
+     * How often the enemy go killed in the player's own games up to this one, with two or more big
+     * defensives down and with one; a side with fewer than OWN_MIN goes is left out, and with neither
+     * the line says nothing rather than a number from too few goes.
+     */
+    private function ownCoverLine(): string
+    {
+        $rate = function (string $key): ?array {
+            [$goes, $kills] = $this->own[$key] ?? [0, 0];
+
+            return $goes >= self::OWN_MIN ? [round($kills / $goes * 100), $kills, $goes] : null;
+        };
+        [$two, $one] = [$rate('two'), $rate('one')];
+
+        return match (true) {
+            $two && $one => "In your games up to this one, the enemy go killed {$two[0]}% of the time with two or more big defensives down ({$two[1]} of {$two[2]}), {$one[0]}% with one ({$one[1]} of {$one[2]}).",
+            (bool) $two => "In your games up to this one, the enemy go killed {$two[0]}% of the time with two or more big defensives down ({$two[1]} of {$two[2]}).",
+            (bool) $one => "In your games up to this one, the enemy go killed {$one[0]}% of the time with one big defensive down ({$one[1]} of {$one[2]}).",
+            default => '',
+        };
+    }
+
     // ------------------------------------------------------------------ trading (their goes on you)
 
     /**
@@ -167,8 +198,7 @@ class GameBasicsService
                 'label' => 'Enemy goes that met two or more of your big defensives down',
                 'value' => "{$twoDown} of {$covered->count()}",
                 'tone' => $twoDown === 0 ? 'good' : ($twoDown * 3 >= $covered->count() ? 'warn' : 'neutral'),
-                'text' => 'In your own games, the enemy go killed 35–43% of the time with two or more big defensives down, 17–22% with one.'
-                    .$this->evidence('theirDefensivesDown', ' Across the archive, goes into defensives already down killed {with}% against {without}%.'),
+                'text' => trim($this->ownCoverLine().$this->evidence('theirDefensivesDown', ' Across the archive, goes into defensives already down killed {with}% against {without}%.')),
             ];
         }
         array_push($rows, ...$this->decisionRows($analyses));
