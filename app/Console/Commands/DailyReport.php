@@ -362,7 +362,7 @@ class DailyReport extends Command
 
             return ($rows->first()->name ?: 'unnamed').': '.$opened.' opened'
                 .($pressed !== '' ? '; tabs '.$pressed : '; no tab pressed')
-                .($timelines ? '; '.Str::plural('timeline', $timelines, true) : '');
+                .($timelines ? '; '.$this->counted($timelines, 'timeline') : '');
         })->values();
         $this->notes[] = ['Game cards', $players->isEmpty() ? 'none opened' : $players->implode(' · ')];
 
@@ -370,8 +370,18 @@ class DailyReport extends Command
         if ($week->isNotEmpty()) {
             $pressed = $tabs($week);
             $this->notes[] = ['Card tabs, last 7 days', ($pressed !== '' ? $pressed : 'none pressed')
-                .' ('.Str::plural('card', (int) $week->where('page', 'card_open')->sum('n'), true).' opened, '.Str::plural('timeline', (int) $week->where('page', 'card_timeline')->sum('n'), true).')'];
+                .' ('.$this->counted((int) $week->where('page', 'card_open')->sum('n'), 'card').' opened, '.$this->counted((int) $week->where('page', 'card_timeline')->sum('n'), 'timeline').')'];
         }
+    }
+
+    /**
+     * "1 card", "3 timelines". Not Str::plural(..., true): that formats the count with
+     * Number::format, which needs PHP's intl extension, and production has none (2026-12-10: the
+     * email's Activity section stopped at "Card tabs" and dropped the rest from 2 to 10 Dec).
+     */
+    private function counted(int $n, string $word): string
+    {
+        return $n.' '.Str::plural($word, $n);
     }
 
     /** "9, all from Muroto" or "12: Muroto 9, Sean 3". */
