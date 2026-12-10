@@ -89,6 +89,26 @@ class ForeverGearFinderTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('wow.forever.crafts'))->assertOk()->assertSee(route('wow.forever.gear'), false);
     }
 
+    public function test_suffix_versions_and_many_items_rank_the_same_as_reading_them_all(): void
+    {
+        // more helms than the slot keeps four times over, so the running trim is exercised
+        foreach (range(100, 140) as $n) {
+            $this->item($n, "Filler Helm {$n}", 20, 25, 'INVTYPE_HEAD', 4, 3, ['AGILITY' => $n - 95]);
+        }
+        $this->item(200, 'Bandit Cap', 30, 35, 'INVTYPE_HEAD', 4, 2, [], ['Classes: Rogue']);
+        DB::table('forever_item_variants')->insert([
+            ['item_id' => 200, 'bonus' => 'b1', 'name' => 'Bandit Cap of the Monkey', 'stats' => json_encode(['AGILITY' => 99]), 'user_id' => 1, 'updated_at' => now()],
+            ['item_id' => 200, 'bonus' => 'b2', 'name' => 'Bandit Cap of the Bear', 'stats' => json_encode(['STAMINA' => 99]), 'user_id' => 1, 'updated_at' => now()],
+        ]);
+
+        $head = $this->find([])['Head'];
+        $this->assertSame(['Bandit Cap of the Monkey', 'Filler Helm 140', 'Filler Helm 139', 'Filler Helm 138', 'Filler Helm 137'], array_column($head, 'name'));
+        $this->assertSame(['Classes: Rogue'], $head[0]['lines'], 'a suffix version keeps its base item\'s lines');
+        $this->assertNotContains('Bandit Cap of the Monkey', $this->names($this->find(['class' => 'Warrior']), 'Head'), 'and its class limit');
+        // 7 of the setup's items (not the shirt), 41 fillers, the cap and its 2 suffix versions
+        $this->assertSame(51, app(ForeverGearFinder::class)->itemCount(), 'every wearable item and suffix version, shirts left out');
+    }
+
     public function test_an_empty_item_list_says_so(): void
     {
         DB::table('forever_items')->delete();

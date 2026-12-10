@@ -170,6 +170,15 @@ app version) and the page, the Gear Finder (`/wow/forever/gear`, `ForeverGearFin
 `ForeverGearFinderTest`; `docs/site-pages.md`). **The player picks the stats and their weights**
 (Chriso, 2026-11-27: "we just filter gear and level"), so the site holds no stat priorities.
 
+**The finder reads the items per search, never as one cached list (2026-12-11).** Until then it built
+every item and suffix version into one array and cached it in Redis. Each suffix version carried a full
+copy of its base item. At 19,048 items and 39,794 versions, that list grew past what a 128 MB web
+request can serialise: every search was a 500 from 9 Dec. It also had to be rebuilt after each scan,
+because the cache key changed. `find()` now filters level, quality, slot and the no-requirement span
+in SQL. It reads in batches and keeps the best few per slot, and fetches suffix versions only for the
+bases that pass. On the live data it gave the same results as the old code for five searches,
+at 58 MB peak instead of 136 MB. Don't bring back a whole-list cache.
+
 - **Why the addon.** wago's copy of Forever's ItemSparse holds stats for only 7,921 of the 19,048
   weapon and armour numbers in Item.csv; the server sends the rest when the game asks
   (`C_Item.RequestLoadItemDataByID`, `ITEM_DATA_LOAD_RESULT`), which is how loot addons fill boss

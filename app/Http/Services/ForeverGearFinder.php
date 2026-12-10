@@ -74,37 +74,16 @@ class ForeverGearFinder
     private ?array $withVariants = null;
 
     /**
-     * Every wearable item in the game, as compact rows, cached until the next sweep or suffix version arrives.
-     *
-     * @return list<array{id:int, bonus:?string, name:string, q:int, ilvl:int, req:int, slot:string, class:int, sub:int, bind:int, stats:array, lines:list<string>}>
+     * How many weapons and armour pieces the finder reads: base items and the suffix versions of them.
+     * Counted in the database, never by loading the list (see find()).
      */
-    public function items(): array
+    public function itemCount(): int
     {
-        $key = 'forever-gear-items:'.DB::table('forever_items')->max('updated_at').':'.DB::table('forever_items')->count()
-            .':'.DB::table('forever_item_variants')->max('updated_at').':'.DB::table('forever_item_variants')->count();
+        $types = self::slotTypes();
 
-        return Cache::remember($key, now()->addDay(), function () {
-            $slots = array_merge(...array_values(self::SLOTS));
-            $rows = [];
-            $base = [];
-            foreach (DB::table('forever_items')->where('in_game', true)->whereIn('slot', $slots)
-                ->get(['item_id', 'name', 'quality', 'item_level', 'required_level', 'slot', 'class_id', 'subclass_id', 'bind', 'stats', 'lines']) as $r) {
-                $row = [
-                    'id' => (int) $r->item_id, 'bonus' => null, 'name' => $r->name, 'q' => (int) $r->quality, 'ilvl' => (int) $r->item_level,
-                    'req' => (int) $r->required_level, 'slot' => $r->slot, 'class' => (int) $r->class_id, 'sub' => (int) $r->subclass_id,
-                    'bind' => (int) $r->bind, 'stats' => json_decode($r->stats ?? '[]', true) ?: [], 'lines' => json_decode($r->lines ?? '[]', true) ?: [],
-                ];
-                $base[$row['id']] = $row;
-                $rows[] = $row;
-            }
-            foreach (DB::table('forever_item_variants')->get(['item_id', 'bonus', 'name', 'stats']) as $v) {
-                if (isset($base[(int) $v->item_id])) {
-                    $rows[] = ['bonus' => $v->bonus, 'name' => $v->name, 'stats' => json_decode($v->stats ?? '[]', true) ?: []] + $base[(int) $v->item_id];
-                }
-            }
-
-            return $rows;
-        });
+        return DB::table('forever_items')->where('in_game', true)->whereIn('slot', $types)->count()
+            + DB::table('forever_item_variants as v')->join('forever_items as i', 'i.item_id', '=', 'v.item_id')
+                ->where('i.in_game', true)->whereIn('i.slot', $types)->count();
     }
 
     /** The class names items are limited to ("Classes: Hunter, Warrior"), from the items themselves. */
@@ -112,8 +91,9 @@ class ForeverGearFinder
     {
         return Cache::remember('forever-gear-classes:'.DB::table('forever_items')->max('updated_at'), now()->addDay(), function () {
             $names = [];
-            foreach ($this->items() as $i) {
-                foreach (self::classLimit($i) ?? [] as $c) {
+            foreach (DB::table('forever_items')->where('in_game', true)->whereIn('slot', self::slotTypes())
+                ->where('lines', 'like', '%Classes: %')->pluck('lines') as $raw) {
+                foreach (self::classLimit(json_decode($raw, true) ?: []) ?? [] as $c) {
                     $names[$c] = true;
                 }
             }
@@ -121,6 +101,12 @@ class ForeverGearFinder
 
             return array_keys($names);
         });
+    }
+
+    /** Every item slot type the finder covers. */
+    private static function slotTypes(): array
+    {
+        return array_merge(...array_values(self::SLOTS));
     }
 
     /**
@@ -140,57 +126,110 @@ class ForeverGearFinder
                 $slotOf[$t] = $name;
             }
         }
+        $keep = $f['slot'] ? self::ONE_SLOT : self::PER_SLOT;
+
+        // Read in batches and keep only the best few per slot, so memory stays flat however many items
+        // and suffix versions the scans bring in. Until 2026-12-11 the whole list (19,048 items and 39,794
+        // suffix versions) was built and cached in one piece: past ~17 MB it ran out of the 128 MB a web
+        // request has, and every search was a 500 from 2026-12-09.
+        $query = DB::table('forever_items')->where('in_game', true)
+            ->whereIn('slot', $f['slot'] ? self::SLOTS[$f['slot']] : array_keys($slotOf))
+            ->whereRaw('COALESCE(quality, 0) >= ?', [$f['quality']])
+            ->whereRaw('COALESCE(required_level, 0) <= ?', [$f['level']]);
+        if (! $f['far']) {
+            $query->whereRaw('(COALESCE(required_level, 0) > 0 OR COALESCE(item_level, 0) <= ?)', [$f['level'] + self::NO_REQ_SPAN]);
+        }
+        $withVariants = $this->withVariants();
         $found = [];
-        foreach ($this->items() as $i) {
-            $slot = $slotOf[$i['slot']] ?? null;
-            if ($slot === null || ($f['slot'] && $f['slot'] !== $slot) || $i['q'] < $f['quality'] || $i['req'] > $f['level']) {
+        $bases = [];
+        foreach ($query->select(['item_id', 'name', 'quality', 'item_level', 'required_level', 'slot', 'class_id', 'subclass_id', 'bind', 'stats', 'lines'])
+            ->lazyById(2000, 'item_id') as $r) {
+            $i = [
+                'id' => (int) $r->item_id, 'bonus' => null, 'name' => $r->name, 'q' => (int) $r->quality, 'ilvl' => (int) $r->item_level,
+                'req' => (int) $r->required_level, 'slot' => $r->slot, 'class' => (int) $r->class_id, 'sub' => (int) $r->subclass_id,
+                'bind' => (int) $r->bind, 'stats' => $r->stats, 'lines' => $r->lines,
+            ];
+            if (! $this->admits($i, $f)) {
                 continue;
             }
-            if ($i['req'] === 0 && ! $f['far'] && $i['ilvl'] > $f['level'] + self::NO_REQ_SPAN) {
-                continue;
+            if (isset($withVariants[$i['id']])) {
+                $bases[$i['id']] = $i;
             }
-            if ($i['class'] === 4 && isset(self::ARMOUR[$i['sub']]) && $i['slot'] !== 'INVTYPE_CLOAK' && ! in_array($i['sub'], $f['armour'], true)) {
-                continue;
+            $this->consider($i, $f, $slotOf[$i['slot']], $found, $keep);
+        }
+        // A suffix version is its base item with its own name and stats, so it passes the same filters.
+        foreach (array_chunk(array_keys($bases), 1000) as $ids) {
+            foreach (DB::table('forever_item_variants')->whereIn('item_id', $ids)->orderBy('item_id')->orderBy('bonus')
+                ->get(['item_id', 'bonus', 'name', 'stats']) as $v) {
+                $base = $bases[(int) $v->item_id];
+                $this->consider(['bonus' => $v->bonus, 'name' => $v->name, 'stats' => $v->stats] + $base, $f, $slotOf[$base['slot']], $found, $keep);
             }
-            if ($i['class'] === 2 && ! in_array($i['sub'], $f['weapons'], true)) {
-                continue;
-            }
-            $limit = self::classLimit($i);
-            if ($f['class'] && $limit !== null && ! in_array($f['class'], $limit, true)) {
-                continue;
-            }
-            $values = [];
-            $score = 0.0;
-            foreach ($f['stats'] as $key => $weight) {
-                $v = 0.0;
-                foreach (self::STATS[$key][1] as [$stat, $factor]) {
-                    $v += ($i['stats'][$stat] ?? 0) * $factor;
-                }
-                $values[$key] = $v;
-                $score += $v * $weight;
-            }
-            if ($score <= 0) {
-                continue;
-            }
-            $found[$slot][] = $i + ['values' => $values, 'score' => $score];
         }
 
         $out = [];
         foreach (self::SLOTS as $slot => $_) {
-            if (! isset($found[$slot])) {
-                continue;
+            if (isset($found[$slot])) {
+                $out[$slot] = array_map(fn ($i) => ['lines' => json_decode($i['lines'] ?? '[]', true) ?: []] + $i, self::best($found[$slot], $keep));
             }
-            usort($found[$slot], fn ($a, $b) => [$b['score'], $b['ilvl'], $a['name']] <=> [$a['score'], $a['ilvl'], $b['name']]);
-            $out[$slot] = array_slice($found[$slot], 0, $f['slot'] ? self::ONE_SLOT : self::PER_SLOT);
         }
 
         return $this->withSources($out, $f['market']);
     }
 
-    /** The classes an item is limited to, or null when any class can use it. */
-    private static function classLimit(array $i): ?array
+    /** Whether an item passes the filters that aren't stats: armour and weapon type, and the class it is limited to. */
+    private function admits(array $i, array $f): bool
     {
-        foreach ($i['lines'] as $l) {
+        if ($i['class'] === 4 && isset(self::ARMOUR[$i['sub']]) && $i['slot'] !== 'INVTYPE_CLOAK' && ! in_array($i['sub'], $f['armour'], true)) {
+            return false;
+        }
+        if ($i['class'] === 2 && ! in_array($i['sub'], $f['weapons'], true)) {
+            return false;
+        }
+        if ($f['class'] && $i['lines'] !== null && str_contains($i['lines'], 'Classes: ')) {
+            $limit = self::classLimit(json_decode($i['lines'], true) ?: []);
+            if ($limit !== null && ! in_array($f['class'], $limit, true)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /** Score an item on the picked stats and add it to its slot, trimming the slot back to the best few now and then. */
+    private function consider(array $i, array $f, string $slot, array &$found, int $keep): void
+    {
+        $stats = json_decode($i['stats'] ?? '[]', true) ?: [];
+        $values = [];
+        $score = 0.0;
+        foreach ($f['stats'] as $key => $weight) {
+            $v = 0.0;
+            foreach (self::STATS[$key][1] as [$stat, $factor]) {
+                $v += ($stats[$stat] ?? 0) * $factor;
+            }
+            $values[$key] = $v;
+            $score += $v * $weight;
+        }
+        if ($score <= 0) {
+            return;
+        }
+        $found[$slot][] = ['stats' => $stats] + $i + ['values' => $values, 'score' => $score];
+        if (count($found[$slot]) > $keep * 4) {
+            $found[$slot] = self::best($found[$slot], $keep);
+        }
+    }
+
+    /** The best items of a slot, best first: score, then item level, then name. */
+    private static function best(array $items, int $keep): array
+    {
+        usort($items, fn ($a, $b) => [$b['score'], $b['ilvl'], $a['name']] <=> [$a['score'], $a['ilvl'], $b['name']]);
+
+        return array_slice($items, 0, $keep);
+    }
+
+    /** The classes an item is limited to, or null when any class can use it. */
+    private static function classLimit(array $lines): ?array
+    {
+        foreach ($lines as $l) {
             if (str_starts_with($l, 'Classes: ')) {
                 return array_map('trim', explode(',', substr($l, 9)));
             }
@@ -258,8 +297,12 @@ class ForeverGearFinder
     /** Whether any suffix version of this base item is known: its own stats are then the base's alone. */
     private function hasVariants(array $i): bool
     {
-        $this->withVariants ??= DB::table('forever_item_variants')->distinct()->pluck('item_id')->flip()->all();
+        return isset($this->withVariants()[$i['id']]);
+    }
 
-        return isset($this->withVariants[$i['id']]);
+    /** The base items with a suffix version known, as item id => true. */
+    private function withVariants(): array
+    {
+        return $this->withVariants ??= array_fill_keys(DB::table('forever_item_variants')->distinct()->pluck('item_id')->map(fn ($id) => (int) $id)->all(), true);
     }
 }

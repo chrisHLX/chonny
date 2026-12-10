@@ -54,7 +54,7 @@ class ForeverGearFinderController extends Controller
             'markets' => $markets,
             'market' => $market,
             'results' => $finder->find($f),
-            'itemCount' => count($finder->items()),
+            'itemCount' => $finder->itemCount(),
         ]);
     }
 }
