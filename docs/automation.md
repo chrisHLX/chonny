@@ -103,7 +103,9 @@ stamped with the round's `updated_at` and a key of `RoundAnalysisService::VERSIO
 writes the line, and decodes only rounds that are new or changed. Every payload write goes through
 Eloquent, so `updated_at` moves with it; **a raw `DB::table('arena_rounds')` payload write would
 need `--fresh`** (`wow:pool-export --fresh` ignores the cache). Rounds deleted or opted out leave the
-cache on the next run. Results below, measured on production.
+cache on the next run. Measured on production after the deploy: the export went from 28s to 3.4s
+(all 4,222 from the cache), the whole rebuild from ~40s to 14s, output identical (md5 of the old and
+new exports).
 
 ## On every deploy
 
