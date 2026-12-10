@@ -95,6 +95,16 @@ round's payload once, `$p = $r->payload ?: []`, never `$r->payload[...] ?? ...`.
 into `ArenaRound::readSlim()` (the page builds), `TeammatesService`, `RoundPlayerIndexer` and the
 other round readers, so `BuildCoachPages` decodes each round once too.
 
+**`RefreshPopulationNorms` timing out again** (8 failures 7-9 Dec, fixed 2026-12-10): with 4,222
+rounds the rebuild was ~40s alone (export 28s, aggregate 11s), and over 85s when a card build shared
+the vCPU through an evening of uploads. The export decoded every payload on every run, for the few
+rounds an upload adds. It now keeps each round's line in `storage/app/pool-export-cache/{id}.txt`,
+stamped with the round's `updated_at` and a key of `RoundAnalysisService::VERSION` plus the code that
+writes the line, and decodes only rounds that are new or changed. Every payload write goes through
+Eloquent, so `updated_at` moves with it; **a raw `DB::table('arena_rounds')` payload write would
+need `--fresh`** (`wow:pool-export --fresh` ignores the cache). Rounds deleted or opted out leave the
+cache on the next run. Results below, measured on production.
+
 ## On every deploy
 
 `./deploy.sh` (`DEPLOY.md`) does, in order and only as needed: pull, `composer install`, `npm run
