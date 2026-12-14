@@ -874,14 +874,17 @@ local AH_CUT = 0.05 -- the auction house keeps 5% of a sale
 -- refused for five days. Returns the price, how many readings, and "pool" or "yours". Your own is
 -- cached per item until the next scan, since priceHistory walks every scan's string.
 local USUAL_MIN = 3
+local USUAL_DAYS = 7
 local usualCache = {}
 local function usualPrice(id)
     local hist = ns.DB.history or {}
     local key = #hist .. ":" .. (hist[#hist] and hist[#hist].t or 0)
     local c = usualCache[id]
     if not (c and c.key == key) then
-        local prices = {}
-        for _, x in ipairs(priceHistory(id)) do if x.scan then table.insert(prices, x.min) end end
+        -- the 7 days up to your newest scan, as the pool's run to the market's newest (2026-12-14: all
+        -- 30 days kept gave Elixir of Greater Agility a usual of 24s, from November's prices, at 48s)
+        local prices, since = {}, (hist[#hist] and hist[#hist].t or time()) - USUAL_DAYS * 86400
+        for _, x in ipairs(priceHistory(id)) do if x.scan and x.t >= since then table.insert(prices, x.min) end end
         c = { key = key, usual = #prices >= USUAL_MIN and median(prices) or nil, n = #prices }
         usualCache[id] = c
     end
@@ -891,27 +894,30 @@ local function usualPrice(id)
     return c.usual, c.n, c.usual and "yours"
 end
 
--- What the thing you make sells for after the cut, or nil when it has no price. At its usual price when
--- there is one, else the cheapest listing now (2026-11-26, Chriso: a scan said Elixir of the Mongoose
--- made 76s a craft; he made some, and that was one dear hour, well above what it usually sells for).
--- The reagents stay at today's price: that is what buying them costs now.
+-- What the thing you make sells for after the cut, or nil when it has no price: the cheapest listing
+-- now, like the reagents, so the margin is what you'd make crafting and selling it right now
+-- (2026-12-14, Chriso: "the number you see is what you think the margin is if you made and sold it
+-- right now"; the usual price is for holding, and stays beside it in sellsText). This undoes the
+-- 2026-11-26 choice of the usual price, made after one dear hour of Elixir of the Mongoose showed
+-- 76s a craft: the "usually" beside the price now flags an hour like that instead.
 -- Returns the value, the newest reading and the usual price.
 local function sellValue(r)
     if r[7] == 0 then return nil end
     local p = ns.latestPrice(r[7])
     local usual = usualPrice(r[7])
-    local each = usual or (p and p.min)
-    return each and each * (1 - AH_CUT) * (r.yield or 1), p, usual
+    return p and p.min * (1 - AH_CUT) * (r.yield or 1), p, usual
 end
 
--- "usually 40s" with today's price beside it when it's 10% or more away: "usually 40s, 76s now (90% over)".
+-- The price now, with the week's usual beside it when it's 10% or more away: "76s now, usually 40s
+-- (90% over)". Just "usually 40s" when there is no reading now.
 local function sellsText(p, usual)
-    if usual then
-        local vs = p and p.min and (p.min - usual) / usual
-        return "usually " .. ns.money(usual) .. (vs and math.abs(vs) >= 0.1
-            and string.format(", %s now (%.0f%% %s)", ns.money(p.min), math.abs(vs) * 100, vs > 0 and "over" or "under") or "")
+    if p and p.min then
+        local vs = usual and (p.min - usual) / usual
+        return ns.money(p.min) .. " now" .. (vs and math.abs(vs) >= 0.1
+            and string.format(", usually %s (%.0f%% %s)", ns.money(usual), math.abs(vs) * 100, vs > 0 and "over" or "under")
+            or (usual and "" or ", no usual price yet"))
     end
-    return p and (ns.money(p.min) .. " now, no usual price yet") or "no price yet"
+    return usual and ("usually " .. ns.money(usual) .. ", none listed now") or "no price yet"
 end
 
 -- ---------------------------------------------------------------- what a recipe item teaches (15 Nov)
@@ -1271,7 +1277,7 @@ local function recipesFor(pid, rank)
 end
 
 -- Every recipe you have the skill for that makes something, most profit per craft first. Profit is the
--- product's usual price (sellValue) after the 5% cut, less the reagents; nil when a price is missing.
+-- product's cheapest listing now (sellValue) after the 5% cut, less the reagents; nil when a price is missing.
 local function profitsFor(pid, rank)
     local out = {}
     for idx, r in ipairs(ns.recipes and ns.recipes[pid] or {}) do
@@ -2078,7 +2084,7 @@ local function drawList()
                 fillRow(sw, "sortmode:" .. pid, "Interface\\Icons\\INV_Misc_Coin_02",
                     "   " .. (sortByProfit() and "Most profit" or sortBySelling() and "Cheapest after selling what you make" or "Cheapest to make"), GOLD_HEX,
                     grey("click to switch"), sortByProfit()
-                        and "   everything you can make, points or not: what one craft earns at the usual price, after the 5% cut"
+                        and "   everything you can make, points or not: what one craft earns at the price now, after the 5% cut"
                         or sortBySelling()
                         and "   less what the product sells for on the auction house, after its 5% cut; click for most profit"
                         or "   the reagents' cost per skill point; click to count what you'd sell the products for")
@@ -2945,7 +2951,7 @@ local function drawDetail()
                 table.insert(lines, "")
                 table.insert(lines, "The switch at the top of the list also sorts by Most profit: everything you can make, points or not, by what one craft earns.")
                 table.insert(lines, "")
-                table.insert(lines, grey("Orange always gives a point, yellow usually, green sometimes. Reagents are priced at the auction house's cheapest listing now, or the vendor's for vials, thread and spices; what you make at its usual price this week, so one dear hour can't make a craft look good."))
+                table.insert(lines, grey("Orange always gives a point, yellow usually, green sometimes. Reagents are priced at the auction house's cheapest listing now, or the vendor's for vials, thread and spices; what you make at its cheapest listing now too, so each margin is what crafting and selling it right now would make. Its usual price this week shows beside it when the two are 10% or more apart."))
             end
             setDetail(PROF_ICONS[pid], mine and mine.name or "?", GOLD_HEX, lines, nil, false)
             return
@@ -3559,7 +3565,7 @@ local function tooltipLines(id)
             local vs = p and p.min and (p.min - usual) / usual
             local against = vs and math.abs(vs) >= 0.05 and string.format(", now %.0f%% %s", math.abs(vs) * 100, vs > 0 and "over" or "under") or ""
             table.insert(bits, from == "pool" and string.format("usual %s over %d readings this week%s", ns.money(usual), n, against)
-                or string.format("usual %s over %d scans%s", ns.money(usual), n, against))
+                or string.format("usual %s over %d scans this week%s", ns.money(usual), n, against))
         end
         table.insert(out, grey(table.concat(bits, "  ·  ")))
     end

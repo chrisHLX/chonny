@@ -1,5 +1,6 @@
 {{-- WoW Forever's Crafting Profits (/wow/forever/crafts, 2026-11-26): what each craft earns on one auction
-     house over its last week of shared scans. ForeverCraftsController, ForeverCraftsService (the sums),
+     house right now, at each item's newest price, with the week's usual beside it (2026-12-14).
+     ForeverCraftsController, ForeverCraftsService (the sums),
      ForeverRecipes (the addon's own recipe list). The crafts go to the browser as compact JSON and are
      drawn there, 100 at a time: all 1,200 drawn as HTML came to 3.3 MB. Rows, not a wide table, so a
      phone reads them. --}}
@@ -30,6 +31,9 @@
     $rows = collect($crafts)->map(fn ($c) => array_filter([
         'n' => $c['name'], 'r' => $c['recipe'], 'p' => $c['profession'], 'k' => $c['skill'], 't' => $c['trainer'] ? 1 : 0,
         'y' => $c['yield'], 'c' => $c['cost'], 's' => $c['sells'], 'e' => $c['earns'], 'g' => $c['profit'],
+        // the week's usual, only when the price now is 10% or more away from it
+        'u' => $c['usual'] > 0 && abs($c['sells'] - $c['usual']) / $c['usual'] >= 0.1 ? $c['usual'] : null,
+        'ls' => $c['lastSeen']?->format('j M'),
         'm' => $c['margin'] === null ? null : (int) round($c['margin'] * 100), 'l' => $c['listed'], 'v' => $c['seen'],
         'cd' => $cooldown($c['cooldown']), 'cg' => $c['cooldownGroup'] ?: null,
         'x' => array_map(fn ($m) => [$m['count'], $matIndex($m['name']), $m['unit'], $m['vendor'] ? 1 : 0], $c['mats']),
@@ -38,7 +42,7 @@
     $profitable = collect($crafts)->filter(fn ($c) => $c['profit'] > 0 && $c['seen'] >= $steadyFrom)->count();
     $stale = isset($result['to']) && $result['to']->lt(now()->subDays(3));
 @endphp
-<x-app-layout title="Crafting Profits in WoW Forever: the Most Profitable Crafts This Week" description="What every WoW Forever craft earns on the auction house this week: materials, sale price after the cut, and profit per craft, from the scans players share through MindCollector.">
+<x-app-layout title="Crafting Profits in WoW Forever: the Most Profitable Crafts Right Now" description="What every WoW Forever craft earns on the auction house right now: materials, sale price after the cut, and profit per craft, from the scans players share through MindCollector.">
 <div class="max-w-5xl mx-auto px-4 py-6 sm:py-10"
      x-data="{
         prof: 'all',
@@ -54,6 +58,14 @@
             return this.rows.filter(r => (this.prof === 'all' || r.p === this.prof)
                 && (q === '' || r.q.includes(q)) && (this.rare || r.st) && (this.losing || r.g > 0));
         },
+        sellsNow(c) {
+            let t = this.money(c.s) + (c.y > 1 ? ' each' : '') + (c.ls ? ' (last listed ' + c.ls + ')' : ' now');
+            if (c.u) {
+                const pct = Math.round(Math.abs(c.s - c.u) / c.u * 100);
+                t += ', usually ' + this.money(c.u) + ' (' + pct + '% ' + (c.s > c.u ? 'over' : 'under') + ')';
+            }
+            return t;
+        },
         money(c) {
             const sign = c < 0 ? '-' : '';
             c = Math.abs(c);
@@ -63,14 +75,14 @@
         },
         num(x) { return Math.round(x * 10) / 10; },
      }"
-     x-init="mats = @js($mats); rows = @js($rows).map(r => ({ r: null, m: null, cd: null, cg: null, ...r, q: (r.n + ' ' + (r.r || '')).toLowerCase() })); $watch('prof', () => limit = 100); $watch('search', () => limit = 100)">
+     x-init="mats = @js($mats); rows = @js($rows).map(r => ({ r: null, m: null, cd: null, cg: null, u: null, ls: null, ...r, q: (r.n + ' ' + (r.r || '')).toLowerCase() })); $watch('prof', () => limit = 100); $watch('search', () => limit = 100)">
 
     <section class="page-hero">
         <p class="page-eyebrow">WoW Forever · Auction House</p>
         <h1 class="page-title">Crafting Profits</h1>
         <p class="text-[16px] text-ink-muted mt-4 max-w-2xl leading-relaxed">
-            What each craft earns on the auction house this week, from the scans players share through the
-            MindCollector app.
+            What each craft earns if you make it and sell it on the auction house right now, from the scans
+            players share through the MindCollector app.
         </p>
     </section>
 
@@ -161,7 +173,7 @@
                                x-text="(c.m > 0 ? '+' : '') + c.m + '% on mats'"></p>
                         </div>
                         <p class="col-span-2 text-[12px] text-ink-muted"
-                           x-text="'Mats ' + money(c.c) + ' · sells ' + money(c.s) + (c.y > 1 ? ' each' : '') + ' · ' + c.l.toLocaleString('en') + ' listed · on the AH in ' + c.v + ' of {{ $hours }} scans'"></p>
+                           x-text="'Mats ' + money(c.c) + ' · sells ' + sellsNow(c) + ' · ' + c.l.toLocaleString('en') + ' listed · on the AH in ' + c.v + ' of {{ $hours }} scans this week'"></p>
                     </button>
                     <div x-show="open === c" class="px-5 pb-4 -mt-1 text-[12px] text-ink-muted">
                         <ul class="space-y-0.5">
@@ -188,15 +200,17 @@
 
         <div class="mt-5 text-[12px] text-ink-subtle leading-relaxed space-y-2 max-w-3xl">
             <p>
-                Profit is what the item sells for, less the auction house's 5% cut, times how many one craft makes,
-                minus what the materials cost to buy. A price is the middle of the cheapest listing across the week's
-                scans, so one odd listing doesn't move it. Materials a vendor sells use the vendor's price when it's
-                lower.
+                Profit is what you'd make crafting and selling it right now: what the item sells for, less the
+                auction house's 5% cut, times how many one craft makes, minus what the materials cost to buy. Every
+                price is the cheapest listing in the newest scan. When the item's usual price this week (the middle
+                of its cheapest listing across the week's scans) is 10% or more away, it shows beside it: worth a
+                look before you hold stock or chase one dear listing. Materials a vendor sells use the vendor's price
+                when it's lower.
             </p>
             <p>
                 Materials you can make yourself are priced at what they cost to buy, and the auction house deposit
                 isn't counted. A craft with a cooldown earns its profit once per cooldown. In game, the Auction House
-                addon works out the same profit from the newest prices, and makes the materials you can make.
+                addon works out the same profit from the same prices, and makes the materials you can make.
             </p>
         </div>
     @endif

@@ -9,16 +9,20 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
- * What each WoW Forever craft earns on one auction house over its last week of shared scans
+ * What each WoW Forever craft earns on one auction house right now, from its shared scans
  * (/wow/forever/crafts, 2026-11-26; Chriso: "the website could display the most profitable crafts for
  * the week").
  *
  * The sum is the addon's own (ui.lua profitsFor): what the product sells for, less the auction
  * house's 5% cut, times how many one craft makes, minus what the materials cost to buy. A material a
- * vendor sells is priced at the vendor's price when that's lower. Unlike the addon, which uses each
- * item's newest reading, a price here is the middle (median) of the cheapest listing across the
- * week's readings, so one stray listing or one bad scan can't make a craft look good. A material you
- * could make yourself is still priced at what it costs to buy: the site doesn't know your professions.
+ * vendor sells is priced at the vendor's price when that's lower. A material you could make yourself
+ * is still priced at what it costs to buy: the site doesn't know your professions.
+ *
+ * Every price is the item's newest reading in the week, the product's and the materials' alike
+ * (2026-12-14, Chriso: "the number you see is what you think the margin is if you made and sold it
+ * right now"; until then it was the week's median). The week's median is still worked out, as the
+ * product's usual price, which the page shows beside the price now when they're 10% or more apart,
+ * and how many of the week's readings an item was in still sorts steady markets from odd listings.
  *
  * The week is the 7 days up to the market's newest scan, not up to today, so a market nobody has
  * scanned lately still shows its last week, with its dates. Cached until the market's next scan.
@@ -63,7 +67,8 @@ class ForeverCraftsService
     public function forMarket(string $market): array
     {
         $lastScan = (int) ForeverScan::where('market', $market)->max('id');
-        $key = "forever-crafts:{$market}:{$lastScan}:".ForeverRecipes::version();
+        // v2 (2026-12-14): prices now, with usual and lastSeen; a cached v1 result has neither
+        $key = "forever-crafts:v2:{$market}:{$lastScan}:".ForeverRecipes::version();
 
         return Cache::remember($key, now()->addDays(2), fn () => $this->build($market));
     }
@@ -87,15 +92,17 @@ class ForeverCraftsService
             }
         }
 
-        $prices = $listed = [];
+        // Every reading in the week, and each item's newest: oldest first, so the last one seen wins.
+        $prices = $now = [];
         $since = $from->copy()->startOfHour();
         foreach (array_chunk(array_keys($wanted), 1000) as $ids) {
             foreach (DB::table('forever_prices')->where('market', $market)->where('hour', '>=', $since)->whereIn('item_id', $ids)
-                ->select(['item_id', 'min_unit', 'quantity'])->cursor() as $row) {
+                ->orderBy('hour')->select(['item_id', 'hour', 'min_unit', 'quantity'])->cursor() as $row) {
                 $prices[$row->item_id][] = (int) $row->min_unit;
-                $listed[$row->item_id][] = (int) $row->quantity;
+                $now[$row->item_id] = ['price' => (int) $row->min_unit, 'listed' => (int) $row->quantity, 'hour' => $row->hour];
             }
         }
+        $newestHour = DB::table('forever_prices')->where('market', $market)->max('hour');
         $hours = DB::table('forever_prices')->where('market', $market)->where('hour', '>=', $since)->distinct()->count('hour');
 
         $scans = ForeverScan::where('market', $market)->whereBetween('scanned_at', [$from, $to]);
@@ -110,7 +117,7 @@ class ForeverCraftsService
             $cost = 0;
             $mats = [];
             foreach ($r['reagents'] as [$item, $count]) {
-                $ah = isset($prices[$item]) ? self::median($prices[$item]) : null;
+                $ah = $now[$item]['price'] ?? null;
                 $vendor = ForeverRecipes::vendorPrice($item);
                 $unit = $vendor !== null && ($ah === null || $vendor <= $ah) ? $vendor : $ah;
                 if ($unit === null) {
@@ -128,14 +135,15 @@ class ForeverCraftsService
 
                 continue;
             }
-            $sells = self::median($prices[$r['out']]);
+            $product = $now[$r['out']];
+            $sells = $product['price'];
             $earns = $sells * (1 - self::AH_CUT) * $r['yield'];
             $profit = (int) round($earns - $cost);
-            $product = ForeverRecipes::name($r['out']) ?? $r['name'];
+            $name = ForeverRecipes::name($r['out']) ?? $r['name'];
             $crafts[] = [
-                'name' => $product,
+                'name' => $name,
                 // the recipe's own name when it isn't the product's: "Transmute: Arcanite" makes Arcanite Bar
-                'recipe' => $r['name'] !== $product ? $r['name'] : null,
+                'recipe' => $r['name'] !== $name ? $r['name'] : null,
                 'cooldown' => $r['cooldown'],
                 'cooldownGroup' => $r['cooldownGroup'],
                 'profession' => ForeverRecipes::PROFESSIONS[$r['profession']] ?? 'Other',
@@ -143,11 +151,15 @@ class ForeverCraftsService
                 'trainer' => $r['recipeItem'] === 0,
                 'yield' => $r['yield'],
                 'cost' => (int) round($cost),
-                'sells' => (int) round($sells),
+                'sells' => $sells,
+                // the week's median, for "usually": what it tends to sell for, if you'd rather hold
+                'usual' => (int) round(self::median($prices[$r['out']])),
                 'earns' => (int) round($earns),
                 'profit' => $profit,
                 'margin' => $cost > 0 ? $profit / $cost : null,
-                'listed' => (int) round(self::median($listed[$r['out']])),
+                'listed' => $product['listed'],
+                // when the product wasn't in the market's newest scan, the reading the price is from
+                'lastSeen' => $product['hour'] < $newestHour ? Carbon::parse($product['hour']) : null,
                 'seen' => count($prices[$r['out']]),
                 'mats' => $mats,
             ];

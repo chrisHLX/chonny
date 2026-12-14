@@ -137,9 +137,11 @@ Chriso: "the website could display the most profitable crafts for the week". `/w
   its 2,145 recipes make an item from materials. Re-generating Data.lua changes the page with it.
 - **The sum** is ui.lua's `profitsFor`: the product's price less the 5% cut, times what a craft makes
   (Data.lua field 12, the client's own count: Fire Oil 2, Cured Rugged Hide 2, Thorium Grenade 3), less
-  the materials at their price or the vendor's when lower. A price is the median cheapest listing over
-  the week's readings, not the newest, and materials are bought, never made (the site doesn't know
-  your professions).
+  the materials at their price or the vendor's when lower. A price is each item's newest reading in the
+  week (2026-12-14; until then the week's median), and materials are bought, never made (the site
+  doesn't know your professions). The week's median is kept as the product's usual price, shown
+  beside the price when 10% or more away; a product missing from the newest scan says when it was
+  last listed. Cache key `forever-crafts:v2:...`.
 - **The addon prices what you make at its usual price too (2026-11-26, app 0.6.38).** Chriso
   made Elixir of the Mongoose on the addon's "76s a craft", which came from one dear hour (the pool
   held 82s on 20 Nov and 1g 50s on the 26th, 171 listed against 1,155). The pool now carries two more
@@ -148,6 +150,14 @@ Chriso: "the website could display the most profitable crafts for the week". `/w
   the pool's or your own scans', three at least; `sellValue` uses it, and every "sells" line reads
   "usually 83s, 1g 50s now (81% over)" when today's price is 10% or more away. Reagents stay at today's
   price, which is what buying them costs. With no usual price yet the line says so and uses today's.
+- **Undone 2026-12-14: the addon's margins are at the price now again.** Chriso: "the number you see
+  is what you think the margin is if you made and sold it right now"; the usual price is for holding.
+  `sellValue` uses the cheapest listing now, and the lines read "48s now, usually 24s (99% over)", so a
+  dear hour like the Mongoose one is flagged beside the margin rather than hidden in it. Found because
+  Elixir of Greater Agility (39s to make, 44–48s listed) showed a loss: `usualPrice` took your own scans
+  when they outnumbered the pool's readings, and those ran over all 30 days kept, so its usual was 24s
+  from November's prices. Your own scans now count only the 7 days up to your newest scan, like the
+  pool's. The site's Crafting Profits moved to the price now the same day (above).
 - **The week** is the 7 days up to the market's newest scan, so a market nobody scanned lately keeps
   its last week, and the page says when it was. Cached until the market's next scan (~1.3s to build
   locally on the 23-scan market).

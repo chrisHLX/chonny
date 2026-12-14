@@ -16,9 +16,11 @@ use Tests\TestCase;
  *
  * The recipes are the real ones from the addon's Data.lua. Fire Oil (spell 7837) takes 2 Firefin
  * Snapper and 1 Empty Vial and makes 2 Fire Oil; vendors sell the vial for 20 copper. What's worth
- * pinning: the sum (sale after the 5% cut, times what a craft makes, less the mats), a price being
- * the week's median so one odd listing can't move it, a vendor's price winning when it's lower, a
- * recipe with an unpriced material left out and counted, and the cache moving on with a new scan.
+ * pinning: the sum (sale after the 5% cut, times what a craft makes, less the mats), every price
+ * being the item's newest reading (2026-12-14; it was the week's median) with the week's median kept
+ * as the usual price, a product missing from the newest scan saying when it was last listed, a
+ * vendor's price winning when it's lower, a recipe with an unpriced material left out and counted,
+ * and the cache moving on with a new scan.
  */
 class ForeverCraftsTest extends TestCase
 {
@@ -63,25 +65,29 @@ class ForeverCraftsTest extends TestCase
         return collect($result['crafts'])->firstWhere('name', $name);
     }
 
-    public function test_profit_is_the_sale_after_the_cut_times_the_yield_less_the_mats(): void
+    public function test_profit_is_the_sale_now_after_the_cut_times_the_yield_less_the_mats_now(): void
     {
-        // Snapper 500, 500, then one stray 9,000 listing: the median stays 500. The vial lists at 50,
-        // but a vendor sells it for 20, so 20 it is.
+        // The newest scan's prices count: Snapper 600, Fire Oil 1,500. Fire Oil's week reads 1,000,
+        // 1,000, 1,500, so its usual (median) is 1,000. The vial lists at 50, but a vendor sells it
+        // for 20, so 20 it is.
         $this->scan(3, [self::SNAPPER => 500, self::VIAL => 50, self::FIRE_OIL => 1000, self::LINEN_BANDAGE => 300]);
         $this->scan(2, [self::SNAPPER => 500, self::VIAL => 50, self::FIRE_OIL => 1000]);
-        $this->scan(1, [self::SNAPPER => 9000, self::VIAL => 50, self::FIRE_OIL => 1000]);
+        $this->scan(1, [self::SNAPPER => 600, self::VIAL => 50, self::FIRE_OIL => 1500]);
 
         $result = app(ForeverCraftsService::class)->forMarket(self::MARKET);
         $oil = $this->craft($result, 'Fire Oil');
 
         $this->assertNotNull($oil);
         $this->assertSame(2, (int) $oil['yield']);
-        $this->assertSame(1020, $oil['cost']);          // 2 x 500 + 20
-        $this->assertSame(1900, $oil['earns']);         // 1,000 x 0.95 x 2
-        $this->assertSame(880, $oil['profit']);
-        $this->assertEqualsWithDelta(880 / 1020, $oil['margin'], 1e-9);
+        $this->assertSame(1220, $oil['cost']);          // 2 x 600 + 20
+        $this->assertSame(1500, $oil['sells']);
+        $this->assertSame(1000, $oil['usual']);
+        $this->assertSame(2850, $oil['earns']);         // 1,500 x 0.95 x 2
+        $this->assertSame(1630, $oil['profit']);
+        $this->assertEqualsWithDelta(1630 / 1220, $oil['margin'], 1e-9);
         $this->assertSame(3, $oil['seen']);
-        $this->assertSame(['name' => 'Firefin Snapper', 'count' => 2, 'unit' => 500, 'vendor' => false], $oil['mats'][0]);
+        $this->assertNull($oil['lastSeen']);
+        $this->assertSame(['name' => 'Firefin Snapper', 'count' => 2, 'unit' => 600, 'vendor' => false], $oil['mats'][0]);
         $this->assertSame(['name' => 'Empty Vial', 'count' => 1, 'unit' => 20, 'vendor' => true], $oil['mats'][1]);
 
         // Linen Bandage sells, but Linen Cloth was never seen: left out, and counted.
@@ -91,6 +97,18 @@ class ForeverCraftsTest extends TestCase
         $this->assertSame(1, $result['players']);
     }
 
+    public function test_a_product_missing_from_the_newest_scan_says_when_it_was_last_listed(): void
+    {
+        $this->scan(3, [self::SNAPPER => 500, self::FIRE_OIL => 1000]);
+        $this->scan(1, [self::SNAPPER => 500]);
+
+        $oil = $this->craft(app(ForeverCraftsService::class)->forMarket(self::MARKET), 'Fire Oil');
+
+        $this->assertSame(1000, $oil['sells']);
+        $this->assertNotNull($oil['lastSeen']);
+        $this->assertSame(now()->subHours(3)->startOfHour()->format('Y-m-d H'), $oil['lastSeen']->format('Y-m-d H'));
+    }
+
     public function test_a_new_scan_moves_the_cached_result_on(): void
     {
         $this->scan(2, [self::SNAPPER => 500, self::FIRE_OIL => 1000]);
@@ -98,8 +116,8 @@ class ForeverCraftsTest extends TestCase
         $this->assertSame(880, $this->craft($service->forMarket(self::MARKET), 'Fire Oil')['profit']);
 
         $this->scan(1, [self::SNAPPER => 500, self::FIRE_OIL => 2000]);
-        // median of 1,000 and 2,000 is 1,500: 1,500 x 0.95 x 2 - 1,020
-        $this->assertSame(1830, $this->craft($service->forMarket(self::MARKET), 'Fire Oil')['profit']);
+        // the newest price, 2,000: 2,000 x 0.95 x 2 - 1,020
+        $this->assertSame(2780, $this->craft($service->forMarket(self::MARKET), 'Fire Oil')['profit']);
     }
 
     public function test_cooldowns_come_from_the_game_data(): void

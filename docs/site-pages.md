@@ -269,7 +269,8 @@
     (`docs/forever/pvp-guides.md`).
     **`/wow/forever/crafts`** (2026-11-26, `ForeverCraftsController`, tracked as `forever_crafts` with the
     auction house as slot, in Forever's menu as Crafting Profits, linked from `/wow/forever#prices`): what
-    each craft earns on one auction house over the 7 days up to its newest shared scan, most profit a
+    each craft earns on one auction house right now, at each item's newest price in the 7 days up to
+    its newest shared scan, with the week's median beside it as "usually" (2026-12-14), most profit a
     craft first. `ForeverCraftsService` does the sums, cached until the market's next scan; the recipes
     are the addon's own Data.lua (`ForeverRecipes`), cooldowns `data/forever/recipe-cooldowns.json`
     (`forever:recipe-cooldowns`). The crafts go to the browser as JSON and are drawn there 100 at a
