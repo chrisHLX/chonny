@@ -16,6 +16,7 @@ internal sealed class SettingsForm : Form
     private readonly CheckBox _gameCapture = Check("Record only the game (an OBS Game Capture) when your OBS scene is a screen capture");
     private readonly CheckBox _observer = Check("Install the Auction House addon in Forever: prices, professions, and what you look at");
     private readonly CheckBox _shareScans = Check("Share my auction house scans and get everyone's prices back (prices only)");
+    private readonly CheckBox _shareFights = Check("Send my saved Forever fights' combat log lines to MindCollector, to improve fight detection (no video)");
     private readonly TrackBar _lead = Slider(0, 120, 5);
     private readonly TrackBar _tail = Slider(0, 60, 1);
     private readonly TextBox _videos = Box();
@@ -53,6 +54,7 @@ internal sealed class SettingsForm : Form
         _wowSound.Checked = settings.RecordSound != "everything";
         _observer.Checked = settings.ForeverObserver;
         _shareScans.Checked = settings.ShareScans;
+        _shareFights.Checked = settings.ShareForeverFights;
         _lead.Value = Math.Clamp(settings.ForeverLeadSeconds, _lead.Minimum, _lead.Maximum);
         _tail.Value = Math.Clamp(settings.ForeverTailSeconds, _tail.Minimum, _tail.Maximum);
         _videos.Text = Recorder.VideosDir(settings);
@@ -84,6 +86,7 @@ internal sealed class SettingsForm : Form
         CheckRow(grid, null, _startup);
         CheckRow(grid, "Recording", _record);
         CheckRow(grid, null, _forever);
+        CheckRow(grid, null, _shareFights);
         SliderRow(grid, "Before the fight", _lead, "Seconds kept before the first hit, you or them. Lower it if the clips start too early.");
         SliderRow(grid, "After the fight", _tail, "Seconds kept after the last hit.");
         CheckRow(grid, null, _gameCapture);
@@ -203,6 +206,7 @@ internal sealed class SettingsForm : Form
         _settings.RecordSound = _wowSound.Checked ? "wow" : "everything";
         _settings.ForeverObserver = _observer.Checked;
         _settings.ShareScans = _shareScans.Checked;
+        _settings.ShareForeverFights = _shareFights.Checked;
         _settings.ForeverLeadSeconds = _lead.Value;
         _settings.ForeverTailSeconds = _tail.Value;
         _settings.VideosDir = string.IsNullOrWhiteSpace(_videos.Text) ? null : _videos.Text.Trim();

@@ -17,6 +17,10 @@ internal static class Program
         if (args.Length >= 1 && args[0] == "--obs-test") return Diagnostics.ObsTest(args);
         if (args.Length >= 2 && args[0] == "--check-forever") return Diagnostics.CheckForever(args[1]);
         if (args.Length >= 1 && args[0] == "--replay-test") return Diagnostics.ReplayTest(args);
+        // --forever-pages VIDEOS OUT: a Forever game's page and its middle clip's page as HTML files, to look at (0.6.47)
+        if (args.Length >= 3 && args[0] == "--forever-pages") return Diagnostics.ForeverPagesShot(args[1], args[2]);
+        // --send-forever-fights: the saved games' log lines not sent yet, to the website in settings (ForeverFightShare; send-forever-fights.txt)
+        if (args.Length >= 1 && args[0] == "--send-forever-fights") return Diagnostics.SendForeverFights();
         if (args.Length >= 1 && args[0] == "--replay-stop") return Diagnostics.ReplayStop();
         if (args.Length >= 2 && args[0] == "--settings-shot") return Diagnostics.SettingsShot(args[1], args.Length > 2 && int.TryParse(args[2], out var sw) ? sw : null);
         if (args.Length >= 1 && args[0] == "--obs-scene-test") return Diagnostics.ObsSceneTest(args);

@@ -261,28 +261,20 @@ internal static class Diagnostics
         var report = new StringBuilder();
         try
         {
-            var finder = new FightFinder();
-            var fights = new List<FightFinder.Fight>();
-            DateTime? lastTime = null;
-            using var reader = new StreamReader(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
-            string? line;
-            var lines = 0;
-            while ((line = reader.ReadLine()) != null)
+            // A folder: every log in it, one after another, and the totals (0.6.47).
+            var logs = Directory.Exists(path) ? Directory.GetFiles(path, "WoWCombatLog*.txt").OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToList() : [path];
+            int total = 0, longer = 0;
+            foreach (var log in logs)
             {
-                lines++;
-                if (GameTrigger.LineTime(line) is { } t)
-                {
-                    // On the log's own clock, a fight is due Settle after its last line, as the app would see it.
-                    if (finder.Due(t) is { } due) fights.Add(due);
-                    lastTime = t;
-                }
-                if (finder.Feed(line) is { } f) fights.Add(f);
+                var fights = ReplayForever(log, out var lines);
+                total += fights.Count;
+                longer += fights.Count(f => f.Handed > 1);
+                report.AppendLine($"{Path.GetFileName(log)}: {lines} lines, {fights.Count} PvP fight(s) to save");
+                foreach (var f in fights)
+                    report.AppendLine($"  {f.First:MM-dd HH:mm:ss.fff} to {f.Last:HH:mm:ss.fff} ({(f.Last - f.First).TotalSeconds,5:F1}s, {f.Lines,4} lines)  {f.Title()}{(f.Zone != null ? $"  [{f.Zone}]" : "")}"
+                        + (f.Handed > 1 ? $"  (went on after it was due: saved {f.Handed} times, one clip)" : ""));
             }
-            if (lastTime is { } end && finder.Due(end + TimeSpan.FromMinutes(1)) is { } tail) fights.Add(tail);
-
-            report.AppendLine($"{Path.GetFileName(path)}: {lines} lines, {fights.Count} PvP fight(s) to save");
-            foreach (var f in fights)
-                report.AppendLine($"  {f.First:HH:mm:ss.fff} to {f.Last:HH:mm:ss.fff} ({(f.Last - f.First).TotalSeconds,5:F1}s, {f.Lines,4} lines)  {f.Title()}{(f.Zone != null ? $"  [{f.Zone}]" : "")}");
+            if (logs.Count > 1) report.AppendLine($"All {logs.Count} logs: {total} fights, {longer} of them went on after they were first due.");
             Write("check-forever.txt", report.ToString());
             return 0;
         }
@@ -294,6 +286,34 @@ internal static class Diagnostics
     }
 
     /// <summary>
+    /// One log through FightFinder on the log's own clock: a fight is due when the app would find it due.
+    /// The whole log is read at once, so lines WoW wrote late come in time here; a fight handed out and then
+    /// taken up again is one fight, one clip.
+    /// </summary>
+    private static List<FightFinder.Fight> ReplayForever(string path, out int lines)
+    {
+        var finder = new FightFinder();
+        var fights = new List<FightFinder.Fight>();
+        void Add(FightFinder.Fight f) { if (!fights.Contains(f)) fights.Add(f); }
+        DateTime? lastTime = null;
+        using var reader = new StreamReader(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+        string? line;
+        lines = 0;
+        while ((line = reader.ReadLine()) != null)
+        {
+            lines++;
+            if (GameTrigger.LineTime(line) is { } t)
+            {
+                if (finder.Due(t) is { } due) Add(due);
+                lastTime = t;
+            }
+            if (finder.Feed(line) is { } f) Add(f);
+        }
+        if (lastTime is { } end && finder.Due(end + TimeSpan.FromMinutes(5)) is { } tail) Add(tail);
+        return fights;
+    }
+
+    /// <summary>
     /// `--replay-test [SECONDS]`: starts OBS's replay buffer as WoW Forever would (turning it on in
     /// OBS's profile if OBS is closed), waits SECONDS (20 by default), saves one clip into the videos
     /// folder as a fight would be (timing file included), and stops the buffer.
@@ -302,20 +322,23 @@ internal static class Diagnostics
     {
         var report = new StringBuilder();
         var seconds = args.Length > 1 && int.TryParse(args[1], out var n) ? n : 20;
+        // --longer SECONDS: the fight goes on that long after its first save, and its clip is made longer (0.6.47)
+        var longer = Array.IndexOf(args, "--longer") is var li && li >= 0 && li + 1 < args.Length && int.TryParse(args[li + 1], out var l) ? l : (int?)null;
         try
         {
             var settings = AppSettings.Load();
             report.AppendLine($"OBS: {ObsSetup.ExePath() ?? "not found"}; open: {ObsSetup.Running()}; profile: {ObsSetup.ProfileIni() ?? "not found"}");
-            report.AppendLine($"Buffer {settings.ForeverBufferSeconds}s, waiting {seconds}s, saving into {Recorder.VideosDir(settings)}:");
+            report.AppendLine($"Buffer {settings.ForeverBufferSeconds}s, waiting {seconds}s{(longer is { } g ? $", then the fight goes on {g}s more" : "")}, saving into {Recorder.VideosDir(settings)}:");
             var recorder = new ForeverRecorder(settings, line => report.AppendLine("  " + line));
-            recorder.TestAsync(TimeSpan.FromSeconds(seconds)).GetAwaiter().GetResult();
+            var clip = recorder.TestAsync(TimeSpan.FromSeconds(seconds), longer is { } more ? TimeSpan.FromSeconds(more) : null).GetAwaiter().GetResult();
             if (recorder.Problem != null) report.AppendLine($"Problem: {recorder.Problem}");
-            var newest = new DirectoryInfo(Recorder.VideosDir(settings)).GetFiles("Forever *.*").Where(f => !f.Name.EndsWith(Recorder.SidecarSuffix)).OrderByDescending(f => f.LastWriteTimeUtc).FirstOrDefault();
-            if (newest != null)
+            if (clip != null && File.Exists(clip))
             {
-                report.AppendLine($"Newest clip: {newest.Name}, {newest.Length / 1048576.0:N1} MB, length read from the file: {Mp4.Duration(newest.FullName)?.TotalSeconds.ToString("F3") ?? "(could not read)"}s");
-                var sidecar = newest.FullName + Recorder.SidecarSuffix;
+                report.AppendLine($"The clip: {clip}, {new FileInfo(clip).Length / 1048576.0:N1} MB, length read from the file: {Mp4.Duration(clip)?.TotalSeconds.ToString("F3") ?? "(could not read)"}s");
+                var sidecar = clip + Recorder.SidecarSuffix;
                 if (File.Exists(sidecar)) report.AppendLine(File.ReadAllText(sidecar));
+                var others = Directory.GetFiles(Path.GetDirectoryName(clip)!).Where(f => VideoLibrary.IsVideo(f) && f != clip).ToList();
+                report.AppendLine($"Other videos in its folder: {(others.Count == 0 ? "none" : string.Join(", ", others.Select(Path.GetFileName)))}");
             }
             Write("replay-test.txt", report.ToString());
             return 0;
@@ -323,6 +346,43 @@ internal static class Diagnostics
         catch (Exception e)
         {
             Write("replay-test.txt", report + $"Error: {e.GetType().Name}: {e.Message}");
+            return 1;
+        }
+    }
+
+    /// <summary>--forever-pages VIDEOS OUT: the biggest Forever game's page and its middle clip's page, written as group.html and clip.html.</summary>
+    public static int ForeverPagesShot(string videos, string outDir)
+    {
+        var game = ForeverPages.Groups(VideoLibrary.Load(videos).Where(v => v.IsForever)).MaxBy(g => g.Count);
+        if (game == null) return 1;
+        Directory.CreateDirectory(outDir);
+        File.WriteAllText(Path.Combine(outDir, "group.html"), ForeverPages.Group(game));
+        var i = game.Count / 2;
+        var v = game[i];
+        var place = new FightPlace(i + 1, game.Count, i > 0 ? game[i - 1].Name : null, i < game.Count - 1 ? game[i + 1].Name : null, game[0].Name, game[0].Fight?.Zone ?? "Fights");
+        File.WriteAllText(Path.Combine(outDir, "clip.html"), VideoLibrary.Page(v, v.Fight!.Title, null, place: place));
+        var last = game[^1];
+        File.WriteAllText(Path.Combine(outDir, "clip-last.html"), VideoLibrary.Page(last, last.Fight!.Title, null,
+            place: new FightPlace(game.Count, game.Count, game[^2].Name, null, game[0].Name, game[0].Fight?.Zone ?? "Fights")));
+        return 0;
+    }
+
+    /// <summary>--send-forever-fights: ForeverFightShare once, with the settings as they are (send-forever-fights.txt).</summary>
+    public static int SendForeverFights()
+    {
+        var report = new StringBuilder();
+        try
+        {
+            var settings = AppSettings.Load();
+            report.AppendLine($"Sending from {Recorder.VideosDir(settings)} to {settings.ServerUrl} (sharing {(settings.ShareForeverFights ? "on" : "off")}):");
+            var done = ForeverFightShare.SendAsync(settings, line => report.AppendLine("  " + line), CancellationToken.None).GetAwaiter().GetResult();
+            report.AppendLine($"{done} game piece(s) sent in full.");
+            Write("send-forever-fights.txt", report.ToString());
+            return 0;
+        }
+        catch (Exception e)
+        {
+            Write("send-forever-fights.txt", report + $"Error: {e.GetType().Name}: {e.Message}");
             return 1;
         }
     }

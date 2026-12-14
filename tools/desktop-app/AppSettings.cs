@@ -89,6 +89,14 @@ public sealed class AppSettings
     /// </summary>
     public bool ShareScans { get; set; } = true;
 
+    /// <summary>
+    /// Send the combat log lines of each saved Forever game (the piece ForeverLogKeeper writes into its
+    /// folder) to the website, to measure and improve how fights are found (ForeverFightShare, 0.6.47).
+    /// On unless turned off (Chriso's call, 2026-12-14); never video. A player who turned off sharing on
+    /// Your games (users.pool_opt_out_at) is refused by the website whatever this says.
+    /// </summary>
+    public bool ShareForeverFights { get; set; } = true;
+
     /// <summary>Forever's Logs folder (World of Warcraft\_forever_\Logs); found by DetectForeverLogs when empty.</summary>
     public string? ForeverLogsDir { get; set; }
 

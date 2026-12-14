@@ -42,3 +42,5 @@ Route::get('/forever/history', [\App\Http\Controllers\Api\ForeverMarketControlle
 // What the addon read about weapons, armour and vendors, for the gear page (ForeverGearController).
 Route::post('/forever/items', [\App\Http\Controllers\Api\ForeverGearController::class, 'items'])->name('api.forever.items');
 Route::post('/forever/vendors', [\App\Http\Controllers\Api\ForeverGearController::class, 'vendors'])->name('api.forever.vendors');
+// The combat log lines of each saved Forever game, for measuring how the app finds fights (ForeverFightLogController).
+Route::post('/forever/fights', [\App\Http\Controllers\Api\ForeverFightLogController::class, 'store'])->name('api.forever.fights');

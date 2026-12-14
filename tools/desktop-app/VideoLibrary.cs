@@ -15,6 +15,12 @@ public sealed record VideoEntry(string Name, DateTime Started, DateTime? Stopped
     public bool IsForever => Fight != null || Bracket?.StartsWith("Forever", StringComparison.Ordinal) == true;
 }
 
+/// <summary>
+/// Where a Forever clip sits in its game (0.6.47, Chriso: "hard to tell which vid is what in the sequence"):
+/// its number, the clips either side, and the game's first clip, which opens the game's page.
+/// </summary>
+public sealed record FightPlace(int Number, int Count, string? Previous, string? Next, string GameFirst, string Zone);
+
 /// <summary>What a Forever clip's timing file says of its fight. Names are as the log has them, realm and all.</summary>
 public sealed record ForeverFight(DateTime First, DateTime Last, string? Zone, IReadOnlyList<string> Opponents, IReadOnlyList<string> Killed, bool YouDied, DateTime? Entered = null, string? Log = null)
 {
@@ -166,6 +172,11 @@ internal static class VideoLibrary
         return full.StartsWith(root, StringComparison.OrdinalIgnoreCase) ? full : null;
     }
 
+    /// <summary>A step to the clip before or after in its game; greyed out at either end.</summary>
+    private static string Step(string? name, string label) => name == null
+        ? $"<span class=\"btn off\">{label}</span>"
+        : $"<a class=\"btn\" href=\"mc-app://video/{Url(name)}\">{label}</a>";
+
     public static string Duration(TimeSpan t) => t.TotalHours >= 1 ? t.ToString(@"h\:mm\:ss") : t.ToString(@"m\:ss");
 
     /// <summary>
@@ -175,8 +186,13 @@ internal static class VideoLibrary
     /// <paramref name="tool"/> opens rename, trim or delete as the page loads (from the list's menu);
     /// <paramref name="toast"/> says what just happened (a trim, say).
     /// </summary>
-    public static string Page(VideoEntry v, string original, string? lobby, string? tool = null, string? toast = null)
+    public static string Page(VideoEntry v, string original, string? lobby, string? tool = null, string? toast = null, FightPlace? place = null)
     {
+        var eyebrow = !v.IsForever ? "Video" : place is { } p ? $"WoW Forever · {p.Zone} · fight {p.Number} of {p.Count}" : "WoW Forever · PvP fight";
+        var steps = place is not { } at ? "" :
+            $"<div class=\"steps\">{Step(at.Previous, at.Previous == null ? "&larr; Previous" : "&larr; Fight " + (at.Number - 1))}"
+            + $"<a class=\"btn\" href=\"mc-app://fightgame/{Url(at.GameFirst)}\">All {at.Count} fights</a>"
+            + $"{Step(at.Next, at.Next == null ? "Next &rarr;" : "Fight " + (at.Number + 1) + " &rarr;")}</div>";
         var src = Src(v);
         var title = v.Custom ?? original;
         var buttons = string.Join("", v.Rounds.Select((r, i) =>
@@ -209,12 +225,14 @@ internal static class VideoLibrary
             button span{color:#B3B3B3;font-weight:400;margin-left:4px;font-variant-numeric:tabular-nums}
             .btn.gold{background:#C8952C;color:#000}.btn.gold:hover{background:#E8B84B}
             .gap{flex:1}
+            .steps{display:flex;gap:8px;margin:0 0 12px}.steps .off{opacity:.35;pointer-events:none}
             .err{display:none;margin-top:14px;padding:12px 14px;background:#181818;border-radius:8px;color:#B3B3B3;font-size:13.5px}
             </style></head><body><div class="wrap">
-            <div class="eyebrow">{{{(v.IsForever ? "WoW Forever · PvP fight" : "Video")}}}</div>
+            <div class="eyebrow">{{{WebUtility.HtmlEncode(eyebrow)}}}</div>
             <h1 id="mc-title">{{{WebUtility.HtmlEncode(title)}}}</h1>
             <div id="mc-orig" class="orig"{{{(v.Custom == null ? " style=\"display:none\"" : "")}}}>{{{WebUtility.HtmlEncode(original)}}}</div>
             <div class="muted">{{{WebUtility.HtmlEncode(string.Join(" · ", facts))}}}</div>
+            {{{steps}}}
             <video id="v" controls preload="metadata" src="{{{src}}}"></video>
             <div class="err" id="err">This video would not play here. The window plays MP4; Settings &gt; Set up OBS checks that OBS records MP4. Show it in its folder to open it in another player.</div>
             <div class="bar" id="mc-bar">{{{buttons}}}<span class="gap"></span><span id="mc-clip-actions"></span>{{{game}}}<a class="btn" href="mc-app://folder/{{{Url(v.Name)}}}">Show in folder</a></div>

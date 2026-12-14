@@ -143,6 +143,14 @@ public sealed class ApiClient : IDisposable
     public Task<(string Status, string? Reason)> ShareGearAsync(string what, string json, CancellationToken ct) =>
         PostGzipAsync($"/api/forever/{what}", json, ct);
 
+    /// <summary>
+    /// POST /api/forever/fights (ForeverFightLogController, 0.6.47): one part of a saved Forever game's combat
+    /// log lines. "stored" and "duplicate" mean done; "rejected" is final for that piece; "declined" means the
+    /// player turned sharing off on the website; anything else tries again later.
+    /// </summary>
+    public Task<(string Status, string? Reason)> ShareFightLinesAsync(string json, CancellationToken ct) =>
+        PostGzipAsync("/api/forever/fights", json, ct);
+
     /// <summary>Gzipped JSON to a Forever endpoint: the reply's status and reason, "later" when the website can't take it yet.</summary>
     private async Task<(string Status, string? Reason)> PostGzipAsync(string path, string json, CancellationToken ct)
     {

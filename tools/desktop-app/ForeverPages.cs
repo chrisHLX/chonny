@@ -37,8 +37,9 @@ internal static class ForeverPages
             <table>{table}</table>
             {button}
             <h2>How it works</h2>
-            <p>While Forever is open, OBS keeps the last few minutes of video. When a fight against another player ends, the app keeps a minute before your first hit through to a few seconds after the last one, and saves it here. Duels and world PvP both count; fights with mobs don't.</p>
-            <p>WoW only writes a fight to its log once you leave combat, so a clip appears about half a minute after the fight ends.</p>
+            <p>While Forever is open, OBS keeps the last few minutes of video. When a fight against another player ends, the app keeps a little before your first hit through to a few seconds after the last one, and saves it here. Duels and world PvP both count; fights with mobs don't.</p>
+            <p>A fight keeps going through short breaks: while someone on either side is sapped, sheeped, blinded or feared, and for up to 45 seconds when the same player comes back (a restealth, a bandage, a chase). Out in the world your party's fights count too. A clip appears about a minute after the fight ends.</p>
+            <p>WoW writes a fight to its log late, sometimes only after the next one. When more of a fight turns up after its clip was saved, the clip is made longer rather than a new one started.</p>
             """);
     }
 
@@ -55,7 +56,7 @@ internal static class ForeverPages
             """);
     }
 
-    private static string FightList(IEnumerable<VideoEntry> fights, bool withZone) => string.Join("", fights.Select(v =>
+    private static string FightList(IEnumerable<VideoEntry> fights, bool withZone, bool numbered = false) => string.Join("", fights.Select((v, i) =>
     {
         var f = v.Fight!;
         var facts = new List<string> { FoughtAt(v).ToString(withZone ? "ddd d MMM, HH:mm" : "HH:mm:ss", CultureInfo.InvariantCulture) };
@@ -65,7 +66,9 @@ internal static class ForeverPages
         // a clip's own name and star (ClipTools, 0.6.36), the app's name kept beside the facts
         if (v.Custom != null) facts.Insert(0, f.Title);
         var star = v.Starred ? "<span class=\"star\" title=\"Starred\">★</span>" : "";
-        return $"<a class=\"row\" href=\"mc-app://video/{VideoLibrary.Url(v.Name)}\"><span>{star}<b>{H(v.Custom ?? f.Title)}</b><br><span class=\"muted\">{H(string.Join(" · ", facts))}</span></span>{badge}</a>";
+        // a game's fights numbered in the order fought (0.6.47), as the clip's own page counts them
+        var number = numbered ? $"<span class=\"num\">{i + 1}</span>" : "";
+        return $"<a class=\"row\" href=\"mc-app://video/{VideoLibrary.Url(v.Name)}\">{number}<span class=\"what\">{star}<b>{H(v.Custom ?? f.Title)}</b><br><span class=\"muted\">{H(string.Join(" · ", facts))}</span></span>{badge}</a>";
     }));
 
     /// <summary>
@@ -126,7 +129,7 @@ internal static class ForeverPages
             + $"{fights.Count} fights · {kills} kill{(kills == 1 ? "" : "s")} · died {deaths} time{(deaths == 1 ? "" : "s")}";
         return Wrap("WoW Forever · one game", zone, $"""
             <p class="muted">{H(tally)}</p>
-            <div class="list">{FightList(fights, withZone: false)}</div>
+            <div class="list">{FightList(fights, withZone: false, numbered: true)}</div>
             """);
     }
 
@@ -153,6 +156,8 @@ internal static class ForeverPages
         .list{margin-top:14px;display:flex;flex-direction:column;gap:6px}
         .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:#181818;border-radius:8px;color:#fff;text-decoration:none;font-size:14px;line-height:1.45}
         .row:hover{background:#242424}
+        .row .what{flex:1}
+        .num{min-width:26px;height:26px;border-radius:999px;background:#2A2A2A;color:#E6E6E6;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
         .badge{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:#2A2A2A;color:#B3B3B3;white-space:nowrap}
         .badge.won{background:#163420;color:#86EFAC}.badge.lost{background:#3E181A;color:#FCA5A5}
         .star{color:#C8952C;margin-right:6px}

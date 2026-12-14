@@ -6,132 +6,6 @@ using System.Text.Json.Nodes;
 namespace MindCollector.Desktop;
 
 /// <summary>
-/// Finds PvP fights in a WoW Forever combat log (2026-11-06). Decisions only, no OBS and no files,
-/// so a whole log can be replayed through it (--check-forever).
-///
-/// **A PvP line** is one where you (or your pet) act on a hostile player-controlled unit, or one acts
-/// on you: the unit flags say so. AFFILIATION_MINE (0x1) on one side, REACTION_HOSTILE (0x40) with
-/// CONTROL_PLAYER (0x100) on the other. Your own lines carry 0x511 in Forever as in retail (measured
-/// 2026-11-06: Crypto-Shot 0x511, friendly players 0x518). Mobs are CONTROL_NPC, so questing never
-/// makes a fight; a hostile player's pet does, since it is their attack.
-///
-/// **A fight** is PvP lines no more than <see cref="Gap"/> apart, and it is due to be saved Gap after
-/// its last PvP line, by this PC's clock, which is the log's clock too. One number for both on
-/// purpose: WoW writes a fight to the file only when combat ends (0.3-0.5s after, measured
-/// 2026-11-06), so the app sees a whole fight at once, and only a single rule makes a replay of the
-/// log (--check-forever) split fights where the app does. The clip so ends about Gap after the fight.
-/// </summary>
-public sealed class FightFinder
-{
-    public static readonly TimeSpan Gap = TimeSpan.FromSeconds(15);
-
-    /// <summary>A stray hit (an area spell tagging someone passing) is one line; a fight is at least this many, or a death.</summary>
-    public const int MinLines = 3;
-
-    private const uint Mine = 0x1, Hostile = 0x40, PlayerControlled = 0x100, PlayerType = 0x400;
-
-    public sealed class Fight
-    {
-        public DateTime First;
-        public DateTime Last;
-        public int Lines;
-        public string? Zone;
-        /// <summary>When the log last said you entered this zone (ZONE_CHANGE, also written when logging
-        /// starts): fights with the same zone and time are one battleground game (0.6.16, grouping).</summary>
-        public DateTime? Entered;
-        public bool YouDied;
-        public readonly List<string> Opponents = [];
-        public readonly List<string> Killed = [];
-
-        public bool Counts => Lines >= MinLines || YouDied || Killed.Count > 0;
-
-        public string Title()
-        {
-            var who = Opponents.Count == 0 ? "a player" : string.Join(", ", Opponents.Take(3).Select(Short)) + (Opponents.Count > 3 ? $" +{Opponents.Count - 3}" : "");
-            var how = YouDied ? " (you died)" : Killed.Count > 0 ? $" (killed {string.Join(", ", Killed.Take(3).Select(Short))})" : "";
-            return $"vs {who}{how}";
-        }
-
-        /// <summary>"Rick-Shotz-PvP-US" to "Rick-Shotz": Forever names are Name-Surname, then the realm.</summary>
-        public static string Short(string name)
-        {
-            var parts = name.Split('-');
-            return parts.Length >= 3 ? string.Join('-', parts.Take(parts.Length - 2)) : name;
-        }
-    }
-
-    private Fight? _current;
-    private string? _zone;
-    private DateTime? _entered;
-
-    public Fight? Current => _current;
-
-    /// <summary>Reads one line. Returns a fight that this line showed to be over (a PvP line past the gap), else null.</summary>
-    public Fight? Feed(string line)
-    {
-        var sep = line.IndexOf("  ", StringComparison.Ordinal);
-        if (sep < 0 || GameTrigger.LineTime(line) is not { } t) return null;
-        var body = line.AsSpan(sep + 2);
-
-        if (body.StartsWith("ZONE_CHANGE,"))
-        {
-            var f = line[(sep + 2)..].Split(',');
-            var zone = f.Length > 2 ? f[2].Trim('"') : null;
-            // Logging switched off and on again in town writes the zone again: the same zone keeps its time.
-            if (zone != _zone) _entered = t;
-            _zone = zone;
-            return null;
-        }
-
-        // EVENT,srcGUID,"srcName",srcFlags,srcRaidFlags,dstGUID,"dstName",dstFlags,dstRaidFlags,...
-        var fields = line[(sep + 2)..].Split(',', 10);
-        if (fields.Length < 9) return null;
-        if (!TryFlags(fields[3], out var src) || !TryFlags(fields[7], out var dst)) return null;
-
-        if (fields[0] == "UNIT_DIED" || fields[0] == "UNIT_DESTROYED")
-        {
-            if (_current == null || t - _current.Last > Gap) return null;
-            if ((dst & Mine) != 0 && (dst & PlayerType) != 0) { _current.YouDied = true; _current.Last = t; }
-            else if ((dst & Hostile) != 0 && (dst & PlayerType) != 0 && _current.Opponents.Contains(Name(fields[6]))) { _current.Killed.Add(Name(fields[6])); _current.Last = t; }
-            return null;
-        }
-
-        string? opponent;
-        if ((src & Mine) != 0 && IsHostilePlayer(dst)) opponent = (dst & PlayerType) != 0 ? Name(fields[6]) : null;
-        else if (IsHostilePlayer(src) && (dst & Mine) != 0) opponent = (src & PlayerType) != 0 ? Name(fields[2]) : null;
-        else return null;
-
-        Fight? finished = null;
-        if (_current != null && t - _current.Last > Gap)
-        {
-            finished = _current.Counts ? _current : null;
-            _current = null;
-        }
-        _current ??= new Fight { First = t, Zone = _zone, Entered = _entered };
-        _current.Last = t;
-        _current.Lines++;
-        if (opponent != null && !_current.Opponents.Contains(opponent)) _current.Opponents.Add(opponent);
-        return finished;
-    }
-
-    /// <summary>The fight whose last PvP line is more than Gap before <paramref name="now"/>: over, to be saved. Taken once.</summary>
-    public Fight? Due(DateTime now)
-    {
-        if (_current == null || now - _current.Last <= Gap) return null;
-        var f = _current;
-        _current = null;
-        return f.Counts ? f : null;
-    }
-
-    private static bool IsHostilePlayer(uint flags) => (flags & Hostile) != 0 && (flags & PlayerControlled) != 0;
-
-    private static bool TryFlags(string s, out uint flags) =>
-        uint.TryParse(s.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? s[2..] : "", NumberStyles.HexNumber, CultureInfo.InvariantCulture, out flags);
-
-    private static string Name(string quoted) => quoted.Trim('"');
-}
-
-/// <summary>
 /// Saves each PvP fight in WoW Forever with OBS (2026-11-06).
 ///
 /// **Why a replay buffer.** WoW holds a fight's lines in memory and writes them only when combat
@@ -203,6 +77,8 @@ public sealed class ForeverRecorder : IDisposable
             if (Directory.Exists(dir))
             {
                 foreach (var f in Directory.EnumerateFiles(dir, "Forever *.cutting", SearchOption.AllDirectories)) File.Delete(f);
+                // OBS's clip of a fight that went on, waiting beside the clip it was to make longer (0.6.47)
+                foreach (var f in Directory.EnumerateFiles(dir, "Forever *.raw", SearchOption.AllDirectories)) File.Delete(f);
                 FileIntoFolders(dir, _log);
             }
         }
@@ -221,6 +97,9 @@ public sealed class ForeverRecorder : IDisposable
         {
             try { if (!ForeverRunning()) ForeverLogKeeper.Run(_settings, _log); }
             catch (Exception e) { _log($"Keeping Forever's logs: {e.Message}"); }
+            // the games' log pieces just written, and any not sent before, to the website (0.6.47)
+            try { ForeverFightShare.SendAsync(_settings, _log, CancellationToken.None).GetAwaiter().GetResult(); }
+            catch (Exception e) { _log($"Sending Forever fights: {e.Message}"); }
             finally { Interlocked.Exchange(ref _keeping, 0); }
         });
     }
@@ -477,13 +356,6 @@ public sealed class ForeverRecorder : IDisposable
         var (path, asked) = await SaveWithObsAsync(what);
         if (path == null) return;
 
-        var dir = Recorder.VideosDir(_settings);
-        Directory.CreateDirectory(dir);
-        var folder = GameFolder(dir, fight);
-        var target = Path.Combine(folder, $"Forever {fight.First:yyyy-MM-dd HH-mm-ss}{Path.GetExtension(path)}");
-        try { Directory.CreateDirectory(folder); await Task.Run(() => File.Move(path, target, overwrite: false)); path = target; }
-        catch (Exception e) { _log($"Could not move the clip into {folder}: {e.Message}"); }
-
         // OBS says "saved" as the file closes; its header can be a moment behind on a slow disk. Without
         // a length the clip's start is guessed from the buffer setting and it is never cut, so a few tries.
         var length = Mp4.Duration(path);
@@ -493,19 +365,137 @@ public sealed class ForeverRecorder : IDisposable
             length = Mp4.Duration(path);
         }
         var clipStart = asked - (length ?? TimeSpan.FromSeconds(HeldSeconds));
-        WriteSidecar(path, fight, clipStart, asked, exact: length != null);
+
+        // More of a fight already saved (0.6.47, FightFinder): its clip is made longer, from the same start.
+        if (fight.SavedAs != null)
+        {
+            var why = WhyNotLonger(fight, clipStart, length);
+            if (why == null)
+            {
+                MakeLonger(fight, path, clipStart, asked, length!.Value, what);
+                return;
+            }
+            _log($"The {what} went on after it was saved, but {why}: the rest is the next clip.");
+            fight.KeepOnlyContinuation();
+            what = $"PvP fight at {fight.First:HH:mm:ss} {fight.Title()}";
+        }
+
+        var dir = Recorder.VideosDir(_settings);
+        Directory.CreateDirectory(dir);
+        var folder = GameFolder(dir, fight);
+        var target = Path.Combine(folder, $"Forever {fight.First:yyyy-MM-dd HH-mm-ss}{Path.GetExtension(path)}");
+        try { Directory.CreateDirectory(folder); await Task.Run(() => File.Move(path, target, overwrite: false)); path = target; }
+        catch (Exception e) { _log($"Could not move the clip into {folder}: {e.Message}"); }
+        fight.SavedAs = path;
+
+        var shot = fight.Snapshot();
+        WriteSidecar(path, shot, clipStart, asked, exact: length != null);
         var mb = new FileInfo(path).Length / 1048576.0;
         var lost = fight.First < clipStart ? $" Its first {(clipStart - fight.First).TotalSeconds:N0}s were before the replay: hold more minutes (ForeverBufferSeconds) to keep longer fights whole." : "";
         _log($"Saved the {what}: {Path.GetFileName(path)} ({mb:N0} MB, {(length ?? TimeSpan.Zero).TotalSeconds:N0}s).{lost}");
         Saved?.Invoke();
 
-        // The cut runs on its own, so the next fight is never kept waiting; one cut at a time.
+        // The cut runs on its own, so the next fight is never kept waiting; cuts run one after another, in order.
         if (length is { } full)
         {
             var video = path;
-            _lastCut = Task.Run(() => CutAsync(video, fight, clipStart, asked, full, what));
+            Queue(() => CutAsync(video, shot, clipStart, asked, full, what));
         }
         else Recorder.KeepWithinLimit(_settings, dir, path, _log);
+    }
+
+    /// <summary>Why the saved clip of a fight that went on can't simply be made longer; null when it can.</summary>
+    private string? WhyNotLonger(FightFinder.Fight fight, DateTime clipStart, TimeSpan? length)
+    {
+        var clip = fight.SavedAs!;
+        if (length == null) return "OBS's new clip had no length to cut by";
+        if (!File.Exists(clip)) return "its clip is gone (deleted or moved)";
+        if (fight.First - TimeSpan.FromSeconds(_settings.ForeverLeadSeconds) < clipStart - TimeSpan.FromSeconds(1))
+            return $"its start is no longer in OBS's replay ({HeldSeconds / 60} minutes)";
+        try
+        {
+            if (File.Exists(clip + Recorder.SidecarSuffix) && JsonNode.Parse(File.ReadAllText(clip + Recorder.SidecarSuffix)) is JsonObject o && o.ContainsKey("trimmed"))
+                return "you trimmed its clip";
+        }
+        catch { }
+        return null;
+    }
+
+    /// <summary>
+    /// The fight went on after its clip was saved: OBS's new clip (which still holds the start) is cut to the
+    /// whole fight and takes the old clip's place and name, keeping the name and star the player gave it.
+    /// </summary>
+    private void MakeLonger(FightFinder.Fight fight, string saved, DateTime clipStart, DateTime clipEnd, TimeSpan full, string what)
+    {
+        var target = fight.SavedAs!;
+        var raw = target + ".raw";   // beside the clip, so a start after a crash clears it away (Start)
+        try { File.Move(saved, raw, overwrite: true); }
+        catch (Exception e) { _log($"Could not move OBS's clip beside the one it makes longer: {e.Message}"); raw = saved; }
+        var shot = fight.Snapshot();
+        Queue(() => LongerAsync(fight, shot, raw, target, clipStart, clipEnd, full, what));
+    }
+
+    private async Task LongerAsync(FightFinder.Fight live, FightFinder.Fight fight, string raw, string target, DateTime clipStart, DateTime clipEnd, TimeSpan full, string what)
+    {
+        var temp = target + ".cutting";
+        try
+        {
+            var (fromStart, fromEnd) = Trim(fight, clipStart, clipEnd);
+            var started = DateTime.Now;
+            if (fromStart + fromEnd < TimeSpan.FromSeconds(10)) File.Move(raw, temp, overwrite: true);
+            else
+            {
+                var why = await ClipCutter.CutAsync(raw, temp, fromStart, fromEnd, full);
+                if (why != null || !File.Exists(temp))
+                {
+                    _log($"Could not make the clip of the {what} longer ({why ?? "the cut was not written"}); its first part stays as it was.");
+                    return;
+                }
+            }
+            var cutLength = Mp4.Duration(temp);
+            var expected = full - fromStart - fromEnd;
+            try { File.Move(temp, target, overwrite: true); }
+            catch (IOException)
+            {
+                // open in the window, or another program: the longer clip goes beside it rather than be lost
+                var beside = Path.Combine(Path.GetDirectoryName(target)!, Path.GetFileNameWithoutExtension(target) + " longer" + Path.GetExtension(target));
+                File.Move(temp, beside, overwrite: true);
+                _log($"The clip of the {what} was in use, so its longer version is beside it: {Path.GetFileName(beside)}.");
+                if (ReferenceEquals(live.SavedAs, target)) live.SavedAs = beside;
+                target = beside;
+            }
+            var start = clipStart + fromStart;
+            WriteSidecar(target, fight, start, start + (cutLength ?? expected), exact: cutLength != null);
+            _log($"The {what} went on: its clip is now {(cutLength ?? expected).TotalSeconds:N0}s, {(fight.First - TimeSpan.FromSeconds(_settings.ForeverLeadSeconds)):HH:mm:ss} to {(fight.Last + TimeSpan.FromSeconds(_settings.ForeverTailSeconds)):HH:mm:ss} ({(DateTime.Now - started).TotalSeconds:N0}s to cut).");
+            Saved?.Invoke();
+        }
+        catch (Exception e)
+        {
+            _log($"Could not make the clip of the {what} longer: {e.Message}. Its first part stays as it was.");
+        }
+        finally
+        {
+            try { if (File.Exists(raw)) File.Delete(raw); } catch { }
+            try { if (File.Exists(temp)) File.Delete(temp); } catch { }
+            Recorder.KeepWithinLimit(_settings, Path.GetDirectoryName(target)!, target, _log);
+        }
+    }
+
+    /// <summary>How much to take off a saved clip's start and end: the lead before the first hit, the tail after the last.</summary>
+    private (TimeSpan FromStart, TimeSpan FromEnd) Trim(FightFinder.Fight fight, DateTime clipStart, DateTime clipEnd)
+    {
+        var fromStart = fight.First - TimeSpan.FromSeconds(_settings.ForeverLeadSeconds) - clipStart;
+        var fromEnd = clipEnd - (fight.Last + TimeSpan.FromSeconds(_settings.ForeverTailSeconds));
+        return (fromStart < TimeSpan.Zero ? TimeSpan.Zero : fromStart, fromEnd < TimeSpan.Zero ? TimeSpan.Zero : fromEnd);
+    }
+
+    private readonly object _queueGate = new();
+
+    /// <summary>Cuts run one at a time and in the order asked, so a clip made longer is never overwritten by its own first cut finishing late.</summary>
+    private void Queue(Func<Task> work)
+    {
+        lock (_queueGate)
+            _lastCut = _lastCut.ContinueWith(_ => work(), CancellationToken.None, TaskContinuationOptions.None, TaskScheduler.Default).Unwrap();
     }
 
     /// <summary>OBS saves its buffer and says where: the file, and when the save was asked (the clip's last frame).</summary>
@@ -545,7 +535,6 @@ public sealed class ForeverRecorder : IDisposable
         return (path, asked);
     }
 
-    private readonly SemaphoreSlim _cutting = new(1, 1);
     private Task _lastCut = Task.CompletedTask;
 
     /// <summary>
@@ -554,13 +543,10 @@ public sealed class ForeverRecorder : IDisposable
     /// </summary>
     private async Task CutAsync(string video, FightFinder.Fight fight, DateTime clipStart, DateTime clipEnd, TimeSpan full, string what)
     {
-        var fromStart = fight.First - TimeSpan.FromSeconds(_settings.ForeverLeadSeconds) - clipStart;
-        var fromEnd = clipEnd - (fight.Last + TimeSpan.FromSeconds(_settings.ForeverTailSeconds));
-        if (fromStart < TimeSpan.Zero) fromStart = TimeSpan.Zero;
-        if (fromEnd < TimeSpan.Zero) fromEnd = TimeSpan.Zero;
+        var (fromStart, fromEnd) = Trim(fight, clipStart, clipEnd);
         if (fromStart + fromEnd < TimeSpan.FromSeconds(10)) { Recorder.KeepWithinLimit(_settings, Path.GetDirectoryName(video)!, video, _log); return; }
+        if (!File.Exists(video)) return;   // deleted before its turn came
 
-        await _cutting.WaitAsync();
         try
         {
             var temp = video + ".cutting";
@@ -588,7 +574,6 @@ public sealed class ForeverRecorder : IDisposable
         }
         finally
         {
-            _cutting.Release();
             Recorder.KeepWithinLimit(_settings, Path.GetDirectoryName(video)!, video, _log);
         }
     }
@@ -597,6 +582,10 @@ public sealed class ForeverRecorder : IDisposable
 
     private void WriteSidecar(string video, FightFinder.Fight fight, DateTime clipStart, DateTime clipEnd, bool exact)
     {
+        // A clip written again (cut, or made longer) keeps what the player gave it and the log it came from.
+        JsonObject? before = null;
+        try { if (File.Exists(video + Recorder.SidecarSuffix)) before = JsonNode.Parse(File.ReadAllText(video + Recorder.SidecarSuffix)) as JsonObject; }
+        catch { }
         var json = new JsonObject
         {
             ["format"] = 1,
@@ -609,7 +598,7 @@ public sealed class ForeverRecorder : IDisposable
             ["recordingStopped"] = Clock(clipEnd),
             ["timing"] = exact ? "clip length read from the file" : "clip length assumed from the buffer setting",
             ["bracket"] = $"Forever: {fight.Title()}" + (fight.Zone != null ? $" · {fight.Zone}" : ""),
-            ["log"] = _file != null ? Path.GetFileName(_file) : null,
+            ["log"] = before?["log"]?.GetValue<string>() ?? (_file != null ? Path.GetFileName(_file) : null),
             // The fight's first PvP line, so the Videos tab has a button to jump to it.
             ["rounds"] = new JsonArray(Clock(fight.First)),
             ["fight"] = new JsonObject
@@ -623,24 +612,44 @@ public sealed class ForeverRecorder : IDisposable
                 ["killed"] = new JsonArray(fight.Killed.Select(o => (JsonNode)o).ToArray()),
                 ["youDied"] = fight.YouDied,
                 ["startCutOff"] = fight.First < clipStart,
+                // more than 1: the fight went on after it was first saved, and the clip was made longer
+                ["saves"] = fight.Handed,
             },
         };
+        foreach (var keep in new[] { "title", "starred" })
+            if (before?[keep] is { } value) json[keep] = value.DeepClone();
         try { File.WriteAllText(video + Recorder.SidecarSuffix, json.ToJsonString(new JsonSerializerOptions { WriteIndented = true })); }
         catch (Exception e) { _log($"Could not write the clip's timing file: {e.Message}"); }
     }
 
-    /// <summary>For --replay-test: start the buffer, wait, save one clip as a fight would be, and stop.</summary>
-    public async Task TestAsync(TimeSpan wait)
+    /// <summary>
+    /// For --replay-test: start the buffer, wait, save one clip as a fight would be, and stop. With
+    /// <paramref name="goesOn"/> (--longer), the fight then goes on for that long and is saved again, as
+    /// a fight whose rest came later would be: the one clip is made longer.
+    /// </summary>
+    public async Task<string?> TestAsync(TimeSpan wait, TimeSpan? goesOn = null)
     {
         await StartBufferAsync();
-        if (!_bufferOn) return;
+        if (!_bufferOn) return null;
         await Task.Delay(wait);
         var now = DateTime.Now;
-        var fight = new FightFinder.Fight { First = now - TimeSpan.FromSeconds(Math.Min(10, wait.TotalSeconds / 2)), Last = now, Lines = 1, Zone = "Test" };
+        var fight = new FightFinder.Fight { First = now - TimeSpan.FromSeconds(Math.Min(10, wait.TotalSeconds / 2)), Last = now, Lines = 1, Zone = "Test", Handed = 1 };
         fight.Opponents.Add("Test-Clip-Test-US");
         await SaveAsync(fight);
+        if (goesOn is { } more)
+        {
+            await _lastCut;
+            await Task.Delay(more);
+            fight.ContinuedAt = DateTime.Now - TimeSpan.FromSeconds(1);
+            fight.LinesBefore = fight.Lines;
+            fight.Last = DateTime.Now;
+            fight.Lines++;
+            fight.Handed++;
+            await SaveAsync(fight);
+        }
         await StopBufferAsync("the test ended");
         await _lastCut;
+        return fight.SavedAs;
     }
 
     public void Dispose()

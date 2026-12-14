@@ -308,6 +308,43 @@ the recording gets each frame twice. The fix is WoW's System > Graphics "Max Bac
 Not yet: a battleground as one video (a fight longer than about nine minutes loses its start), and
 moving or deleting old Forever logs, which stay in `_forever_\Logs`.
 
+**A fight goes on through its breaks (0.6.47, 2026-12-14, `FightFinder`).** Cbags showed Chriso world
+fights he had to find in pieces: "in the world fight sequences last a long time and have little breaks in
+between ... if someone is pollied or blinded and sapped it still counts". Two causes, both measured:
+- **WoW writes the rest of a fight late.** It writes on leaving combat, so a moment out of combat (a Sap,
+  a Vanish) writes the first part and the rest comes with the next combat's end; your own death came 1-5
+  minutes after it happened. The app saved 15s after the last line it could see, so of Chriso's 196 November
+  clips 83 began under 15s after the one before (73 against the same player), 43 of them a "you died" clip
+  of one or two lines (activity log against the timing files). Now the last fight saved stays open: more
+  of it, by the lines' own times, takes it up again, and when it is due **its clip is made longer**: OBS's
+  new save (which still holds the start) is cut to the whole fight and takes the old clip's place and name,
+  keeping its name and star (`MakeLonger`, `LongerAsync`). Cuts run one after another in order (`Queue`),
+  so a first cut finishing late never overwrites the longer clip. When the start is no longer in the
+  buffer, the clip was trimmed or deleted, or the file is in use, the rest is saved as the next clip
+  instead, with only its own deaths (`Fight.KeepOnlyContinuation`).
+- **The 15s rule split real fights.** Now a fight also goes on while a crowd control between the sides is
+  on (Sap, Polymorph, Blind, Fear, traps, stuns: `FightFinder.CrowdControl`, at most 60s after it was put
+  on), for up to 45s when it's someone already in the fight, and, on map 0 or 1 only (the open world, the
+  first number of ZONE_CHANGE), with your party's lines counted too. Party lines in a battleground made one
+  16-minute "fight" of a whole game, so they stay out there. A fight is due 45s after its last line with
+  no crowd control on (was 15s), so a clip shows about a minute after the fight.
+- **Measured** with `--check-forever FOLDER` (now every log in a folder, with totals) on Chriso's 65 logs:
+  118 fights where the old rule gave 158; a three-minute duel with a rogue backstabbing every 12-25s
+  (1 Dec, Tanaris, 8 clips at the time) is one fight; two deaths written after a later line joined their
+  fights. `--replay-test SECONDS --longer SECONDS` runs a save and then a longer save of the same fight
+  through OBS.
+
+**Which fight is which (0.6.47).** A game's page numbers its fights in order; a clip's page says "Warsong
+Gulch · fight 21 of 41" and has ← Fight 20, All 41 fights and Fight 22 → (`FightPlace`,
+`mc-app://fightgame/`). `--forever-pages VIDEOS OUT` writes the biggest game's page and two clip pages as
+HTML to look at.
+
+**Fight lines to the website (0.6.47, `ForeverFightShare`).** Each saved game's log piece goes to
+`POST /api/forever/fights` when `ForeverLogKeeper` runs, for measuring the fight rules on everyone's play:
+`docs/forever/fight-logs.md`. On unless turned off in Settings; refused for players who turned sharing off
+on Your games. `--send-forever-fights` runs it once (checked against a local site: two real pieces, 2 and
+4 parts, stored byte for byte; a second run sends nothing; an opted-out player is told why).
+
 **The Videos tab (2026-10-25, `VideoLibrary`):** every video in the videos folder, newest first, named
 after its game when its round 1 matches a game on the website (the index's `playedAt` is that START
 cut to the second). It plays in the window: WebView2 serves the folder under a made-up host

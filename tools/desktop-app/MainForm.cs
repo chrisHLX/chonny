@@ -978,6 +978,16 @@ internal sealed class MainForm : Form
         return new LibraryRow(v.Custom ?? original, string.Join(" · ", facts), outcome?.Text, outcome?.Tone ?? 0, VideoPrefix + v.Name, v.Starred);
     }
 
+    /// <summary>Where a Forever clip sits in its game, for the player's steps; null for a fight on its own.</summary>
+    private FightPlace? PlaceOf(VideoEntry v)
+    {
+        var game = ForeverPages.Groups(ForeverFights()).FirstOrDefault(g => g.Any(x => x.Name == v.Name));
+        if (game == null || game.Count < 2) return null;
+        var i = game.FindIndex(x => x.Name == v.Name);
+        return new FightPlace(i + 1, game.Count, i > 0 ? game[i - 1].Name : null, i < game.Count - 1 ? game[i + 1].Name : null,
+            game[0].Name, game[0].Fight?.Zone is { Length: > 0 } z ? z : "Fights");
+    }
+
     private static string FightTitle(VideoEntry v) => v.Fight?.Title ?? (v.Bracket ?? "Fight").Replace("Forever: ", "");
 
     /// <summary>What the search box looks through: the clip's own name, the app's name for it, the players, the zone, the bracket and the day.</summary>
@@ -1157,6 +1167,14 @@ internal sealed class MainForm : Form
                 case "settings": OpenSettings(); break;
                 case "video": ShowVideo(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
                 case "game": OpenGame(uri.AbsolutePath.Trim('/')); break;
+                case "fightgame":
+                {
+                    // a Forever clip's "All N fights": its game's page, selected in the list (0.6.47)
+                    var first = Uri.UnescapeDataString(uri.AbsolutePath.Trim('/')).Replace('/', '\\');
+                    SelectQuietly(GroupPrefix + first);
+                    ShowGroup(first);
+                    break;
+                }
                 case "folder": ShowInFolder(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
                 case "look": ShowLook(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
             }
@@ -1341,7 +1359,7 @@ internal sealed class MainForm : Form
         if (v == null) { Blank("That video is no longer in the videos folder."); return; }
         var game = v.IsForever ? null : GameOf(v);
         _shownFile = null;
-        if (v.Fight != null) { Show(VideoLibrary.Page(v, FightTitle(v), null, tool, toast)); return; }
+        if (v.Fight != null) { Show(VideoLibrary.Page(v, FightTitle(v), null, tool, toast, PlaceOf(v))); return; }
         if (game is { } g && !string.IsNullOrEmpty(_settings.Key))
         {
             try
