@@ -85,9 +85,11 @@ class ClassLibraryService
         $this->xp = $xp;
         $met = [];      // full name => their rounds
         $mine = [];     // spec id => the logging player's own rounds of that spec
-        // 50 rounds at a time, without the timeline this page never reads (2026-10-28, ArenaRound::readSlim).
+        // 50 rounds at a time (2026-10-28, ArenaRound::readSlim), without the parts this page never
+        // reads, since every round's analysis is held until the players are drawn: the timeline, and
+        // (2026-12-16) the debuffs and dispels.
         $read = ArenaRound::readSlim($user->id, fn (array $p) => empty($p['analysis']['players']) ? null
-            : array_diff_key($p['analysis'], ['timeline' => true]));
+            : array_diff_key($p['analysis'], ['timeline' => true, 'debuffs' => true, 'dispels' => true]));
         foreach ($read as [$r, $a]) {
             foreach ($a['players'] as $p) {
                 if ($p['side'] === 'them' && ($p['specExternalId'] ?? 0) > 0) {

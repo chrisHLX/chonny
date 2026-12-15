@@ -90,14 +90,14 @@ class TeammatesService
     /** One entry per 2v2 or 3v3 game: the uploader's row and their teammates' rows. */
     private function games(User $user): array
     {
+        // Who logged each game, from the rounds' slim copies (ArenaRound::readSlim, 2026-12-16): this
+        // decoded every 2v2 and 3v3 payload in full for one guid each.
         $loggers = [];
-        foreach (ArenaRound::where('user_id', $user->id)->whereIn('bracket', self::BRACKETS)->lazyById(50) as $r) {
-            $logger = collect(($r->payload ?: [])['analysis']['players'] ?? [])->first(fn ($p) => ! empty($p['logger']))['guid'] ?? null;
-            if ($logger !== null) {
-                $loggers[$r->id] = $logger;
-            }
-            $r->setRawAttributes(array_diff_key($r->getAttributes(), ['payload' => true]), true);
+        foreach (ArenaRound::readSlim($user->id, fn (array $p, ArenaRound $r) => in_array($r->bracket, self::BRACKETS, true)
+            ? (collect($p['analysis']['players'] ?? [])->first(fn ($x) => ! empty($x['logger']))['guid'] ?? null) : null) as [$r, $logger]) {
+            $loggers[$r->id] = $logger;
         }
+        ksort($loggers); // by id, as before: readSlim gives them by time
 
         $rows = collect();
         foreach (array_chunk(array_keys($loggers), 500) as $ids) {

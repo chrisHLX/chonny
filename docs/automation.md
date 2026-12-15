@@ -107,6 +107,21 @@ cache on the next run. Measured on production after the deploy: the export went 
 (all 4,222 from the cache), the whole rebuild from ~40s to 14s, output identical (md5 of the old and
 new exports).
 
+**`BuildCoachPages` timing out for the biggest account** (12 failures 14-15 Dec, fixed 2026-12-16):
+UndeadHunter (1,164 rounds, 248 MB of payload) uploads each game as he plays, and every upload
+rebuilds his summary pages (Improve, Comps, Classes, Teammates) from all his rounds. Each builder
+decoded every payload again, about six full passes (~1.5 GB of JSON) a build: 82s against the 85s
+limit on a quiet box, 1.2 GB at peak. The page builders now read each round's slim copy
+(`App\Support\RoundSlim`, through `ArenaRound::readSlim()`): the payload cut to what those pages
+read (no combatants, moments, death hits, kits...; ~84 KB a round from ~187 KB), kept in
+`storage/app/round-slim/{id}.json`, stamped with the round's `updated_at` and a key of
+RoundSlim's code. A round's copy is cut on its first read and dropped when its payload is saved or
+it is deleted. Measured locally on 858 rounds: the summary pages from 29.3s to 16.6s, peak memory
+from 860 MB to 344 MB (Comps and Classes also hold less of each round), every page byte-identical
+(1,102 pages, cards included). **A raw `DB::table('arena_rounds')` payload write needs
+`storage/app/round-slim` emptied**, as the pool export's cache needs `--fresh`. A new cut must be
+checked the same way: build a player's pages before and after, and compare them byte for byte.
+
 ## On every deploy
 
 `./deploy.sh` (`DEPLOY.md`) does, in order and only as needed: pull, `composer install`, `npm run

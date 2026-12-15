@@ -112,9 +112,12 @@ class CompLibraryService
     {
         $this->xp = $xp;
         $groups = [];
-        // 50 rounds at a time, without the timeline this page never reads (2026-10-28, ArenaRound::readSlim).
+        // 50 rounds at a time (2026-10-28, ArenaRound::readSlim), without the parts this page never
+        // reads, since every round's analysis is held until the comps are drawn: the timeline, and
+        // (2026-12-16) the debuffs, damage breakdown and dispels.
         $read = ArenaRound::readSlim($user->id, fn (array $p) => empty($p['analysis']['players']) ? null
-            : ['analysis' => array_diff_key($p['analysis'], ['timeline' => true]), 'metadata' => ['durationInSeconds' => $p['metadata']['durationInSeconds'] ?? 0]]);
+            : ['analysis' => array_diff_key($p['analysis'], ['timeline' => true, 'debuffs' => true, 'breakdown' => true, 'dispels' => true]),
+                'metadata' => ['durationInSeconds' => $p['metadata']['durationInSeconds'] ?? 0]]);
         foreach ($read as [$r, $payload]) {
             $a = $payload['analysis'];
             $them = collect($a['players'])->where('side', 'them');
