@@ -1,5 +1,5 @@
 # Shaman — Restoration Spec Talents
-# Extracted verbatim from shaman.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from shaman.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 47 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Resurgence (id=16196) [Spell Family (11), Passive, Hidden] 
@@ -168,7 +168,8 @@ Effects          :
 #1 (id=104832)   : Dummy (3)
                    Base Value: 2 | Scaled Value: 2 | Radius: 10 yards | Target: at Area (87)
 #2 (id=323958)   : Summon Guardian (28)
-                   Base Value: 2 | Scaled Value: 2 | Misc Value: 53006 | Misc Value 2: 3399 | Target: at Area (87)
+                   Base Value: 2 | Scaled Value: 2 | Summon NPC ID: 53006 | Summon Properties ID: 3399 | Control Type: Guardian (1) | Slot: Unknown(-1) | Target: at Area (87)
+                   Summon Flags: Help When Summoned (1), Don't Snap Sessile To Ground (20)
 Description      : Summons a totem at the target location for $d, which reduces damage taken by all party and raid members within $98007a1 yards by $98007s1%. Immediately and every $98017t1 sec, the health of all affected players is redistributed evenly.
 
 Name             : Healing Tide Totem (id=108280) [Spell Family (11)] 
@@ -192,7 +193,8 @@ Attributes       : Is Ability (4), Not Shapeshifted (16), No Aura Icon (60), Ext
 Aura Interrupt   : Raid Encounter End or M+ Start (41)
 Effects          :
 #1 (id=119337)   : Summon Guardian (28)
-                   Base Value: 5 | Scaled Value: 5 | Misc Value: 59764 | Misc Value 2: 5204 | Target: Back Right of Self (42)
+                   Base Value: 5 | Scaled Value: 5 | Summon NPC ID: 59764 | Summon Properties ID: 5204 | Control Type: Guardian (1) | Slot: Unknown(-1) | Target: Back Right of Self (42)
+                   Summon Flags: Help When Summoned (1), Despawn On Summoner Death (3), Don't Snap Sessile To Ground (20)
 #2 (id=247825)   : Apply Aura (6) | Periodic Dummy (226): every 2 seconds
                    Base Value: 1 | Scaled Value: 1 | Target: Self (1)
 #3 (id=1045054)  : Apply Aura (6) | Dummy (4)

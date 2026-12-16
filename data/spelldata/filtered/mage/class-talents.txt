@@ -1,5 +1,5 @@
 # Mage — Class Talents
-# Extracted verbatim from mage.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from mage.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 53 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Remove Curse (id=475) [Spell Family (3)] 
@@ -214,7 +214,8 @@ Attributes       : Not Shapeshifted (16), No Redirection (35), No Reflection (39
 Channel Interrupt: Damage (2), Action (3), Sheathing (10), Interacting (11), Looting (12), Attacking (13), Use Item (14)
 Effects          :
 #1 (id=126711)   : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 44199 | Misc Value 2: 3018 | Target: at Area (87)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 44199 | Summon Properties ID: 3018 | Control Type: Guardian (1) | Slot: None (0) | Target: at Area (87)
+                   Summon Flags: Help When Summoned (1), Use Creature Level (8), Join Summoners Spawn Group (9), Use Summoner Faction (12)
 #2 (id=126712)   : Trigger Spell (64): Ring of Frost
                    Base Value: 10 | Scaled Value: 10 | Trigger Spell: 136511 | Target: Self (1)
 #3 (id=131422)   : Dummy (3)
@@ -489,7 +490,8 @@ Family Flags     : 67
 Attributes       : Not Shapeshifted (16), Do Not Sheath (18), No Threat (42), Trigger Cooldown On Spell Start (407), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=843168)   : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 | Misc Value: 58542 | Misc Value 2: 3189 | Target: at Self (18) -> at Area (87)
+                   Base Value: 0 | Scaled Value: 0 | Summon NPC ID: 58542 | Summon Properties ID: 3189 | Control Type: Guardian (1) | Slot: None (0) | Target: at Self (18) -> at Area (87)
+                   Summon Flags: Help When Summoned (1), Don't Snap Sessile To Ground (20)
 #2 (id=843169)   : Trigger Spell (64): Alter Time
                    Base Value: 0 | Scaled Value: 0 | Trigger Spell: 342246 | Target: Self (1)
 #3 (id=843170)   : Dummy (3)

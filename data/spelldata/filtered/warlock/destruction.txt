@@ -1,5 +1,5 @@
 # Warlock — Destruction Spec Talents
-# Extracted verbatim from warlock.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from warlock.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 48 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Summon Infernal (desc=Guardian) (id=1122) [Spell Family (5)] 
@@ -24,7 +24,8 @@ Family Flags     : 50, 105
 Attributes       : Not Shapeshifted (16), No AutoCast (AI) (49), No Aura Icon (60), No 'Summon + Dest from Client' Targeting Pathing Requirement (277), Missile Speed is Delay (in sec) (292), Spellcast Override In Spellbook (310), No Summon Log (326), Reset cooldown upon ending an encounter (333), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=402)      : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 47319 | Misc Value 2: 1881 | Target: at Area (87)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 47319 | Summon Properties ID: 1881 | Control Type: None (0) | Slot: None (0) | Target: at Area (87)
+                   Summon Flags: Ignore Summoners Phase (15)
 #2 (id=403)      : Trigger Missiles (32): Infernal Awakening
                    Base Value: 0 | Scaled Value: 0 | Trigger Spell: 22703 | Radius: 10 yards | Target: at Area (87)
 #3 (id=268271)   : Trigger Missile Spell w/ Value (148): Summon Infernal

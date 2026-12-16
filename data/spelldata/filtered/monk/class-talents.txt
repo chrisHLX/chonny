@@ -1,5 +1,5 @@
 # Monk — Class Talents
-# Extracted verbatim from monk.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from monk.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 74 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Intimidation (id=19577) [Spell Family (9)] 
@@ -40,7 +40,8 @@ Family Flags     : 9
 Attributes       : Not Shapeshifted (16), No Threat (42), Allow Client Targeting (133), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=110144)   : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 | Misc Value: 54569 | Misc Value 2: 3234 | Target: at Self (18)
+                   Base Value: 0 | Scaled Value: 0 | Summon NPC ID: 54569 | Summon Properties ID: 3234 | Control Type: Guardian (1) | Slot: None (0) | Target: at Self (18)
+                   Summon Flags: Join Summoners Spawn Group (9), Don't Snap Sessile To Ground (20), Despawn When Teleporting Out Of Range (26)
 #2 (id=255742)   : Apply Aura (6) | Dummy (4)
                    Base Value: 0 | Scaled Value: 0 | Target: Self (1)
 Description      : Split your body and spirit, leaving your spirit behind for $d. Use Transcendence: Transfer to swap locations with your spirit.
@@ -255,7 +256,8 @@ Attributes       : No Aura Cancel (31), No AutoCast (AI) (49), No Aura Icon (60)
 Aura Interrupt   : Change Specialization (38), Change Talent (46), Change Glyph (47)
 Effects          :
 #1 (id=129077)   : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 60849 | Misc Value 2: 3216 | Target: at Area (87)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 60849 | Summon Properties ID: 3216 | Control Type: Guardian (1) | Slot: Unknown(-1) | Target: at Area (87)
+                   Summon Flags: Use Summoner Faction (12)
 Description      : Summons a Jade Serpent Statue at the target location. When you channel Soothing Mist, the statue will also begin to channel Soothing Mist on your target, healing for $198533o1 over $198533d.
 
 Name             : Summon Black Ox Statue (id=115315) [Spell Family (53)] 
@@ -275,7 +277,8 @@ Attributes       : Is Ability (4), Not Shapeshifted (16), No AutoCast (AI) (49),
 Aura Interrupt   : Change Specialization (38), Change Talent (46), Change Glyph (47)
 Effects          :
 #1 (id=129080)   : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 61146 | Misc Value 2: 3223 | Target: at Area (87)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 61146 | Summon Properties ID: 3223 | Control Type: Guardian (1) | Slot: Unknown(-1) | Target: at Area (87)
+                   Summon Flags: Join Summoners Spawn Group (9), Use Summoner Faction (12)
 #2 (id=129081)   : None (0)
                    Base Value: 30 | Scaled Value: 30
 Description      : Summons a Black Ox Statue at the target location for $d, pulsing threat to all enemies within $163178A1 yards.

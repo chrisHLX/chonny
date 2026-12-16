@@ -1,5 +1,5 @@
 # Warlock — Demonology Spec Talents
-# Extracted verbatim from warlock.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from warlock.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 44 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Summon Felguard (desc=Summon) (id=30146) [Spell Family (5)] 
@@ -122,14 +122,16 @@ Family Flags     : 81
 Attributes       : Not Shapeshifted (16), No Aura Icon (60), Not In Spellbook Until Learned (269), Allow Class Ability Procs (416), Important Spell (491)
 Effects          :
 #1 (id=709184)   : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 135002 | Misc Value 2: 4255 | Radius: 5 yards | Target: Front Left of Self (44)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 135002 | Summon Properties ID: 4255 | Control Type: Guardian (1) | Slot: Unknown(-1) | Radius: 5 yards | Target: Front Left of Self (44)
+                   Summon Flags: Help When Summoned (1), Unlimited Summons (7), Join Summoners Spawn Group (9), Do Not Toggle (10), Despawn When Expired (11), Guardian Acts Like Pet (19)
 #2 (id=830602)   : Energize Power (30)
                    Base Value: 0 | Scaled Value: 0 | Resource: soul_shard | Target: Self (1)
                    Modified By: Soulbound Tyrant (334585 effect#1)
 #3 (id=1107331)  : None (0)
                    Base Value: 10 | Scaled Value: 10
 #4 (id=1275199)  : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 250289 | Misc Value 2: 4255 | Radius: 5 yards | Target: Front Left of Self (44)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 250289 | Summon Properties ID: 4255 | Control Type: Guardian (1) | Slot: Unknown(-1) | Radius: 5 yards | Target: Front Left of Self (44)
+                   Summon Flags: Help When Summoned (1), Unlimited Summons (7), Join Summoners Spawn Group (9), Do Not Toggle (10), Despawn When Expired (11), Guardian Acts Like Pet (19)
 #5 (id=1302061)  : Apply Aura (6) | Dummy (4)
                    Base Value: 0 | Scaled Value: 0 | Target: Self (1)
 Description      : Summon a Demonic Tyrant that damages your target for $d. 
@@ -638,7 +640,8 @@ Effects          :
 #1 (id=1288224)  : Dummy (3)
                    Base Value: 0 | Scaled Value: 0 | Target: Targeted Enemy (6)
 #2 (id=1290246)  : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 | Misc Value: 258584 | Misc Value 2: 6629 | Radius: 8 yards | Target: at Random (72)
+                   Base Value: 0 | Scaled Value: 0 | Summon NPC ID: 258584 | Summon Properties ID: 6629 | Control Type: Guardian (1) | Slot: None (0) | Radius: 8 yards | Target: at Random (72)
+                   Summon Flags: Help When Summoned (1), Join Summoners Spawn Group (9), Despawn When Expired (11), Unit Clutter (22)
 Description      : Summons an Imp Lord to assist you in combat for $d and will remove 1 harmful effect from you when summoned. 
 
 Transforms into Singe Magic while on cooldown.
@@ -664,7 +667,8 @@ Effects          :
 #1 (id=1288226)  : Dummy (3)
                    Base Value: 0 | Scaled Value: 0 | Target: Targeted Enemy (6)
 #2 (id=1288227)  : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 | Misc Value: 258587 | Misc Value 2: 6628 | Radius: 5 yards | Target: Summoner in Area (32)
+                   Base Value: 0 | Scaled Value: 0 | Summon NPC ID: 258587 | Summon Properties ID: 6628 | Control Type: Guardian (1) | Slot: None (0) | Radius: 5 yards | Target: Summoner in Area (32)
+                   Summon Flags: Help When Summoned (1), Join Summoners Spawn Group (9), Despawn When Expired (11), Unit Clutter (22)
 Description      : Summons a Fel Ravager to assist you in combat for $d and will purge 1 beneficial magic effect from an enemy.
 
 Turns into Devour Magic while on cooldown. 
@@ -707,7 +711,8 @@ Labels           : 16: Class Spells
 Attributes       : No Reflection (39), No AutoCast (AI) (49), Reset cooldown upon ending an encounter (333), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=1288585)  : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 | Misc Value: 250785 | Misc Value 2: 5970 | Radius: 5 yards | Target: Summoner in Area (32)
+                   Base Value: 0 | Scaled Value: 0 | Summon NPC ID: 250785 | Summon Properties ID: 5970 | Control Type: Guardian (1) | Slot: None (0) | Radius: 5 yards | Target: Summoner in Area (32)
+                   Summon Flags: Help When Summoned (1), Join Summoners Spawn Group (9), Despawn When Expired (11)
 #2 (id=1288586)  : Dummy (3)
                    Base Value: 3 | Scaled Value: 3 | Target: Targeted Enemy (6)
 #3 (id=1341032)  : Apply Aura (6) | Dummy (4)

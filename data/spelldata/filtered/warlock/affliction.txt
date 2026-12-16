@@ -1,5 +1,5 @@
 # Warlock — Affliction Spec Talents
-# Extracted verbatim from warlock.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from warlock.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 42 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Agony (id=980) [Spell Family (5)] 
@@ -204,7 +204,8 @@ Family Flags     : 88
 Attributes       : Not Shapeshifted (16), No Threat (42), No Aura Icon (60), Ignore Line of Sight (66), Suppress Caster Procs (112), No Harmful Threat (132), Reset cooldown upon ending an encounter (333), Allow Class Ability Procs (416), Important Spell (491)
 Effects          :
 #1 (id=302908)   : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 103673 | Misc Value 2: 3766 | Radius: 3 yards | Target: Right of Self (49)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 103673 | Summon Properties ID: 3766 | Control Type: Guardian (1) | Slot: Unknown(-1) | Radius: 3 yards | Target: Right of Self (49)
+                   Summon Flags: Help When Summoned (1), Despawn On Summoner Death (3), Join Summoners Spawn Group (9), Despawn When Expired (11), Use Summoner Faction (12), Unit Clutter (22)
 #2 (id=734059)   : Dummy (3)
                    Base Value: 8 | Scaled Value: 8 | Radius: 100 yards | Target: [at Enemy in Area (16)]
 #3 (id=734060)   : Apply Aura (6) | Dummy (4)

@@ -1,5 +1,5 @@
 # Death Knight — Blood Spec Talents
-# Extracted verbatim from deathknight.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from deathknight.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 44 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Dancing Rune Weapon (id=49028) [Spell Family (15)] 
@@ -27,7 +27,8 @@ Attributes       : Not Shapeshifted (16), Initiates Combat (Enables Auto-Attack)
 Aura Interrupt   : Raid Encounter End or M+ Start (41)
 Effects          :
 #1 (id=41134)    : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 27893 | Misc Value 2: 3242 | Radius: 2 yards | Target: Enemy in Area around Caster (151)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 27893 | Summon Properties ID: 3242 | Control Type: Guardian (1) | Slot: None (0) | Radius: 2 yards | Target: Enemy in Area around Caster (151)
+                   Summon Flags: Help When Summoned (1), Join Summoners Spawn Group (9), Unit Clutter (22)
                    Modified By: Everlasting Bond (377668 effect#1)
 #2 (id=41135)    : Apply Aura (6) | Dummy (4)
                    Base Value: 50707 | Scaled Value: 50707 | Trigger Spell: 1206 | Target: Self (1)

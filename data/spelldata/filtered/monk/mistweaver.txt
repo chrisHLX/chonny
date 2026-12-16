@@ -1,5 +1,5 @@
 # Monk — Mistweaver Spec Talents
-# Extracted verbatim from monk.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from monk.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 58 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Revival (id=115310) [Spell Family (53)] 
@@ -377,7 +377,8 @@ Family Flags     : 3
 Attributes       : Not Shapeshifted (16), No AutoCast (AI) (49), No Aura Icon (60), Do Not Reset Combat Timers (81), No 'Summon + Dest from Client' Targeting Pathing Requirement (277), Reset cooldown upon ending an encounter (333), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=810260)   : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 | Misc Value: 165374 | Misc Value 2: 5055 | Radius: 3 yards | Target: Left of Self (50)
+                   Base Value: 0 | Scaled Value: 0 | Summon NPC ID: 165374 | Summon Properties ID: 5055 | Control Type: Guardian (1) | Slot: Unknown(-1) | Radius: 3 yards | Target: Left of Self (50)
+                   Summon Flags: Help When Summoned (1), Despawn On Summoner Death (3), Join Summoners Spawn Group (9), Despawn When Expired (11), Save Pet Autocasts (14), Despawn On Summoner Logout (17), Guardian Acts Like Pet (19)
 #2 (id=867517)   : Apply Aura (6) | Dummy (4)
                    Base Value: 2 | Scaled Value: 2 | Target: Self (1)
 #3 (id=869762)   : Apply Aura (6) | Periodic Dummy (226): every 1 seconds
@@ -427,7 +428,8 @@ Family Flags     : 3
 Attributes       : Not Shapeshifted (16), No AutoCast (AI) (49), No Aura Icon (60), Do Not Reset Combat Timers (81), No Aura Log (202), No 'Summon + Dest from Client' Targeting Pathing Requirement (277), Do Not Log Aura Refresh (291), Reset cooldown upon ending an encounter (333), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=815332)   : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 | Misc Value: 166949 | Misc Value 2: 3733 | Radius: 3 yards | Target: Left of Self (50)
+                   Base Value: 0 | Scaled Value: 0 | Summon NPC ID: 166949 | Summon Properties ID: 3733 | Control Type: Guardian (1) | Slot: Unknown(-1) | Radius: 3 yards | Target: Left of Self (50)
+                   Summon Flags: Help When Summoned (1), Join Summoners Spawn Group (9), Save Pet Autocasts (14)
 #2 (id=872141)   : Apply Aura (6) | Dummy (4)
                    Base Value: 3 | Scaled Value: 3 | Target: Self (1)
 #3 (id=1241902)  : Apply Aura (6) | Add Percent Modifier (108): Spell Resource Cost 1 (14)

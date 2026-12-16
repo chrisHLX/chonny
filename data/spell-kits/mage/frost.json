@@ -1,6 +1,6 @@
 {
-    "generatedAt": "2026-11-23T09:45:47+00:00",
-    "spellCacheVersion": 34,
+    "generatedAt": "2026-12-16T05:17:17+00:00",
+    "spellCacheVersion": 37,
     "codeFingerprint": "dev",
     "entries": [
         {
@@ -1589,7 +1589,7 @@
                         "modifier_value": null,
                         "modifier_unit": null,
                         "description": {
-                            "text": "Places a Frost Bomb on the target. After 5 sec, the bomb explodes, dealing 9,905 Frost damage to the target and 4,949 Frost damage to all other enemies within 10 yards. All affected targets are slowed by 50% for 8 sec. \r\n\r\nIf Frost Bomb is dispelled before it explodes, gain a charge of Brain Freeze.",
+                            "text": "Places a Frost Bomb on the target. After 5 sec, the bomb explodes, dealing 9,896 Frost damage to the target and 4,876 Frost damage to all other enemies within 10 yards. All affected targets are slowed by 50% for 8 sec. \r\n\r\nIf Frost Bomb is dispelled before it explodes, gain a charge of Brain Freeze.",
                             "uncertain": false
                         },
                         "category": "Other",
@@ -4134,7 +4134,7 @@
             "spellId": 5766,
             "category": "Other",
             "description": {
-                "text": "Places a Frost Bomb on the target. After 5 sec, the bomb explodes, dealing 9,905 Frost damage to the target and 4,949 Frost damage to all other enemies within 10 yards. All affected targets are slowed by 50% for 8 sec. \r\n\r\nIf Frost Bomb is dispelled before it explodes, gain a charge of Brain Freeze.",
+                "text": "Places a Frost Bomb on the target. After 5 sec, the bomb explodes, dealing 9,896 Frost damage to the target and 4,876 Frost damage to all other enemies within 10 yards. All affected targets are slowed by 50% for 8 sec. \r\n\r\nIf Frost Bomb is dispelled before it explodes, gain a charge of Brain Freeze.",
                 "uncertain": false
             },
             "formulaModifierSpellIds": [],
@@ -5630,6 +5630,22 @@
                         "cooldown": {
                             "seconds": null,
                             "base_seconds": null,
+                            "applied": []
+                        }
+                    },
+                    {
+                        "spellId": 13687,
+                        "relationship_type": "mentions",
+                        "modifier_value": null,
+                        "modifier_unit": null,
+                        "description": {
+                            "text": "Launches an orb of swirling ice in front of you, dealing up to ≈1,554% of Spell Power Frost damage to all enemies it passes through over (varies). After a short delay, Frozen Orb will pursue its target. Deals reduced damage beyond 8 targets. Enemies damaged by the Frozen Orb are slowed by 50% for 8.",
+                            "uncertain": true
+                        },
+                        "category": "Offensive",
+                        "cooldown": {
+                            "seconds": 60,
+                            "base_seconds": 60,
                             "applied": []
                         }
                     }

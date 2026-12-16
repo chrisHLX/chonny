@@ -1,5 +1,5 @@
 # Shaman — Class Talents
-# Extracted verbatim from shaman.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from shaman.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 57 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Purge (id=370) [Spell Family (11)] 
@@ -118,7 +118,8 @@ Family Flags     : 15, 29, 57
 Attributes       : Is Ability (4), Not Shapeshifted (16), No Aura Icon (60), No Aura Log (202), Can Be Multi Cast (229), Ignore Totem Requirements for Casting (293), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=3317)     : Summon Guardian (28)
-                   Base Value: 5 | Scaled Value: 5 | Misc Value: 5913 | Misc Value 2: 3406 | Target: Front Left of Self (44)
+                   Base Value: 5 | Scaled Value: 5 | Summon NPC ID: 5913 | Summon Properties ID: 3406 | Control Type: Guardian (1) | Slot: Unknown(-1) | Target: Front Left of Self (44)
+                   Summon Flags: Help When Summoned (1), Despawn On Summoner Death (3), Don't Snap Sessile To Ground (20)
 Description      : Summons a totem at your feet that shakes the ground around it for $d, removing Fear, Charm and Sleep effects from party and raid members within $8146a1 yards.
 
 Name             : Nature's Guardian (id=30884) [Spell Family (11), Passive, Hidden] 
@@ -167,7 +168,8 @@ Effects          :
 #1 (id=120544)   : Dummy (3)
                    Base Value: 0 | Scaled Value: 0 | Radius: 8 yards | Target: at Area (87)
 #2 (id=287855)   : Summon Guardian (28)
-                   Base Value: 2 | Scaled Value: 2 | Misc Value: 60561 | Misc Value 2: 3404 | Target: at Area (87)
+                   Base Value: 2 | Scaled Value: 2 | Summon NPC ID: 60561 | Summon Properties ID: 3404 | Control Type: Guardian (1) | Slot: Unknown(-1) | Target: at Area (87)
+                   Summon Flags: Help When Summoned (1), Don't Snap Sessile To Ground (20)
 Description      : Summons a totem at the target location for $d. The totem pulses every $116943t1 sec, rooting all enemies within $64695A1 yards for $64695d. Enemies previously rooted by the totem instead suffer $116947s1% movement speed reduction.
 
 Name             : Lava Burst (id=51505) [Spell Family (11)] 
@@ -422,7 +424,8 @@ Labels           : 16: Class Spells
 Attributes       : No 'Summon + Dest from Client' Targeting Pathing Requirement (277), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=119344)   : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 (delta=1) | Misc Value: 47319 | Misc Value 2: 1881 | Target: at Area (87)
+                   Base Value: 0 | Scaled Value: 0 (delta=1) | Summon NPC ID: 47319 | Summon Properties ID: 1881 | Control Type: None (0) | Slot: None (0) | Target: at Area (87)
+                   Summon Flags: Ignore Summoners Phase (15)
 #2 (id=204731)   : Dummy (3)
                    Base Value: 0 | Scaled Value: 0 | Target: at Area (87)
 Description      : Relocates your active totems to the specified location.
@@ -480,7 +483,8 @@ Effects          :
 #1 (id=281742)   : Dummy (3)
                    Base Value: 8 | Scaled Value: 8 | Radius: 8 yards | Target: at Area (87)
 #2 (id=324844)   : Summon Guardian (28)
-                   Base Value: 2 | Scaled Value: 2 | Misc Value: 61245 | Misc Value 2: 3407 | Target: at Area (87)
+                   Base Value: 2 | Scaled Value: 2 | Summon NPC ID: 61245 | Summon Properties ID: 3407 | Control Type: Guardian (1) | Slot: Unknown(-1) | Target: at Area (87)
+                   Summon Flags: Help When Summoned (1), Don't Snap Sessile To Ground (20)
 Description      : Summons a totem at the target location that gathers electrical energy from the surrounding air and explodes after $s2 sec, stunning all enemies within $118905A1 yards for $118905d.
 
 Name             : Gust of Wind (id=192063) [Spell Family (11)] 
@@ -527,7 +531,8 @@ Family Flags     : 15, 29
 Attributes       : Is Ability (4), Not Shapeshifted (16), No 'Summon + Dest from Client' Targeting Pathing Requirement (277), Reset cooldown upon ending an encounter (333), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=281765)   : Summon Guardian (28)
-                   Base Value: 2 | Scaled Value: 2 | Misc Value: 97285 | Misc Value 2: 3695 | Radius: 10 yards | Target: At Ally in Area (31)
+                   Base Value: 2 | Scaled Value: 2 | Summon NPC ID: 97285 | Summon Properties ID: 3695 | Control Type: Guardian (1) | Slot: Unknown(-1) | Radius: 10 yards | Target: At Ally in Area (31)
+                   Summon Flags: Help When Summoned (1), Don't Snap Sessile To Ground (20)
 Description      : Summons a totem at the target location for $d, continually granting all allies who pass within $a1 yards $192082s1% increased movement speed for $192082d.
 
 Name             : Graceful Spirit (id=192088) [Spell Family (11), Passive, Hidden] 
@@ -1080,7 +1085,8 @@ Effects          :
 #1 (id=1014656)  : Dummy (3)
                    Base Value: 0 | Scaled Value: 0
 #2 (id=1014657)  : Summon Guardian (28)
-                   Base Value: 5 | Scaled Value: 5 | Misc Value: 5923 | Misc Value 2: 5428 | Target: Front Left of Self (44)
+                   Base Value: 5 | Scaled Value: 5 | Summon NPC ID: 5923 | Summon Properties ID: 5428 | Control Type: Guardian (1) | Slot: Unknown(-1) | Target: Front Left of Self (44)
+                   Summon Flags: Help When Summoned (1), Don't Snap Sessile To Ground (20)
 Description      : Summons a totem at your feet that removes all Poison effects from a nearby party or raid member within $403922a yards every $383014t1 sec for $d.
 
 Name             : Improved Purify Spirit (id=383016) [Passive, Hidden] 

@@ -1,5 +1,5 @@
 # Warlock — Class Talents
-# Extracted verbatim from warlock.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from warlock.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 47 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Banish (id=710) [Spell Family (5)] 
@@ -269,7 +269,8 @@ Family Flags     : 57
 Attributes       : Not Shapeshifted (16), No AutoCast (AI) (49), No 'Summon + Dest from Client' Targeting Pathing Requirement (277), No Summon Log (326), Cheap Missile AOI (374), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=124273)   : Summon Guardian (28)
-                   Base Value: 0 | Scaled Value: 0 | Misc Value: 47319 | Misc Value 2: 4991 | Target: at Area (87)
+                   Base Value: 0 | Scaled Value: 0 | Summon NPC ID: 47319 | Summon Properties ID: 4991 | Control Type: None (0) | Slot: None (0) | Target: at Area (87)
+                   Summon Flags: Ignore Summoners Phase (15), Don't Despawn On Summoner Death (28)
 #2 (id=126943)   : Dummy (3)
                    Base Value: 60 | Scaled Value: 60
 Description      : Creates a demonic gateway between two locations. Activating the gateway transports the user to the other gateway. Each player can use a Demonic Gateway only once per $<GatewayCooldown> sec.

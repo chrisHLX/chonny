@@ -406,6 +406,7 @@ One line per spell record; each lists every file it appears in.
 - **Frostfire Infusion (id=431166) [Spell Family (3), Passive, Hidden]** — `hero-frostfire.txt`
 - **Frostfire Infusion (id=431171) [Spell Family (3)]** — `baseline.txt`
 - **Frosty Zap (id=24392) [Spell Family (3), Passive, Hidden]** — `baseline.txt`
+- **Frozen Orb (id=1322163)** — `baseline.txt`
 - **Frozen Orb (id=250440) [Spell Family (3)]** — `baseline.txt`
 - **Frozen Orb (id=289308) [Spell Family (3)]** — `baseline.txt`
 - **Frozen Orb (id=84714) [Spell Family (3)]** — `frost.txt`

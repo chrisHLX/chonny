@@ -1,5 +1,5 @@
 # Druid — Restoration Spec Talents
-# Extracted verbatim from druid.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from druid.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 53 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Tranquility (id=740) [Spell Family (7)] 
@@ -286,7 +286,8 @@ Effects          :
 #1 (id=195464)   : Dummy (3)
                    Base Value: 5 | Scaled Value: 5 | Radius: 10 yards | Target: at Area (87)
 #2 (id=195465)   : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 47649 | Misc Value 2: 3456 | Target: at Area (87)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 47649 | Summon Properties ID: 3456 | Control Type: Guardian (1) | Slot: None (0) | Target: at Area (87)
+                   Summon Flags: Help When Summoned (1), Join Summoners Spawn Group (9)
 #3 (id=195466)   : Create Area Trigger (179)
                    Base Value: 6 | Scaled Value: 6 | Misc Value: 9049 | Target: at Area (87)
 #4 (id=1108291)  : Apply Aura (6) | Dummy (4)

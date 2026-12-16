@@ -1,5 +1,5 @@
 # Death Knight — Class Talents
-# Extracted verbatim from deathknight.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.5.70961 Live)
+# Extracted verbatim from deathknight.txt (SimulationCraft 1210-01 for World of Warcraft 12.1.7.71423 Live)
 # 46 spell record(s). Mechanical regroup only — no content altered.
 
 Name             : Raise Dead (id=46585) [Spell Family (15)] 
@@ -22,7 +22,8 @@ Family Flags     : 12
 Attributes       : Not Shapeshifted (16), No Threat (42), No Aura Icon (60), Allow Dead Target (64), Allow While Not Shapeshifted (caster form) (83), Suppress Target Procs (113), Spellcast Override In Spellbook (310), Reset cooldown upon ending an encounter (333), Allow Class Ability Procs (416)
 Effects          :
 #1 (id=38713)    : Summon Guardian (28)
-                   Base Value: 1 | Scaled Value: 1 | Misc Value: 26125 | Misc Value 2: 4973 | Radius: 0 - 5 yards | Target: at Self (18) -> at Radius in Area (91)
+                   Base Value: 1 | Scaled Value: 1 | Summon NPC ID: 26125 | Summon Properties ID: 4973 | Control Type: Guardian (1) | Slot: Totem 1 (1) | Radius: 0 - 5 yards | Target: at Self (18) -> at Radius in Area (91)
+                   Summon Flags: Help When Summoned (1), Join Summoners Spawn Group (9), Do Not Toggle (10)
 Description      : Raises a $?s58640[geist][ghoul] to fight by your side.  You can have a maximum of one $?s58640[geist][ghoul] at a time. Lasts $46585d.
 
 Name             : Mind Freeze (id=47528) [Spell Family (15)] 
