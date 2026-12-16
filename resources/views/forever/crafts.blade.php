@@ -28,6 +28,31 @@
 
         return $at === false ? array_push($mats, $name) - 1 : $at;
     };
+    // What Blizzard changed about each craft (docs/context.md, 2026-12-16): the Forever changes that name its
+    // product or recipe, newest first, at most four. A row's changes point into $bzPosts: [day, text, post index].
+    $blizzard ??= [];
+    $bzPosts = [];
+    $changesFor = function (array $c) use ($blizzard, &$bzPosts): ?array {
+        $found = [];
+        foreach (array_filter([$c['name'], $c['recipe']]) as $name) {
+            foreach ($blizzard[\App\Http\Services\ContextLibrary::nameKey($name)] ?? [] as $fact) {
+                $found[$fact['text']] ??= $fact;
+            }
+        }
+        if ($found === []) {
+            return null;
+        }
+        usort($found, fn ($a, $b) => $b['d'] <=> $a['d']);
+
+        return array_map(function ($fact) use (&$bzPosts) {
+            $at = array_search($fact['url'], array_column($bzPosts, 1), true);
+            if ($at === false) {
+                $at = array_push($bzPosts, [$fact['title'], $fact['url']]) - 1;
+            }
+
+            return [\Illuminate\Support\Carbon::createFromFormat('Ymd', (string) $fact['d'])->format('j M'), $fact['text'], $at];
+        }, array_slice($found, 0, 4));
+    };
     $rows = collect($crafts)->map(fn ($c) => array_filter([
         'n' => $c['name'], 'r' => $c['recipe'], 'p' => $c['profession'], 'k' => $c['skill'], 't' => $c['trainer'] ? 1 : 0,
         'y' => $c['yield'], 'c' => $c['cost'], 's' => $c['sells'], 'e' => $c['earns'], 'g' => $c['profit'],
@@ -38,7 +63,9 @@
         'cd' => $cooldown($c['cooldown']), 'cg' => $c['cooldownGroup'] ?: null,
         'x' => array_map(fn ($m) => [$m['count'], $matIndex($m['name']), $m['unit'], $m['vendor'] ? 1 : 0], $c['mats']),
         'st' => $c['seen'] >= $steadyFrom ? 1 : 0,
+        'bz' => $changesFor($c),
     ], fn ($v) => $v !== null))->values();
+    $changed = $rows->filter(fn ($r) => isset($r['bz']))->count();
     $profitable = collect($crafts)->filter(fn ($c) => $c['profit'] > 0 && $c['seen'] >= $steadyFrom)->count();
     $stale = isset($result['to']) && $result['to']->lt(now()->subDays(3));
 @endphp
@@ -49,14 +76,17 @@
         search: '',
         rare: false,
         losing: false,
+        changed: false,
         open: null,
         limit: 100,
         rows: [],
         mats: [],
+        bzPosts: [],
         get visible() {
             const q = this.search.toLowerCase();
             return this.rows.filter(r => (this.prof === 'all' || r.p === this.prof)
-                && (q === '' || r.q.includes(q)) && (this.rare || r.st) && (this.losing || r.g > 0));
+                && (q === '' || r.q.includes(q))
+                && (this.changed ? r.bz : (this.rare || r.st) && (this.losing || r.g > 0)));
         },
         sellsNow(c) {
             let t = this.money(c.s) + (c.y > 1 ? ' each' : '') + (c.ls ? ' (last listed ' + c.ls + ')' : ' now');
@@ -75,7 +105,7 @@
         },
         num(x) { return Math.round(x * 10) / 10; },
      }"
-     x-init="mats = @js($mats); rows = @js($rows).map(r => ({ r: null, m: null, cd: null, cg: null, u: null, ls: null, ...r, q: (r.n + ' ' + (r.r || '')).toLowerCase() })); $watch('prof', () => limit = 100); $watch('search', () => limit = 100)">
+     x-init="mats = @js($mats); bzPosts = @js($bzPosts); rows = @js($rows).map(r => ({ r: null, m: null, cd: null, cg: null, u: null, ls: null, bz: null, ...r, q: (r.n + ' ' + (r.r || '')).toLowerCase() })); $watch('prof', () => limit = 100); $watch('search', () => limit = 100)">
 
     <section class="page-hero">
         <p class="page-eyebrow">WoW Forever · Auction House</p>
@@ -147,6 +177,12 @@
                 <input type="checkbox" x-model="losing" class="rounded border-line bg-surface-2 text-gold focus:ring-gold">
                 Include crafts that lose money
             </label>
+            @if ($changed > 0)
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" x-model="changed" class="rounded border-line bg-surface-2 text-gold focus:ring-gold">
+                    Only the {{ $changed }} {{ Str::plural('craft', $changed) }} Blizzard changed
+                </label>
+            @endif
         </div>
 
         {{-- The crafts --}}
@@ -161,8 +197,9 @@
                             </p>
                             <p class="text-[12px] text-ink-subtle mt-0.5"
                                x-text="(c.r ? c.r + ' · ' : '') + c.p + ' ' + c.k + ' · ' + (c.t ? 'from a trainer' : 'needs the recipe')"></p>
-                            <p class="mt-1" x-show="c.cd">
-                                <span class="badge-blue" :title="c.cg ? 'Shared: making any ' + c.cg + ' craft starts this cooldown for all of them.' : ''"
+                            <p class="mt-1 flex flex-wrap gap-1.5" x-show="c.cd || c.bz">
+                                <span class="badge-blue" x-show="c.bz" x-text="c.bz && ('Blizzard changed it ' + c.bz[0][0])"></span>
+                                <span class="badge-gray" x-show="c.cd" :title="c.cg ? 'Shared: making any ' + c.cg + ' craft starts this cooldown for all of them.' : ''"
                                       x-text="c.cd + (c.cg ? ', shared' : '')"></span>
                             </p>
                         </div>
@@ -185,6 +222,20 @@
                                 </li>
                             </template>
                         </ul>
+                        <template x-if="c.bz">
+                            <div class="mt-3">
+                                <p class="font-semibold text-ink">What Blizzard changed</p>
+                                <ul class="mt-1 space-y-1">
+                                    <template x-for="b in c.bz" :key="b[1]">
+                                        <li>
+                                            <span class="text-sky-400 font-semibold mr-1" x-text="b[0]"></span>
+                                            <span x-text="b[1]"></span>
+                                            <a :href="bzPosts[b[2]][1]" target="_blank" rel="noopener" class="text-gold hover:underline ml-1" x-text="bzPosts[b[2]][0]"></a>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
                         <p class="mt-2"
                            x-text="'Sells ' + money(c.s) + (c.y > 1 ? ' each, ' + num(c.y) + ' a craft' : '') + ', ' + money(c.e) + ' after the 5% cut, less ' + money(c.c) + ' in mats.'"></p>
                     </div>
@@ -211,6 +262,11 @@
                 Materials you can make yourself are priced at what they cost to buy, and the auction house deposit
                 isn't counted. A craft with a cooldown earns its profit once per cooldown. In game, the Auction House
                 addon works out the same profit from the same prices, and makes the materials you can make.
+            </p>
+            <p>
+                A blue tag marks a craft Blizzard changed, its recipe or the item it makes, from Blizzard's own posts (newest first,
+                on the day it happened; all of them are on <a href="{{ route('wow.updates') }}#blizzard" class="text-gold hover:underline">Latest updates</a>).
+                A change sits beside the prices: it doesn't say why a price moved.
             </p>
         </div>
     @endif

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Services\ContextLibrary;
 use App\Http\Services\ForeverCraftsService;
 use App\Models\PageViewEvent;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ use Illuminate\Http\Request;
  */
 class ForeverCraftsController extends Controller
 {
-    public function show(Request $request, ForeverCraftsService $crafts)
+    public function show(Request $request, ForeverCraftsService $crafts, ContextLibrary $context)
     {
         $markets = $crafts->markets();
         $wanted = (string) $request->query('market', '');
@@ -33,6 +34,8 @@ class ForeverCraftsController extends Controller
             'markets' => $markets,
             'market' => $market ? collect($markets)->firstWhere('key', $market['key']) : null,
             'result' => $market ? $crafts->forMarket($market['key']) : null,
+            // What Blizzard changed, by the names each change mentions (docs/context.md): a craft shows its own.
+            'blizzard' => $context->foreverByName(),
         ]);
     }
 }

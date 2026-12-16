@@ -148,4 +148,26 @@ class ForeverCraftsTest extends TestCase
 
         $this->assertSame(3, PageViewEvent::where('page', 'forever_crafts')->count());
     }
+
+    public function test_a_craft_shows_what_blizzard_changed_about_it(): void
+    {
+        $dir = sys_get_temp_dir().'/crafts-context-'.uniqid();
+        $library = new \App\Http\Services\ContextLibrary($dir, $dir.'/snapshots');
+        $this->app->instance(\App\Http\Services\ContextLibrary::class, $library);
+        $library->write([
+            'id' => 'e', 'published' => '2026-12-15T00:00:00Z', 'update' => false, 'game' => 'forever', 'kind' => 'hotfixes',
+            'title' => 'WoW: Forever Hotfixes', 'summary' => 's', 'read' => [],
+            'source' => ['key' => 'news-1', 'name' => 'Blizzard', 'author' => 'Blizzard', 'url' => 'https://example.test/hotfixes', 'via' => 't', 'hash' => 'h'],
+            'facts' => [['text' => 'Fire Oil now needs 1 Firefin Snapper (was 2)', 'game' => 'forever', 'about' => 'profession', 'change' => 'change',
+                'class' => null, 'spec' => null, 'names' => ['Fire Oil', 'Firefin Snapper'], 'date' => '2026-12-11']],
+        ]);
+        $this->scan(2, [self::SNAPPER => 500, self::VIAL => 50, self::FIRE_OIL => 1000]);
+
+        $this->get(route('wow.forever.crafts', ['market' => self::MARKET]))->assertOk()
+            ->assertSee('Fire Oil now needs 1 Firefin Snapper (was 2)')
+            ->assertSee('11 Dec')
+            ->assertSee('WoW: Forever Hotfixes')
+            ->assertSee('Only the 1 craft Blizzard changed');
+        \Illuminate\Support\Facades\File::deleteDirectory($dir);
+    }
 }

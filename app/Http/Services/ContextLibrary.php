@@ -209,6 +209,30 @@ class ContextLibrary
         return $posts;
     }
 
+    /**
+     * Forever's facts by each name they mention (nameKey), newest first, for Crafting Profits: a craft
+     * shows the changes that name it (2026-12-16). Unlike the app's item pages, a raid opening is not added to every one.
+     *
+     * @return array<string, list<array{d: int, text: string, title: string, url: string}>>
+     */
+    public function foreverByName(): array
+    {
+        $byName = [];
+        foreach ($this->forApp() as $post) {
+            foreach ($post['facts'] as $fact) {
+                foreach (array_unique($fact['keys']) as $key) {
+                    $byName[$key][] = ['d' => $fact['d'], 'text' => $fact['text'], 'title' => $post['title'], 'url' => $post['url']];
+                }
+            }
+        }
+        foreach ($byName as &$facts) {
+            usort($facts, fn ($a, $b) => $b['d'] <=> $a['d']);
+        }
+        unset($facts);
+
+        return $byName;
+    }
+
     /** An item or ability name as facts and the app compare it: lowercased, curly apostrophes straightened. */
     public static function nameKey(string $name): string
     {

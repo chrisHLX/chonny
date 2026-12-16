@@ -275,7 +275,11 @@
     are the addon's own Data.lua (`ForeverRecipes`), cooldowns `data/forever/recipe-cooldowns.json`
     (`forever:recipe-cooldowns`). The crafts go to the browser as JSON and are drawn there 100 at a
     time: drawn as HTML, 1,200 crafts were 3.3 MB (505 KB now, 76 KB gzipped). See
-    `docs/forever/observer-handoff-2026-11-10.md`, "Crafting Profits".
+    `docs/forever/observer-handoff-2026-11-10.md`, "Crafting Profits". **Blizzard's changes (2026-12-16):** a
+    craft whose product or recipe a Forever fact names gets a blue "Blizzard changed it <day>" tag and, opened,
+    "What Blizzard changed" (newest four, each linking its post), from `ContextLibrary::foreverByName`
+    (`docs/context.md`). "Only the N crafts Blizzard changed" shows just those, losing or rarely listed too.
+    Cooldown tags went grey so blue means Blizzard only.
     **`/wow/forever/gear`** (2026-11-27, `ForeverGearFinderController`, tracked as `forever_gear` with the
     picked stats as slot, in Forever's menu as Gear Finder, linked from `/wow/forever#prices`): the best
     weapons and armour for a level by the stats the player picks, each with a weight (Chriso: players put

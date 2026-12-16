@@ -210,6 +210,11 @@ reason". On our scans it holds for several herbs. There are no scans on the 11th
   - Check it without the window: `MindCollector.exe --context-pages SAVEDVARIABLES OUTDIR [SERVER]` writes the
     overview, the longest post and the item Blizzard said most about as HTML, with `MINDCOLLECTOR_DATA` set.
     On Chriso's data (2026-12-16): 5 posts, 328 facts; Dreamfoil 9 facts, Gromsblood 6, Crystal Vial 5.
+- **On the website: Crafting Profits (2026-12-16, Chriso picked it over a menu page or item price pages).**
+  A craft whose product or recipe a Forever fact names shows a blue "Blizzard changed it <day>" tag, and
+  opened, what changed with a link to the post (`ContextLibrary::foreverByName`, matched by `nameKey`). A
+  filter shows only those crafts. Raid openings are not added to every craft there. On Chriso's local data
+  (Horde, to 20 Nov): 53 crafts.
 - **The test, `forever:event-prices <date>`** (reads only). It splits the items one day's facts name (a
   recipe's reagents) from the other reagents of the same profession (Alchemy by default), and compares each
   item's usual price and listings over the days before and after. The day itself is left out.
