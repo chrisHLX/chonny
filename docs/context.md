@@ -153,15 +153,32 @@ taken from the Blizzard post.
 
   Elixirs that lasted 30 minutes were also lengthened to an hour. Whether this moved herb prices is the first
   marker test.
-- **A date to settle before that test.** The forum topic "World of Warcraft: Forever Raids Now Live!" was created
-  on 3 December, with player replies the same minute, and edited on 9 December. The market research
-  (`docs/forever/market-research-2026-11-07.md`) has the raids opening on 9 December. Check it against the price
-  history (demand for flasks should step up the day raids open) before using either date.
+- **The raids opened on 3 December, as Blizzard said.** The forum topic "World of Warcraft: Forever Raids Now
+  Live!" was created on 3 December (edited on 9 December), and Blizzard's date is the date (Chriso, 2026-12-16).
+  The market research had 9 December.
+
+## On Forever prices (built 2026-12-16)
+
+- **In the addon, among the days.**
+  - `/api/forever/history` now carries `events`: per item, what Blizzard said that touches it, as
+    `[[yyyymmdd, text]]`, oldest first (`ContextLibrary::eventsForItems`). That is:
+    - the Forever facts that name the item, matched by its name in the addon's Data.lua (a curly apostrophe
+      matches a straight one);
+    - the raid openings, which every item shares.
+  - The app writes them into Market.lua as `events[id] = { "yyyymmdd text", ... }`.
+  - The addon's "Day by day" list shows them in blue among the prices, on Blizzard's date. When every day is
+    shown, the changes from before the first scan come last.
+  - This needs an app version (the app writes Market.lua) and the addon that comes with it. An older app or
+    addon just shows no events.
+- **The test, `forever:event-prices <date>`** (reads only). It splits the items one day's facts name (a
+  recipe's reagents) from the other reagents of the same profession (Alchemy by default), and compares each
+  item's usual price and listings over the days before and after. The day itself is left out.
+  - If the named items moved and the others didn't, the change is the likelier cause. If both moved, something
+    else moved them too.
+  - It is a comparison, not a verdict.
 
 ## Not built yet
 
-- **Event markers on Forever prices.** These need facts tagged to items, recipes and raids, joined to
-  `forever_prices_daily`. Start with the herbs in the changed elixir recipes against herbs that weren't changed.
 - **Context on spell, spec and game pages**: a spell's "what Blizzard said", and a game's build with the hotfixes
   since.
 - **Creators' strategy** (Kalvish, Skill Capped), through `docs/arena/synthesis-process.md`.

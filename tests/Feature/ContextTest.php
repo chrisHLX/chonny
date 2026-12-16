@@ -136,6 +136,31 @@ class ContextTest extends TestCase
         $this->assertCount(1, app(ContextLibrary::class)->all());
     }
 
+    public function test_an_item_gets_the_forever_facts_that_name_it_and_the_raid_openings(): void
+    {
+        $this->entry('1', '2026-12-15T00:00:00Z', 'forever', [
+            ['text' => 'Flask of the Titans requires 20 Gromsblood (was 30)', 'game' => 'forever', 'about' => 'profession', 'change' => 'change',
+                'class' => null, 'spec' => null, 'names' => ['Flask of the Titans', 'Gromsblood'], 'date' => '2026-12-11'],
+            ['text' => 'Elixir of Greater Spirit requires 2 Arthas’ Tears (was 3)', 'game' => 'forever', 'about' => 'profession', 'change' => 'change',
+                'class' => null, 'spec' => null, 'names' => ['Elixir of Greater Spirit', 'Arthas’ Tears'], 'date' => '2026-12-11'],
+            ['text' => 'Penance base healing increased by 100%', 'game' => 'retail', 'about' => 'class', 'change' => 'buff',
+                'class' => 'Priest', 'spec' => null, 'names' => ['Gromsblood'], 'date' => null],
+        ]);
+        $this->entry('2', '2026-12-03T20:00:00Z', 'forever', [
+            ['text' => 'The level 60 raids are now available.', 'game' => 'forever', 'about' => 'raid', 'change' => 'new',
+                'class' => null, 'spec' => null, 'names' => ['Barrow Deeps'], 'date' => null],
+        ]);
+
+        $events = app(ContextLibrary::class)->eventsForItems([8846 => 'Gromsblood', 8836 => "Arthas' Tears", 1 => 'Linen Cloth']);
+
+        // Oldest first; Blizzard's own date; a retail fact naming the same word is not Forever's.
+        $this->assertSame([[20261203, 'The level 60 raids are now available.'], [20261211, 'Flask of the Titans requires 20 Gromsblood (was 30)']], $events[8846]);
+        // A curly apostrophe in the post still matches the addon's straight one.
+        $this->assertSame(20261211, $events[8836][1][0]);
+        // Every item shares a raid opening.
+        $this->assertSame([[20261203, 'The level 60 raids are now available.']], $events[1]);
+    }
+
     public function test_the_report_lists_the_entries_added(): void
     {
         $this->entry('2447984', '2026-12-12T05:55:21Z');

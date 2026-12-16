@@ -132,6 +132,67 @@ class ContextLibrary
         });
     }
 
+    /**
+     * Forever's facts as dated events, oldest first: a fact's own date where the post gives one (a
+     * hotfix list kept by day), else the post's. Blizzard's date is the date (Chriso, 2026-12-16).
+     *
+     * @return list<array{d: int, text: string, names: list<string>, about: string, change: string, title: string, url: string}>
+     */
+    public function foreverEvents(): array
+    {
+        $events = [];
+        foreach ($this->all() as $entry) {
+            foreach ($entry['facts'] ?? [] as $fact) {
+                if (($fact['game'] ?? $entry['game']) !== 'forever') {
+                    continue;
+                }
+                $events[] = [
+                    'd' => (int) str_replace('-', '', $fact['date'] ?? substr($entry['published'], 0, 10)),
+                    'text' => $fact['text'], 'names' => $fact['names'] ?? [], 'about' => $fact['about'], 'change' => $fact['change'],
+                    'title' => $entry['title'], 'url' => $entry['source']['url'],
+                ];
+            }
+        }
+        usort($events, fn ($a, $b) => $a['d'] <=> $b['d']);
+
+        return $events;
+    }
+
+    /**
+     * Each item's events: the facts that name it (a recipe changed, the item itself), and the game's
+     * milestones every item shares (a raid opening). Matched by the item's name in the addon's data.
+     *
+     * @param  array<int, string>  $names  item id => name
+     * @return array<int, list<array{0: int, 1: string}>> item id => [[yyyymmdd, text], ...], oldest first
+     */
+    public function eventsForItems(array $names): array
+    {
+        $key = fn (string $s) => mb_strtolower(str_replace(['’', '‘'], "'", trim($s)));
+        $events = $this->foreverEvents();
+        $milestones = array_values(array_filter($events, fn ($e) => $e['about'] === 'raid' && $e['change'] === 'new'));
+        $byName = [];
+        foreach ($events as $e) {
+            foreach ($e['names'] as $name) {
+                $byName[$key($name)][] = $e;
+            }
+        }
+
+        $out = [];
+        foreach ($names as $id => $name) {
+            $mine = [...($byName[$key((string) $name)] ?? []), ...$milestones];
+            usort($mine, fn ($a, $b) => $a['d'] <=> $b['d']);
+            $seen = [];
+            foreach ($mine as $e) {
+                if (! isset($seen[$e['d'].$e['text']])) {
+                    $seen[$e['d'].$e['text']] = true;
+                    $out[$id][] = [$e['d'], $e['text']];
+                }
+            }
+        }
+
+        return $out;
+    }
+
     /** Adds `spells` (name => [id, icon]) to each retail fact that names one. */
     private function link(array $entries, int $patch): array
     {
