@@ -59,7 +59,7 @@ question). `Grep` for `^##` or a spell, player or date, then `Read` with an offs
 | **Tools on the data**: compare two players, gather a set of games, a new tool | `docs/tools.md` | `VISION.md`, "Data and the tools that read it"; `app/Tools/` |
 | **Product, usage, pricing** | `VISION.md`, `monetisation-read.md` | |
 | **How something fits together** | `docs/architecture.md` | |
-| **Context**: blue posts, patch notes, news, creators' strategy, events on the price or game timeline (proposal) | `docs/context.md` | `docs/arena/synthesis-process.md` for creators' prose |
+| **Context**: blue posts, patch notes, news, creators' strategy, events on the price or game timeline | `docs/context.md` | `docs/arena/synthesis-process.md` for creators' prose |
 | **A scheduled or background task**, the daily check email | `docs/automation.md` | `DEPLOY.md` for the cron lines |
 
 ### What "done" looks like for the spell data

@@ -304,6 +304,15 @@
     only when the words around it make it an amount of damage, healing or absorption; a cost, a
     duration or "damage taken" stays gold and counts as neither (`tooltipDirection`). Fed weekly by
     `wow:weekly-spell-refresh` (`docs/automation.md`).
+
+    **From Blizzard** comes first (`#blizzard`, from 2026-12-16): the newest 40 context entries (`ContextLibrary`,
+    `data/context/`, `docs/context.md`), with an All / Retail / Forever filter.
+    - Each entry shows its date, game, kind, title and our summary. The first three are open.
+    - Its facts are grouped by class, or by topic (Raids, Items...). Each fact is marked stronger or weaker
+      from the reader's `change`, never from our own judgement of the numbers.
+    - A retail fact links each ability it names to that class's spell of that name, the copy in the spellbook.
+    - Every entry ends with a link to Blizzard's post, which is the authority.
+    - The spell-data changes follow under "In the game's data" (`#data`).
   - The WoW menu (2026-10-27): Your games, Get the app, Leaderboards, Player lookup; then Plan
     (3v3 Comps, Matchup Lab), Guides (PvP Guides, Player guides), Learn (Class quizzes, Arena basics
     check). Arena Kit left the menu: its pages stay, reached from each PvP guide's "talents and kit"

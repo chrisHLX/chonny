@@ -197,7 +197,7 @@ stays the players'. Chriso sees this relationship, not guides and matchups, as w
 The first tool, comparing two players of one spec, what its first run taught, and ownership in full:
 `docs/tools.md`. Not built yet: joining two uploaders' recordings of the same match into one match.
 
-### Context from outside the games (2026-12-16, proposal)
+### Context from outside the games (2026-12-16)
 
 **What Blizzard announced and changed, and what good players and teachers say, kept as dated context.** It sits
 beside the three things the site already reads: players' games and Auction House scans, the game's own data, and

@@ -1,7 +1,16 @@
-# Context: what was said and done outside the games (proposal, 2026-12-16)
+# Context: what was said and done outside the games (2026-12-16)
 
-**Status: proposal. Nothing here is built yet.** It describes Chriso's idea of 2026-12-16 and what a first look at
-the sources found. When a part is built, say so in that part and in `docs/README.md`.
+**Status: Blizzard's posts are built and running, the rest is planned.** Built on 2026-12-16:
+- `context:refresh` on Chriso's PC, Mondays and Thursdays (`docs/automation.md`, "The context check");
+- the entries in `data/context/` (their shape is in `data/context/README.md`);
+- "From Blizzard" on `/wow/updates`.
+
+Still planned:
+- event markers on Forever prices;
+- context on spell, spec and game pages;
+- creators' strategy.
+
+When a part is built, say so here and in `docs/README.md`.
 
 ## The idea
 
@@ -85,9 +94,9 @@ taken from the Blizzard post.
 4. **Games.** A game's build, and the hotfixes and changes since the build before.
 5. **Later, the Brain and guides.** Creator strategy goes through `synthesis-process.md` and keeps its own rules.
 
-## How it would run
+## How it runs
 
-- **Every 3 or 4 days** (for example Monday and Thursday). It would run from Task Scheduler on Chriso's PC, like
+- **Every 3 or 4 days** (Monday and Thursday). It runs from Task Scheduler on Chriso's PC, like
   the weekly spell check (`docs/automation.md`).
 - **Each run:**
   1. reads the feeds;
@@ -96,22 +105,64 @@ taken from the Blizzard post.
   4. writes the entry and its facts;
   5. sends them to the site.
 
-  Step 3 is the part that needs judgement. To decide (below): Claude Code (`claude -p`) on the PC, a local
-  model, or no model, where a person tags each post.
+  Step 3 is the part that needs judgement: Claude Code (`claude -p`) on the PC reads each post (see "Decided"
+  below).
 - **It emails what it added**, as the spell check does, and the daily check warns if it hasn't run for a week.
 
-## To decide before building
+## Decided (2026-12-16, Chriso)
 
-- **Who reads the posts:** Claude Code headless, a local model (Ollama), or nobody, with headlines and links
-  only.
-- **Where the library lives:** its own git repo of files that the site imports, a folder in this repo
-  (`data/context/`), or only the site's database.
-- **What comes first:** the news page, or the event markers on Forever prices.
+- **Claude Code reads the posts** (`claude -p`, Sonnet, no tools, a JSON schema), on the PC, as part of the run.
+  - It is the best at keeping numbers exact and naming the abilities, so facts can link to our spells.
+  - It runs on Chriso's plan, so the PC must be on.
+- **The library is a folder in this repo**, `data/context/`: one JSON file per entry, committed and deployed like
+  the spell data, and read by the site with no table. It can move to its own repo later without changing its
+  shape.
+- **The news page came first.** Next: markers on Forever prices, starting with the herb test above.
 
-## Not built
+## How it was built, and why
 
-All of it. What exists today:
-- the feeds above, checked by hand;
-- `/wow/updates` for our own spell changes;
-- the day-by-day Forever price history;
-- the hand-run sources process for the Brain.
+- **Blizzard's words are read from Blizzard.**
+  - The feeds only find posts. MMO-Champion's articles link the originals and are where Forever's posts show
+    up; Wowhead's tracker is mostly retail.
+  - Only the US forums are read, since the EU forums repeat the same posts under other ids.
+  - A forum topic whose first post isn't by staff (a player's thread with a blue reply) is passed over.
+- **Blizzard edits posts.** One Forever hotfix article ran from 11 to 15 December under one id, retitled each
+  day, and "Known Issues - Updated" topics grow the same way.
+  - Each post's text is hashed. A changed post is read again, and only its new lines go to the reader, as an
+    entry of their own (`update: true`).
+  - The last text read is kept in `storage/app/context-snapshots/` on the PC, not in git.
+- **Some posts are up twice**, as a news article and as a forum topic, sometimes with the article as a short
+  teaser. A post is dropped as a copy when its title matches within three days, or when most of the shorter
+  post's lines are in the other. The longer copy is kept.
+- **The title filter is cheap and loose.** A post that passes it but holds nothing for retail or Forever
+  players is read once, judged "not relevant" by the reader, and remembered in `seen.json`.
+- **The first read** (2026-12-16) checked against MMO-Champion's copy of Forever Class Tuning: every number
+  matched (Oath of Light 600, was 345; Illumination 70%, was 50%; Soul Warding 60%, was 15%).
+
+- **Running lists are read whole.** The first read of Forever's hotfix article (back to 5 November) kept only
+  11–15 December. The reader is now told to cover every day, and each fact carries its own `date` when the post
+  dates it.
+
+## What the first read found (2026-12-16)
+
+- **The recipe change is real.** Blizzard's Forever hotfixes of 11 December cut the herbs in flasks, elixirs and
+  potions. For example:
+  - Flask of the Titans: 20 Gromsblood, was 30;
+  - Flask of Distilled Wisdom and Flask of Supreme Power: 20 Dreamfoil, was 30;
+  - Major Mana Potion: 2 Dreamfoil, was 3.
+
+  Elixirs that lasted 30 minutes were also lengthened to an hour. Whether this moved herb prices is the first
+  marker test.
+- **A date to settle before that test.** The forum topic "World of Warcraft: Forever Raids Now Live!" was created
+  on 3 December, with player replies the same minute, and edited on 9 December. The market research
+  (`docs/forever/market-research-2026-11-07.md`) has the raids opening on 9 December. Check it against the price
+  history (demand for flasks should step up the day raids open) before using either date.
+
+## Not built yet
+
+- **Event markers on Forever prices.** These need facts tagged to items, recipes and raids, joined to
+  `forever_prices_daily`. Start with the herbs in the changed elixir recipes against herbs that weren't changed.
+- **Context on spell, spec and game pages**: a spell's "what Blizzard said", and a game's build with the hotfixes
+  since.
+- **Creators' strategy** (Kalvish, Skill Capped), through `docs/arena/synthesis-process.md`.
+- **Older posts**, from before the feeds' window: read them one at a time with `--url`.

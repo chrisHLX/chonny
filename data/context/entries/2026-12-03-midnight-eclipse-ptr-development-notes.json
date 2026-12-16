@@ -1,0 +1,2946 @@
+{
+    "id": "2026-12-03-midnight-eclipse-ptr-development-notes",
+    "published": "2026-12-03T17:52:11Z",
+    "update": false,
+    "game": "retail",
+    "kind": "ptr-notes",
+    "title": "Midnight: Eclipse PTR Development Notes",
+    "source": {
+        "key": "forum-us-2437748",
+        "name": "Blizzard",
+        "author": "Linxy",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2437748",
+        "via": "https://www.wowhead.com/blue-tracker/topic/us/2437748",
+        "hash": "3b64c1ffbb5eba743aff3e119f1d4e41"
+    },
+    "summary": "The first PTR notes for Midnight patch 12.2, Eclipse, cover the new zone, raid, dungeon and Season 3, with sizeable class work (Keeper of the Grove, Arcane, Affliction, Outlaw, Brewmaster brews) and a 15% healing cut for healers that does not apply in PvP. PvP players get new and reworked PvP talents for Druid, Evoker and Priest plus a warband-wide PvP Season Journey. It also lists every posted Season 3 set bonus and changes Patron Orders and Auction House stat search.",
+    "facts": [
+        {
+            "text": "12.2 Eclipse adds a new zone (The Mantle Vault), a Lair boss Noctinaxx in The Gearhold, a 3-boss dungeon Thraegar's Stand and an 8-boss raid The Worldcore.",
+            "game": "retail",
+            "about": "raid",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "The Mantle Vault",
+                "The Gearhold",
+                "Noctinaxx",
+                "Thraegar’s Stand",
+                "The Worldcore"
+            ],
+            "date": null
+        },
+        {
+            "text": "Midnight's Edge, a Legendary caster dagger, is obtained from the Worldcore raid through many steps beyond defeating the raid.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Midnight’s Edge"
+            ],
+            "date": null
+        },
+        {
+            "text": "Season 3 Mythic+ pool: Thraegar's Stand, The Underrot, Iron Docks, Sanguine Depths, The Stonecore, Uldaman: Legacy of Tyr, Magisters' Terrace and Maisara Cavern.",
+            "game": "retail",
+            "about": "dungeon",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Thraegar’s Stand",
+                "The Underrot",
+                "Iron Docks",
+                "Sanguine Depths",
+                "The Stonecore",
+                "Uldaman: Legacy of Tyr",
+                "Magisters’ Terrace",
+                "Maisara Cavern"
+            ],
+            "date": null
+        },
+        {
+            "text": "From Season 3, top 1% and new top 5% Mythic+ rewards are based on ranking within your specialization, and top 5% of a spec earns a spec title through Keystone Paragon.",
+            "game": "retail",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Keystone Paragon"
+            ],
+            "date": null
+        },
+        {
+            "text": "Season 3 Delves add Coreway Descent, new variants, a heat system that makes Delves harder as mistakes are made, a higher Valeera level cap and a new Nemesis, Astalor Bloodsworn.",
+            "game": "retail",
+            "about": "system",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Coreway Descent",
+                "Astalor Bloodsworn"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Calibration Chamber: a private training space for 1 to 20 players with selectable dummy count and fight length, class buffs and unlimited consumables, for max-level characters.",
+            "game": "retail",
+            "about": "system",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Calibration Chamber"
+            ],
+            "date": null
+        },
+        {
+            "text": "Season 3 Prey adds new Prey, new Torments and an optional Agony Mode; Radiant Screams is a new outdoor feature in the Mantle Vault.",
+            "game": "retail",
+            "about": "event",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Agony Mode",
+                "Radiant Screams"
+            ],
+            "date": null
+        },
+        {
+            "text": "Forsaken, Night Elf and Darkspear Troll characters will be able to be Paladins.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Paladin",
+            "spec": null,
+            "names": [],
+            "date": null
+        },
+        {
+            "text": "Creating a Void Elf Demon Hunter no longer requires the In Search of Darkness questline.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Demon Hunter",
+            "spec": null,
+            "names": [
+                "In Search of Darkness"
+            ],
+            "date": null
+        },
+        {
+            "text": "Healing output of all healers is being reduced at the start of the new season.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": null
+        },
+        {
+            "text": "Deathbringer (Blood): Echoing Fury makes Reaper's Mark grant an Exterminate stack, instead of Dancing Rune Weapon.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Death Knight",
+            "spec": "Blood",
+            "names": [
+                "Echoing Fury",
+                "Reaper’s Mark",
+                "Exterminate",
+                "Dancing Rune Weapon"
+            ],
+            "date": null
+        },
+        {
+            "text": "Dread Plague no longer damages nearby enemies when its target dies; it can still travel to a nearby enemy.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Death Knight",
+            "spec": "Unholy",
+            "names": [
+                "Dread Plague"
+            ],
+            "date": null
+        },
+        {
+            "text": "Shred damage increased by 5%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Shred"
+            ],
+            "date": null
+        },
+        {
+            "text": "For non-Balance Druids, Starsurge cooldown is 12 seconds (was 10) and its damage is increased by 40%.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Starsurge"
+            ],
+            "date": null
+        },
+        {
+            "text": "Keeper of the Grove: Power of Nature and Early Spring become a choice node, Harmony of the Grove is no longer the capstone, Dream Torrent is the new capstone, and Treants of the Moon, Durability of Nature and Bounteous Bloom are removed.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Power of Nature",
+                "Early Spring",
+                "Harmony of the Grove",
+                "Dream Torrent",
+                "Treants of the Moon",
+                "Durability of Nature",
+                "Bounteous Bloom"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance Keeper: spending Astral Power can turn the next Starsurge into Dreamsurge (about 3 per minute), which hits the target plus 4 Dream Sparks on enemies within 30 yards; Force of Nature is no longer required.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Dreamsurge",
+                "Starsurge",
+                "Force of Nature"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance Keeper new Dream Torrent: Dreamsurge also casts Starfall and the next 3 spells launch 1-3 Dream Sparks, damage reduced beyond 5 targets.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Dream Torrent",
+                "Dreamsurge"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance Keeper new None Shall Harm the Wilds: gaining Astral Power can summon a Treant for 8 seconds that casts Wrath at 160% effectiveness (about 5-6 per minute).",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "None Shall Harm the Wilds"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance Keeper new Emerald Overflow: Dreamsurge gives 4% Mastery for 8 seconds; Starsurge or Starfall extends it by 2 seconds, up to 6 seconds.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Emerald Overflow"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance Keeper: Power of Nature increases Treant Wrath damage by 40% with 60% cleave (reduced beyond 5 targets), Early Spring gives a 30% chance of an extra Treant, Harmony of the Grove gives 4% spell damage per active Treant.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Power of Nature",
+                "Early Spring",
+                "Harmony of the Grove"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance Keeper: Power of the Dream increases Dreamsurge damage by 30% and adds 2 sparks; Potent Enchantments no longer has Whirling Stars modify Haste and makes Celestial Alignment generate 60 Astral Power.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Power of the Dream",
+                "Potent Enchantments",
+                "Whirling Stars",
+                "Celestial Alignment"
+            ],
+            "date": null
+        },
+        {
+            "text": "Grove's Inspiration increases Wrath and Starfire damage by 18% (was 10%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Grove’s Inspiration",
+                "Wrath",
+                "Starfire"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Keeper: Rejuvenation casts have a 15% chance to turn the next Swiftmend into Dreamsurge, which consumes a Regrowth, Wild Growth or Rejuvenation to heal the target plus up to 4 allies within 30 yards via Dream Sparks.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Dreamsurge",
+                "Swiftmend",
+                "Rejuvenation"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Keeper new Dream Torrent: Dreamsurge makes the next 3 spells launch Dream Sparks at 1-3 nearby allies, each healing up to 3 nearby allies.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Dream Torrent"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Keeper new None Shall Harm the Wilds: summoning Grove Guardians grows Dream Petals on your target, healing up to 3 nearby allies.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "None Shall Harm the Wilds",
+                "Grove Guardians"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Keeper new Emerald Overflow: Dreamsurge gives 4% Mastery for 8 seconds; Rejuvenation or Regrowth extends it by 2 seconds, up to 6 seconds.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Emerald Overflow"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Keeper: Power of Nature makes Grove Guardians last 20% longer and heal 10% more; Power of the Dream increases Dreamsurge healing by 30% and adds 2 sparks.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Power of Nature",
+                "Power of the Dream"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Harmony of the Grove increases healing by 3% per active Grove Guardian (was 5%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Harmony of the Grove"
+            ],
+            "date": null
+        },
+        {
+            "text": "Cenarius' Might increases Swiftmend healing by 30% (was 20%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Cenarius’ Might",
+                "Swiftmend"
+            ],
+            "date": null
+        },
+        {
+            "text": "Wild Slashes reworked: Swipe or Primal Wrath also strike up to 2 nearby enemies with a Wild Slash for Physical damage.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Feral",
+            "names": [
+                "Wild Slashes",
+                "Swipe",
+                "Primal Wrath"
+            ],
+            "date": null
+        },
+        {
+            "text": "Feral damage: Rake increased by 5%, Lunar Inspiration by 10%, Chomp by 10%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Feral",
+            "names": [
+                "Rake",
+                "Lunar Inspiration",
+                "Chomp"
+            ],
+            "date": null
+        },
+        {
+            "text": "Blood Spattered increases Ferocious Bite damage by 10% per enemy affected by your Rip (was 8%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Feral",
+            "names": [
+                "Blood Spattered",
+                "Ferocious Bite",
+                "Rip"
+            ],
+            "date": null
+        },
+        {
+            "text": "Infected Wounds makes Rake also reduce all healing received by 30% for 12 seconds (15% in PvP), and swaps tree positions with Merciless Claws.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Feral",
+            "names": [
+                "Infected Wounds",
+                "Rake",
+                "Merciless Claws"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Druid healing and absorption reduced by 15%, not in PvP.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [],
+            "date": null
+        },
+        {
+            "text": "Cultivation healing increased by 15%, scales with talent points, and heals the target when below 60% health regardless of rank.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Cultivation"
+            ],
+            "date": null
+        },
+        {
+            "text": "Flash of Clarity increases Regrowth healing by 60% (was 40%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Flash of Clarity",
+                "Regrowth"
+            ],
+            "date": null
+        },
+        {
+            "text": "Photosynthesis chance to cause a Lifebloom bloom is 4% (was 8%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Photosynthesis",
+                "Lifebloom"
+            ],
+            "date": null
+        },
+        {
+            "text": "Lifebloom's final bloom healing increased by 100%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Lifebloom"
+            ],
+            "date": null
+        },
+        {
+            "text": "Innervate returns 20% mana over 8 seconds (was 25%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Innervate"
+            ],
+            "date": null
+        },
+        {
+            "text": "Dream of Cenarius healing reduced by 15% (not in PvP), but converts 150% of single-target damage (was 100%) and 75% of AoE damage (was 50%) to healing, and works with Starsurge and Ferocious Bite.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Dream of Cenarius",
+                "Starsurge",
+                "Ferocious Bite"
+            ],
+            "date": null
+        },
+        {
+            "text": "During Call of the Elder Druid, abilities extend your active HoTs by 1 second on up to 3 allies, instead of increasing Dream of Cenarius by 200%.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Call of the Elder Druid",
+                "Dream of Cenarius"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Druid Wrath damage increased by 50%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Wrath"
+            ],
+            "date": null
+        },
+        {
+            "text": "Everbloom Rank 2 now gives 8% increased healing per stage to Rejuvenation, Regrowth and Wild Growth; Blooming Frenzy is removed from the apex talent.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Everbloom",
+                "Blooming Frenzy"
+            ],
+            "date": null
+        },
+        {
+            "text": "Everbloom Rank 3 is now the old Rank 2 effect (Lifebloom's final bloom heals up to 5 injured allies within 40 yards), scales with Mastery per target, and Everbloom healing is increased by 60%.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Everbloom",
+                "Lifebloom"
+            ],
+            "date": null
+        },
+        {
+            "text": "Flameshaper Preservation: Consume Flame now works with Disintegrate and Fire Breath.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Evoker",
+            "spec": "Preservation",
+            "names": [
+                "Consume Flame",
+                "Disintegrate",
+                "Fire Breath"
+            ],
+            "date": null
+        },
+        {
+            "text": "Preservation healing and absorption reduced by 15%, and Life-Giver's Flame healing reduced by 15%; neither applies in PvP.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Evoker",
+            "spec": "Preservation",
+            "names": [
+                "Life-Giver’s Flame"
+            ],
+            "date": null
+        },
+        {
+            "text": "Ouroboros increases the next Emerald Blossom's healing by 40% per stack, up to 5 stacks (was 30%), and swaps tree positions with Twin Echoes.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Evoker",
+            "spec": "Preservation",
+            "names": [
+                "Ouroboros",
+                "Emerald Blossom",
+                "Twin Echoes"
+            ],
+            "date": null
+        },
+        {
+            "text": "Tempo Charged increases Bronze healing and absorption by 25% (was 15%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Evoker",
+            "spec": "Preservation",
+            "names": [
+                "Tempo Charged"
+            ],
+            "date": null
+        },
+        {
+            "text": "Preservation Midnight Season 2 2-set casts Living Flame at 50% effectiveness (was 100%).",
+            "game": "retail",
+            "about": "item",
+            "change": "nerf",
+            "class": "Evoker",
+            "spec": "Preservation",
+            "names": [
+                "Living Flame"
+            ],
+            "date": null
+        },
+        {
+            "text": "Merithra's Blessing bounces to 2 allies baseline (was 4), healing increased by 66%; Rank 2 now adds 2/4 bounces instead of making Reversion reverse 1% of damage taken.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Evoker",
+            "spec": "Preservation",
+            "names": [
+                "Merithra’s Blessing",
+                "Reversion"
+            ],
+            "date": null
+        },
+        {
+            "text": "Sunfury: Meteorite damage increased by 15%; Spellfire Salvo no longer gives that 15% increase.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Meteorite",
+                "Spellfire Salvo"
+            ],
+            "date": null
+        },
+        {
+            "text": "Arcane Sunfury: Pyrocosm no longer lets Meteorites grant Clearcasting and makes Arcane Pulse summon a Meteorite per target struck, up to 5; Spellfire Salvo gives Meteorites a 50% chance to grant 1 Arcane Salvo stack.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Pyrocosm",
+                "Arcane Pulse",
+                "Spellfire Salvo",
+                "Arcane Salvo"
+            ],
+            "date": null
+        },
+        {
+            "text": "Illuminated Thoughts redesigned: Arcane Blast and Arcane Pulse have a 10% increased chance to grant Clearcasting.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Illuminated Thoughts",
+                "Arcane Blast",
+                "Arcane Pulse",
+                "Clearcasting"
+            ],
+            "date": null
+        },
+        {
+            "text": "Arcane Blast damage increased by 50%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Arcane Blast"
+            ],
+            "date": null
+        },
+        {
+            "text": "Arcane Pulse cooldown reduced to 10 seconds (was 15).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Arcane Pulse"
+            ],
+            "date": null
+        },
+        {
+            "text": "Intuition damage bonus to Arcane Barrage reduced to 15% (was 25%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Intuition",
+                "Arcane Barrage"
+            ],
+            "date": null
+        },
+        {
+            "text": "Free Arcane Orbs from Orb Mastery and Orb Barrage can no longer grant Clearcasting.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Arcane Orb",
+                "Orb Mastery",
+                "Orb Barrage"
+            ],
+            "date": null
+        },
+        {
+            "text": "Arcane Tempo gains a second rank, increasing Haste by 4%.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Arcane Tempo"
+            ],
+            "date": null
+        },
+        {
+            "text": "Expanded Mind: Arcane Orb grants 1 Arcane Salvo per target struck, up to 3, and Arcane Pulse grants 1 per target struck, up to 5 (was 2 on cast for Pulse).",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Expanded Mind",
+                "Arcane Orb",
+                "Arcane Pulse",
+                "Arcane Salvo"
+            ],
+            "date": null
+        },
+        {
+            "text": "Resonance gains a second rank, increasing Arcane Barrage damage per target hit beyond the first by 16%.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Resonance",
+                "Arcane Barrage"
+            ],
+            "date": null
+        },
+        {
+            "text": "Consortium's Bauble gains a second rank, reducing Arcane Blast's mana cost by 10% and increasing its damage by 16%.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Consortium’s Bauble",
+                "Arcane Blast"
+            ],
+            "date": null
+        },
+        {
+            "text": "Aether Attunement is removed; Consortium's Bauble takes its spot, Intuition takes Bauble's old spot and Amplification takes Intuition's old spot.",
+            "game": "retail",
+            "about": "class",
+            "change": "removed",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Aether Attunement",
+                "Consortium’s Bauble",
+                "Intuition",
+                "Amplification"
+            ],
+            "date": null
+        },
+        {
+            "text": "Prismatic Bolt Rank 2 increases Arcane Missiles damage by 5%/10% (was 15%/30%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Prismatic Bolt",
+                "Arcane Missiles"
+            ],
+            "date": null
+        },
+        {
+            "text": "Conduit of the Celestials: Celestial Conduit damage +125%, Courage of the White Tiger damage +20%, Strength of the Black Ox damage and absorption +20%, Flight of the Red Crane damage and healing +100%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Monk",
+            "spec": null,
+            "names": [
+                "Celestial Conduit",
+                "Courage of the White Tiger",
+                "Strength of the Black Ox",
+                "Flight of the Red Crane"
+            ],
+            "date": null
+        },
+        {
+            "text": "Unity Within makes the August Celestials assist at 100% effectiveness (was 200%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Monk",
+            "spec": null,
+            "names": [
+                "Unity Within"
+            ],
+            "date": null
+        },
+        {
+            "text": "Heart of the Jade Serpent is extended by new applications instead of creating separate auras.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": null,
+            "names": [
+                "Heart of the Jade Serpent"
+            ],
+            "date": null
+        },
+        {
+            "text": "Master of Harmony Purified Spirit redesigned: after Celestial Brew, Celestial Infusion or Thunder Focus Tea, expel 20% of stored vitality every 2 seconds as damage or healing to nearby targets, for 8 seconds or until depleted.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": null,
+            "names": [
+                "Purified Spirit",
+                "Celestial Brew",
+                "Celestial Infusion",
+                "Thunder Focus Tea"
+            ],
+            "date": null
+        },
+        {
+            "text": "Coalescence: Aspect of Harmony can spread to a nearby ally or enemy, and direct healing or damage on an affected target can intensify it by up to 20%.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": null,
+            "names": [
+                "Coalescence",
+                "Aspect of Harmony"
+            ],
+            "date": null
+        },
+        {
+            "text": "Mistweaver Master of Harmony: Clarity of Purpose makes Gusts of Mist generate vitality, and Overwhelming Force makes Rising Sun Kick deal 15% extra damage in a line (reduced above 5 targets), convertible to healing via Ancient Teachings.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Clarity of Purpose",
+                "Overwhelming Force",
+                "Rising Sun Kick",
+                "Ancient Teachings"
+            ],
+            "date": null
+        },
+        {
+            "text": "Mantra of Purity increases self-healing by 10% and healing spells cast on yourself grant an absorb shield.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Mantra of Purity"
+            ],
+            "date": null
+        },
+        {
+            "text": "Endless Draught gives Thunder Focus Tea 1 extra charge and augments it: Enveloping Mist instant healing +100%, Renewing Mist duration +10 seconds more, Rising Sun Kick converts damage to healing at an additional 100% effectiveness.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Endless Draught",
+                "Thunder Focus Tea",
+                "Enveloping Mist",
+                "Renewing Mist",
+                "Rising Sun Kick"
+            ],
+            "date": null
+        },
+        {
+            "text": "Manifestation increases Chi Wave damage and healing by 400% (was 50%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Manifestation",
+                "Chi Wave"
+            ],
+            "date": null
+        },
+        {
+            "text": "Windwalker Shado-Pan Flurry Strike damage increased by 50%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Monk",
+            "spec": "Windwalker",
+            "names": [
+                "Flurry Strike"
+            ],
+            "date": null
+        },
+        {
+            "text": "Celestial Brew redesigned: for 16 seconds, Stagger is 20% more effective and magical damage is Staggered at the same rate as Physical.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Brewmaster",
+            "names": [
+                "Celestial Brew",
+                "Stagger"
+            ],
+            "date": null
+        },
+        {
+            "text": "Celestial Infusion redesigned: reduces damage taken by 30% for 16 seconds.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Brewmaster",
+            "names": [
+                "Celestial Infusion"
+            ],
+            "date": null
+        },
+        {
+            "text": "Resplendent Mist redesigned: Gusts of Mist healing increased by up to 60%/120%, more on lower health allies.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Resplendent Mist",
+                "Gusts of Mist"
+            ],
+            "date": null
+        },
+        {
+            "text": "Mistweaver healing and absorption, Ancient Teachings healing and Way of the Crane healing are reduced by 15%, not in PvP.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Ancient Teachings",
+                "Way of the Crane"
+            ],
+            "date": null
+        },
+        {
+            "text": "Refreshment grants 3 stacks of Mana Tea (was 5).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Refreshment",
+                "Mana Tea"
+            ],
+            "date": null
+        },
+        {
+            "text": "Mana Tea channels 20% faster, and Energizing Brew increases its channel speed by 40% (was 50%).",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Mana Tea",
+                "Energizing Brew"
+            ],
+            "date": null
+        },
+        {
+            "text": "Yu'lon's Soothing Breath healing is increased by 10% of your Mastery value.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Yu’lon’s Soothing Breath"
+            ],
+            "date": null
+        },
+        {
+            "text": "Spiritfont no longer switches target when healing a full health ally and always targets up to 5 allies if available.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Spiritfont"
+            ],
+            "date": null
+        },
+        {
+            "text": "Strike of the Windlord damage increased by 30%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Monk",
+            "spec": "Windwalker",
+            "names": [
+                "Strike of the Windlord"
+            ],
+            "date": null
+        },
+        {
+            "text": "Drinking Horn Cover increases Zenith's internal cooldown to match its duration increase.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Windwalker",
+            "names": [
+                "Drinking Horn Cover",
+                "Zenith"
+            ],
+            "date": null
+        },
+        {
+            "text": "Tigereye Brew Rank 3 increases Zenith Stomp damage by 80% when striking a single target.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Monk",
+            "spec": "Windwalker",
+            "names": [
+                "Tigereye Brew",
+                "Zenith Stomp"
+            ],
+            "date": null
+        },
+        {
+            "text": "Holy Paladin healing and absorption and Avenging Crusader healing reduced by 15%, not in PvP.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Paladin",
+            "spec": "Holy",
+            "names": [
+                "Avenging Crusader"
+            ],
+            "date": null
+        },
+        {
+            "text": "Beacon of Virtue mana cost reduced to 2% of base mana (was 4.5%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": "Holy",
+            "names": [
+                "Beacon of Virtue"
+            ],
+            "date": null
+        },
+        {
+            "text": "Protection Word of Glory redesigned: heals for 20% of your maximum health; on yourself, healing is increased by up to 200% based on missing health and 100% of the mana cost is refunded.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Paladin",
+            "spec": "Protection",
+            "names": [
+                "Word of Glory"
+            ],
+            "date": null
+        },
+        {
+            "text": "Blessed Word: Word of Glory healing is increased by crit chance, and overhealing grants an absorb for 80% of the overhealing.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Paladin",
+            "spec": "Protection",
+            "names": [
+                "Blessed Word",
+                "Word of Glory"
+            ],
+            "date": null
+        },
+        {
+            "text": "Holy Archon: new Consistent Form reduces Apotheosis cooldown by 30 seconds (choice node with Perfected Form), and Halo is triggered by Apotheosis instead of being its own spell.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Priest",
+            "spec": "Holy",
+            "names": [
+                "Consistent Form",
+                "Apotheosis",
+                "Perfected Form",
+                "Halo"
+            ],
+            "date": null
+        },
+        {
+            "text": "Holy Archon Focused Outburst reduces Prayer of Healing's mana cost by 30% (was 10%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Holy",
+            "names": [
+                "Focused Outburst",
+                "Prayer of Healing"
+            ],
+            "date": null
+        },
+        {
+            "text": "Shadow Archon: new Consistent Form reduces Voidform cooldown by 30 seconds (choice node with Perfected Form), and Halo is triggered by Voidform instead of being its own spell.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Consistent Form",
+                "Voidform",
+                "Perfected Form",
+                "Halo"
+            ],
+            "date": null
+        },
+        {
+            "text": "Empowered Surges redesigned: Mind Blast has a 30% chance to upgrade the next Mind Flay to Mind Flay: Insanity; Mind Flay: Insanity damage increased by 30%.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Empowered Surges",
+                "Mind Blast",
+                "Mind Flay: Insanity"
+            ],
+            "date": null
+        },
+        {
+            "text": "Voidweaver Voidwraith stays by your side instead of teleporting when talented for Inescapable Torment.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Voidwraith",
+                "Inescapable Torment"
+            ],
+            "date": null
+        },
+        {
+            "text": "Shadow Voidweaver Entropic Rift damage increased by 100%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Entropic Rift"
+            ],
+            "date": null
+        },
+        {
+            "text": "Discipline healing and absorption and Atonement healing reduced by 15%, not in PvP; Atonement healing no longer falls off as sharply with more targets.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Atonement"
+            ],
+            "date": null
+        },
+        {
+            "text": "Void Infusion increases Atonement healing of Void Blast and Penance by 45% (was 75%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Void Infusion",
+                "Atonement",
+                "Void Blast",
+                "Penance"
+            ],
+            "date": null
+        },
+        {
+            "text": "Evangelism's bonus also applies to Power Word: Radiance's Atonement (120% duration instead of 60%), casts Radiance at 200% effectiveness (was 150%) and reduces the mana cost of the next 2 casts by 50% (was 40%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Evangelism",
+                "Power Word: Radiance"
+            ],
+            "date": null
+        },
+        {
+            "text": "Evangelism mana cost increased to 3% base mana (was 0.8%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Evangelism"
+            ],
+            "date": null
+        },
+        {
+            "text": "Discipline Shadowfiend returns 0.1% mana per melee swing (was 0.5%) and Voidwraith returns 0.1% per attack (was 0.5%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Shadowfiend",
+                "Voidwraith"
+            ],
+            "date": null
+        },
+        {
+            "text": "Discipline Shadowfiend melee damage increased by 150% and duration increased to 6 seconds (was 5).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Shadowfiend"
+            ],
+            "date": null
+        },
+        {
+            "text": "Penance mana cost reduced by 15% and its damage and healing increased by 30%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Penance"
+            ],
+            "date": null
+        },
+        {
+            "text": "Power Word: Shield and Void Shield mana cost increased by 8%.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Power Word: Shield",
+                "Void Shield"
+            ],
+            "date": null
+        },
+        {
+            "text": "Power Word: Radiance healing increased by 100%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Power Word: Radiance"
+            ],
+            "date": null
+        },
+        {
+            "text": "Discipline Midnight Season 2 2-set reduces Mind Blast's cooldown by 1 second (was 2).",
+            "game": "retail",
+            "about": "item",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Mind Blast"
+            ],
+            "date": null
+        },
+        {
+            "text": "Holy Priest healing and absorption reduced by 15%, not in PvP.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Holy",
+            "names": [],
+            "date": null
+        },
+        {
+            "text": "Enlightenment makes mana regenerate 15% faster (was 25%).",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Holy",
+            "names": [
+                "Enlightenment"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Shadow talent Swarm of Tentacles reduces Tentacle Slam's cooldown by 3 seconds; Maddening Tentacles is removed.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Swarm of Tentacles",
+                "Tentacle Slam",
+                "Maddening Tentacles"
+            ],
+            "date": null
+        },
+        {
+            "text": "Shadow damage: Shadow Word: Death +35%, Mind Blast +25%, Void Blast +20%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Shadow Word: Death",
+                "Mind Blast",
+                "Void Blast"
+            ],
+            "date": null
+        },
+        {
+            "text": "Improved Voidform makes Voidform instant cast instead of adding Void Volley charges.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Improved Voidform",
+                "Voidform",
+                "Void Volley"
+            ],
+            "date": null
+        },
+        {
+            "text": "Tentacle Slam applies damage and debuffs more quickly and hits targets in a line from the tentacle instead of from the Priest.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Tentacle Slam"
+            ],
+            "date": null
+        },
+        {
+            "text": "Shadow's Shadowfiend melee damage increased by 150% and duration increased to 6 seconds (was 5).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Shadowfiend"
+            ],
+            "date": null
+        },
+        {
+            "text": "Outlaw Trickster: Flawless Form increases finisher damage by 3% per stack (was 4%), and Disorienting Strikes no longer reduces Killing Spree's cooldown.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Flawless Form",
+                "Disorienting Strikes",
+                "Killing Spree"
+            ],
+            "date": null
+        },
+        {
+            "text": "Caustic Spatter damage is increased by damage-taken modifiers on the initial target, but not by those on additional targets.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": "Assassination",
+            "names": [
+                "Caustic Spatter"
+            ],
+            "date": null
+        },
+        {
+            "text": "Assassination's one button rotation uses Shiv as a generator with the Season 3 set bonus.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": "Assassination",
+            "names": [
+                "Shiv"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Outlaw talent Better Lucky Than Good turns a One of a Kind Roll the Bones result into Double Trouble, and replaces Keep It Rolling, which is removed.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Better Lucky Than Good",
+                "Roll the Bones",
+                "Keep It Rolling"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Outlaw talent Precise Cuts increases Blade Flurry damage by 20% against 4 or fewer total targets, replacing Dancing Steel, which is removed.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Precise Cuts",
+                "Blade Flurry",
+                "Dancing Steel"
+            ],
+            "date": null
+        },
+        {
+            "text": "Ruthlessness: spending 5 or more combo points on a finisher grants 1 combo point and a 30% chance of a second.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Ruthlessness"
+            ],
+            "date": null
+        },
+        {
+            "text": "Ace Up Your Sleeve has a 2%/5% chance per combo point spent (was 3%/6%) and grants 5 combo points (was 4).",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Ace Up Your Sleeve"
+            ],
+            "date": null
+        },
+        {
+            "text": "Blade Flurry cleave lasts 15 seconds (was 10) and strikes for 26% of attack damage (was 28%).",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Blade Flurry"
+            ],
+            "date": null
+        },
+        {
+            "text": "Blade Flurry's direct damage and cleave hit any number of nearby targets, reduced beyond 5, instead of 5/8 targets at full damage and 4/7 extra cleave targets.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Blade Flurry"
+            ],
+            "date": null
+        },
+        {
+            "text": "Blade Flurry cleave damage is increased by damage-taken modifiers on the initial target, but not by those on additional targets.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Blade Flurry"
+            ],
+            "date": null
+        },
+        {
+            "text": "Blade Rush grants 30 Energy over 6 seconds (was 25 over 5), and Preparation no longer resets its cooldown.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Blade Rush",
+                "Preparation"
+            ],
+            "date": null
+        },
+        {
+            "text": "Killing Spree damage reduced by 20%.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Killing Spree"
+            ],
+            "date": null
+        },
+        {
+            "text": "Outlaw damage: Dispatch +15%, Sinister Strike +10%, Ambush +10%, Pistol Shot +10%.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Dispatch",
+                "Sinister Strike",
+                "Ambush",
+                "Pistol Shot"
+            ],
+            "date": null
+        },
+        {
+            "text": "Cut to the Chase also makes Between the Eyes grant 3 seconds of Slice and Dice per combo point spent.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Cut to the Chase",
+                "Between the Eyes",
+                "Slice and Dice"
+            ],
+            "date": null
+        },
+        {
+            "text": "Nature's Guardian's cooldown can be tracked in the Cooldown Manager.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Nature’s Guardian"
+            ],
+            "date": null
+        },
+        {
+            "text": "Enhancement Stormbringer Arc Discharge: Tempest resets Lava Lash's cooldown, makes it deal 75% more damage and cast Stormstrike at 100% effectiveness, up to 2 charges.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Shaman",
+            "spec": "Enhancement",
+            "names": [
+                "Arc Discharge",
+                "Tempest",
+                "Lava Lash",
+                "Stormstrike"
+            ],
+            "date": null
+        },
+        {
+            "text": "Lightning Strikes accumulates toward 10 Maelstrom Weapon stacks spent instead of requiring 10 to be spent at once.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": "Enhancement",
+            "names": [
+                "Lightning Strikes",
+                "Maelstrom Weapon"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Shaman healing and absorption reduced by 15%, not in PvP.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Shaman",
+            "spec": "Restoration",
+            "names": [],
+            "date": null
+        },
+        {
+            "text": "Restoration mana costs: Chain Heal, Healing Wave and Riptide reduced by 10%; Chain Heal is unchanged for other specs.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": "Restoration",
+            "names": [
+                "Chain Heal",
+                "Healing Wave",
+                "Riptide"
+            ],
+            "date": null
+        },
+        {
+            "text": "Hellcaller Malevolence grants 8 stacks of Wither (was 6).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Malevolence",
+                "Wither"
+            ],
+            "date": null
+        },
+        {
+            "text": "Affliction Hellcaller: Blackened Soul benefits from Mastery: Potent Afflictions, and Seeds of Their Demise gives a 20% chance of a Soul Shard on Blackened Soul damage instead of granting Shard Instability.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Blackened Soul",
+                "Mastery: Potent Afflictions",
+                "Seeds of Their Demise",
+                "Shard Instability"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Pure Agony: Agony's max stacks +4, and a natural stack gain has a 20% chance to add another.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Pure Agony",
+                "Agony"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Mystic Vulnerability: enemies take 1% more damage from you per periodic effect of yours on them.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Mystic Vulnerability"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Shared Suffering: Unstable Affliction and Seed of Corruption each affect 2 additional targets at 50% effectiveness.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Shared Suffering",
+                "Unstable Affliction",
+                "Seed of Corruption"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Soul Mastery: casting Haunt increases Mastery by 5% for 10 seconds.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Soul Mastery",
+                "Haunt"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Shatter Soul: Haunt initial damage +30%, Unstable Affliction or Seed of Corruption casts shorten active Haunt by 2 seconds, and Haunt's cooldown resets when it is removed.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Shatter Soul",
+                "Haunt"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Compounding Horror: Agony and Corruption damage has a 10% chance to make the next Unstable Affliction instantly deal 10% of its total damage or the next Seed of Corruption deal 10% more, stacking up to 5 times.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Compounding Horror"
+            ],
+            "date": null
+        },
+        {
+            "text": "Xavius' Gambit redesigned: Unstable Affliction +5% damage and 0.3 seconds shorter cast; Seed of Corruption +10% damage and 0.8 seconds shorter cast.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Xavius’ Gambit"
+            ],
+            "date": null
+        },
+        {
+            "text": "Malefic Grasp redesigned: Summon Darkglare becomes Malefic Grasp after it ends, castable 2 times before Darkglare's cooldown finishes; it deals damage over 3.5 seconds and its damage makes other periodic effects instantly deal 30% of their periodic damage.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Malefic Grasp",
+                "Summon Darkglare"
+            ],
+            "date": null
+        },
+        {
+            "text": "Dark Harvest benefits from Mastery: Potent Afflictions.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Dark Harvest"
+            ],
+            "date": null
+        },
+        {
+            "text": "Contagion has 2 ranks (15%/25% crit damage) and Malediction has 2 ranks (5%/10% crit chance), both for Agony, Corruption/Wither and Unstable Affliction.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Contagion",
+                "Malediction"
+            ],
+            "date": null
+        },
+        {
+            "text": "Affliction talents removed: Cascading Calamity, Nether Plating, Practiced Pestilence, Seeds of Destruction and Sow the Seeds; several talents move.",
+            "game": "retail",
+            "about": "class",
+            "change": "removed",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Cascading Calamity",
+                "Nether Plating",
+                "Practiced Pestilence",
+                "Seeds of Destruction",
+                "Sow the Seeds"
+            ],
+            "date": null
+        },
+        {
+            "text": "Arms Ignore Pain duration reduced to 5 seconds (was 12) and it no longer triggers the global cooldown.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Warrior",
+            "spec": "Arms",
+            "names": [
+                "Ignore Pain"
+            ],
+            "date": null
+        },
+        {
+            "text": "Arms Ravager moves 20% faster and detects and chases enemies at 33% greater range.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Arms",
+            "names": [
+                "Ravager"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Protection talent Executioner's Vigor: Execute damage generates 100% additional Ignore Pain from Brutal Vitality.",
+            "game": "retail",
+            "about": "class",
+            "change": "new",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Executioner’s Vigor",
+                "Execute",
+                "Brutal Vitality"
+            ],
+            "date": null
+        },
+        {
+            "text": "Protection Warrior all damage increased by 5%, and Vanguard gives 45% Stamina (was 40%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Vanguard"
+            ],
+            "date": null
+        },
+        {
+            "text": "Protection Ignore Pain duration increased to 15 seconds (was 12), and Brutal Vitality adds 12% of damage dealt to Ignore Pain (was 10%).",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Ignore Pain",
+                "Brutal Vitality"
+            ],
+            "date": null
+        },
+        {
+            "text": "Best Served Cold no longer makes Revenge increase the next Thunder Clap's damage.",
+            "game": "retail",
+            "about": "class",
+            "change": "nerf",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Best Served Cold",
+                "Revenge",
+                "Thunder Clap"
+            ],
+            "date": null
+        },
+        {
+            "text": "Protection Ravager moves 20% faster and detects and chases enemies at 33% greater range.",
+            "game": "retail",
+            "about": "class",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Ravager"
+            ],
+            "date": null
+        },
+        {
+            "text": "Protection talents removed: Enduring Alacrity, Focused Vigor and Into the Fray; many talents move.",
+            "game": "retail",
+            "about": "class",
+            "change": "removed",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Enduring Alacrity",
+                "Focused Vigor",
+                "Into the Fray"
+            ],
+            "date": null
+        },
+        {
+            "text": "Phalanx Ranks 2 and 3 increase Revenge and Phalanx cone damage instead of Thunder Clap.",
+            "game": "retail",
+            "about": "class",
+            "change": "change",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Phalanx",
+                "Revenge",
+                "Thunder Clap"
+            ],
+            "date": null
+        },
+        {
+            "text": "Blood S3 set. 2pc: Heart Strike during Dancing Rune Weapon applies Void Erosion (+1% damage taken from you, up to 10%, 15 seconds). 4pc: Death Strike on an eroded enemy cuts DRW cooldown by 2 seconds and afflicted enemies take Shadow damage.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Death Knight",
+            "spec": "Blood",
+            "names": [
+                "Void Erosion",
+                "Heart Strike",
+                "Dancing Rune Weapon",
+                "Death Strike"
+            ],
+            "date": null
+        },
+        {
+            "text": "Frost DK S3 set. 2pc: consuming Killing Machine cuts Empower Rune Weapon cooldown by 1.0 seconds, Killing Streak gives 1.5% Strength per stack. 4pc: consuming Rime grants Killing Machine and echoes Howling Blast at 50%; Killing Machine stacks 2 more times.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Death Knight",
+            "spec": "Frost",
+            "names": [
+                "Killing Machine",
+                "Empower Rune Weapon",
+                "Killing Streak",
+                "Rime",
+                "Howling Blast"
+            ],
+            "date": null
+        },
+        {
+            "text": "Unholy S3 set. 2pc: Scourge Strike extends Soul Reaper by 1.5 seconds up to 9, and Lesser Ghoul stacks consumed by Soul Reaper cast Putrefy at 100%. 4pc: Soul Reaper scar pulses Shadow damage, 15% more per second Soul Reaper was active.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Death Knight",
+            "spec": "Unholy",
+            "names": [
+                "Scourge Strike",
+                "Soul Reaper",
+                "Putrefy"
+            ],
+            "date": null
+        },
+        {
+            "text": "Devourer S3 set. 2pc: Collapsing Star needs 5 fewer Soul Fragments in Void Metamorphosis. 4pc: Collapsing Star grants Star Remnants (up to 5); after Void Metamorphosis, Consume calls one down for 50% of Collapsing Star's damage and generates 1 Soul Fragment.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Demon Hunter",
+            "spec": "Devourer",
+            "names": [
+                "Collapsing Star",
+                "Void Metamorphosis",
+                "Star Remnant",
+                "Consume"
+            ],
+            "date": null
+        },
+        {
+            "text": "Havoc S3 set. 2pc: Eye Beam cooldown -5 seconds, damage +65%. 4pc: Eye Beam summons a spirit that casts Void Beam for Shadow damage over 1.6 seconds, then strikes a nearby enemy.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Demon Hunter",
+            "spec": "Havoc",
+            "names": [
+                "Eye Beam",
+                "Void Beam"
+            ],
+            "date": null
+        },
+        {
+            "text": "Vengeance S3 set. 2pc: Sigil of Flame and Spirit Bomb explode again after 1 second for Shadow damage. 4pc: Immolation Aura ignites again after 1 second for 100% damage as Shadow, and during Void Immolation Frailty adds 4% more damage.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Demon Hunter",
+            "spec": "Vengeance",
+            "names": [
+                "Sigil of Flame",
+                "Spirit Bomb",
+                "Immolation Aura",
+                "Void Immolation",
+                "Frailty"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance S3 set. 2pc: spending Astral Power can fire a Voidfire beam for Shadow damage, reduced beyond 5 targets. 4pc: Voidfire deals 10% more, generates 5 Astral Power and cuts Eclipse cooldown by 1 second.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Voidfire",
+                "Eclipse"
+            ],
+            "date": null
+        },
+        {
+            "text": "Feral S3 set. 2pc: every 225 Energy spent grants a Void Slash charge (up to 3), a 25 Energy Swipe with 100% more damage plus split Shadow damage. 4pc: gaining a charge makes Bleeds deal 12% extra as Shadow for 6 seconds; Tiger's Fury grants a charge.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Feral",
+            "names": [
+                "Void Slash",
+                "Swipe",
+                "Tiger’s Fury"
+            ],
+            "date": null
+        },
+        {
+            "text": "Guardian S3 set. 2pc: Maul/Raze and Ravage +20% damage, Mangle +2 Rage. 4pc: each 40 Rage spent makes a Dark Shard; at 5, the next Maul/Raze or Ravage deals Shadow damage to the target and nearby enemies, reduced above 5 targets.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Guardian",
+            "names": [
+                "Maul",
+                "Raze",
+                "Ravage",
+                "Mangle",
+                "Dark Shard"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Druid S3 set. 2pc: consuming Soul of the Forest makes the next Wild Growth spawn a Void Orb that heals Wild Growth targets over 4 seconds. 4pc: Void Orb healing extends your HoTs by 0.5 seconds.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Soul of the Forest",
+                "Wild Growth",
+                "Void Orb"
+            ],
+            "date": null
+        },
+        {
+            "text": "Augmentation S3 set. 2pc: Duplicate damage +100%. 4pc: Duplicate spells can upgrade the next Azure Strike to Void Strike (+300% damage, extends Duplicate 3 seconds), up to 2 charges.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Evoker",
+            "spec": "Augmentation",
+            "names": [
+                "Duplicate",
+                "Azure Strike",
+                "Void Strike"
+            ],
+            "date": null
+        },
+        {
+            "text": "Devastation S3 set. 2pc: empower spells make the next Living Flame deal or heal 100% more and explode for 50% on 4 nearby targets, up to 2 charges. 4pc: that Living Flame grants Rising Fury during Dragonrage, otherwise extends Rising Fury by 3 seconds.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Evoker",
+            "spec": "Devastation",
+            "names": [
+                "Living Flame",
+                "Rising Fury",
+                "Dragonrage"
+            ],
+            "date": null
+        },
+        {
+            "text": "Preservation S3 set. 2pc: Verdant Embrace applies Echo at 100% and heals 35% more. 4pc: Verdant Embrace summons 2 Void Simulacrum that cast it on other injured allies at 80%, each applying Echo.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Evoker",
+            "spec": "Preservation",
+            "names": [
+                "Verdant Embrace",
+                "Echo",
+                "Void Simulacrum"
+            ],
+            "date": null
+        },
+        {
+            "text": "Beast Mastery S3 set. 2pc: Barbed Shot can empower the pet for 8 seconds and reset Kill Command; while empowered Kill Command deals 30% more and releases a Void Nova. 4pc: while empowered, Kill Command cooldown and Focus cost -50%.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Hunter",
+            "spec": "Beast Mastery",
+            "names": [
+                "Barbed Shot",
+                "Kill Command",
+                "Void Nova"
+            ],
+            "date": null
+        },
+        {
+            "text": "Marksmanship S3 set. 2pc: Lock and Load replaces Aimed Shot with Void Shot, which makes Aimed Shot and Rapid Fire recover 30% faster for 4 seconds. 4pc: Kill Shot damage +30% and Void Shot always grants Deathblow.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Hunter",
+            "spec": "Marksmanship",
+            "names": [
+                "Lock and Load",
+                "Void Shot",
+                "Aimed Shot",
+                "Rapid Fire",
+                "Kill Shot",
+                "Deathblow"
+            ],
+            "date": null
+        },
+        {
+            "text": "Survival S3 set. 2pc: Boomstick and Takedown deal 30% more and apply Twilight Rot, Shadow damage over 16 seconds. 4pc: Kill Command +30% damage, and Kill Command or Raptor Swipe on a rotted target damages up to 5 nearby enemies.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Hunter",
+            "spec": "Survival",
+            "names": [
+                "Boomstick",
+                "Takedown",
+                "Twilight Rot",
+                "Kill Command",
+                "Raptor Swipe"
+            ],
+            "date": null
+        },
+        {
+            "text": "Arcane S3 set. 2pc: Arcane Salvo stacks 5 more times, Arcane Missiles and Arcane Pulse +10% damage. 4pc: consuming max Arcane Salvo gives 5 Void Focus charges granting 2% crit and 2% Arcane Barrage, losing a stack every 5 seconds.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Arcane Salvo",
+                "Arcane Pulse",
+                "Void Focus",
+                "Arcane Barrage"
+            ],
+            "date": null
+        },
+        {
+            "text": "Fire S3 set. 2pc: Ignite builds Void Corruption equal to 6% of its damage, detonated by Meteor. 4pc: Meteor cooldown -10 seconds; consuming it (named Void Corrosion here) grants 1% Mastery for 6 seconds up to 10% and has a 25% chance to strike a nearby enemy.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Mage",
+            "spec": "Fire",
+            "names": [
+                "Ignite",
+                "Void Corruption",
+                "Void Corrosion",
+                "Meteor"
+            ],
+            "date": null
+        },
+        {
+            "text": "Frost Mage S3 set. 2pc: Frozen Orb fires Shadow Void Bolts and grants a Thermal Void. 4pc: Frozen Orb cooldown -15 seconds, and Void Bolts have a high chance to call an icy comet that deals Frost damage and Shatters 1 stack of Freezing.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Mage",
+            "spec": "Frost",
+            "names": [
+                "Frozen Orb",
+                "Void Bolts",
+                "Thermal Void",
+                "Freezing"
+            ],
+            "date": null
+        },
+        {
+            "text": "Brewmaster S3 set. 2pc: Blackout Kick applies Void Brand, 80% extra damage as Shadow over 8 seconds. 4pc: Tiger Palm can reset Blackout Kick and detonates active Void Brands with reduced splash.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Monk",
+            "spec": "Brewmaster",
+            "names": [
+                "Blackout Kick",
+                "Void Brand",
+                "Tiger Palm"
+            ],
+            "date": null
+        },
+        {
+            "text": "Mistweaver S3 set. 2pc: Zen Pulse makes Sheilun's Gift and Vivify apply an absorbing Void Cocoon. 4pc: Zen Pulse cuts Thunder Focus Tea cooldown by 5 seconds and Cocoons heal up to 5 allies when depleted or expired.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Monk",
+            "spec": "Mistweaver",
+            "names": [
+                "Zen Pulse",
+                "Sheilun’s Gift",
+                "Vivify",
+                "Void Cocoon",
+                "Thunder Focus Tea"
+            ],
+            "date": null
+        },
+        {
+            "text": "Windwalker S3 set. 2pc: Rushing Wind Kick causes a Void explosion within 10 yards, reduced beyond 5 targets, dealing 100% more to the primary target. 4pc: Fists of Fury has a 35% chance to activate Rushing Wind Kick and explosions deal 50% more.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Monk",
+            "spec": "Windwalker",
+            "names": [
+                "Rushing Wind Kick",
+                "Fists of Fury"
+            ],
+            "date": null
+        },
+        {
+            "text": "Holy Paladin S3 set. 2pc: a Void Orb stores 25% of effective Holy Shock damage and healing and releases healing on Word of Glory, keeping overhealing stored. 4pc: Beacon of Virtue casts 2 Holy Shocks at 100% on its primary target.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Paladin",
+            "spec": "Holy",
+            "names": [
+                "Void Orb",
+                "Holy Shock",
+                "Word of Glory",
+                "Beacon of Virtue"
+            ],
+            "date": null
+        },
+        {
+            "text": "Protection Paladin S3 set. 2pc: Avenger's Shield +10% damage and is retraced by a Shadow Void missile. 4pc: gaining Vanguard resets Avenger's Shield and the next Void missile deals 50% more.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Paladin",
+            "spec": "Protection",
+            "names": [
+                "Avenger’s Shield",
+                "Vanguard"
+            ],
+            "date": null
+        },
+        {
+            "text": "Retribution S3 set. 2pc: Greater Judgment is 10% more effective and becomes Corrupted Judgment, which on consumption can grant 10% Haste for 12 seconds (RPPM). 4pc: in the last 5 seconds, offensive abilities with 30 second or longer cooldowns recharge 200% faster.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Paladin",
+            "spec": "Retribution",
+            "names": [
+                "Greater Judgment",
+                "Corrupted Judgment"
+            ],
+            "date": null
+        },
+        {
+            "text": "Discipline S3 set. 2pc: Shadow Word: Death +50% damage and its execute threshold becomes 35% (from 20%). 4pc: Void Shield makes the next Shadow Word: Death ignore its cooldown, deal execute damage and summon a Voidwraith for 5 seconds.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Shadow Word: Death",
+                "Void Shield",
+                "Voidwraith"
+            ],
+            "date": null
+        },
+        {
+            "text": "Holy Priest S3 set. 2pc: Cosmic Ripple conjures a Discordant Note that heals an injured ally. 4pc: Benediction conjures 5 Discordant Notes.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Priest",
+            "spec": "Holy",
+            "names": [
+                "Cosmic Ripple",
+                "Discordant Note",
+                "Benediction"
+            ],
+            "date": null
+        },
+        {
+            "text": "Shadow S3 set. 2pc: Mind Blast has a 25% chance to conjure Void Apparitions and its cooldown is 1.5 seconds shorter. 4pc: Mind Blast applies Void Tear, Shadow damage over 3 seconds and +6% damage from you, extended if already active.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Mind Blast",
+                "Void Apparitions",
+                "Void Tear"
+            ],
+            "date": null
+        },
+        {
+            "text": "Assassination S3 set. 2pc: Shiv damage +2000% and fires a Void Wave cone (reduced beyond 5 targets) generating 1 combo point per crit. 4pc: Envenom has a 6% chance per combo point to reset Shiv, and Void Wave crit chance +5%.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Rogue",
+            "spec": "Assassination",
+            "names": [
+                "Shiv",
+                "Void Wave",
+                "Envenom"
+            ],
+            "date": null
+        },
+        {
+            "text": "Outlaw S3 set. 2pc: Pistol Shot with Opportunity fires a Void Bullet that generates 1 combo point and jumps to up to 4 more targets. 4pc: each bullet adds 8% melee weapon damage for 6 seconds (overlapping) and there is a 25% chance to fire two.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Rogue",
+            "spec": "Outlaw",
+            "names": [
+                "Pistol Shot",
+                "Opportunity",
+                "Void Bullet"
+            ],
+            "date": null
+        },
+        {
+            "text": "Subtlety S3 set. 2pc: Secret Technique casts give a 100% chance for the next one to ignore its cooldown and deal 30% damage. 4pc: Secret Technique creates a void clone dealing 70% damage.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Rogue",
+            "spec": "Subtlety",
+            "names": [
+                "Secret Technique"
+            ],
+            "date": null
+        },
+        {
+            "text": "Elemental S3 set. 2pc: Lava Surge becomes Void Surge, making the next 2 Lava Bursts instant and calling a Void Meteor. 4pc: Stormkeeper spells also call Void Meteors, and each Meteor gives 2% damage for 6 seconds, overlapping.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Shaman",
+            "spec": "Elemental",
+            "names": [
+                "Lava Surge",
+                "Void Surge",
+                "Lava Burst",
+                "Void Meteor",
+                "Stormkeeper"
+            ],
+            "date": null
+        },
+        {
+            "text": "Enhancement S3 set. 2pc: Flametongue Weapon becomes Shadowflame Weapon and Lava Lash can erupt Void Flames hitting the target and up to 4 others. 4pc: eruptions reset Stormstrike and Lava Lash and give both 55% more damage for 8 seconds.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Shaman",
+            "spec": "Enhancement",
+            "names": [
+                "Shadowflame Weapon",
+                "Lava Lash",
+                "Void Flames",
+                "Stormstrike"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Shaman S3 set. 2pc: Healing Stream or Stormstream Totem summons an 8 second Shadow Conduit Totem that siphons from the highest-health ally each second and heals the lowest for double. 4pc: its healing is stored and released by Nature's Swiftness on up to 5 allies.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Shaman",
+            "spec": "Restoration",
+            "names": [
+                "Healing Stream Totem",
+                "Stormstream Totem",
+                "Shadow Conduit Totem",
+                "Nature’s Swiftness"
+            ],
+            "date": null
+        },
+        {
+            "text": "Affliction S3 set. 2pc: Dark Harvest deals damage 20% more frequently and 20% more damage. 4pc: Dark Harvest summons Darkglare at 50% effectiveness for 10 seconds.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Dark Harvest",
+                "Darkglare"
+            ],
+            "date": null
+        },
+        {
+            "text": "Demonology S3 set. 2pc: Doom can stack and detonates for 30% extra to its host and 15% more to other enemies per stack. 4pc: summon spells with a cooldown add 2 Doom stacks on all affected enemies.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Demonology",
+            "names": [
+                "Doom"
+            ],
+            "date": null
+        },
+        {
+            "text": "Destruction S3 set. 2pc: Soul Fire +15% damage, 1 second shorter cast, and enemies within 10 yards take 50% of its damage as Shadow. 4pc: Soul Fire enhances 2 random spells to have no cost, no cooldown, 100% reduced cast time and 10% more damage.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Warlock",
+            "spec": "Destruction",
+            "names": [
+                "Soul Fire"
+            ],
+            "date": null
+        },
+        {
+            "text": "Arms S3 set. 2pc: Colossus Smash gives 10 seconds of Void-infused attacks applying a 6 second Void Burn (3 stacks) that detonates within 8 yards on expiry. 4pc: 2 more stacks, and crits on burning targets cause a 25% detonation.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Warrior",
+            "spec": "Arms",
+            "names": [
+                "Colossus Smash",
+                "Void Burn"
+            ],
+            "date": null
+        },
+        {
+            "text": "Fury S3 set. 2pc: Rampage has a 30% chance to unleash a Void Blast (cleave with Improved Whirlwind). 4pc: Rampage always triggers it during Recklessness, each trigger cuts Recklessness cooldown by 2 seconds, and Void Blast damage +25%.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Warrior",
+            "spec": "Fury",
+            "names": [
+                "Rampage",
+                "Void Blast",
+                "Improved Whirlwind",
+                "Recklessness"
+            ],
+            "date": null
+        },
+        {
+            "text": "Protection Warrior S3 set. 2pc: Execute +10% damage and triggers a Void Eruption hitting enemies within 10 yards. 4pc: Sudden Death chance significantly increased and Void Eruption damage +100%.",
+            "game": "retail",
+            "about": "item",
+            "change": "new",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Execute",
+                "Void Eruption",
+                "Sudden Death"
+            ],
+            "date": null
+        },
+        {
+            "text": "Essence of the Storm from the Primalist Tomorrow event becomes Warbound.",
+            "game": "retail",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Essence of the Storm"
+            ],
+            "date": null
+        },
+        {
+            "text": "Patron Orders that give Knowledge will supply every reagent and only ask for recipes you know, with a smaller commission and no reagent bags.",
+            "game": "retail",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Patron Orders"
+            ],
+            "date": null
+        },
+        {
+            "text": "Patron Orders with reagent bags or Artisan's Acuity become separate optional orders from specific patrons or unlocked through The Radiant Core Renown and the Deepskar Settlement questline.",
+            "game": "retail",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Patron Orders",
+                "Artisan’s Acuity",
+                "The Radiant Core",
+                "Deepskar Settlement"
+            ],
+            "date": null
+        },
+        {
+            "text": "New warband-wide PvP Season Journey earned from any PvP, with Ranks 1 to 20 giving rewards including Aspirant trinkets, Gladiator Weapon choice tokens, Bonus Conquest, Twilight Gladiator's Elite Armor and a Vicious Saddle.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "PvP Season Journey",
+                "Vicious Saddle"
+            ],
+            "date": null
+        },
+        {
+            "text": "The PvP Journey includes three new evergreen Elite Tokens for earning past-season Elite PvP cosmetics.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elite Tokens"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance PvP: Deep Roots raises the damage threshold of Entangling Roots and Mass Entanglement by 125% (was 75%).",
+            "game": "retail",
+            "about": "pvp",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Deep Roots",
+                "Entangling Roots",
+                "Mass Entanglement"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance PvP: Master Shapeshifter also reduces the global cooldown of shapeshift forms by 0.5 seconds.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Master Shapeshifter"
+            ],
+            "date": null
+        },
+        {
+            "text": "Balance PvP: Star Burst is removed.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "removed",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Star Burst"
+            ],
+            "date": null
+        },
+        {
+            "text": "Feral PvP: Strength of the Wild also reduces the global cooldown of shapeshift forms by 0.5 seconds.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Feral",
+            "names": [
+                "Strength of the Wild"
+            ],
+            "date": null
+        },
+        {
+            "text": "Feral PvP: Wicked Claws is removed.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "removed",
+            "class": "Druid",
+            "spec": "Feral",
+            "names": [
+                "Wicked Claws"
+            ],
+            "date": null
+        },
+        {
+            "text": "Guardian PvP: Master Shapeshifter also reduces the global cooldown of shapeshift forms by 0.5 seconds.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Guardian",
+            "names": [
+                "Master Shapeshifter"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Druid PvP: Deep Roots raises the damage threshold of Entangling Roots and Mass Entanglement by 125% (was 75%).",
+            "game": "retail",
+            "about": "pvp",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Deep Roots",
+                "Entangling Roots",
+                "Mass Entanglement"
+            ],
+            "date": null
+        },
+        {
+            "text": "Restoration Druid PvP: Lifebloom's final bloom and Everbloom are no longer increased by 15% in PvP.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "nerf",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Lifebloom",
+                "Everbloom"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Evoker PvP talent Winged Guardian: Rescue gives you and your ally an absorb of 30% of your maximum health for 5 seconds.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "new",
+            "class": "Evoker",
+            "spec": null,
+            "names": [
+                "Winged Guardian",
+                "Rescue"
+            ],
+            "date": null
+        },
+        {
+            "text": "Obsidian Mettle redesigned: while Obsidian Scales is active, interrupt and silence durations are reduced by 75% and you are immune to pushback.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "change",
+            "class": "Evoker",
+            "spec": null,
+            "names": [
+                "Obsidian Mettle",
+                "Obsidian Scales"
+            ],
+            "date": null
+        },
+        {
+            "text": "Time Stop works on both enemies and allies; on an enemy it counts as an incapacitate for diminishing returns.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "change",
+            "class": "Evoker",
+            "spec": null,
+            "names": [
+                "Time Stop"
+            ],
+            "date": null
+        },
+        {
+            "text": "Evoker PvP talent Chrono Loop is removed.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "removed",
+            "class": "Evoker",
+            "spec": null,
+            "names": [
+                "Chrono Loop"
+            ],
+            "date": null
+        },
+        {
+            "text": "Preservation PvP: Dream Projection cast time increased to 1.5 seconds, it no longer heals allies passed through, detonation range is 25 yards, healing/dispel is capped to 5 allies and healing is increased by 678%.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "change",
+            "class": "Evoker",
+            "spec": "Preservation",
+            "names": [
+                "Dream Projection"
+            ],
+            "date": null
+        },
+        {
+            "text": "Improved Mass Dispel becomes Mass Abolish: Mass Dispel cooldown reduced by 30 seconds and it damages enemy summons for 50% of your health.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "change",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Improved Mass Dispel",
+                "Mass Abolish",
+                "Mass Dispel"
+            ],
+            "date": null
+        },
+        {
+            "text": "Phase Shift makes the Priest fully dissolve out of existence for 1 second, with a more noticeable sound.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "change",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Phase Shift"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Discipline PvP talent Illuminate: after 6 seconds, reveals enemies within 40 yards of a targeted area, dealing Holy damage, preventing stealth and slowing by 50% for 12 seconds; 3 minute cooldown.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "new",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Illuminate"
+            ],
+            "date": null
+        },
+        {
+            "text": "Discipline Atonement healing increased by 10% in PvP.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Atonement"
+            ],
+            "date": null
+        },
+        {
+            "text": "Ultimate Radiance reduces Evangelism's cooldown by 30 seconds (was 45).",
+            "game": "retail",
+            "about": "pvp",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Ultimate Radiance",
+                "Evangelism"
+            ],
+            "date": null
+        },
+        {
+            "text": "Void Infusion is no longer decreased by 40% in PvP.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Void Infusion"
+            ],
+            "date": null
+        },
+        {
+            "text": "Inner Shadow no longer increases Atonement healing.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": "Discipline",
+            "names": [
+                "Inner Shadow",
+                "Atonement"
+            ],
+            "date": null
+        },
+        {
+            "text": "New Holy Priest PvP talent Illuminate: after 6 seconds, reveals enemies within 40 yards of a targeted area, dealing Holy damage, preventing stealth and slowing by 50% for 12 seconds; 3 minute cooldown.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "new",
+            "class": "Priest",
+            "spec": "Holy",
+            "names": [
+                "Illuminate"
+            ],
+            "date": null
+        },
+        {
+            "text": "Psyflay from Psyfiend shows as a large icon on raid frames, with a much larger beam and more noticeable impact visual.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "change",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Psyflay",
+                "Psyfiend"
+            ],
+            "date": null
+        },
+        {
+            "text": "A help tip will warn players inside PvP instances if they have no PvP trinket equipped.",
+            "game": "retail",
+            "about": "pvp",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": null
+        },
+        {
+            "text": "The Auction House search bar accepts stats to find items with those stats, for example Str Mas or multicraft resourcefulness.",
+            "game": "retail",
+            "about": "economy",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Auction House"
+            ],
+            "date": null
+        },
+        {
+            "text": "Auction House stat filters now include items with multiple stats, not only items with that stat exclusively.",
+            "game": "retail",
+            "about": "economy",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Auction House"
+            ],
+            "date": null
+        }
+    ],
+    "read": {
+        "by": "claude -p",
+        "model": "sonnet",
+        "at": "2026-12-16T08:08:40+00:00"
+    }
+}

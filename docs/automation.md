@@ -169,10 +169,35 @@ which the daily check reads: **Spell data** warns once a week passes with no che
 on the site at `/wow/updates` (GameUpdatesService). By hand: `--dry-run` fetches and compares builds
 only; `--no-deploy` imports and checks here without committing (it skips the repo checks).
 
+### The context check (from 2026-12-16)
+
+**Mondays and Thursdays 9am, Task Scheduler** (`MindCollector context check`, registered by
+`tools/weekly/register-context-check.ps1`): `php artisan context:refresh`, its output in
+`E:\MindCollector\context\last-run.log`. It reads Blizzard's new posts into dated entries in `data/context/`
+(`docs/context.md`):
+
+1. **Skips** unless the repo is clean, on production's branch and level with GitHub, like the spell check.
+   The shared steps are in `App\Console\Concerns\ShipsFromThisPc`.
+2. **Finds posts** through Wowhead's blue tracker and MMO-Champion's feed, then reads each one from
+   Blizzard: the forum topic's JSON, or the news page.
+   - It passes over a post when its first post isn't by staff, or when its title isn't about tuning,
+     hotfixes, patches, PvP, raids, professions or Forever.
+   - It drops the second copy of a post Blizzard put up twice.
+   - It re-reads a post whose text changed, and only the new lines are read.
+3. **Reads each post with Claude Code**: `claude -p`, no tools, Sonnet, with a JSON schema. That makes
+   the summary and the facts in its own words. At most 15 posts are read per run.
+   - It finds `claude` on PATH, or else in the newest VS Code extension. Pass `--claude=` to name it.
+4. **Commits** `data/context`, pushes and deploys. Then `ops:context-report` on the server emails the
+   posts added, or nothing new, skipped or failed. The daily check's **Context** line warns once 8 days
+   pass with no check.
+
+By hand:
+- `--dry-run` lists what would be read;
+- `--no-deploy` writes entries here and ships nothing;
+- `--url=<link>` reads one older post (a backfill).
+
 - **The /ask bridge was removed** on 2026-11-27 (app 0.6.40), with the site's Gemini answers
   (`ForeverAskService`) and the addon's Ask tab: the built-in features cover it (Chriso). In git history.
-- **Planned (2026-12-16):** reading Blizzard's posts and news every 3–4 days into dated context
-  (`docs/context.md`), from Task Scheduler like the spell check.
 - **Not yet built:** a weekly usage read by `claude -p` from Task Scheduler, on plan usage (talked
   through 2026-11-23). It would read a server report and write recommendations; it needs the PC on.
 

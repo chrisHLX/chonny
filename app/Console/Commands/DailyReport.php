@@ -60,7 +60,7 @@ class DailyReport extends Command
     public function handle(): int
     {
         $names = ['site' => 'Website', 'queue' => 'Queue workers', 'failedJobs' => 'Failed jobs', 'leaderboards' => 'Leaderboards',
-            'errors' => 'Errors logged', 'disk' => 'Disk space', 'certificate' => 'HTTPS certificate', 'spellData' => 'Spell data'];
+            'errors' => 'Errors logged', 'disk' => 'Disk space', 'certificate' => 'HTTPS certificate', 'spellData' => 'Spell data', 'contextCheck' => 'Context'];
         foreach ($names as $check => $name) {
             try {
                 $this->{$check}();
@@ -266,6 +266,34 @@ class DailyReport extends Command
             return;
         }
         $this->add('Spell data', ($state['result'] ?? '') === 'failed' ? 'WARN' : 'OK', 'The weekly spell check ran '.$at->diffForHumans().' and '.$what.'.');
+    }
+
+    /**
+     * The context check (context:refresh on Chriso's PC every 3-4 days, then ops:context-report
+     * here; docs/context.md). Quiet until the first check is recorded.
+     */
+    private function contextCheck(): void
+    {
+        $path = storage_path('app/'.ContextReport::STATE);
+        if (! is_file($path)) {
+            return;
+        }
+        $state = json_decode((string) file_get_contents($path), true) ?: [];
+        $at = isset($state['checkedAt']) ? Carbon::parse($state['checkedAt']) : null;
+        $what = match ($state['result'] ?? null) {
+            'added' => 'added '.($state['added'] ?? 0).' Blizzard '.Str::plural('post', (int) ($state['added'] ?? 0)),
+            'none' => 'found nothing new from Blizzard',
+            'skipped' => 'was skipped: '.($state['note'] ?? ''),
+            'failed' => 'failed: '.($state['note'] ?? ''),
+            default => 'left no result',
+        };
+        if (! $at || $at->lt(now()->subDays(8))) {
+            $this->add('Context', 'WARN', 'The context check last ran '.($at ? $at->diffForHumans() : 'never').' and '.$what.'. It runs from Task Scheduler on Chriso\'s PC, so the PC may have been off.',
+                ['The PC\'s log: E:\\MindCollector\\context\\last-run.log']);
+
+            return;
+        }
+        $this->add('Context', ($state['result'] ?? '') === 'failed' ? 'WARN' : 'OK', 'The context check ran '.$at->diffForHumans().' and '.$what.'.');
     }
 
     /** Errors in laravel.log over the last day, the commonest first. */

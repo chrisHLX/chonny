@@ -1,0 +1,3873 @@
+{
+    "id": "2026-12-15-wow-forever-hotfixes-december-15-2026",
+    "published": "2026-12-15T21:50:00Z",
+    "update": false,
+    "game": "forever",
+    "kind": "hotfixes",
+    "title": "WoW: Forever Hotfixes - December 15, 2026",
+    "source": {
+        "key": "news-24315281",
+        "name": "Blizzard",
+        "author": "Blizzard Entertainment",
+        "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+        "via": "by hand",
+        "hash": "c6658d0a5aefe0d8c85cff343245076f"
+    },
+    "summary": "This running hotfix list for WoW: Forever covers November 5 to December 15, 2026. The biggest changes are healer buffs for Paladin, Priest and Shaman, Warrior PvP tuning, a wide class pass on December 7, higher player health from December 1 and large nerfs to Barrow Deeps and Hyjal Summit. For the Auction House, December 11 cut materials for many flasks, elixirs and potions and lengthened elixir durations, and December 8 reworked Craftsman's Writs.",
+    "facts": [
+        {
+            "text": "Holy Shock base healing before spell power increased by 100%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Holy Shock"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Oath of Light bonus to Holy Shock increased by 74%, to 600 at max level (was 345).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Oath of Light",
+                "Holy Shock"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Bonus to Flash of Light increased by 100%, to 350 at max level (was 175).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Oath of Light",
+                "Flash of Light"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Oath of Light no longer has a Mana cost.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Oath of Light"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Infusion of Light no longer has charges and reduces Holy Light's cast time by 1 second for the full 15 seconds.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Infusion of Light",
+                "Holy Light"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Illumination refunds 70% of base mana cost (was 50%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Illumination"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Light's Vigil (all ranks) mana cost reduced by 20%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Light's Vigil"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Soul Warding's Mana discount to Power Word: Shield increased to 60% (was 15%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Soul Warding",
+                "Power Word: Shield"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Penance base healing increased by 100%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Penance"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Power Infusion now always applies to the Priest as well as the target.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Power Infusion"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Power Word: Shield now benefits from Power Infusion.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Power Word: Shield",
+                "Power Infusion"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Riptide cooldown 8 seconds (was 12), spell power benefit 20% per tick (was 10%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Riptide"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Riptide now ticks once on application.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Riptide"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Riptide's bonus to Chain Heal increased to 50% (was 25%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Riptide",
+                "Chain Heal"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Purification now also reduces the cast time of Healing Wave and Chain Heal by 0.1/0.2/0.3/0.4/0.5 seconds.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Purification",
+                "Healing Wave",
+                "Chain Heal"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Tidal Focus reduces healing spell mana costs by 2/4/6/8/10% (was 1/2/3/4/5%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Tidal Focus"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Mana Tide Totem (all ranks) now grants 25% increased Mana.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Mana Tide Totem"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Spearing Strike generates 15 Rage (was a cost of 15 Rage).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Arms",
+            "names": [
+                "Spearing Strike"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Spearing Strike cooldown 15 seconds (was 20 seconds).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Arms",
+            "names": [
+                "Spearing Strike"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Spearing Strike deals its increased damage against targets with an active Physical damage absorb such as Ice Barrier, Mana Shield, Power Word: Shield or Templar's Bulwark.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Arms",
+            "names": [
+                "Spearing Strike"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Mortal Strike deals 150% Weapon damage (was 100%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Arms",
+            "names": [
+                "Mortal Strike"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Enrage gives a 30% chance of 2/4/6/8/10% increased Physical damage after being hit by any damaging attack and a 100% chance of 5/10/15/20/25% after being critically struck, lasting 12 seconds; the weaker one only overwrites the crit version with less than 3 seconds remaining.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Warrior",
+            "spec": "Fury",
+            "names": [
+                "Enrage"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Iron Will is a 3-point talent giving 5/10/15% Fear and Stun duration reduction (was a 5-point talent giving 3/6/9/12/15%).",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Warrior",
+            "spec": "Protection",
+            "names": [
+                "Iron Will"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Snowtalon, Cinder, Bolt and Vitrix in Shaper's Terrace now drop Tarnished Undermine Reals.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Tarnished Undermine Reals"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Barrow Deeps non-encounter enemies have 15% less health; Deathvenom Crawler's Poison Charge minimum range increased to 8 yards.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Poison Charge"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Chillhowl's Stalagmite Upheaval single-target and AOE damage each reduced by 10%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Stalagmite Upheaval"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Khalith the Dreadspinner's Ruinous Blight initial damage reduced by 10% and periodic damage by 15%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Ruinous Blight"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Elder Tangleclaw's Flame Nova damage reduced by 9%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Flame Nova"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Well of Sorrow's Power Overwhelming periodic damage reduced by 10%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Power Overwhelming"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Hyjal Summit non-encounter enemies have 15% less health.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Hyjal Summit"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Bandalar's Thorns Aura damage reduced by 15%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Thorns Aura"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Kathris the Haunted's Fragmented Soul health reduced by 20%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Fragmented Soul"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Ancient of Decay's Mycosis periodic damage reduced by 33%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Mycosis"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Gharalis's Boiling Scream periodic damage reduced by 20%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Boiling Scream"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Anara Chillwind's Lunar Mark affects 4 targets (was 5) and deals 10% less damage; Lunar Bombardment damage reduced by 15%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Lunar Mark",
+                "Lunar Bombardment"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "The Wild King's Wild Spirits have 25% less health and Dreamfall periodic damage is reduced by 15%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Wild Spirits",
+                "Dreamfall"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "The 4-piece bonuses of Rock Sentinel Slicer, Matron's Call and Spirit of Eskhandar now activate; they previously did not.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Rock Sentinel Slicer",
+                "Matron's Call",
+                "Spirit of Eskhandar"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Hyjal Summit quest The Wild King Must Die now has a completion reward; players who already finished it can collect from Rix Xizzix in Booty Bay.",
+            "game": "forever",
+            "about": "raid",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "The Wild King Must Die"
+            ],
+            "date": "2026-12-15"
+        },
+        {
+            "text": "Winter's Chill's chance to apply from Frostbolt scales with cast time against Frostbolt's maximum cast time: 40% for a 1-second cast with Improved Frostbolt, 50% for a 1.5-second cast without it.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Winter's Chill",
+                "Frostbolt",
+                "Improved Frostbolt"
+            ],
+            "date": "2026-12-14"
+        },
+        {
+            "text": "Underdusk Frenzies in Hyjal Summit have significantly reduced melee power.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Underdusk Frenzies"
+            ],
+            "date": "2026-12-14"
+        },
+        {
+            "text": "Most gear from raid encounters in Barrow Deeps, Hyjal Summit and Onyxia's Lair has been modestly improved.",
+            "game": "forever",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Barrow Deeps",
+                "Hyjal Summit",
+                "Onyxia's Lair"
+            ],
+            "date": "2026-12-14"
+        },
+        {
+            "text": "Power Overwhelming can no longer be taken outside raid instances.",
+            "game": "forever",
+            "about": "raid",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Power Overwhelming"
+            ],
+            "date": "2026-12-14"
+        },
+        {
+            "text": "Ice Barrier base points: Ranks 1-2 up 20%, Rank 3 up 10%, Rank 4 unchanged.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Ice Barrier"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Mana Shield base points: Ranks 1-4 up 20%, Rank 5 up 8%, Rank 6 unchanged.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Mana Shield"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Fire Ward and Frost Ward base points: Ranks 1-3 up 30%, Rank 4 up 15%, Rank 5 unchanged.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Fire Ward",
+                "Frost Ward"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Power Word: Shield base points: Ranks 1-6 up 30%, Rank 7 up 20%, Rank 8 up 15%, Rank 9 up 7%, Rank 10 unchanged.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Power Word: Shield"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Drain Life base points: Ranks 1-4 up 20%, Rank 5 up 9%, Rank 6 unchanged.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Drain Life"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Anara Chillwind: Singularity and Starfall damage reduced by 35% and both can be resisted; Starfall starting cooldown increased by 2 seconds.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Singularity",
+                "Starfall"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Anara Chillwind: Lunar Mark cooldown up 7 seconds, affects 5 targets (was 6), damage down 4%; Lunar Venting damage down 35%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Lunar Mark",
+                "Lunar Venting"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Anara Chillwind: Lunar Fire cooldown decreased by 2 seconds.",
+            "game": "forever",
+            "about": "raid",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Lunar Fire"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "All stat-increase Elixirs that lasted 30 minutes now last 1 hour; 1-hour Elixirs and short utility or novelty potions are unchanged.",
+            "game": "forever",
+            "about": "profession",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixirs"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Winterfall Firewater and Distilled Firewater last 30 minutes (was 20 minutes).",
+            "game": "forever",
+            "about": "profession",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Winterfall Firewater",
+                "Distilled Firewater"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Flask of the Titans requires 20 Gromsblood (was 30) and 6 Stonescale Oil (was 10).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Flask of the Titans",
+                "Gromsblood",
+                "Stonescale Oil"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Flask of Distilled Wisdom requires 20 Dreamfoil (was 30) and 6 Icecap (was 10).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Flask of Distilled Wisdom",
+                "Dreamfoil",
+                "Icecap"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Flask of Supreme Power requires 20 Dreamfoil (was 30) and 6 Mountain Silversage (was 10).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Flask of Supreme Power",
+                "Dreamfoil",
+                "Mountain Silversage"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Flask of Chromatic Resistance requires 20 Icecap (was 30) and 6 Mountain Silversage (was 10).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Flask of Chromatic Resistance",
+                "Icecap",
+                "Mountain Silversage"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Greater Mageblood Elixir requires 2 Blindweed (was 3) and 1 Arthas' Tears (was 2).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Greater Mageblood Elixir",
+                "Blindweed",
+                "Arthas' Tears"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of the Phalanx requires 2 Sungrass (was 4).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of the Phalanx",
+                "Sungrass"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of Ferocity requires 2 Gromsblood (was 3).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of Ferocity",
+                "Gromsblood"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of Cunning requires 1 Gromsblood (was 2).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of Cunning",
+                "Gromsblood"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of the Grizzly requires 2 Gromsblood (was 3).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of the Grizzly",
+                "Gromsblood"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of the Whale requires 2 Dreamfoil (was 3).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of the Whale",
+                "Dreamfoil"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of Sages requires 3 Dreamfoil (was 4) and a Crystal Vial (was Imbued Vial).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of Sages",
+                "Dreamfoil",
+                "Crystal Vial",
+                "Imbued Vial"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of the Owl requires 3 Dreamfoil (was 4) and a Crystal Vial (was Imbued Vial).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of the Owl",
+                "Dreamfoil",
+                "Crystal Vial",
+                "Imbued Vial"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of Shadow Power requires 2 Ghost Mushroom (was 3).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of Shadow Power",
+                "Ghost Mushroom"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Greater Arcane Elixir requires 2 Dreamfoil (was 3).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Greater Arcane Elixir",
+                "Dreamfoil"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of Nature Power requires 3 Golden Sansam (was 4) and 1 Sungrass (was 2).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of Nature Power",
+                "Golden Sansam",
+                "Sungrass"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of Wicked Regeneration requires 1 Dreamfoil (was 2).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of Wicked Regeneration",
+                "Dreamfoil"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of Greater Spirit requires 2 Arthas' Tears (was 3).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of Greater Spirit",
+                "Arthas' Tears"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Greater Cleric's Elixir requires 2 Arthas' Tears (was 3).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Greater Cleric's Elixir",
+                "Arthas' Tears"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Elixir of Greater Fortitude requires 3 Sungrass (was 4).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elixir of Greater Fortitude",
+                "Sungrass"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Distilled Firewater requires 1 Gromsblood (was 2).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Distilled Firewater",
+                "Gromsblood"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Major Mana Potion requires 2 Dreamfoil (was 3) and 1 Icecap (was 2).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Major Mana Potion",
+                "Dreamfoil",
+                "Icecap"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Superior Mana Potion requires 1 Sungrass (was 2) and 1 Blindweed (was 2).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Superior Mana Potion",
+                "Sungrass",
+                "Blindweed"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Mighty Rage Potion requires 2 Gromsblood (was 3).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Mighty Rage Potion",
+                "Gromsblood"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Major Mender's Potion requires 2 Dreamfoil (was 3) and a Crystal Vial (was Imbued Vial).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Major Mender's Potion",
+                "Dreamfoil",
+                "Crystal Vial",
+                "Imbued Vial"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Major Frenzy Potion requires 2 Plaguebloom (was 3) and a Crystal Vial (was Imbued Vial).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Major Frenzy Potion",
+                "Plaguebloom",
+                "Crystal Vial",
+                "Imbued Vial"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Major Spellblasting Potion requires a Crystal Vial (was Imbued Vial).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Major Spellblasting Potion",
+                "Crystal Vial",
+                "Imbued Vial"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Disenchanting crafted raid items no longer grants a Malleable Essence of Nature.",
+            "game": "forever",
+            "about": "profession",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Malleable Essence of Nature"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Damaged Undermine Supply Crate gives significantly more materials, weighted toward raiding herbs, with a substantially higher chance of a rare bonus material.",
+            "game": "forever",
+            "about": "economy",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Damaged Undermine Supply Crate"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Damaged Undermine Supply Crate now contains Dark Rune and Death Lotus, and no longer gives Raw Winter Squid, Stonescale Eel, Devilsaur Leather or Huge Emerald.",
+            "game": "forever",
+            "about": "economy",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Damaged Undermine Supply Crate",
+                "Dark Rune",
+                "Death Lotus",
+                "Raw Winter Squid",
+                "Stonescale Eel",
+                "Devilsaur Leather",
+                "Huge Emerald"
+            ],
+            "date": "2026-12-11"
+        },
+        {
+            "text": "Explosive Trap and Frost Trap from multiple Hunters can now be on a target at the same time, and Explosive Trap now activates Entrapment and hits consistently.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Explosive Trap",
+                "Frost Trap",
+                "Entrapment"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Rend Blackhand, Pyroguard Emberseer and Lord Valthalak are now Elite, and Chromatic Elite Guards respawn with General Drakkisath.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Rend Blackhand",
+                "Pyroguard Emberseer",
+                "Lord Valthalak",
+                "Chromatic Elite Guards"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Ghoul Plague in Ruins of Lordaeron has a reduced effect.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Ghoul Plague"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Melee damage of all enemies in Barrow Deeps and Hyjal Summit reduced by 25%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Barrow Deeps",
+                "Hyjal Summit"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Barrow Deeps trash: Poison Spray damage down 12%, Frost Breath down 10%, Rend Flesh down 10%, and Poison Charge ticks less often.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Poison Spray",
+                "Frost Breath",
+                "Rend Flesh",
+                "Poison Charge"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Deepscar Brute: War Stomp damage down 30%, Cleave damage down 40% and chains to 3 targets (was 5), Execute damage down 30%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "War Stomp",
+                "Cleave",
+                "Execute"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Chillhowl health reduced by 20% and Blizzard damage by 10%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Chillhowl",
+                "Blizzard"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Broodweaver Arrax and Khalith the Dreadspinner health reduced by 10%; Ruinous Blight initial hit reduced by 10% with its damage over time unchanged.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Broodweaver Arrax",
+                "Khalith the Dreadspinner",
+                "Ruinous Blight"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Amethrax's Geode Pulse damage reduced by 10%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Geode Pulse"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Elder Tangleclaw, all four of its totems and Crushing Waters have 20% less health.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elder Tangleclaw",
+                "Crushing Waters"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Well of Sorrow and Corrupted Tears have 20% less health; Power Overwhelming damage reduced by 20% per stack.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Well of Sorrow",
+                "Corrupted Tears",
+                "Power Overwhelming"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Snow Giant Frostbolt Volley hits 10 targets (was 15), deals 20% more damage and is cast less often; Snow Giant Frost Nova damage down 50%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Frostbolt Volley",
+                "Frost Nova"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Bandalar and its Treants have 20% less health; Thorns aura damage reduced by 15%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Bandalar",
+                "Thorns"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Time-Lost Battalion's Chaotic Attack and Phasic Rend damage reduced by 10%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Chaotic Attack",
+                "Phasic Rend"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Old Gloomlurker: Mist-Forgotten Horrors health down 25% and Gruesome Wail damage down 10%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Mist-Forgotten Horrors",
+                "Gruesome Wail"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Elder Minderel and Ala'ro have 10% less health; Moonfire direct and periodic damage each reduced by 10%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Elder Minderel",
+                "Ala'ro",
+                "Moonfire"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Ancient of Decay health and Mycosis damage reduced by 20%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Ancient of Decay",
+                "Mycosis"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Gharalis's Boiling Scream initial damage reduced by 10% and periodic damage by 20%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Boiling Scream"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Anara Chillwind health, Lunar Cascade damage and Singularity periodic damage reduced by 20%; Starfall impacts 0.5 seconds later, shows its impact location and locks the target's location when the cast completes.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Anara Chillwind",
+                "Lunar Cascade",
+                "Singularity",
+                "Starfall"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "The Wild King's Dreamfall damage reduced by 10%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Dreamfall"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "The Draconic Infused Emblem is now unique-equipped.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Draconic Infused Emblem"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Warsong Gulch flag captures give 180 honor (was 80).",
+            "game": "forever",
+            "about": "pvp",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Warsong Gulch"
+            ],
+            "date": "2026-12-10"
+        },
+        {
+            "text": "Warchief's Blessing, Might of Stormwind and Rallying Cry of the Dragonslayer now affect players in all six capital cities.",
+            "game": "forever",
+            "about": "system",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Warchief's Blessing",
+                "Might of Stormwind",
+                "Rallying Cry of the Dragonslayer"
+            ],
+            "date": "2026-12-09"
+        },
+        {
+            "text": "Warchief's Blessing and Might of Stormwind no longer affect players in Durotar, The Barrens, Elwynn Forest, Westfall or Redridge Mountains.",
+            "game": "forever",
+            "about": "system",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Warchief's Blessing",
+                "Might of Stormwind"
+            ],
+            "date": "2026-12-09"
+        },
+        {
+            "text": "Darkmoon Faire Decks are now operational.",
+            "game": "forever",
+            "about": "item",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Darkmoon Faire Decks"
+            ],
+            "date": "2026-12-09"
+        },
+        {
+            "text": "Enchant Bracer - Lesser Deflection and Enchant Necklace - Deflection grant +5 Defense (was incorrectly +2).",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Enchant Bracer - Lesser Deflection",
+                "Enchant Necklace - Deflection"
+            ],
+            "date": "2026-12-09"
+        },
+        {
+            "text": "Hunter pets now gain hit chance from the Hunter's Ranged Hit Chance; they previously gained too much.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Summon Hawk's damage had been reduced by too much and has been fixed.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Summon Hawk"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Hunter pet base health and health scaling increased by 25%; pet auto attack damage reduced by 20% to undo an unintended damage increase.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Hunter",
+            "spec": null,
+            "names": [],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Mend Pet healing increased by 25%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Mend Pet"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Warlock pet base health and health scaling increased by 25%; pet auto attack damage reduced by 20% to undo an unintended damage increase.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Warlock",
+            "spec": null,
+            "names": [],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Health Funnel healing increased by 25%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Health Funnel"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "The Revelation Enchant is no longer consumed by the initial cast of Holy Shock and Light's Vigil, so both the Holy Shock on a Light's Vigil target and the Light's Vigil should critically strike.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Revelation",
+                "Holy Shock",
+                "Light's Vigil"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber and the Defias Enforcer's Garb set bonus no longer proc from non-damaging attacks or twice from Execute.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Iceblade Hacker",
+                "Warblade of Caer Darrow",
+                "Dreadfrost Saber",
+                "Defias Enforcer's Garb"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "All Healthstone ranks and many healing consumables and items, including Whipper Root Tuber, Enriched Manna Biscuit and Alterac Manna Biscuit, heal for 25% more.",
+            "game": "forever",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Healthstone",
+                "Whipper Root Tuber",
+                "Enriched Manna Biscuit",
+                "Alterac Manna Biscuit"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Tea with Sugar, Razorlash Root and Tessa's Tonic heal for 25% more, with their mana gain unchanged.",
+            "game": "forever",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Tea with Sugar",
+                "Razorlash Root",
+                "Tessa's Tonic"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Ankh of Life, Major and Minor Recombobulator, Orb of Noh'Orahil, Orb of Dar'Orahil, Crystal Restore, Night Dragon's Breath and Restoring Balm heal for 25% more.",
+            "game": "forever",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Ankh of Life",
+                "Major Recombobulator",
+                "Minor Recombobulator",
+                "Orb of Noh'Orahil",
+                "Orb of Dar'Orahil",
+                "Crystal Restore",
+                "Night Dragon's Breath",
+                "Restoring Balm"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Absorbs from Arena Grand Master, Mark of the Red Flight, Talisman of Arathor, Defiler's Talisman, Gnomish Harm Prevention Belt, Blazing Emblem and Jang'thraze the Protector increased by 25%.",
+            "game": "forever",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Arena Grand Master",
+                "Mark of the Red Flight",
+                "Talisman of Arathor",
+                "Defiler's Talisman",
+                "Gnomish Harm Prevention Belt",
+                "Blazing Emblem",
+                "Jang'thraze the Protector"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Lesser Arcanum of Constitution Health increased by 50%.",
+            "game": "forever",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Lesser Arcanum of Constitution"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Craftsman's Writs are now one-time quests (were daily) and writs drop slightly more often relative to Waylaid Crates.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Craftsman's Writs",
+                "Waylaid Crates"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Journeyman writs give 175 reputation (was 75) and up to 1 gold (was 50 silver).",
+            "game": "forever",
+            "about": "profession",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Craftsman's Writs"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Expert writs give 225 reputation (was 125) and up to 2 gold 50 silver (was 1 gold), and now require level 20.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Craftsman's Writs"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Artisan writs give 300 reputation (was 200) and up to 6 gold (was 2 gold), and now require level 35.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Craftsman's Writs"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "The crafting cost of many reputation recipes is significantly reduced and their required level raised to match each profession skill tier.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "New one-time quest You're Hired! (after Shipping Label): turn in 3 stocked Waylaid Crates for 3000 reputation, 25 Merchant's Favor and a Sealed Journeyman Writ.",
+            "game": "forever",
+            "about": "profession",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "You're Hired!",
+                "Waylaid Crates",
+                "Sealed Journeyman Writ"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "New one-time quest Special Deliveries (after You're Hired!): fulfill 3 Craftsman's Writs for 4000 reputation, 30 Merchant's Favor and a choice of a Sealed Journeyman, Expert or Artisan Writ.",
+            "game": "forever",
+            "about": "profession",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Special Deliveries",
+                "Craftsman's Writs"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Schematic: Gyrofreeze Ice Reflector is sold again by Xizzer Fizzbolt, and Pattern: Stormshroud Pants by Leonard Porter and Werg Thickblade.",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Schematic: Gyrofreeze Ice Reflector",
+                "Pattern: Stormshroud Pants"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Touch of the Grave deals 4% of the Undead's maximum health as damage (was 5%) and heals for 25% more, keeping damage the same after the health increase.",
+            "game": "forever",
+            "about": "system",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Touch of the Grave"
+            ],
+            "date": "2026-12-08"
+        },
+        {
+            "text": "Natural Reaction Dodge bonus 2/4/6/8/10% (was 1/2/3/4/5%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Natural Reaction"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Thick Hide armor per level 1/2/3 (was 0.66/1.33/2).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Thick Hide"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Lacerate weapon damage per stack 20% (was 10%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Lacerate"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Threat multipliers: Maul 1.2 (was 1.75), Lacerate weapon damage 1.5 (was 3.33), Lacerate damage over time 2.3 (was 3.33), Primal Bite 2.1 (was 3).",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Maul",
+                "Lacerate",
+                "Primal Bite"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Righteous Fury bonus to all threat generated 80% (was 33%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Righteous Fury"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Damage from Seal of Fury, Judgement of Fury and Holy Shield reduced by approximately 18%.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Seal of Fury",
+                "Judgement of Fury",
+                "Holy Shield"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Seal of Fury converts 100% of the damage it deals into an absorb (was 50%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Seal of Fury"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Improved Righteous Fury reduces damage taken while Righteous Fury is active by 4/8/12% (was 3/6/9%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Improved Righteous Fury"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Holy Shock base healing before modifiers increased by 20%, and Oath of Light's benefits by approximately 50%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": "Holy",
+            "names": [
+                "Holy Shock",
+                "Oath of Light"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Shadow Weaving increases Shadow damage by 3% per stack (was 2%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Shadow Weaving"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Improved Mind Flay increases damage per subsequent tick by 18/25% (was 10/20%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Improved Mind Flay",
+                "Mind Flay"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Damage increased: Eviscerate 11%, Deadly Poison 35%, Instant Poison 20%, Garrote 18%, Rupture 18%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Rogue",
+            "spec": null,
+            "names": [
+                "Eviscerate",
+                "Deadly Poison",
+                "Instant Poison",
+                "Garrote",
+                "Rupture"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Mutilate deals 100% weapon damage (was 90%) and 50% increased damage to Poisoned targets (was 20%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Rogue",
+            "spec": "Assassination",
+            "names": [
+                "Mutilate"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Aggression increases Eviscerate and Sinister Strike damage by 10/20/30% (was 5/10/15%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Rogue",
+            "spec": "Combat",
+            "names": [
+                "Aggression",
+                "Eviscerate",
+                "Sinister Strike"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Hemorrhage deals 145% weapon damage (was 100%), 210% with a dagger (was 145%), and increases the Rogue's Rupture and Garrote damage by 40% (was 15%).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Rogue",
+            "spec": "Subtlety",
+            "names": [
+                "Hemorrhage",
+                "Rupture",
+                "Garrote"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Boot Knife also reduces the cost of the next Finishing Move by 10 Energy when it triggers, and Death Mark's stored damage cap is increased by 50%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Rogue",
+            "spec": "Subtlety",
+            "names": [
+                "Boot Knife",
+                "Death Mark"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Call of Thunder also reduces the mana cost of Lightning Bolt and Chain Lightning by 50%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": "Elemental",
+            "names": [
+                "Call of Thunder",
+                "Lightning Bolt",
+                "Chain Lightning"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Lightning Mastery cooldown 2 minutes (was 3 minutes).",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": "Elemental",
+            "names": [
+                "Lightning Mastery"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Maelstrom Weapon also increases Spell Hit chance by 1/3/5/7/9% and Lightning Bolt damage per Maelstrom stack by 3/6/9/12/15%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": "Enhancement",
+            "names": [
+                "Maelstrom Weapon",
+                "Lightning Bolt"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Bind-on-Pickup dungeon encounter rewards, including the Dire Maul Tribute chest, are restricted to players present when the boss was defeated.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Dire Maul"
+            ],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Unintentionally accessible early-development Priest and Hunter talents were removed and their points refunded.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-07"
+        },
+        {
+            "text": "Strider Kick now shares a cooldown with Aimed Shot and Multi-Shot.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Strider Kick",
+                "Aimed Shot",
+                "Multi-Shot"
+            ],
+            "date": "2026-12-04"
+        },
+        {
+            "text": "Arcane Shot damage reduced by approximately 30% on all ranks.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Arcane Shot"
+            ],
+            "date": "2026-12-04"
+        },
+        {
+            "text": "Hunter's Mark grants 90 Ranged Attack Power at max rank (was 143), lower ranks reduced proportionately.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Hunter's Mark"
+            ],
+            "date": "2026-12-04"
+        },
+        {
+            "text": "Trueshot Aura grants 90 Ranged Attack Power at max rank (was 100), lower ranks reduced proportionately.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Trueshot Aura"
+            ],
+            "date": "2026-12-04"
+        },
+        {
+            "text": "Lone Wolf increases damage without a pet by 15% (was 20%).",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Lone Wolf"
+            ],
+            "date": "2026-12-04"
+        },
+        {
+            "text": "Volley now has a 30 second cooldown.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Volley"
+            ],
+            "date": "2026-12-04"
+        },
+        {
+            "text": "Summon Hawk damage reduced by approximately 25%.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Summon Hawk"
+            ],
+            "date": "2026-12-04"
+        },
+        {
+            "text": "Elder Bloodmane's Purge in Blackmaw Hold can no longer remove player buffs.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Purge"
+            ],
+            "date": "2026-12-04"
+        },
+        {
+            "text": "Eye for an Eye now damages the attacker instead of the Paladin's target and no longer deals damage from critical heal-over-time effects.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Paladin",
+            "spec": "Retribution",
+            "names": [
+                "Eye for an Eye"
+            ],
+            "date": "2026-12-03"
+        },
+        {
+            "text": "Sanctified Judgements no longer restores more Mana than intended when talented into Benediction.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Paladin",
+            "spec": "Retribution",
+            "names": [
+                "Sanctified Judgements",
+                "Benediction"
+            ],
+            "date": "2026-12-03"
+        },
+        {
+            "text": "Relentless Strikes no longer behaves as if always 5/5.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Rogue",
+            "spec": "Assassination",
+            "names": [
+                "Relentless Strikes"
+            ],
+            "date": "2026-12-03"
+        },
+        {
+            "text": "Preparation now properly resets Shank's cooldown.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Rogue",
+            "spec": "Subtlety",
+            "names": [
+                "Shank",
+                "Preparation"
+            ],
+            "date": "2026-12-03"
+        },
+        {
+            "text": "Dire Maul Tribute buffs no longer persist through death.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-03"
+        },
+        {
+            "text": "Stamina gives 15 health per point (was 10) above 20 Stamina, in PvE and PvP.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Stamina"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Health from bandages, food and healing potions increased by 25%, and Mana from drinks increased by 25%.",
+            "game": "forever",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Frostfire Bolt no longer gains double the benefit from Arcane Blast stacks, and Blizzard no longer rolls Clearcasting at lower ranks or twice at max rank.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Mage",
+            "spec": "Arcane",
+            "names": [
+                "Frostfire Bolt",
+                "Arcane Blast",
+                "Blizzard",
+                "Clearcasting"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "A second back-to-back Pyroblast no longer benefits from the remaining Heating Up stacks.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Mage",
+            "spec": "Fire",
+            "names": [
+                "Pyroblast",
+                "Heating Up"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Fingers of Frost rolls once per wave of Blizzard instead of once per target hit.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Mage",
+            "spec": "Frost",
+            "names": [
+                "Fingers of Frost",
+                "Blizzard"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Frigid Power is now a Magic effect and can be dispelled.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "nerf",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Frigid Power"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Soulstone resurrection is available after Spirit of Redemption ends.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Soulstone",
+                "Spirit of Redemption"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Shadow Focus now increases the chance for Mana Burn to land.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Shadow Focus",
+                "Mana Burn"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Sap no longer has a chance to increase weapon skill.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Rogue",
+            "spec": null,
+            "names": [
+                "Sap"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Windfury Totem now grants its attack power increase on the attack.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Windfury Totem"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Damage from enemies in level 50+ dungeons increased by 10%.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Damage from all outdoor world enemies increased by 20%.",
+            "game": "forever",
+            "about": "system",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Loot from Jarien and Sothos in Stratholme is granted to the party (was lootable by whoever opened the chest).",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Jarien",
+                "Sothos"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Magician's Cord from Undermine Reals is available to Priests and Warlocks, and Don Rodrigo's Band is no longer class restricted but shares a unique-equip category with Don Julio's Band.",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Magician's Cord",
+                "Don Rodrigo's Band",
+                "Don Julio's Band"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Plated Armorfish armor is no longer multiplied by Bear Form and Dire Bear Form.",
+            "game": "forever",
+            "about": "item",
+            "change": "nerf",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Plated Armorfish",
+                "Bear Form",
+                "Dire Bear Form"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Pincer Bites and Skywall Souffle require Mild Spices instead of Simple Flour, and Skywall Souffle needs only one Small Egg.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Pincer Bites",
+                "Skywall Souffle",
+                "Mild Spices",
+                "Simple Flour",
+                "Small Egg"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "SAF-T Tabs and SAF-T Copper Bomb require Linen Cloth (was incorrectly Linen Cloak).",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "SAF-T Tabs",
+                "SAF-T Copper Bomb",
+                "Linen Cloth"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Touch of the Grave can no longer activate on targets affected by breakable crowd control or roots.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Touch of the Grave"
+            ],
+            "date": "2026-12-01"
+        },
+        {
+            "text": "Improved Wrath is renamed Starlight Wrath and also reduces Starfire's cast time by 0.1/0.2/0.3/0.4/0.5 seconds.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Starlight Wrath",
+                "Improved Wrath",
+                "Starfire"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Improved Moonfire is renamed Moon and Stars and also gives Starfire a 50/100% chance not to lose cast time when the Druid takes damage.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Moon and Stars",
+                "Improved Moonfire",
+                "Starfire"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Improved Starfire reduced to 2 points (was 5) granting 8/15% chance; Druids with 3 or more points in it have their talents reset.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Improved Starfire"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Eclipse also increases Wrath's critical strike chance by 7/13/20% at all times.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Eclipse",
+                "Wrath"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Moonfury is replaced by Dreamstate, which gives the Druid 20/40/60/80/100% of Innervate's benefit when casting it on someone else.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Moonfury",
+                "Dreamstate",
+                "Innervate"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Moonkin Form also increases Arcane and Nature damage by 10%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Moonkin Form"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Genesis now increases Hurricane damage and Tranquility healing, and Hurricane lands its final hit.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Genesis",
+                "Hurricane",
+                "Tranquility"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Hunter and Warlock pets no longer have 0% critical strike chance on melee basic attacks.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Summoned Hawks attack their summon target even with the pet on Passive, attack your current target when idle and can be dismissed; a shortfall of ~5% critical strike chance is fixed.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Hunter",
+            "spec": "Beast Mastery",
+            "names": [
+                "Summoned Hawks"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Judgements on enemies now refresh from attacks below a 20 second duration, and Exorcism can critically strike.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Judgement",
+                "Exorcism"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Oath of Light duration increased to 60 minutes.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Paladin",
+            "spec": "Holy",
+            "names": [
+                "Oath of Light"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "All Rogue Poisons and Blinding Powder are temporarily bind-on-pickup.",
+            "game": "forever",
+            "about": "economy",
+            "change": "change",
+            "class": "Rogue",
+            "spec": null,
+            "names": [
+                "Blinding Powder"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Succubus and Incubus no longer have 5% more critical strike chance than intended.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Succubus",
+                "Incubus"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Chained Essence of Eranikus no longer goes through immunities, and Blackhand's Breadth's trinket effect can no longer be resisted.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Chained Essence of Eranikus",
+                "Blackhand's Breadth"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Legacy perk Reinforce now correctly reduces durability loss by 8/16/24/32/40%, and The Quick and the Dead makes Shadowform, Moonkin Form, Travel Form and Trueshot Aura free.",
+            "game": "forever",
+            "about": "system",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Reinforce",
+                "The Quick and the Dead"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Alterac Valley General kills give significantly less reputation and Honor; objectives give more reputation and slightly more Honor, NPC kills more reputation and Lieutenants significantly more reputation.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Alterac Valley"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Alterac Valley's long match reputation bonus now starts at 20 minutes (was 60 minutes).",
+            "game": "forever",
+            "about": "pvp",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Alterac Valley"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Alterac Valley creatures have more health and damage; Generals and Warmasters/Marshals get a 20-minute, 4-stack buff that loses a stack per objective taken, Generals deal more damage and detect stealth better, and Warmasters/Marshals leash to their rooms.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Alterac Valley"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Unlooted Alterac Valley quest items such as Storm Crystals are no longer mailed to players.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Storm Crystals"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "The Revelation enchant rolls its proc once per wave of an area spell and no longer affects the whole duration of channeled spells.",
+            "game": "forever",
+            "about": "profession",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Revelation"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "Paladins and Warlocks get Journeyman Riding from their epic mount quests; those who already finished can learn it free from their class NPC.",
+            "game": "forever",
+            "about": "system",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Justice and Retribution",
+                "Judgment and Redemption",
+                "Dreadsteed of Xoroth"
+            ],
+            "date": "2026-11-25"
+        },
+        {
+            "text": "The 4-piece Feralheart set now grants 4 Energy regeneration every 1 second for 5 seconds.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Feralheart"
+            ],
+            "date": "2026-11-23"
+        },
+        {
+            "text": "Chastise is now usable in Shadowform and Dark Inspiration gives the correct Spirit increase from Mind Flay.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Priest",
+            "spec": "Shadow",
+            "names": [
+                "Chastise",
+                "Dark Inspiration",
+                "Mind Flay"
+            ],
+            "date": "2026-11-23"
+        },
+        {
+            "text": "Intensity now works on Incinerate.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warlock",
+            "spec": "Destruction",
+            "names": [
+                "Intensity",
+                "Incinerate"
+            ],
+            "date": "2026-11-23"
+        },
+        {
+            "text": "Mortal Strike can no longer be used without spending the talent point.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warrior",
+            "spec": null,
+            "names": [
+                "Mortal Strike"
+            ],
+            "date": "2026-11-23"
+        },
+        {
+            "text": "Clam-based foods give the correct Well Fed bonuses, and Murloc Fin Soup's recovery and Well Fed amounts move up to the next food tier.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Boiled Clams",
+                "Clam Chowder",
+                "Goblin Deviled Clams",
+                "Giant Clam Scorcho",
+                "Undermine Clam Chowder",
+                "Clam Linguine",
+                "Murloc Fin Soup"
+            ],
+            "date": "2026-11-23"
+        },
+        {
+            "text": "Pattern: Centaur Hoofwarmers is now learnable, and The Mortar: Reloaded is learned with Goblin Mortar.",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Pattern: Centaur Hoofwarmers",
+                "The Mortar: Reloaded",
+                "Goblin Mortar"
+            ],
+            "date": "2026-11-23"
+        },
+        {
+            "text": "Fengus' Ferocity Spell Power and Darkmoon Faire buffs were granting twice the intended amount and are corrected; World Buffs no longer drop on changing areas but still drop on entering raids.",
+            "game": "forever",
+            "about": "system",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Fengus' Ferocity",
+                "Darkmoon Faire"
+            ],
+            "date": "2026-11-23"
+        },
+        {
+            "text": "Blade Flurry now makes Shank's damage hit an additional target.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Rogue",
+            "spec": "Combat",
+            "names": [
+                "Blade Flurry",
+                "Shank"
+            ],
+            "date": "2026-11-20"
+        },
+        {
+            "text": "Demonic Aegis can no longer be snapshotted into Demon Armor or Demon Skin and kept after untalenting.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warlock",
+            "spec": "Demonology",
+            "names": [
+                "Demonic Aegis",
+                "Demon Armor",
+                "Demon Skin"
+            ],
+            "date": "2026-11-20"
+        },
+        {
+            "text": "Each dungeon can be reset and entered a maximum of 5 times per hour (was 10).",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-20"
+        },
+        {
+            "text": "Stormshroud Armor 3-piece bonus is a 3% chance (was 4%) on melee attack to restore 18 energy (was 30).",
+            "game": "forever",
+            "about": "item",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Stormshroud Armor"
+            ],
+            "date": "2026-11-20"
+        },
+        {
+            "text": "Seed Hybridizer is re-enabled with adjusted values and a chance of failure; Scarce Herb Seeds can no longer be used in it.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Seed Hybridizer",
+                "Scarce Herb Seeds"
+            ],
+            "date": "2026-11-19"
+        },
+        {
+            "text": "Two-Handed Weapon Specialization now increases all Holy damage dealt with a two-hander equipped.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Paladin",
+            "spec": "Retribution",
+            "names": [
+                "Two-Handed Weapon Specialization"
+            ],
+            "date": "2026-11-19"
+        },
+        {
+            "text": "Vitrix's Poison Shock in Shaper's Terrace deals less damage.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Poison Shock"
+            ],
+            "date": "2026-11-19"
+        },
+        {
+            "text": "Motes of Unstable Magic are now soulbound.",
+            "game": "forever",
+            "about": "economy",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Motes of Unstable Magic"
+            ],
+            "date": "2026-11-19"
+        },
+        {
+            "text": "Tauren Cultivation succeeds more reliably and works with Purple Lotus.",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Cultivation",
+                "Purple Lotus"
+            ],
+            "date": "2026-11-19"
+        },
+        {
+            "text": "Flurry no longer loses stacks from Windfury Totem attacks.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Flurry",
+                "Windfury Totem"
+            ],
+            "date": "2026-11-17"
+        },
+        {
+            "text": "Upper Blackrock Spire enemy health and damage, which were significantly too low, are raised to intended levels.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Upper Blackrock Spire"
+            ],
+            "date": "2026-11-17"
+        },
+        {
+            "text": "Whiteout Staff and Crackling Staff now share stats: 25 Stamina, 25 Intellect, 74 Spell Power from Weapon damage.",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Whiteout Staff",
+                "Crackling Staff"
+            ],
+            "date": "2026-11-17"
+        },
+        {
+            "text": "Soulforge Armor for Paladin tanks now has Spell Power (was Strength).",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Soulforge Armor"
+            ],
+            "date": "2026-11-17"
+        },
+        {
+            "text": "The Battle for Alterac Valley quests require level 58 to accept.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "The Battle for Alterac Valley"
+            ],
+            "date": "2026-11-17"
+        },
+        {
+            "text": "Bronze Mace is now Bind on Equip (was unbound) and can be added to the Transmog Collection.",
+            "game": "forever",
+            "about": "economy",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Bronze Mace"
+            ],
+            "date": "2026-11-17"
+        },
+        {
+            "text": "Spectral Iron Ore spawns more often and Miners can track it.",
+            "game": "forever",
+            "about": "profession",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Spectral Iron Ore"
+            ],
+            "date": "2026-11-17"
+        },
+        {
+            "text": "The Fishing Rack provides lures for everyone, and Bloated Fish from its effect drop more often with adjusted loot tables.",
+            "game": "forever",
+            "about": "profession",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Fishing Rack",
+                "Bloated Fish"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Wild Growth ranks now go on cooldown.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Wild Growth"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Genesis now increases the damage of Pounce's bleed.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Druid",
+            "spec": "Balance",
+            "names": [
+                "Genesis",
+                "Pounce"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Vampiric Embrace healing is 10% of the Priest's Shadow damage (was 20%), with the casting Priest receiving 100% increased healing from it; Dark Inspiration no longer stacks from multiple Shadow Priests.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Vampiric Embrace",
+                "Dark Inspiration"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Shank no longer removes combo points from other targets, and Poison ranks can no longer exceed the maximum rank.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Rogue",
+            "spec": null,
+            "names": [
+                "Shank"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Windfury Totem attacks no longer ignore armor, have an internal cooldown and generate Rage; Shield Slam, Shield Bash and Shieldworn empowered Holy Strikes no longer try to proc it, and Mutilate and Execute no longer get an extra attempt.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Windfury Totem"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Maelstrom Weapon no longer benefits two casts, and Thundering Strikes gives its crit without a weapon equipped.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Shaman",
+            "spec": "Enhancement",
+            "names": [
+                "Maelstrom Weapon",
+                "Thundering Strikes"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Cleave and Heroic Strike now activate Unbridled Wrath and Reckless Swings and no longer consume Flurry stacks.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warrior",
+            "spec": "Fury",
+            "names": [
+                "Unbridled Wrath",
+                "Reckless Swings",
+                "Flurry",
+                "Cleave",
+                "Heroic Strike"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Captain Dreadrise in The Drowned City can be stunned, and the Abyssal Bubble can no longer block, dodge or parry.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Captain Dreadrise",
+                "Abyssal Bubble"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Formula: Enchant Boots - Speed from reputation is now bind-on-pickup.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Formula: Enchant Boots - Speed"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "The Violet Tragan no longer breaks crowd control.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "The Violet Tragan"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "The repeatable Water Pouch Bounty quest no longer grants experience.",
+            "game": "forever",
+            "about": "system",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Water Pouch Bounty"
+            ],
+            "date": "2026-11-16"
+        },
+        {
+            "text": "Creature stuns on players, and player stuns on creatures, now have diminishing returns.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Wild Growth can no longer be cast while moving, and its healing coefficient is 6.6% (was 3.3%).",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Wild Growth"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Frost Nova is now broken by damage from procs and Blizzard.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Frost Nova",
+                "Blizzard"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Judgement of Command activates on-hit effects and counts as a melee attack; other judgements stay Ranged.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Judgement of Command"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Windfury Totem procs from melee abilities without the main hand weapon; offhand strikes from abilities like Whirlwind or Mutilate cannot proc it.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Windfury Totem",
+                "Whirlwind",
+                "Mutilate"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Siphon Life Rank 1 can no longer be cast while silenced.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Siphon Life"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Berserker Rage now removes Sap.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warrior",
+            "spec": null,
+            "names": [
+                "Berserker Rage",
+                "Sap"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Dungeon kills give no experience to the whole party if the enemy is trivial for one or more members.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Non-boss enemies in The Drowned City respawn after 2 hours (was 1 hour).",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "The Drowned City"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Nethergarde Keep guards no longer drop loot.",
+            "game": "forever",
+            "about": "economy",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Nethergarde Keep"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Gloves of Holy Might only activate from harmful spells and abilities that deal damage, and Glimmering Mithril Insignia no longer requires Mail proficiency.",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Gloves of Holy Might",
+                "Glimmering Mithril Insignia"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Blessed Band of Light lost its Hit stat and Channeler's Ring has Spell Power (was Spirit); a one-way exchange from Blessed Band of Light to Channeler's Ring is offered.",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Blessed Band of Light",
+                "Channeler's Ring"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Many more players per ruleset can win the Stranglethorn Fishing Extravaganza.",
+            "game": "forever",
+            "about": "event",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Stranglethorn Fishing Extravaganza"
+            ],
+            "date": "2026-11-13"
+        },
+        {
+            "text": "Rend and Tear now works on Pounce Bleed.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Feral",
+            "names": [
+                "Rend and Tear",
+                "Pounce"
+            ],
+            "date": "2026-11-11"
+        },
+        {
+            "text": "Volley no longer activates procs or keeps channeling while the Hunter moves.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Volley"
+            ],
+            "date": "2026-11-11"
+        },
+        {
+            "text": "Judgement is now a Ranged Attack, using Ranged Hit chance and no longer counting as melee for procs.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Paladin",
+            "spec": null,
+            "names": [
+                "Judgement"
+            ],
+            "date": "2026-11-11"
+        },
+        {
+            "text": "Unsealed Fury no longer generates echoes from Windfury Totem attacks.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Paladin",
+            "spec": "Retribution",
+            "names": [
+                "Unsealed Fury",
+                "Windfury Totem"
+            ],
+            "date": "2026-11-11"
+        },
+        {
+            "text": "Twilight Focus now works in Shadowform, and Confounding Flash (Gnome) can be used in Shadowform.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Twilight Focus",
+                "Confounding Flash"
+            ],
+            "date": "2026-11-11"
+        },
+        {
+            "text": "Tailoring bags changed: Red Mageweave Bag 5 bolts (was 4), 14 slots; Green Silk Pack 5 bolts (was 4), 12 slots; Black Silk Pack 6 bolts (was 5), 12 slots; Green Woolen Bag and Red Woolen Bag 5 bolts (was 4), 10 slots.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Red Mageweave Bag",
+                "Green Silk Pack",
+                "Black Silk Pack",
+                "Green Woolen Bag",
+                "Red Woolen Bag"
+            ],
+            "date": "2026-11-11"
+        },
+        {
+            "text": "Nature's Swiftness also makes Wild Growth instant.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Druid",
+            "spec": "Restoration",
+            "names": [
+                "Nature's Swiftness",
+                "Wild Growth"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Hunter pets have 115% of normal health (was erroneously 150%).",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Hunter",
+            "spec": null,
+            "names": [],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Arcane Shot and Summon Hawk cost 11% of base Mana at all ranks.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Arcane Shot",
+                "Summon Hawk"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Hawk pet melee damage increased by about 80%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Hunter",
+            "spec": "Beast Mastery",
+            "names": [
+                "Summon Hawk"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Weapon imbues and Weapon totems can be used at the same time.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Windfury Weapon",
+                "Windfury Totem"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Stormstrike deals 100% weapon damage (was 150%) and has an 8 second cooldown (was 6).",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Shaman",
+            "spec": "Enhancement",
+            "names": [
+                "Stormstrike"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Mental Dexterity converts Intellect to Attack Power at 33/66/100% (was 50/100/150%).",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Shaman",
+            "spec": "Enhancement",
+            "names": [
+                "Mental Dexterity"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Maelstrom Weapon gives 20% reduced cast time and Mana cost per application at all ranks (was 4/8/12/16/20%) and activates 6/7/8/9/10 times per minute by rank (was 20 times per minute).",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Shaman",
+            "spec": "Enhancement",
+            "names": [
+                "Maelstrom Weapon"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Imp Firebolt base damage increased for the first 4 ranks; Imp, Voidwalker, Incubus and Succubus base health increased by ~15%.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Firebolt",
+                "Imp",
+                "Voidwalker",
+                "Incubus",
+                "Succubus"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Soul Siphon boosts Drain Life, Drain Soul and Wrack by 4/8/12% per Corruption, Siphon Life and Bane of Agony on the target, up to 36% (was any Affliction spell).",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Soul Siphon",
+                "Drain Life",
+                "Drain Soul",
+                "Wrack"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Wrack damage is reduced by 30%, and instead of boosting periodic damage it channels for 6 seconds and makes Siphon Life, Corruption and Bane of Agony tick 100% faster, with the skipped time kept after the channel ends.",
+            "game": "forever",
+            "about": "class",
+            "change": "change",
+            "class": "Warlock",
+            "spec": "Affliction",
+            "names": [
+                "Wrack",
+                "Siphon Life",
+                "Corruption",
+                "Bane of Agony"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Bane of Havoc now incurs a global cooldown.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warlock",
+            "spec": "Destruction",
+            "names": [
+                "Bane of Havoc"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Sweeping Strikes no longer loses charges if no second target is hit.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Warrior",
+            "spec": "Arms",
+            "names": [
+                "Sweeping Strikes"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "All racial vendor mounts are now Bind-on-Pickup.",
+            "game": "forever",
+            "about": "economy",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Rage of the Storm has 16 Strength (was 16 Intellect) and 3.6 weapon speed (was 3.2 seconds).",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Rage of the Storm"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Sparklance Wand deals Arcane damage (was Nature).",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Sparklance Wand"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Vendors pay less for some bind-on-pickup crafted armor from Leatherworking, Tailoring and Blacksmithing.",
+            "game": "forever",
+            "about": "economy",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Minor Arcane Elixir sells to vendors for 5 copper (was 25 copper).",
+            "game": "forever",
+            "about": "economy",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Minor Arcane Elixir"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Coarse Grinding Stone gives skill-ups to 90 (was 75).",
+            "game": "forever",
+            "about": "profession",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Coarse Grinding Stone"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Journeyman Campfire Kit requires Cooking 90 to place (was 140).",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Journeyman Campfire Kit"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Arcane Salvager requires the Runed Golden Rod to craft (was Runed Truesilver Rod) and its bonus now applies to lower-level enchanters.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Arcane Salvager",
+                "Runed Golden Rod",
+                "Runed Truesilver Rod"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Enchant Boots - Lesser Spirit and Enchant Bracer - Lesser Spirit now give Spirit (was Resist All).",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Enchant Boots - Lesser Spirit",
+                "Enchant Bracer - Lesser Spirit"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Iron Grenades vendor price reduced to 1 silver 25 copper (was 5 silver).",
+            "game": "forever",
+            "about": "economy",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Iron Grenades"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Swiftstrike Shot and Swiftfeather Arrow are no longer Bind-on-Pickup.",
+            "game": "forever",
+            "about": "economy",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Swiftstrike Shot",
+                "Swiftfeather Arrow"
+            ],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Most quests of level 48 and higher now also reward gold, with exceptions such as repeatables and quests with valuable item rewards.",
+            "game": "forever",
+            "about": "economy",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-10"
+        },
+        {
+            "text": "Arcane Concentration's proc chance is split across the cast and every bolt (was 10% on the cast and per bolt).",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Arcane Concentration"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Power Infusion now persists when used on allies, and Fear Ward no longer breaks Shadowform.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Priest",
+            "spec": null,
+            "names": [
+                "Power Infusion",
+                "Fear Ward",
+                "Shadowform"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Lightning Overload now deals the correct damage for Lightning Bolt.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Shaman",
+            "spec": null,
+            "names": [
+                "Lightning Overload",
+                "Lightning Bolt"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Incinerate is no longer available to non-Destruction specializations.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Incinerate"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Experience for all enemy kills in dungeons increased by 50%.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Creatures in The Drowned City no longer do about 30% more damage than intended.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "The Drowned City"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Deathless Marrow encounter: creature health down 25%, Fireball damage down 25%, Charge damage down 50% and Shield Slam cast about 50% less often.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Deathless Marrow",
+                "Fireball",
+                "Charge",
+                "Shield Slam"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Heart of the Mountain in Blackrock Depths can be looted more than once.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Heart of the Mountain"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Waylaid Crates and Craftsman's Writs now drop inside dungeons as intended.",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Waylaid Crates",
+                "Craftsman's Writs"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Nifty Stopwatch no longer shares a cooldown with Dash, Blink, Sprint and other movement abilities.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Nifty Stopwatch"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Berdun's Trusty Rifle no longer has random stats and is not Bind-on-Equip.",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Berdun's Trusty Rifle"
+            ],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Player population caps were lowered in various congested zones, more so on the PvP ruleset.",
+            "game": "forever",
+            "about": "system",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-11-09"
+        },
+        {
+            "text": "Bloom now heals the target.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Bloom"
+            ],
+            "date": "2026-11-06"
+        },
+        {
+            "text": "Arcane Blast's duration is corrected to 18 seconds.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Arcane Blast"
+            ],
+            "date": "2026-11-06"
+        },
+        {
+            "text": "Voidwalker base health increased by about 40 at all levels.",
+            "game": "forever",
+            "about": "class",
+            "change": "buff",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Voidwalker"
+            ],
+            "date": "2026-11-06"
+        },
+        {
+            "text": "Soul Siphon no longer makes Wrack increase its own damage.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Soul Siphon",
+                "Wrack"
+            ],
+            "date": "2026-11-06"
+        },
+        {
+            "text": "Searing Dagger only activates from spells with a damaging component.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Searing Dagger"
+            ],
+            "date": "2026-11-06"
+        },
+        {
+            "text": "Tanning Rack skill requirement is 125 (was 140), and its skill-ups are lowered by 15 skill points.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Tanning Rack"
+            ],
+            "date": "2026-11-06"
+        },
+        {
+            "text": "Shadowmelded Night Elf Druids no longer have access to Ravage and Pounce.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Shadowmeld",
+                "Ravage",
+                "Pounce"
+            ],
+            "date": "2026-11-06"
+        },
+        {
+            "text": "Some Warlock pet abilities no longer benefit too much from the Orc Command racial.",
+            "game": "forever",
+            "about": "class",
+            "change": "nerf",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Command"
+            ],
+            "date": "2026-11-06"
+        },
+        {
+            "text": "Mild Spices sell to vendors for 1 copper each (was 2 copper).",
+            "game": "forever",
+            "about": "economy",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Mild Spices"
+            ],
+            "date": "2026-11-05"
+        },
+        {
+            "text": "Plainsrunning can no longer stack, and stacks are cancelled when carrying a battleground flag.",
+            "game": "forever",
+            "about": "pvp",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Plainsrunning"
+            ],
+            "date": "2026-11-05"
+        }
+    ],
+    "read": {
+        "by": "claude -p",
+        "model": "sonnet",
+        "at": "2026-12-16T08:15:05+00:00"
+    }
+}

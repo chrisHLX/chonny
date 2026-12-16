@@ -1,0 +1,223 @@
+{
+    "id": "2026-12-15-hotfixes-december-15-2026",
+    "published": "2026-12-15T23:02:30Z",
+    "update": false,
+    "game": "retail",
+    "kind": "hotfixes",
+    "title": "Hotfixes: December 15, 2026",
+    "source": {
+        "key": "news-24315749",
+        "name": "Blizzard",
+        "author": "Blizzard Entertainment",
+        "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315749",
+        "via": "https://www.wowhead.com/blue-tracker/news/us/24315749",
+        "hash": "b26a4b22fcda465174d23601f7bf1217"
+    },
+    "summary": "A running list of retail hotfixes from December 2 to 15, led by a 200% increase to the Omnium Folio's damage and healing runes and a stronger Rune of Empowerment. Most of the rest tunes the Talebound mode, especially making Normal difficulty easier and buffing some of its class skills. There are no arena class tuning changes.",
+    "facts": [
+        {
+            "text": "Omnium Folio damage and healing runes increased by 200% (December 15).",
+            "game": "retail",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Omnium Folio"
+            ],
+            "date": null
+        },
+        {
+            "text": "Rune of Empowerment's effect increased to 50%, was 20% (December 15).",
+            "game": "retail",
+            "about": "item",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Rune of Empowerment"
+            ],
+            "date": null
+        },
+        {
+            "text": "Fixed damage dealers getting fewer Omnium Folio procs than tanks and healers.",
+            "game": "retail",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Omnium Folio"
+            ],
+            "date": null
+        },
+        {
+            "text": "Rune of Unleashed Fire now triggers on targets already affected by Rune of Lingering, and procs failing on invalid targets no longer reduce its proc rate.",
+            "game": "retail",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Rune of Unleashed Fire",
+                "Rune of Lingering"
+            ],
+            "date": null
+        },
+        {
+            "text": "Fixed players not gaining Parry or Dodge from their stats (December 2).",
+            "game": "retail",
+            "about": "system",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Parry",
+                "Dodge"
+            ],
+            "date": null
+        },
+        {
+            "text": "Hunters with Animal Companion should now have access to their bonus pet slot in the Stable UI.",
+            "game": "retail",
+            "about": "class",
+            "change": "fix",
+            "class": "Hunter",
+            "spec": null,
+            "names": [
+                "Animal Companion"
+            ],
+            "date": null
+        },
+        {
+            "text": "Fixed Nightfallen reputation resetting; affected characters are restored to Exalted, and new Nightborne characters start Exalted with the Nightfallen for the duration of Echoes of the Worldcore.",
+            "game": "retail",
+            "about": "system",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Nightfallen",
+                "Echoes of the Worldcore"
+            ],
+            "date": null
+        },
+        {
+            "text": "In Talebound, a player reviving through an extra life now receives four additional potions.",
+            "game": "retail",
+            "about": "event",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Talebound"
+            ],
+            "date": null
+        },
+        {
+            "text": "Talebound power Glass Cannon now reduces maximum Barrier by 50%, was by a flat 30.",
+            "game": "retail",
+            "about": "event",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Glass Cannon"
+            ],
+            "date": null
+        },
+        {
+            "text": "Talebound Red Hollow tutorial and all Normal Tales: enemy health reduced by 20%, enemy spell damage by 33%, enemy auto-attack damage by 33%.",
+            "game": "retail",
+            "about": "event",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Talebound",
+                "Red Hollow"
+            ],
+            "date": null
+        },
+        {
+            "text": "Talebound stagger duration against normal enemies increased to 1 second, was 0.75 seconds.",
+            "game": "retail",
+            "about": "event",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Talebound"
+            ],
+            "date": null
+        },
+        {
+            "text": "Talebound Witch: Winter Spiders' large spider damage increased by 20% and Feline Communions' Stars damage increased by 15%.",
+            "game": "retail",
+            "about": "event",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Winter Spiders",
+                "Feline Communions"
+            ],
+            "date": null
+        },
+        {
+            "text": "Talebound Slayer: Shrapnel Round damage +10%, Minefield damage +12.5%, Explosive Shot damage +10%, +7.5% and +5% at empower levels 1, 2 and 3.",
+            "game": "retail",
+            "about": "event",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Shrapnel Round",
+                "Minefield",
+                "Explosive Shot"
+            ],
+            "date": null
+        },
+        {
+            "text": "Talebound Inquisitor: Condemn periodic damage increased by 30%.",
+            "game": "retail",
+            "about": "event",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Condemn"
+            ],
+            "date": null
+        },
+        {
+            "text": "Tales of Valor are earned 50% more quickly in Talebound.",
+            "game": "retail",
+            "about": "event",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Tales of Valor"
+            ],
+            "date": null
+        },
+        {
+            "text": "Talebound Normal difficulty bosses and enemies were eased further on December 11, with fewer adds, fewer mechanics and several enemy crowd control effects removed.",
+            "game": "retail",
+            "about": "event",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Talebound"
+            ],
+            "date": null
+        }
+    ],
+    "read": {
+        "by": "claude -p",
+        "model": "sonnet",
+        "at": "2026-12-16T08:10:05+00:00"
+    }
+}

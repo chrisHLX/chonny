@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Console\Concerns\RegeneratesSpellKits;
+use App\Console\Concerns\ShipsFromThisPc;
 use App\Http\Services\TalentSelectionService;
 use App\Models\Patch;
 use App\Models\Spell;
@@ -32,7 +33,7 @@ use Throwable;
  */
 class WeeklySpellRefresh extends Command
 {
-    use RegeneratesSpellKits;
+    use RegeneratesSpellKits, ShipsFromThisPc;
 
     protected $signature = 'wow:weekly-spell-refresh
         {--branch=midnight : SimC branch to fetch}
@@ -41,12 +42,6 @@ class WeeklySpellRefresh extends Command
         {--force : Import even if the build is not newer (a SimC data fix under the same build)}';
 
     protected $description = 'Weekly: fetch SimC spell data, import, check, commit, deploy, and email the result';
-
-    private const SSH_KEY = '.ssh/mindcollector_deploy';
-
-    private const SERVER = 'root@45.76.116.44';
-
-    private const SERVER_DIR = '/var/www/mindcollector';
 
     /** Known failures in the suite (docs/rules.md, "Test baseline"). */
     private const TEST_BASELINE = 12;
@@ -114,30 +109,10 @@ class WeeklySpellRefresh extends Command
 
             return self::SUCCESS;
         }
-        $this->git(['add', '-A', '--', 'data', 'storage/app/public/spell-icons']);
-        $this->git(['commit', '--quiet', '-m', "Spell data: retail {$imported} (weekly check)\n\nwow:weekly-spell-refresh: SimC {$this->option('branch')} branch, "
-            ."imported, kits and matchup profiles rebuilt, no missing icons, test suite at {$failed} failures (baseline ".self::TEST_BASELINE.').']);
-        $this->git(['push', '--quiet', 'origin', trim($this->git(['branch', '--show-current']))]);
-        $this->line($this->ssh('cd '.self::SERVER_DIR.' && ./deploy.sh 2>&1 | tail -25', 1800));
+        $this->line($this->commitPushDeploy(['data', 'storage/app/public/spell-icons'], "Spell data: retail {$imported} (weekly check)\n\nwow:weekly-spell-refresh: SimC {$this->option('branch')} branch, "
+            ."imported, kits and matchup profiles rebuilt, no missing icons, test suite at {$failed} failures (baseline ".self::TEST_BASELINE.').'));
 
         return $this->finish('updated', $imported, '');
-    }
-
-    /** Why this PC's repo can't be committed from and deployed as it stands, or null. */
-    private function repoProblem(): ?string
-    {
-        $this->git(['fetch', '--quiet', 'origin']);
-        $branch = trim($this->git(['branch', '--show-current']));
-        $serverBranch = trim($this->ssh('cd '.self::SERVER_DIR.' && git branch --show-current'));
-        $dirty = trim($this->git(['status', '--porcelain', '--untracked-files=no']));
-        $behindAhead = preg_split('/\s+/', trim($this->git(['rev-list', '--left-right', '--count', "origin/{$branch}...HEAD"])));
-
-        return match (true) {
-            $branch !== $serverBranch => "the repo on the PC is on {$branch}, production runs {$serverBranch}",
-            $dirty !== '' => 'the repo on the PC has uncommitted changes ('.count(explode("\n", $dirty)).' files)',
-            $behindAhead !== ['0', '0'] => "the PC's {$branch} is not level with GitHub ({$behindAhead[0]} behind, {$behindAhead[1]} ahead)",
-            default => null,
-        };
     }
 
     /** Record the outcome on the server, which emails it. */
@@ -151,7 +126,7 @@ class WeeklySpellRefresh extends Command
             .($build ? ' --build='.escapeshellarg($build) : '')
             .($note !== '' ? ' --note='.escapeshellarg($note) : '');
         try {
-            $this->line($this->ssh('cd '.self::SERVER_DIR.' && sudo -u "$(stat -c %U storage/app)" php artisan ops:spell-update-report '.$args));
+            $this->line($this->serverArtisan('ops:spell-update-report '.$args));
         } catch (Throwable $e) {
             $this->error('Could not reach the server to send the email: '.$e->getMessage());
         }
@@ -180,27 +155,6 @@ class WeeklySpellRefresh extends Command
         if (! $result->successful()) {
             $this->warn("  {$label} exited ".$result->exitCode().'; carrying on (best effort).');
         }
-    }
-
-    private function git(array $args): string
-    {
-        $result = Process::path(base_path())->timeout(600)->run(['git', ...$args]);
-        if (! $result->successful()) {
-            throw new \RuntimeException('git '.implode(' ', $args).': '.trim($result->errorOutput()));
-        }
-
-        return $result->output();
-    }
-
-    private function ssh(string $remote, int $timeout = 120): string
-    {
-        $key = (getenv('USERPROFILE') ?: getenv('HOME')).'/'.self::SSH_KEY;
-        $result = Process::timeout($timeout)->run(['ssh', '-i', $key, '-o', 'BatchMode=yes', self::SERVER, $remote]);
-        if (! $result->successful()) {
-            throw new \RuntimeException('ssh: '.trim($result->errorOutput() ?: $result->output()));
-        }
-
-        return $result->output();
     }
 
     /** The build in the fetched dumps' header ("... World of Warcraft 12.1.7.71423 Live"). */
