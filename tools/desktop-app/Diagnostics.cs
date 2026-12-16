@@ -750,6 +750,40 @@ internal static class Diagnostics
     /// --check-observer [FILE]: reads the Observer addon's saved data (Forever's, found as the app finds
     /// it, or FILE) and lists what the Looked at and Ask pages would show (check-observer.txt).
     /// </summary>
+    /// <summary>
+    /// `--context-pages OBSERVERFILE OUTDIR [SERVER]` (2026-12-16): fetches Blizzard's Forever posts
+    /// (ForeverContext) and writes the From Blizzard overview, its longest post, and the looked-at item
+    /// Blizzard said most about, as HTML files to look at in a browser. Set MINDCOLLECTOR_DATA so the
+    /// fetched copy isn't kept in a real install.
+    /// </summary>
+    public static int ContextPagesCheck(string[] args)
+    {
+        var data = ObserverData.Load(args[1]);
+        var outDir = args[2];
+        var server = args.Length > 3 ? args[3] : "https://mindcollector.com";
+        var context = new ForeverContext();
+        context.RefreshAsync(server, CancellationToken.None).GetAwaiter().GetResult();
+        Directory.CreateDirectory(outDir);
+        var report = new StringBuilder($"{context.Posts.Count} posts, {context.Posts.Sum(p => p.Facts.Count)} facts; problem: {context.Problem ?? "none"}\n");
+        File.WriteAllText(Path.Combine(outDir, "context-overview.html"), ContextPages.Overview(context));
+        var looked = new Dictionary<string, (string Key, string Name)>();
+        foreach (var s in data?.Subjects.Where(x => x.Kind == "item") ?? []) looked.TryAdd(ForeverContext.Key(s.Name), (s.Key, s.Name));
+        if (context.Posts.OrderByDescending(p => p.Facts.Count).FirstOrDefault() is { } post)
+            File.WriteAllText(Path.Combine(outDir, "context-post.html"), ContextPages.Post(post, looked));
+        if (data != null)
+        {
+            var items = data.Subjects.Where(x => x.Kind == "item")
+                .Select(x => (Subject: x, Said: context.ForItem(x.Name)))
+                .OrderByDescending(x => x.Said.Count(y => !y.Fact.Every)).ThenByDescending(x => x.Subject.Looks).ToList();
+            foreach (var (s, said) in items.Where(x => x.Said.Any(y => !y.Fact.Every)).Take(15))
+                report.AppendLine($"{s.Name}: {said.Count(y => !y.Fact.Every)} named, {said.Count} in all");
+            if (items.FirstOrDefault() is { Subject: { } item, Said: { } itemSaid })
+                File.WriteAllText(Path.Combine(outDir, "context-item.html"), ObserverPages.Subject(data, item, itemSaid));
+        }
+        File.WriteAllText(Path.Combine(outDir, "context-pages.txt"), report.ToString());
+        return 0;
+    }
+
     public static int CheckObserver(string? file)
     {
         var report = new StringBuilder();

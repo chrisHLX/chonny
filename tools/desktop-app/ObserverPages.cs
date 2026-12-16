@@ -103,7 +103,8 @@ internal static class ObserverPages
         <p>WoW only writes an addon's data at a /reload or when you log out, so these pages are as fresh as your last one.</p>
         """;
 
-    public static string Subject(ObserverData data, ObserverData.Subject s)
+    /// <param name="said">What Blizzard changed that touches this item (ForeverContext.ForItem): marks on the chart, and a list below it.</param>
+    public static string Subject(ObserverData data, ObserverData.Subject s, List<(ForeverContext.Post Post, ForeverContext.Fact Fact)>? said = null)
     {
         var sb = new StringBuilder();
         var facts = new List<string> { Kind(s.Kind), $"{s.Looks} look{(s.Looks == 1 ? "" : "s")}, {Math.Round(s.Seconds)}s in all", $"first {s.First.ToString("d MMM HH:mm", Inv)}", $"last {When(s.Last)}" };
@@ -130,7 +131,8 @@ internal static class ObserverPages
 
             var history = data.Prices.TryGetValue(id, out var h) ? h.ToList() : [];
             if (now != null && (history.Count == 0 || now.At > history[^1].At)) history.Add(now);
-            sb.Append(PriceChart(history, s.Events.Where(e => e.Price is > 0).ToList()));
+            sb.Append(PriceChart(history, s.Events.Where(e => e.Price is > 0).ToList(), said?.Select(x => x.Fact.Day).Distinct().ToList() ?? []));
+            if (said != null) sb.Append(ContextPages.ForItem(said));
         }
         if (s.Kind == "talent")
             sb.Append($"<p>{(s.TakenAt is { } ta ? $"Taken {ta.ToString("d MMM", Inv)}, {Math.Max(0, (int)(ta - s.First).TotalDays)} days after you first read it." : s.HadIt ? "You had it when you looked." : "Not taken.")}</p>");
@@ -148,15 +150,16 @@ internal static class ObserverPages
                       $"<td>{(e.Price is > 0 ? H(Money(e.Price.Value)) : "")}</td><td>{(e.Had is > 0 ? e.Had.ToString() : "")}</td>" +
                       $"<td>{(e.Why != null ? "<b>you:</b> " + H(e.Why) : "<span class=\"muted\">" + H(e.Guess ?? "") + "</span>")}</td></tr>");
         sb.Append("</table>");
-        return ForeverPages.Wrap("WoW Forever · " + Kind(s.Kind).ToLowerInvariant(), s.Name, Css + sb);
+        return ForeverPages.Wrap("WoW Forever · " + Kind(s.Kind).ToLowerInvariant(), s.Name, Css + ContextPages.Css + sb);
     }
 
     /// <summary>
     /// The item's auction price over time: one gold line, a dot on each look that saw a price, a
     /// crosshair with the day's price on hover, and the same numbers in a table below. With fewer
-    /// than two prices there is no line to draw, so it says so instead.
+    /// than two prices there is no line to draw, so it says so instead. A day Blizzard changed something
+    /// about the item is a blue dashed line (docs/context.md), its words in the list below the chart.
     /// </summary>
-    private static string PriceChart(List<ObserverData.PricePoint> prices, List<ObserverData.Look> looks)
+    private static string PriceChart(List<ObserverData.PricePoint> prices, List<ObserverData.Look> looks, List<DateTime> blizzard)
     {
         if (prices.Count < 2)
             return "<p class=\"muted\">One price so far. The chart starts once the addon has seen it on two days.</p>";
@@ -180,13 +183,16 @@ internal static class ObserverPages
         grid.Append($"<text x=\"{L}\" y=\"{Hh - 8}\" class=\"axis\">{H(t0.ToString("d MMM", Inv))}</text><text x=\"{W - R}\" y=\"{Hh - 8}\" class=\"axis\" text-anchor=\"end\">{H(t1.ToString("d MMM", Inv))}</text>");
         var dots = string.Join("", looks.Where(e => e.At >= t0 && e.At <= t1).Select(e =>
             $"<circle cx=\"{F(X(e.At))}\" cy=\"{F(Y(e.Price!.Value))}\" r=\"5\" class=\"look\"/>"));
+        var marks = string.Join("", blizzard.Where(d => d >= t0.Date && d <= t1).Select(d => Math.Max(L, X(d))).Select(x =>
+            $"<line x1=\"{F(x)}\" x2=\"{F(x)}\" y1=\"{T}\" y2=\"{Hh - B}\" class=\"bz\"/>"));
         var json = JsonSerializer.Serialize(prices.Select(p => new { x = Math.Round(X(p.At), 1), y = Math.Round(Y(p.Min), 1), d = p.At.ToString("d MMM HH:mm", Inv), v = Money(p.Min), q = p.Listed }));
         var table = string.Join("", prices.AsEnumerable().Reverse().Select(p => $"<tr><td>{H(p.At.ToString("d MMM HH:mm", Inv))}</td><td>{H(Money(p.Min))}</td><td>{(p.Listed is { } q ? q.ToString("N0", Inv) : "")}</td></tr>"));
         return $$"""
             <h2>Price since you started looking</h2>
-            <p class="muted">The cheapest listing each day the addon saw it. Gold dots are your looks.</p>
+            <p class="muted">The cheapest listing each day the addon saw it. Gold dots are your looks.{{(marks.Length > 0 ? " Blue lines are days Blizzard changed something about it." : "")}}</p>
             <div class="chart"><svg id="pc" viewBox="0 0 {{W}} {{Hh}}" width="100%">
               {{grid}}
+              {{marks}}
               <polygon points="{{area}}" class="wash"/>
               <polyline points="{{line}}" class="pl"/>
               {{dots}}
@@ -220,6 +226,7 @@ internal static class ObserverPages
         svg .wash{fill:#C8952C;opacity:.10}
         svg .look{fill:#C8952C;stroke:#121212;stroke-width:2}
         svg .cross{stroke:#6A6A6A;stroke-width:1}
+        svg .bz{stroke:#4FA3FF;stroke-width:1.5;stroke-dasharray:4 3;opacity:.85}
         .tip{display:none;position:absolute;top:-6px;transform:translateX(-50%);background:#242424;color:#E6E6E6;padding:5px 9px;border-radius:6px;font-size:12.5px;white-space:nowrap;pointer-events:none}
         .tip b{color:#fff}
         table.looks{width:100%;max-width:820px}

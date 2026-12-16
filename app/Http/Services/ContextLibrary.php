@@ -121,8 +121,7 @@ class ContextLibrary
      */
     public function forPage(int $limit = 40): array
     {
-        $files = glob($this->entriesDir().'/*.json') ?: [];
-        $signature = md5(implode('|', array_map(fn ($f) => basename($f).':'.filesize($f).':'.filemtime($f), $files)));
+        $signature = $this->signature();
         $patch = (int) Patch::where('is_current', true)->value('id');
 
         return Cache::remember("context-page:{$signature}:{$patch}:{$limit}", now()->addDay(), function () use ($limit, $patch) {
@@ -134,7 +133,7 @@ class ContextLibrary
 
     /**
      * Forever's facts as dated events, oldest first: a fact's own date where the post gives one (a
-     * hotfix list kept by day), else the post's. Blizzard's date is the date (Chriso, 2026-12-16).
+     * hotfix list kept by day), else the post's; a date corrected by hand carries a note saying why.
      *
      * @return list<array{d: int, text: string, names: list<string>, about: string, change: string, title: string, url: string}>
      */
@@ -159,38 +158,61 @@ class ContextLibrary
     }
 
     /**
-     * Each item's events: the facts that name it (a recipe changed, the item itself), and the game's
-     * milestones every item shares (a raid opening). Matched by the item's name in the addon's data.
+     * Forever's posts for the app's From Blizzard tab and its item pages (2026-12-16, Chriso: "not
+     * loaded into wow memory", so the addon never carries them). Newest post first; only its Forever
+     * facts, each with its day `d` (yyyymmdd: the fact's own date, else the post's), `keys` (the names
+     * it mentions, lowercased, curly apostrophes straightened, as the app matches an item's name) and
+     * `every` (a raid opening in an announcement, which sits on every item's page; a hotfix to a raid
+     * quest names its own items).
      *
-     * @param  array<int, string>  $names  item id => name
-     * @return array<int, list<array{0: int, 1: string}>> item id => [[yyyymmdd, text], ...], oldest first
+     * @return list<array{id: string, published: string, title: string, kind: string, summary: string, url: string, facts: list<array>}>
      */
-    public function eventsForItems(array $names): array
+    public function forApp(): array
     {
-        $key = fn (string $s) => mb_strtolower(str_replace(['’', '‘'], "'", trim($s)));
-        $events = $this->foreverEvents();
-        $milestones = array_values(array_filter($events, fn ($e) => $e['about'] === 'raid' && $e['change'] === 'new'));
-        $byName = [];
-        foreach ($events as $e) {
-            foreach ($e['names'] as $name) {
-                $byName[$key($name)][] = $e;
-            }
-        }
+        return Cache::remember('context-app:'.$this->signature(), now()->addDay(), fn () => $this->appPosts());
+    }
 
-        $out = [];
-        foreach ($names as $id => $name) {
-            $mine = [...($byName[$key((string) $name)] ?? []), ...$milestones];
-            usort($mine, fn ($a, $b) => $a['d'] <=> $b['d']);
-            $seen = [];
-            foreach ($mine as $e) {
-                if (! isset($seen[$e['d'].$e['text']])) {
-                    $seen[$e['d'].$e['text']] = true;
-                    $out[$id][] = [$e['d'], $e['text']];
+    /** The entries folder as it stands: it changes when a deploy adds or edits an entry. */
+    private function signature(): string
+    {
+        $files = glob($this->entriesDir().'/*.json') ?: [];
+
+        return md5($this->entriesDir().'|'.implode('|', array_map(fn ($f) => basename($f).':'.filesize($f).':'.filemtime($f), $files)));
+    }
+
+    private function appPosts(): array
+    {
+        $posts = [];
+        foreach ($this->all() as $entry) {
+            $facts = [];
+            foreach ($entry['facts'] ?? [] as $fact) {
+                if (($fact['game'] ?? $entry['game']) !== 'forever') {
+                    continue;
                 }
+                $facts[] = [
+                    'd' => (int) str_replace('-', '', $fact['date'] ?? substr($entry['published'], 0, 10)),
+                    'text' => $fact['text'], 'about' => $fact['about'], 'change' => $fact['change'], 'class' => $fact['class'] ?? null,
+                    'keys' => array_values(array_map(fn ($n) => self::nameKey((string) $n), $fact['names'] ?? [])),
+                    'note' => $fact['note'] ?? null,
+                    'every' => $entry['kind'] === 'announcement' && $fact['about'] === 'raid' && $fact['change'] === 'new',
+                ];
+            }
+            if ($facts !== []) {
+                $posts[] = [
+                    'id' => $entry['id'], 'published' => substr($entry['published'], 0, 10), 'title' => $entry['title'],
+                    'kind' => $entry['kind'], 'summary' => $entry['summary'], 'url' => $entry['source']['url'],
+                    'facts' => $facts,
+                ];
             }
         }
 
-        return $out;
+        return $posts;
+    }
+
+    /** An item or ability name as facts and the app compare it: lowercased, curly apostrophes straightened. */
+    public static function nameKey(string $name): string
+    {
+        return mb_strtolower(str_replace(['’', '‘'], "'", trim($name)));
     }
 
     /** Adds `spells` (name => [id, icon]) to each retail fact that names one. */

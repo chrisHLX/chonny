@@ -363,16 +363,14 @@ addon now tracks all the data you would need to make a lot of gold?").
 - **Waylaid Crate:** flooded. Listings went from 13 to 83 and the price fell from 50s to 39s. His first
   reading of 2s 17c is probably a bad reading, not checked.
 
-## Blizzard's changes among the days (2026-12-16)
+## Blizzard's changes beside the prices: in the app, not the addon (2026-12-16)
 
-The item page's "Day by day" list shows what Blizzard said that touches the item, in blue, on Blizzard's date:
-- a recipe that uses it changed;
-- the item itself;
-- a raid opening.
-
-They come from the site's context library (`docs/context.md`) through `/api/forever/history`'s `events`, then
-the app's Market.lua (`events[id]`), then `websiteHistoryLines` in ui.lua. They are shown beside the prices,
-never as the reason. `forever:event-prices <date>` on the server tests whether a change moved the prices of what
+What Blizzard said that touches an item (a recipe that uses it changed, the item itself, a raid opening) is in
+the **app**: its From Blizzard tab, and the item's page in Looked at, as blue lines on the price chart and a
+list under it. Never in the addon or Market.lua (Chriso: "not loaded into wow memory"); a first build that
+put them in the addon's Day by day list was taken back the same day, before any app version carried it. They
+come from the site's context library (`docs/context.md`) through `GET /api/forever/context`. They are shown
+beside the prices, never as the reason. `forever:event-prices <date>` on the server tests whether a change moved the prices of what
 it named against what it didn't.
 
 ## Traps already hit

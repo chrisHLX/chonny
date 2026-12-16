@@ -138,6 +138,7 @@ internal sealed class MainForm : Form
         ("Fights", "", "Your PvP fights"),
         ("Opponents", "", "Players you've fought"),
         ("Looked at", "", "What you looked at"),
+        ("From Blizzard", "\uE789", "What Blizzard changed"),
     ];
 
     private static readonly (string Name, string Glyph, string Title)[] Pages = [.. RetailPages, .. ForeverTabs];
@@ -173,6 +174,7 @@ internal sealed class MainForm : Form
                 FillList();
                 if (name == "This game") ShowThisGame();
                 else if (name == "Looked at") ShowLookedOverview();
+                else if (name == "From Blizzard") ShowBlizzardOverview();
             };
             _tabs[name] = item;
             nav.Controls.Add(item);
@@ -208,6 +210,7 @@ internal sealed class MainForm : Form
             else if (file.StartsWith(OpponentPrefix, StringComparison.Ordinal)) ShowOpponent(file[OpponentPrefix.Length..]);
             else if (file.StartsWith(GroupPrefix, StringComparison.Ordinal)) ShowGroup(file[GroupPrefix.Length..]);
             else if (file.StartsWith(LookPrefix, StringComparison.Ordinal)) ShowLook(file[LookPrefix.Length..]);
+            else if (file.StartsWith(BlizzardPrefix, StringComparison.Ordinal)) ShowBlizzardPost(file[BlizzardPrefix.Length..]);
             else await ShowPageAsync(file);
         };
         var library = new RoundPanel { Dock = DockStyle.Fill, Padding = new Padding(8, 6, 8, 8) };
@@ -893,6 +896,7 @@ internal sealed class MainForm : Form
         {
             SetStatus(WatchingText());
             if (_tab == "Looked at") ShowLookedOverview();
+            else if (_tab == "From Blizzard") ShowBlizzardOverview();
             else ShowForeverOverview();
             return;
         }
@@ -918,6 +922,7 @@ internal sealed class MainForm : Form
     private IEnumerable<LibraryRow> ForeverRows()
     {
         if (_tab == "Looked at") { foreach (var r in LookedRows()) yield return r; yield break; }
+        if (_tab == "From Blizzard") { foreach (var r in BlizzardRows()) yield return r; yield break; }
         var fights = ForeverFights();
         if (fights.Count == 0)
         {
@@ -1032,6 +1037,7 @@ internal sealed class MainForm : Form
 
     private const string LookPrefix = "look:";
     private ObserverData? _observer;
+    private readonly ForeverContext _context = new();
     private DateTime _observerAt;
     private string? _observerPage;   // what the page shows: "looked" or "look:<key>"
 
@@ -1097,7 +1103,71 @@ internal sealed class MainForm : Form
         if (data == null || s == null) { ShowLookedOverview(); return; }
         _shownFile = null;
         _observerPage = LookPrefix + key;
-        Show(ObserverPages.Subject(data, s));
+        Show(ObserverPages.Subject(data, s, s.Kind == "item" ? _context.ForItem(s.Name) : null));
+    }
+
+    // ------------------------------------------------------------------ From Blizzard (2026-12-16, ForeverContext)
+
+    private const string BlizzardPrefix = "blizzard:";
+
+    private IEnumerable<LibraryRow> BlizzardRows()
+    {
+        var posts = _context.Posts;
+        if (posts.Count == 0)
+        {
+            yield return new LibraryRow("Nothing yet", _context.Problem ?? "Fetching Blizzard's posts from the website…");
+            yield break;
+        }
+        foreach (var p in posts)
+            yield return new LibraryRow(p.Title, $"{ContextPages.Day(p.Published)} · {p.Facts.Count} change{(p.Facts.Count == 1 ? "" : "s")}", File: BlizzardPrefix + p.Id);
+    }
+
+    private void ShowBlizzardOverview()
+    {
+        if (_view.CoreWebView2 == null) return;
+        _shownFile = null;
+        _observerPage = "blizzard";
+        Show(ContextPages.Overview(_context));
+    }
+
+    private void ShowBlizzardPost(string id)
+    {
+        if (_view.CoreWebView2 == null) return;
+        var post = _context.Posts.FirstOrDefault(p => p.Id == id);
+        if (post == null) { ShowBlizzardOverview(); return; }
+        _shownFile = null;
+        _observerPage = BlizzardPrefix + id;
+        // the items you've looked at, so a change naming one links to its page
+        var looked = new Dictionary<string, (string Key, string Name)>();
+        foreach (var s in Observer()?.Subjects.Where(x => x.Kind == "item") ?? [])
+            looked.TryAdd(ForeverContext.Key(s.Name), (s.Key, s.Name));
+        Show(ContextPages.Post(post, looked));
+    }
+
+    /// <summary>A link between the two tabs: opens the other tab, its row lit, and the page.</summary>
+    private void OpenBlizzardPost(string id)
+    {
+        if (_tab != "From Blizzard") { _tab = "From Blizzard"; FillList(); }
+        SelectQuietly(BlizzardPrefix + id);
+        ShowBlizzardPost(id);
+    }
+
+    private void OpenLook(string key)
+    {
+        if (_tab != "Looked at") { _tab = "Looked at"; FillList(); }
+        SelectQuietly(LookPrefix + key);
+        ShowLook(key);
+    }
+
+    private async Task RefreshContextAsync()
+    {
+        var hadProblem = _context.Problem;
+        bool changed;
+        try { changed = await _context.RefreshAsync(_settings.ServerUrl, CancellationToken.None); }
+        catch { return; }
+        if (!changed && hadProblem == _context.Problem) return;
+        if (_tab == "From Blizzard") FillList();
+        RedrawObserverPage();
     }
 
     /// <summary>The Looked at page again, with what changed (Show skips it when nothing did).</summary>
@@ -1107,6 +1177,8 @@ internal sealed class MainForm : Form
         {
             case "looked" when _tab == "Looked at": ShowLookedOverview(); break;
             case { } p when p.StartsWith(LookPrefix, StringComparison.Ordinal) && _tab == "Looked at": ShowLook(p[LookPrefix.Length..]); break;
+            case "blizzard" when _tab == "From Blizzard": ShowBlizzardOverview(); break;
+            case { } p when p.StartsWith(BlizzardPrefix, StringComparison.Ordinal) && _tab == "From Blizzard": ShowBlizzardPost(p[BlizzardPrefix.Length..]); break;
         }
     }
 
@@ -1176,7 +1248,8 @@ internal sealed class MainForm : Form
                     break;
                 }
                 case "folder": ShowInFolder(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
-                case "look": ShowLook(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
+                case "look": OpenLook(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
+                case "blizzard": OpenBlizzardPost(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
             }
             return;
         }
@@ -1602,6 +1675,8 @@ internal sealed class MainForm : Form
         if (InForever && _lightTick % 5 == 0 && !_recording) SetStatus(WatchingText());
         // The Observer addon's data changes at each /reload in game: redraw its list and page then.
         if (InForever && _tab == "Looked at" && _lightTick % 5 == 0 && ObserverChanged()) { FillList(); RedrawObserverPage(); }
+        // Blizzard's posts from the website, at most once an hour while a page that shows them is open (ForeverContext).
+        if (InForever && _tab is "From Blizzard" or "Looked at") _ = RefreshContextAsync();
         var active = _live.Active;
         if (_tabs.TryGetValue("This game", out var nav) && nav.Dot != active)
         {

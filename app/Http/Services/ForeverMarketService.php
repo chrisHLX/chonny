@@ -4,7 +4,6 @@ namespace App\Http\Services;
 
 use App\Models\ForeverScan;
 use App\Models\User;
-use App\Support\ForeverRecipes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -192,11 +191,10 @@ class ForeverMarketService
     /**
      * Day by day prices for some items, for the addon's item pages (2026-11-27): the rolled-up days kept
      * for good, then the last KEEP_DAYS worked out from the hourly readings the same way. Per item, oldest
-     * first: [[yyyymmdd, low, usual, listed, readings], ...]. Cached until the market's next scan. With
-     * `events`: per item, what Blizzard said that touches it, [[yyyymmdd, text], ...] (ContextLibrary).
+     * first: [[yyyymmdd, low, usual, listed, readings], ...]. Cached until the market's next scan.
      *
      * @param  array<int>  $ids
-     * @return array{status: string, market: string, items: array<int, array>|\stdClass, events: array<int, array>|\stdClass}
+     * @return array{status: string, market: string, items: array<int, array>|\stdClass}
      */
     public function history(string $market, array $ids): array
     {
@@ -204,24 +202,9 @@ class ForeverMarketService
         sort($ids);
         $lastScan = (int) ForeverScan::where('market', $market)->max('id');
         if ($ids === [] || $lastScan === 0) {
-            return ['status' => 'ok', 'market' => $market, 'items' => new \stdClass, 'events' => new \stdClass];
+            return ['status' => 'ok', 'market' => $market, 'items' => new \stdClass];
         }
 
-        // What Blizzard said that touches each item (docs/context.md): the addon lists it among the days.
-        $names = [];
-        foreach ($ids as $id) {
-            if ($name = ForeverRecipes::name($id)) {
-                $names[$id] = $name;
-            }
-        }
-        $events = app(ContextLibrary::class)->eventsForItems($names);
-
-        return ['events' => $events ?: new \stdClass] + $this->prices($market, $ids, $lastScan);
-    }
-
-    /** The day by day prices of history(), cached until the next scan. */
-    private function prices(string $market, array $ids, int $lastScan): array
-    {
         return Cache::remember("forever-history:{$market}:{$lastScan}:".md5(implode(',', $ids)), now()->addDay(), function () use ($market, $ids) {
             $items = [];
             foreach (DB::table('forever_prices_daily')->where('market', $market)->whereIn('item_id', $ids)

@@ -559,6 +559,12 @@ newest scan held about 15,000 small tables for them. The addon packs each item's
 items, 16,157 suffix prices) for the table, the string and the packed scan. `/mco mem` in game measures
 the addon's memory by part.
 
+**From Blizzard (2026-12-16).** A Forever tab with Blizzard's Forever posts from `GET /api/forever/context`
+(`ForeverContext`, `ContextPages`; at most once an hour, kept in `context.json`), and on each looked-at item's
+page the days Blizzard changed something about it, as blue lines on the chart and a list below. Kept in the
+app, never in Market.lua, so WoW holds none of it (`docs/context.md`, "On Forever prices"). Check it without
+the window: `--context-pages SAVEDVARIABLES OUTDIR [SERVER]`.
+
 Check it without the window: `MindCollector.exe --share-market SAVEDVARIABLES SERVER KEY OUT.lua
 [REGION REALM FACTION]` sends the file's last scan and writes the pooled Lua to OUT.lua
 (`share-market.txt` in the data folder). Run it with `MINDCOLLECTOR_DATA` set and a local site's key.

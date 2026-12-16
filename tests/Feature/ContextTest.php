@@ -31,10 +31,10 @@ class ContextTest extends TestCase
         parent::tearDown();
     }
 
-    private function entry(string $id, string $published, string $game = 'forever', array $facts = []): array
+    private function entry(string $id, string $published, string $game = 'forever', array $facts = [], string $kind = 'class-tuning'): array
     {
         $entry = [
-            'id' => $id, 'published' => $published, 'update' => false, 'game' => $game, 'kind' => 'class-tuning',
+            'id' => $id, 'published' => $published, 'update' => false, 'game' => $game, 'kind' => $kind,
             'title' => "Title {$id}", 'summary' => "Summary {$id}",
             'source' => ['key' => "forum-us-{$id}", 'name' => 'Blizzard', 'author' => 'Kaivax', 'url' => "https://us.forums.blizzard.com/en/wow/t/{$id}", 'via' => 'test', 'hash' => 'h'.$id],
             'facts' => $facts ?: [['text' => 'Penance base healing increased by 100%', 'game' => $game, 'about' => 'class', 'change' => 'buff', 'class' => 'Priest', 'spec' => null, 'names' => ['Penance']]],
@@ -136,29 +136,43 @@ class ContextTest extends TestCase
         $this->assertCount(1, app(ContextLibrary::class)->all());
     }
 
-    public function test_an_item_gets_the_forever_facts_that_name_it_and_the_raid_openings(): void
+    public function test_the_app_gets_forever_posts_with_dated_facts_its_items_can_match(): void
     {
         $this->entry('1', '2026-12-15T00:00:00Z', 'forever', [
             ['text' => 'Flask of the Titans requires 20 Gromsblood (was 30)', 'game' => 'forever', 'about' => 'profession', 'change' => 'change',
                 'class' => null, 'spec' => null, 'names' => ['Flask of the Titans', 'Gromsblood'], 'date' => '2026-12-11'],
             ['text' => 'Elixir of Greater Spirit requires 2 Arthas’ Tears (was 3)', 'game' => 'forever', 'about' => 'profession', 'change' => 'change',
-                'class' => null, 'spec' => null, 'names' => ['Elixir of Greater Spirit', 'Arthas’ Tears'], 'date' => '2026-12-11'],
+                'class' => null, 'spec' => null, 'names' => ['Elixir of Greater Spirit', 'Arthas’ Tears'], 'date' => null],
             ['text' => 'Penance base healing increased by 100%', 'game' => 'retail', 'about' => 'class', 'change' => 'buff',
                 'class' => 'Priest', 'spec' => null, 'names' => ['Gromsblood'], 'date' => null],
-        ]);
+            ['text' => 'Hyjal Summit quest The Wild King Must Die now has a completion reward', 'game' => 'forever', 'about' => 'raid', 'change' => 'new',
+                'class' => null, 'spec' => null, 'names' => ['Hyjal Summit'], 'date' => null],
+        ], 'hotfixes');
         $this->entry('2', '2026-12-03T20:00:00Z', 'forever', [
             ['text' => 'The level 60 raids are now available.', 'game' => 'forever', 'about' => 'raid', 'change' => 'new',
-                'class' => null, 'spec' => null, 'names' => ['Barrow Deeps'], 'date' => null],
-        ]);
+                'class' => null, 'spec' => null, 'names' => ['Barrow Deeps'], 'date' => '2026-12-11', 'note' => 'Dated by hand'],
+        ], 'announcement');
+        $this->entry('3', '2026-12-14T00:00:00Z', 'retail');
 
-        $events = app(ContextLibrary::class)->eventsForItems([8846 => 'Gromsblood', 8836 => "Arthas' Tears", 1 => 'Linen Cloth']);
+        $res = $this->getJson('/api/forever/context')->assertOk()->assertHeader('ETag');
+        $posts = $res->json('posts');
 
-        // Oldest first; Blizzard's own date; a retail fact naming the same word is not Forever's.
-        $this->assertSame([[20261203, 'The level 60 raids are now available.'], [20261211, 'Flask of the Titans requires 20 Gromsblood (was 30)']], $events[8846]);
-        // A curly apostrophe in the post still matches the addon's straight one.
-        $this->assertSame(20261211, $events[8836][1][0]);
-        // Every item shares a raid opening.
-        $this->assertSame([[20261203, 'The level 60 raids are now available.']], $events[1]);
+        // Forever posts only, newest first, each with only its Forever facts.
+        $this->assertSame(['1', '2'], array_column($posts, 'id'));
+        $this->assertCount(3, $posts[0]['facts']);
+        // A fact's own date, else the post's; names as the app matches them, curly apostrophes straightened.
+        $this->assertSame(20261211, $posts[0]['facts'][0]['d']);
+        $this->assertSame(20261215, $posts[0]['facts'][1]['d']);
+        $this->assertSame(['elixir of greater spirit', "arthas' tears"], $posts[0]['facts'][1]['keys']);
+        $this->assertFalse($posts[0]['facts'][0]['every']);
+        // A raid opening announced sits on every item; a hotfix to a raid quest does not.
+        $this->assertFalse($posts[0]['facts'][2]['every']);
+        // A date corrected by hand keeps its note.
+        $this->assertTrue($posts[1]['facts'][0]['every']);
+        $this->assertSame('Dated by hand', $posts[1]['facts'][0]['note']);
+
+        // An unchanged copy answers 304, without the posts.
+        $this->withHeader('If-None-Match', $res->headers->get('ETag'))->get('/api/forever/context')->assertStatus(304);
     }
 
     public function test_the_report_lists_the_entries_added(): void

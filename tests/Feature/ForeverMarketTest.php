@@ -212,29 +212,4 @@ class ForeverMarketTest extends TestCase
         $this->withHeader('Authorization', 'Bearer '.$key)
             ->getJson('/api/forever/history?region=US&faction=Horde&ids=1,x')->assertStatus(422);
     }
-
-    public function test_history_carries_what_blizzard_said_about_each_item(): void
-    {
-        $dir = sys_get_temp_dir().'/context-history-'.uniqid();
-        $library = new \App\Http\Services\ContextLibrary($dir, $dir.'/snapshots');
-        $this->app->instance(\App\Http\Services\ContextLibrary::class, $library);
-        $name = \App\Support\ForeverRecipes::name(2840);
-        $this->assertNotNull($name);
-        $library->write([
-            'id' => 'e', 'published' => '2026-12-15T00:00:00Z', 'update' => false, 'game' => 'forever', 'kind' => 'hotfixes',
-            'title' => 'Forever hotfixes', 'summary' => 's', 'read' => [],
-            'source' => ['key' => 'news-1', 'name' => 'Blizzard', 'author' => 'Blizzard', 'url' => 'https://example.test', 'via' => 't', 'hash' => 'h'],
-            'facts' => [['text' => "Some recipe needs fewer {$name}", 'game' => 'forever', 'about' => 'profession', 'change' => 'change',
-                'class' => null, 'spec' => null, 'names' => [$name], 'date' => '2026-12-11']],
-        ]);
-        $key = User::factory()->create()->issueCoachToken();
-        $this->send($key, $this->scan(now()->subHour()->timestamp, 1000, [[2840, 150, 12], [3355, 80, 30]]))->assertOk();
-
-        $res = $this->withHeader('Authorization', 'Bearer '.$key)
-            ->getJson('/api/forever/history?region=US&faction=Horde&ids=2840,3355')->assertOk()->json();
-
-        $this->assertSame([[20261211, "Some recipe needs fewer {$name}"]], $res['events']['2840']);
-        $this->assertArrayNotHasKey('3355', $res['events']);
-        \Illuminate\Support\Facades\File::deleteDirectory($dir);
-    }
 }

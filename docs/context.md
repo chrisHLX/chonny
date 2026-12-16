@@ -192,17 +192,24 @@ reason". On our scans it holds for several herbs. There are no scans on the 11th
 
 ## On Forever prices (built 2026-12-16)
 
-- **In the addon, among the days.**
-  - `/api/forever/history` now carries `events`: per item, what Blizzard said that touches it, as
-    `[[yyyymmdd, text]]`, oldest first (`ContextLibrary::eventsForItems`). That is:
-    - the Forever facts that name the item, matched by its name in the addon's Data.lua (a curly apostrophe
-      matches a straight one);
-    - the raid openings, which every item shares.
-  - The app writes them into Market.lua as `events[id] = { "yyyymmdd text", ... }`.
-  - The addon's "Day by day" list shows them in blue among the prices, on Blizzard's date. When every day is
-    shown, the changes from before the first scan come last.
-  - This needs an app version (the app writes Market.lua) and the addon that comes with it. An older app or
-    addon just shows no events.
+- **In the app, not the addon (Chriso, 2026-12-16).** "They dont need to be in the addon ... not loaded into
+  wow memory." A first build put them in Market.lua for the addon's Day by day list; it was taken back the same
+  day, before any app version carried it. The addon and Market.lua carry none of this.
+  - `GET /api/forever/context` (`ForeverContextController`, public, an ETag so an unchanged copy answers 304)
+    gives the Forever posts, newest first, from `ContextLibrary::forApp`: each with only its Forever facts, and
+    each fact with its day `d` (its own date, else the post's), `keys` (the names it mentions, lowercased, curly
+    apostrophes straightened) and `every` (a raid opening announced: about raid, change new, in an
+    `announcement` post. A hotfix to a raid quest is not one).
+  - The app (`ForeverContext`) fetches it at most once an hour while a page that shows it is open, and keeps a
+    copy in `context.json` beside its settings, so it shows offline.
+  - **From Blizzard**, a tab on the Forever side: the posts, each one's changes by day (a running hotfix list)
+    or by what they're about. A change naming an item you've looked at links to that item's page.
+  - **An item's page in Looked at**: a blue dashed line on the price chart on each day Blizzard changed
+    something about it, and "What Blizzard changed" under the chart: the facts naming it, and the raid opening
+    (one line a post a day), newest first, each linking its post.
+  - Check it without the window: `MindCollector.exe --context-pages SAVEDVARIABLES OUTDIR [SERVER]` writes the
+    overview, the longest post and the item Blizzard said most about as HTML, with `MINDCOLLECTOR_DATA` set.
+    On Chriso's data (2026-12-16): 5 posts, 328 facts; Dreamfoil 9 facts, Gromsblood 6, Crystal Vial 5.
 - **The test, `forever:event-prices <date>`** (reads only). It splits the items one day's facts name (a
   recipe's reagents) from the other reagents of the same profession (Alchemy by default), and compares each
   item's usual price and listings over the days before and after. The day itself is left out.

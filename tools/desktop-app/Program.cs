@@ -9,6 +9,7 @@ internal static class Program
         if (args.Length >= 2 && args[0] == "--check-log") return Diagnostics.CheckLog(args[1]);
         if (args.Length >= 1 && args[0] == "--sync-once") return Diagnostics.SyncOnce(args);
         if (args.Length >= 3 && args[0] == "--install-addon") return Diagnostics.InstallAddon(args[2], replace: args.Contains("--replace"), forever: args.Contains("--forever"), observer: args.Contains("--observer"));
+        if (args.Length >= 3 && args[0] == "--context-pages") return Diagnostics.ContextPagesCheck(args);
         if (args.Length >= 1 && args[0] == "--check-observer") return Diagnostics.CheckObserver(args.Length > 1 ? args[1] : null);
         if (args.Length >= 5 && args[0] == "--share-market") return Diagnostics.ShareMarket(args);
         if (args.Length >= 3 && args[0] == "--gear-json") return Diagnostics.GearJson(args);

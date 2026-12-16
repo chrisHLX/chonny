@@ -223,47 +223,23 @@ local historyLinesOwn
 -- The item's prices day by day from everyone's scans, kept for good on the website (27 Nov, Chriso: the
 -- price history is what the addon is for later on). The app brings them for the items you track or
 -- have looked at, in Market.lua: ";yyyymmdd:cheapest:usual:listed:readings;...", oldest first.
--- Among the days, what Blizzard said that touches the item (16 Dec, docs/context.md): a recipe that uses
--- it changed, the item itself, a raid opening. Market.lua's events[id] = { "yyyymmdd text", ... }, oldest
--- first, from Blizzard's own posts; Blizzard's date is the date. Shown beside the prices, never as why.
-local BLUE_HEX = "ff4fa3ff"
 local function websiteHistoryLines(id, lines, most)
     local s = ns.pool and ns.pool.history and ns.pool.history[id]
-    local said = ns.pool and ns.pool.events and ns.pool.events[id]
-    local days, events = {}, {}
-    if type(s) == "string" then
-        for d, low, usual, listed in s:gmatch(";(%d+):(%d+):(%d+):(%d+):%d+") do
-            days[#days + 1] = { d = d, low = tonumber(low), usual = tonumber(usual), listed = tonumber(listed) }
-        end
+    if type(s) ~= "string" or s == "" then return end
+    local days = {}
+    for d, low, usual, listed in s:gmatch(";(%d+):(%d+):(%d+):(%d+):%d+") do
+        days[#days + 1] = { d = d, low = tonumber(low), usual = tonumber(usual), listed = tonumber(listed) }
     end
-    if type(said) == "table" then
-        for _, e in ipairs(said) do
-            local d, text = tostring(e):match("^(%d%d%d%d%d%d%d%d) (.+)$")
-            if d then events[#events + 1] = { d = d, text = text } end
-        end
-    end
-    if #days == 0 and #events == 0 then return end
+    if #days == 0 then return end
     local months = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
     local function day(d) return tonumber(d:sub(7, 8)) .. " " .. (months[tonumber(d:sub(5, 6))] or "?") .. " " .. d:sub(1, 4) end
-    local e = #events
-    -- Blizzard's lines dated on or after `from`, newest first, each once.
-    local function blizzard(from)
-        while e >= 1 and events[e].d >= from do
-            table.insert(lines, color(BLUE_HEX, day(events[e].d) .. "  Blizzard: " .. events[e].text))
-            e = e - 1
-        end
-    end
     table.insert(lines, "")
     table.insert(lines, color(GOLD_HEX, string.format("Day by day, everyone's scans (%d day%s)", #days, #days == 1 and "" or "s"))
-        .. grey("  kept for good on the website") .. (#events > 0 and color(BLUE_HEX, "  ·  Blizzard's changes in blue") or ""))
-    local last = math.max(1, #days - (most or 30) + 1)
-    for i = #days, last, -1 do
+        .. grey("  kept for good on the website"))
+    for i = #days, math.max(1, #days - (most or 30) + 1), -1 do
         local x = days[i]
-        blizzard(x.d)
         table.insert(lines, table.concat({ day(x.d), "cheapest " .. ns.money(x.low), "usual " .. ns.money(x.usual), x.listed .. " listed" }, "  ·  "))
     end
-    -- With every day shown, the changes from before the first scan follow; otherwise they wait with the older days.
-    if #days <= (most or 30) then blizzard("0") end
     if #days > (most or 30) then table.insert(lines, grey(string.format("and %d older day%s", #days - (most or 30), #days - (most or 30) == 1 and "" or "s"))) end
 end
 

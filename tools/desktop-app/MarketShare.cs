@@ -409,23 +409,6 @@ public sealed class MarketShare : IDisposable
             }
             sb.Append("  },\n");
         }
-        // what Blizzard said that touches each item (the website's context, docs/context.md), oldest first:
-        // { "yyyymmdd text", ... }; the addon lists them among the days
-        if (history is { } hv && hv.TryGetProperty("events", out var ev) && ev.ValueKind == JsonValueKind.Object)
-        {
-            sb.Append("  events = {\n");
-            foreach (var item in ev.EnumerateObject())
-            {
-                if (!long.TryParse(item.Name, out var eid) || item.Value.ValueKind != JsonValueKind.Array) continue;
-                var said = item.Value.EnumerateArray()
-                    .Where(e => e.ValueKind == JsonValueKind.Array && e.GetArrayLength() == 2
-                        && e[0].ValueKind == JsonValueKind.Number && e[1].ValueKind == JsonValueKind.String)
-                    .Select(e => Str(e[0].GetRawText() + " " + e[1].GetString()))
-                    .ToList();
-                if (said.Count > 0) sb.Append("    [").Append(eid).Append("] = {").Append(string.Join(", ", said)).Append("},\n");
-            }
-            sb.Append("  },\n");
-        }
         sb.Append("  items = {\n");
         var items = root.TryGetProperty("items", out var it) && it.ValueKind == JsonValueKind.Object
             ? it.EnumerateObject().ToList() : [];

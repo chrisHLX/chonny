@@ -39,6 +39,9 @@ Route::post('/forever/scan', [\App\Http\Controllers\Api\ForeverMarketController:
 Route::get('/forever/market', [\App\Http\Controllers\Api\ForeverMarketController::class, 'market'])->name('api.forever.market');
 // Day by day prices for the items a player tracks or has looked at, kept for good (ForeverMarketService::history).
 Route::get('/forever/history', [\App\Http\Controllers\Api\ForeverMarketController::class, 'history'])->name('api.forever.history');
+// Blizzard's Forever posts for the app's From Blizzard tab and item pages; never sent to the addon (docs/context.md).
+Route::get('/forever/context', \App\Http\Controllers\Api\ForeverContextController::class)
+    ->middleware('throttle:30,1,forever-context')->name('api.forever.context');
 // What the addon read about weapons, armour and vendors, for the gear page (ForeverGearController).
 Route::post('/forever/items', [\App\Http\Controllers\Api\ForeverGearController::class, 'items'])->name('api.forever.items');
 Route::post('/forever/vendors', [\App\Http\Controllers\Api\ForeverGearController::class, 'vendors'])->name('api.forever.vendors');
