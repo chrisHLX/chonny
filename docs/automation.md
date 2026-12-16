@@ -171,6 +171,8 @@ only; `--no-deploy` imports and checks here without committing (it skips the rep
 
 - **The /ask bridge was removed** on 2026-11-27 (app 0.6.40), with the site's Gemini answers
   (`ForeverAskService`) and the addon's Ask tab: the built-in features cover it (Chriso). In git history.
+- **Planned (2026-12-16):** reading Blizzard's posts and news every 3–4 days into dated context
+  (`docs/context.md`), from Task Scheduler like the spell check.
 - **Not yet built:** a weekly usage read by `claude -p` from Task Scheduler, on plan usage (talked
   through 2026-11-23). It would read a server report and write recommendations; it needs the PC on.
 

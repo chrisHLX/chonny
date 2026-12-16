@@ -1,0 +1,117 @@
+# Context: what was said and done outside the games (proposal, 2026-12-16)
+
+**Status: proposal. Nothing here is built yet.** It describes Chriso's idea of 2026-12-16 and what a first look at
+the sources found. When a part is built, say so in that part and in `docs/README.md`.
+
+## The idea
+
+MindCollector reads three kinds of knowledge today, and this adds a fourth:
+
+| Kind | What it is | Where it lives |
+|---|---|---|
+| **Played games** | Players' own arena games, and their Forever Auction House scans | The archive, `wow_rounds`, `forever_prices_daily` |
+| **Game data** | Spells, talents and items, straight from the game files | `spells` and the import (`spell-acquisition-model.md`), `spell_changes`, `/wow/updates` |
+| **What we know** | The arena model, the Brain, Claude's own knowledge | `arena-structure.md`, `data/brain/brain.md` |
+| **Context (new)** | What Blizzard announced and changed, and what good players and teachers say, each **dated** | This doc |
+
+**Each item of context is dated and tagged**, so it can be laid on the same timeline as games, spell changes and
+prices. That is what makes it more than a news feed. Some examples:
+- A Forever herb's price chart shows the hotfix that changed the elixir recipes that use the herb.
+- A game played on build X shows the hotfix that went live the day before.
+- A spec's page shows what Blizzard said about its rework.
+
+Context is kept apart from the data on purpose. Data comes from the game or from players' logs. Context is what
+people said, so it is shown as what was said, with who said it and when, never blended into a measurement.
+
+## What it holds
+
+One **entry** per post or article:
+- source, link, author, and the date it was published;
+- the kind of author: Blizzard (blue post, patch notes, hotfixes), a news site, or a player or teacher;
+- the game it is about: retail or Forever;
+- the patch or build;
+- a summary in our own words, plus any short quotes.
+
+Each entry gives some dated **facts** that can be checked, each tagged with what it is about (class, spec, spell,
+item, raid, event):
+- "Forever, 2026-12-15: health and damage of Barrow Deeps and Hyjal Summit bosses reduced."
+- "12.2 PTR: new gathering reagents."
+- "Forever, date: Elixir X now needs 1 Herb Y, was 3."
+
+Tags use our own ids (Blizzard's spell id, item id), so a fact joins the spell's page, the item's price
+history and the games on that build.
+
+## Sources found (checked 2026-12-16)
+
+| Source | Readable by a machine? | Holds |
+|---|---|---|
+| Wowhead blue tracker (`wowhead.com/blue-tracker?rss`) | Yes, RSS | Every Blizzard forum and news post, retail and Forever: hotfixes, PTR notes, known issues |
+| Wowhead news (`wowhead.com/news/rss/all`) | Yes, RSS | News with dates, including Forever (raid nerfs, the consumable issue, item buffs) |
+| MMO-Champion (`mmo-champion.com/external.php?do=rss&type=newcontent&sectionid=1`) | Yes, RSS | Blizzard's posts reposted with their formatting: "Forever Class Tuning and Hotfixes", "Forever Raid Items Update Incoming" |
+| Blizzard news (`worldofwarcraft.blizzard.com/en-us/news`) | HTML only | The original posts; the feeds above link to them |
+| Blizzard forums blue tracker | Not found in a form we could read yet | |
+| Creators: streams, Skill Capped, YouTube | By hand at first | Strategy: "Kalvish plays this comp this way". They follow `docs/arena/synthesis-process.md` |
+
+**Blizzard's wording is the source.** A news site's title is a pointer to the Blizzard post, and the facts are
+taken from the Blizzard post.
+
+## How we show it
+
+- **Our own words and a link, not copies.** This is the same rule as `synthesis-process.md` step 1:
+  - no other site's article or post is copied onto ours;
+  - Blizzard's change lists become our own structured list. Each line links to our spell or item page and gives
+    the numbers from our data where we have them (`/wow/updates` already shows a spell's old and new tooltip
+    numbers). That says more than a repost.
+- **Context sits next to a measurement, and never claims to explain it.** A price marker reads "Elixir recipes
+  changed (Blizzard, 12 Dec)", never "this is why herbs fell". Whether an event moved a price is a question to
+  test, with numbers (rule 33 in spirit, and "Validation is part of the product" in `VISION.md`). Chriso's friend's
+  idea makes a good first test case: "the elixir recipe change halved some herb prices when the raid came out".
+  Several things happened that week:
+  - the raids opened (9 Dec);
+  - the bosses were nerfed;
+  - Blizzard acknowledged the consumables problem.
+
+  The test is whether the herbs used in the changed recipes fell further than the herbs that weren't.
+
+## Where it would show
+
+1. **The news page.** `/wow/updates` today lists our own spell data changes. Blizzard's posts would go beside
+   them:
+   - each Blizzard post as a dated entry, with our summary and its facts;
+   - retail and Forever kept apart.
+2. **Forever prices.** Event markers on an item's day-by-day chart, from facts tagged with that item, or with a
+   recipe or raid that uses it.
+3. **Spells and specs.** "What Blizzard said" on a spell or spec page, from its tagged facts.
+4. **Games.** A game's build, and the hotfixes and changes since the build before.
+5. **Later, the Brain and guides.** Creator strategy goes through `synthesis-process.md` and keeps its own rules.
+
+## How it would run
+
+- **Every 3 or 4 days** (for example Monday and Thursday). It would run from Task Scheduler on Chriso's PC, like
+  the weekly spell check (`docs/automation.md`).
+- **Each run:**
+  1. reads the feeds;
+  2. keeps the posts it hasn't seen;
+  3. reads each new Blizzard post;
+  4. writes the entry and its facts;
+  5. sends them to the site.
+
+  Step 3 is the part that needs judgement. To decide (below): Claude Code (`claude -p`) on the PC, a local
+  model, or no model, where a person tags each post.
+- **It emails what it added**, as the spell check does, and the daily check warns if it hasn't run for a week.
+
+## To decide before building
+
+- **Who reads the posts:** Claude Code headless, a local model (Ollama), or nobody, with headlines and links
+  only.
+- **Where the library lives:** its own git repo of files that the site imports, a folder in this repo
+  (`data/context/`), or only the site's database.
+- **What comes first:** the news page, or the event markers on Forever prices.
+
+## Not built
+
+All of it. What exists today:
+- the feeds above, checked by hand;
+- `/wow/updates` for our own spell changes;
+- the day-by-day Forever price history;
+- the hand-run sources process for the Brain.

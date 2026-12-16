@@ -197,6 +197,23 @@ stays the players'. Chriso sees this relationship, not guides and matchups, as w
 The first tool, comparing two players of one spec, what its first run taught, and ownership in full:
 `docs/tools.md`. Not built yet: joining two uploaders' recordings of the same match into one match.
 
+### Context from outside the games (2026-12-16, proposal)
+
+**What Blizzard announced and changed, and what good players and teachers say, kept as dated context.** It sits
+beside the three things the site already reads: players' games and Auction House scans, the game's own data, and
+what we know (the arena model, the Brain).
+
+Each item is dated and tagged with the classes, spells, items and events it is about, so it lines up with games,
+spell changes and prices on one timeline:
+- the hotfix beside a herb's price chart;
+- the rework beside a spec's games.
+
+It starts with Blizzard's blue posts and patch notes, read every 3–4 days. Later, short notes on how named players
+and teachers play a comp follow the sources process.
+
+Context is shown as what was said, by whom and when. It never claims to explain a measurement. Whether an event
+moved a price or a result is something to test. Plan, sources and open decisions: `docs/context.md`.
+
 ### The same direction, told as a story
 
 Chriso asked for it told the way a narrator would, and kept it (2026-12-01):
