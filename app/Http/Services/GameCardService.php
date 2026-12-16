@@ -409,6 +409,52 @@ class GameCardService
             'killTargets' => $this->killTargetsModel($a, $players),
             'ccBreaks' => $this->ccBreaksModel($a, $players),
             'events' => $this->events($a, $players, (float) ($this->payload($round)['metadata']['durationInSeconds'] ?? 0)),
+            'map' => $this->mapModel($a, $players, $this->payload($round)['metadata'] ?? [], $round->bracket),
+        ];
+    }
+
+    /** @var array<string, ?array> zone => its floor (data/arena-layouts), read once per build */
+    private array $layouts = [];
+
+    /**
+     * The Map tab (2026-12-16): where everyone stood, a point a second (`analysis.positions`), over the
+     * arena's floor rebuilt from the archive (wow:arena-layouts), with the deaths and each side's goes
+     * on the time bar. Null for a round measured before positions were kept.
+     */
+    private function mapModel(array $a, Collection $players, array $metadata, ?string $bracket): ?array
+    {
+        if (empty($a['positions'])) {
+            return null;
+        }
+        $zone = (string) ($metadata['startInfo']['zoneId'] ?? '');
+        if (! array_key_exists($zone, $this->layouts)) {
+            $path = base_path("data/arena-layouts/{$zone}.json");
+            $this->layouts[$zone] = $zone !== '' && is_file($path) ? json_decode((string) file_get_contents($path), true) : null;
+        }
+        $roundEnd = \App\Support\ActiveTime::roundEnd($a, $bracket);
+        $end = min((float) ($metadata['durationInSeconds'] ?? 0) ?: INF, $roundEnd === INF ? INF : $roundEnd + 3);
+        $end = $end === INF ? max(array_map(fn ($l) => end($l)[0], $a['positions'])) : $end;
+
+        $who = [];
+        foreach ($players as $p) {
+            if (! empty($a['positions'][$p['guid']])) {
+                $who[] = [
+                    'name' => $p['name'], 'side' => $p['side'], 'color' => $p['color'], 'you' => (bool) $p['you'], 'healer' => (bool) $p['healer'],
+                    'track' => array_values(array_filter($a['positions'][$p['guid']], fn ($pt) => $pt[0] <= $end)),
+                ];
+            }
+        }
+        $index = collect($players)->pluck('name', 'guid');
+
+        return [
+            'arena' => $this->layouts[$zone]['name'] ?? null,
+            'layout' => $this->layouts[$zone] ? array_intersect_key($this->layouts[$zone], array_flip(['cell', 'xMax', 'yMax', 'nx', 'ny', 'rows'])) : null,
+            'end' => round($end, 1),
+            'players' => $who,
+            'deaths' => array_values(array_map(fn ($d) => ['t' => (float) $d['t'], 'name' => $index[$d['who']] ?? '?'],
+                array_filter($a['deaths'] ?? [], fn ($d) => (float) $d['t'] <= $end))),
+            'goes' => array_values(array_map(fn ($g) => ['from' => (float) $g['from'], 'to' => (float) $g['to'], 'side' => $g['side']],
+                array_filter($a['goes'] ?? [], fn ($g) => (float) $g['from'] <= $end))),
         ];
     }
 
@@ -653,6 +699,7 @@ class GameCardService
                 // Your own only, like $look: the other players change every round.
                 'checks' => $this->checkRows(isset($a['checks']) ? array_values(array_filter($a['checks'], fn ($c) => $c['who'] === ($you['guid'] ?? null))) : null, $ps),
                 'notes' => $this->noteRows($notes[$round->id] ?? [], $round),
+                'map' => $this->mapModel($a, $ps, $this->payload($round)['metadata'] ?? [], $round->bracket),
             ];
         }
 

@@ -294,6 +294,16 @@
   - `/wow` (`Landing`) is the WoW hub: the sample and the app's page up top, then the planning
     tools, "Learn the game" (basics check, class quizzes, spells) and the latest guides. The app's
     pitch, slides and setup steps are `/wow/app`'s alone; the two pages were nearly the same.
+  - **`/wow/updates`** (2026-12-16, `GameUpdatesController`, tracked as `game_updates`, in the WoW menu
+    after Player Lookup as Latest Updates, linked from the Home feed's game-data item): each spell-data
+    import's changes by class, from `spell_changes` (`GameUpdatesService`). Cooldown, charges and
+    duration as before, plus each effect's base value and SP, AP and PvP coefficients (recorded since
+    2026-12-16, for any spell a class owns so spec-aura tuning shows), and the numbers that moved in a
+    tooltip whose words stayed the same. Each change is green when the spell got stronger (a shorter
+    cooldown, a bigger number either side of zero), red when weaker. A tooltip number gets a colour
+    only when the words around it make it an amount of damage, healing or absorption; a cost, a
+    duration or "damage taken" stays gold and counts as neither (`tooltipDirection`). Fed weekly by
+    `wow:weekly-spell-refresh` (`docs/automation.md`).
   - The WoW menu (2026-10-27): Your games, Get the app, Leaderboards, Player lookup; then Plan
     (3v3 Comps, Matchup Lab), Guides (PvP Guides, Player guides), Learn (Class quizzes, Arena basics
     check). Arena Kit left the menu: its pages stay, reached from each PvP guide's "talents and kit"

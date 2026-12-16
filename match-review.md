@@ -121,6 +121,22 @@ player's side. Its `VERSION` says what a stored round holds:
 | 18 | control written under an aura of its own (`control-auras.json`, 2026-11-01): Chimaeral Sting's silence is Spider Venom, a median 3.2s after the press, and none of its presses showed as control. In `timeline.control` under the button's name, so lockout, goes and falls count it. Beside it, with no version of its own: `players[].kit` takes what the spec is seen pressing (`norms.json`) when the player has it, by talents or a press in the round, so Incarnation, Scatter Shot and Shadow Dance reach the frames and Moments, and Berserk does not. `taken`: what each player took from the other team, shields included, read by the Kill targets box |
 | 19 | every hit on a dying player through the go that killed them (`deaths[].hits`, 2026-11-02): who, what, the amount, what a shield took (a hit it took whole has amount 0 and no health), the crit flag, their health after it. The crit flag is checked against the hits: over 85,819 hits in 60 logs the flagged 12% dealt a median 1.55x the same player's same spell. `timeline.control` gains a seventh field, who broke it and with what, from `SPELL_AURA_BROKEN_SPELL`. **A fix too:** `SWING_DAMAGE` lines carry the attacker's health (10,670 of 10,670; `SWING_DAMAGE_LANDED` the target's), and `readTimeline()` read them as the target's, so `timeline.hp`, falls and go health held false readings, usually a pet at 100%. Those can differ from version 18 |
 
+**Read without a version (2026-12-16), so no app re-sends anything:**
+- **Busy and idle time** (`App\Support\ActiveTime`): a cast's cast time and a channel's length are
+  busy (`data/cast-times.json`, measured from the archive by `wow:cast-times`), time locked out is not
+  idle, and idle is every stretch of nothing over 1s from the first press. A **Solo Shuffle round ends
+  at its first death**: the log ran ~35s past it, and `breakdown.alive` with it, which diluted every
+  shuffle share (idle, damage a second, free). `breakdown.alive`, `breakdown.idle` and `habits.free`
+  are rewritten this way (the logged `alive` kept as `aliveLogged`, the analysis marked `activeTime`);
+  new rounds through `analyse()`, stored ones by `wow:correct-active-time`. Checked on a Disc Priest's
+  0-6 shuffle: 26.4% idle before, 14.4% after, 14.3% from the raw log by hand; the other healer 14.9%
+  against 14.7%. Spec norms moved most for casters and channelers (Disc 17.6% to 11.9% typical idle).
+  Improve's idle split by go reads the same gaps.
+- **`positions`**: where each player stood, a point a second, for the card's **Map** tab over the
+  arena's floor (`data/arena-layouts`, `wow:arena-layouts`; docs/combat-log-ingest.md). Only rounds
+  measured from 16 Dec 2026 have it; a player's own older games get it from `wow:sync --skip-ingest
+  --fresh` on the PC that holds their logs. Left out of the slim copy.
+
 | Piece | File | What it decides |
 |---|---|---|
 | The timeline | `ArenaMomentService::readTimeline()` | which casts are *commitments*: a base cooldown of 45s or more, plus `short-defensives.json` from 15s |

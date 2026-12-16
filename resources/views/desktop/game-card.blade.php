@@ -158,6 +158,7 @@
         @if (empty($g['pool']))<a id="b-basics" onclick="clickTab('basics')">Basics</a>@endif
         <a id="b-damage" onclick="clickTab('damage')">Damage &amp; healing</a>
         <a id="b-numbers" onclick="clickTab('numbers')">Numbers</a>
+        @if (! empty($g['map']))<a id="b-map" onclick="clickTab('map')">Map</a>@endif
         @if (empty($g['pool']))<a id="b-notes" onclick="clickTab('notes')">Notes @if ($noteCount)<span class="cnt">{{ $noteCount }}</span>@endif</a>@endif
     </div>
 
@@ -260,6 +261,12 @@
         @include('desktop.partials.breakdown', ['b' => $g['breakdown']])
     </div>
 
+    @if (! empty($g['map']))
+    <div class="tab" id="t-map">
+        @include('desktop.partials.map', ['map' => $g['map']])
+    </div>
+    @endif
+
     <div class="tab" id="t-numbers">
     {{-- ============================== stats --}}
     <div class="section">
@@ -306,8 +313,30 @@
         <a id="b-moments" onclick="clickTab('moments')">Moments @if (! empty($g['moments']))<span class="cnt">{{ count($g['moments']) }}</span>@endif</a>
         <a id="b-basics" onclick="clickTab('basics')">Basics</a>
         <a id="b-damage" onclick="clickTab('damage')">Damage &amp; healing</a>
+        @if (collect($g['rounds'])->contains(fn ($r) => ! empty($r['map'])))<a id="b-map" onclick="clickTab('map')">Map</a>@endif
         <a id="b-notes" onclick="clickTab('notes')">Notes @if ($noteCount)<span class="cnt">{{ $noteCount }}</span>@endif</a>
     </div>
+
+    @if (collect($g['rounds'])->contains(fn ($r) => ! empty($r['map'])))
+    <div class="tab" id="t-map">
+        <div class="tabs" style="margin-top:0">
+            @foreach ($g['rounds'] as $r)
+                <a id="mr-{{ $r['n'] }}" onclick="mapRound({{ $r['n'] }})" class="{{ $loop->first ? 'on' : '' }}">Round {{ $r['n'] }} {!! $r['won'] ? '<span style="color:#48bb78">won</span>' : '<span style="color:#e05252">lost</span>' !!}</a>
+            @endforeach
+        </div>
+        @foreach ($g['rounds'] as $r)
+            <div class="map-round" id="map-round-{{ $r['n'] }}" style="{{ $loop->first ? '' : 'display:none' }}">
+                @include('desktop.partials.map', ['map' => $r['map']])
+            </div>
+        @endforeach
+        <script>
+            function mapRound(n) {
+                document.querySelectorAll('.map-round').forEach(function (el) { el.style.display = el.id === 'map-round-' + n ? '' : 'none'; });
+                document.querySelectorAll('[id^="mr-"]').forEach(function (el) { el.className = el.id === 'mr-' + n ? 'on' : ''; });
+            }
+        </script>
+    </div>
+    @endif
 
     <div class="tab" id="t-summary">
     <div class="label">Players <span class="aside">teams are re-dealt every round</span></div>

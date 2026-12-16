@@ -75,6 +75,8 @@ class RoundSlim
             }
         }
         unset($a['overlaps']);
+        // Where everyone stood (the card's Map tab): no summary page reads it.
+        unset($a['positions']);
         if (isset($a['timeline']) && is_array($a['timeline'])) {
             unset($a['timeline']['defUp'], $a['timeline']['offUp']);
         }

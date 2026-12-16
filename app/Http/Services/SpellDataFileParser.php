@@ -673,7 +673,9 @@ class SpellDataFileParser
             // (school bitmasks) are converted to decimal via intval's base-0 auto-detect; a
             // bare decimal (a Mechanic Immunity code) parses the same way. See the
             // 2026_09_02 migration's docblock for what this column is for.
-            if (preg_match('/Misc Value:\s*(0x[0-9a-fA-F]+|-?\d+)/', $line, $m)) {
+            // SimC 12.1.7 (2026-12-16) writes a summon's misc value as "Summon NPC ID: N" (and its
+            // "Misc Value 2" as "Summon Properties ID"); read it so the column keeps the NPC id.
+            if (preg_match('/(?:Misc Value|Summon NPC ID):\s*(0x[0-9a-fA-F]+|-?\d+)/', $line, $m)) {
                 $currentEffect['misc_value'] = (int) intval($m[1], 0);
             }
 

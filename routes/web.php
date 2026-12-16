@@ -292,6 +292,8 @@ Route::prefix('wow')->group(function () {
     Route::get('/forever/crafts', [\App\Http\Controllers\ForeverCraftsController::class, 'show'])->name('wow.forever.crafts');
     // The best weapons and armour for a level, by the stats the player picks (ForeverGearFinder).
     Route::get('/forever/gear', [\App\Http\Controllers\ForeverGearFinderController::class, 'show'])->name('wow.forever.gear');
+    // Latest updates (2026-12-16): each spell-data import's changes, by class (GameUpdatesService).
+    Route::get('/updates', [\App\Http\Controllers\GameUpdatesController::class, 'show'])->name('wow.updates');
 
     // Player lookup (2026-10-19): any character's ratings, exp, titles, gear and talents, as on
     // Check-PvP. The page serves what is stored; only a browser asks Blizzard (Players\Show).

@@ -6,6 +6,7 @@ use App\Models\ArenaRound;
 use App\Models\Patch;
 use App\Models\Spell;
 use App\Models\User;
+use App\Support\ActiveTime;
 use App\Support\DefensiveFit;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -359,7 +360,7 @@ class ImprovementService
      * One player's round read off its timeline (version 16), for the "why" lines and the rotation:
      *  - chance: seconds a teammate carried a debuff the spec dispels, the part of it the player was
      *    locked out, and what they cast in the rest (by name);
-     *  - idle: seconds alive, free and pressing nothing (gaps over 2.5s), split by whose go it fell in;
+     *  - idle: seconds alive, free and pressing nothing (ActiveTime's gaps), split by whose go it fell in;
      *  - opening: what a healer cast in the first seconds of each of the other team's goes;
      *  - ccMissed: the team's goes without their control on the enemy healer, and how many of those
      *    they spent locked out as it started.
@@ -404,28 +405,17 @@ class ImprovementService
         $goes = collect($a['goes']);
         $theirs = $this->union($goes->where('side', '!=', $side)->map(fn ($g) => [(float) $g['from'], (float) $g['to']])->values()->all());
         $ours = $this->union($goes->where('side', $side)->map(fn ($g) => [(float) $g['from'], (float) $g['to']])->values()->all());
-        $alive = count($tl['hp'][$guid] ?? []);
-        foreach ($tl['hp'][$guid] ?? [] as $i => $h) {
-            if ($h === 0 && $i > 0) {
-                $alive = $i;
-                break;
-            }
-        }
+        // The gaps as ActiveTime reads them (busy through cast times and channels, a shuffle round
+        // ended at its first death), so this split adds up to the breakdown's idle.
         $idle = ['theirs' => 0.0, 'ours' => 0.0, 'none' => 0.0];
-        $times = array_merge([0.0], array_column($casts, 0), [(float) $alive]);
-        sort($times);
-        for ($i = 1; $i < count($times); $i++) {
-            [$f, $t] = [$times[$i - 1], min($times[$i], (float) $alive)];
-            if ($t - $f <= 2.5) {
-                continue;
-            }
-            $gap = $t - $f - $lockedIn($f, $t);
+        $alive = (float) ($a['breakdown'][$guid]['alive'] ?? count($tl['hp'][$guid] ?? []));
+        foreach (ActiveTime::of($a, $guid, $alive)['gaps'] as [$f, $t]) {
+            $span = max(0.001, $t - $f);
             $inTheirs = array_sum(array_map(fn ($iv) => max(0, min($t, $iv[1]) - max($f, $iv[0])), $theirs));
             $inOurs = array_sum(array_map(fn ($iv) => max(0, min($t, $iv[1]) - max($f, $iv[0])), $ours));
-            $span = max(0.001, $t - $f);
-            $idle['theirs'] += $gap * min(1, $inTheirs / $span);
-            $idle['ours'] += $gap * min(1, $inOurs / $span);
-            $idle['none'] += $gap * max(0, 1 - ($inTheirs + $inOurs) / $span);
+            $idle['theirs'] += $span * min(1, $inTheirs / $span);
+            $idle['ours'] += $span * min(1, $inOurs / $span);
+            $idle['none'] += $span * max(0, 1 - ($inTheirs + $inOurs) / $span);
         }
 
         // A healer's opening casts in the other team's goes.

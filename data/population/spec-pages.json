@@ -1,50 +1,50 @@
 {
-    "builtAt": "2026-11-02T06:16:41+00:00",
-    "generatedAt": "2026-11-02",
+    "builtAt": "2026-12-16T00:57:41+00:00",
+    "generatedAt": "2026-12-16",
     "seasonSince": "2026-08-01",
-    "games": 1341,
+    "games": 1420,
     "specs": {
         "105": {
             "label": "Restoration Druid",
             "window": "season",
             "healer": true,
-            "rounds": 167,
-            "players": 85,
+            "rounds": 186,
+            "players": 91,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-21",
             "mmr": {
-                "p25": 1914,
-                "p50": 2022,
-                "p75": 2103
+                "p25": 1918,
+                "p50": 2041,
+                "p75": 2123
             },
             "brackets": {
-                "3v3": 0.68,
-                "Rated Solo Shuffle": 0.31,
+                "3v3": 0.65,
+                "Rated Solo Shuffle": 0.34,
                 "2v2": 0.01
             },
-            "recorderShare": 0.06,
+            "recorderShare": 0.05,
             "pvpTalents": {
                 "Early Spring": 0.99,
                 "Forest Guardian": 0.92,
-                "Call of Ohn'ahra": 0.41,
+                "Call of Ohn'ahra": 0.4,
                 "High Winds": 0.39,
-                "Disentanglement": 0.13,
-                "Tireless Pursuit": 0.08,
-                "Ancient of Lore": 0.06
+                "Disentanglement": 0.16,
+                "Tireless Pursuit": 0.07,
+                "Ancient of Lore": 0.05
             },
             "interruptRounds": 0,
             "priorityKicks": null,
-            "died": 0.16,
+            "died": 0.15,
             "diedFirst": 0.06,
             "defensives": {
-                "goes": 54,
+                "goes": 60,
                 "self": {
-                    "Barkskin": 0.41,
+                    "Barkskin": 0.43,
                     "Ironbark": 0.28,
-                    "Gladiator's Medallion": 0.26,
-                    "Frenzied Regeneration": 0.22,
-                    "Incarnation: Tree of Life": 0.22,
-                    "Tranquility": 0.09,
+                    "Frenzied Regeneration": 0.23,
+                    "Incarnation: Tree of Life": 0.23,
+                    "Gladiator's Medallion": 0.23,
+                    "Tranquility": 0.08,
                     "Ancient of Lore": 0.07
                 },
                 "team": []
@@ -88,21 +88,21 @@
                 },
                 {
                     "specs": [
+                        70,
+                        105,
+                        253
+                    ],
+                    "games": 5,
+                    "won": 3
+                },
+                {
+                    "specs": [
                         105,
                         259,
                         265
                     ],
                     "games": 5,
                     "won": 4
-                },
-                {
-                    "specs": [
-                        105,
-                        263,
-                        1480
-                    ],
-                    "games": 4,
-                    "won": 2
                 }
             ]
         },
@@ -110,56 +110,57 @@
             "label": "Frost Death Knight",
             "window": "season",
             "healer": false,
-            "rounds": 52,
+            "rounds": 58,
             "players": 19,
             "from": "2026-09-25",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 2031,
+                "p25": 2074,
                 "p50": 2105,
-                "p75": 2127
+                "p75": 2132
             },
             "brackets": {
-                "Rated Solo Shuffle": 0.69,
-                "3v3": 0.31
+                "Rated Solo Shuffle": 0.62,
+                "3v3": 0.38
             },
             "recorderShare": 0,
             "pvpTalents": {
-                "Strangulate": 0.77,
-                "Spellwarden": 0.6,
-                "Bloodforged Armor": 0.54,
-                "Delirium": 0.42,
-                "Dark Simulacrum": 0.23,
-                "Death's Cold Embrace": 0.21,
-                "Deathchill": 0.12,
-                "Rot and Wither": 0.12
+                "Strangulate": 0.79,
+                "Spellwarden": 0.55,
+                "Bloodforged Armor": 0.55,
+                "Delirium": 0.38,
+                "Death's Cold Embrace": 0.28,
+                "Dark Simulacrum": 0.24,
+                "Deathchill": 0.1,
+                "Rot and Wither": 0.1
             },
-            "interruptRounds": 0.33,
+            "interruptRounds": 0.36,
             "priorityKicks": {
-                "rounds": 52,
-                "chances": 193,
-                "mine": 12,
-                "landed": 139
+                "rounds": 58,
+                "chances": 233,
+                "mine": 19,
+                "landed": 163
             },
-            "died": 0.44,
-            "diedFirst": 0.4,
+            "died": 0.43,
+            "diedFirst": 0.38,
             "defensives": {
-                "goes": 71,
+                "goes": 84,
                 "self": {
                     "Anti-Magic Shell": 0.79,
-                    "Lichborne": 0.39,
-                    "Icebound Fortitude": 0.37,
-                    "Gladiator's Medallion": 0.32,
-                    "Death Pact": 0.28,
+                    "Lichborne": 0.36,
+                    "Icebound Fortitude": 0.36,
+                    "Gladiator's Medallion": 0.33,
+                    "Death Pact": 0.26,
                     "Anti-Magic Zone": 0.23,
-                    "Wraith Walk": 0.15
+                    "Wraith Walk": 0.14
                 },
                 "team": {
-                    "Pain Suppression": 0.34,
-                    "Evangelism": 0.11,
-                    "Blessing of Sacrifice": 0.1,
+                    "Pain Suppression": 0.29,
+                    "Blessing of Sacrifice": 0.11,
+                    "Evangelism": 0.1,
                     "Lay on Hands": 0.1,
-                    "Leap of Faith": 0.07
+                    "Leap of Faith": 0.06,
+                    "Holy Word: Serenity": 0.05
                 }
             },
             "comps": [
@@ -183,12 +184,30 @@
                 },
                 {
                     "specs": [
+                        105,
+                        251,
+                        261
+                    ],
+                    "games": 3,
+                    "won": 2
+                },
+                {
+                    "specs": [
                         71,
                         251,
                         256
                     ],
                     "games": 2,
                     "won": 1
+                },
+                {
+                    "specs": [
+                        251,
+                        257,
+                        261
+                    ],
+                    "games": 2,
+                    "won": 0
                 },
                 {
                     "specs": [
@@ -205,53 +224,54 @@
             "label": "Fury Warrior",
             "window": "season",
             "healer": false,
-            "rounds": 52,
-            "players": 24,
+            "rounds": 58,
+            "players": 25,
             "from": "2026-08-28",
-            "to": "2026-10-29",
+            "to": "2026-11-21",
             "mmr": {
                 "p25": 1983,
                 "p50": 2040,
                 "p75": 2131
             },
             "brackets": {
-                "Rated Solo Shuffle": 0.58,
-                "3v3": 0.4,
+                "Rated Solo Shuffle": 0.62,
+                "3v3": 0.36,
                 "2v2": 0.02
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Slaughterhouse": 1,
-                "Enduring Rage": 0.75,
-                "Disarm": 0.63,
-                "Safeguard": 0.23,
-                "Berserker Roar": 0.17,
-                "Master and Commander": 0.13,
-                "Rebound": 0.08
+                "Enduring Rage": 0.78,
+                "Disarm": 0.57,
+                "Safeguard": 0.31,
+                "Berserker Roar": 0.16,
+                "Master and Commander": 0.12,
+                "Rebound": 0.07
             },
-            "interruptRounds": 0.58,
+            "interruptRounds": 0.57,
             "priorityKicks": {
-                "rounds": 52,
-                "chances": 152,
-                "mine": 40,
-                "landed": 65
+                "rounds": 58,
+                "chances": 184,
+                "mine": 43,
+                "landed": 93
             },
-            "died": 0.23,
-            "diedFirst": 0.13,
+            "died": 0.22,
+            "diedFirst": 0.14,
             "defensives": {
-                "goes": 49,
+                "goes": 54,
                 "self": {
-                    "Spell Reflection": 0.67,
-                    "Berserker Shout": 0.31,
-                    "Enraged Regeneration": 0.31,
-                    "Gladiator's Medallion": 0.24,
-                    "Rallying Cry": 0.22
+                    "Spell Reflection": 0.69,
+                    "Berserker Shout": 0.33,
+                    "Enraged Regeneration": 0.33,
+                    "Gladiator's Medallion": 0.28,
+                    "Rallying Cry": 0.26
                 },
                 "team": {
-                    "Holy Word: Serenity": 0.14,
-                    "Pain Suppression": 0.12,
-                    "Blessing of Sacrifice": 0.1,
-                    "Lay on Hands": 0.08
+                    "Pain Suppression": 0.17,
+                    "Holy Word: Serenity": 0.13,
+                    "Blessing of Sacrifice": 0.09,
+                    "Lay on Hands": 0.07,
+                    "Ironbark": 0.06
                 }
             },
             "comps": [
@@ -297,65 +317,73 @@
             "label": "Affliction Warlock",
             "window": "season",
             "healer": false,
-            "rounds": 231,
-            "players": 90,
+            "rounds": 273,
+            "players": 99,
             "from": "2026-09-25",
-            "to": "2026-11-02",
+            "to": "2026-11-21",
             "mmr": {
-                "p25": 1980,
-                "p50": 2082,
-                "p75": 2155
+                "p25": 1990,
+                "p50": 2099,
+                "p75": 2173
             },
             "brackets": {
-                "3v3": 0.79,
-                "Rated Solo Shuffle": 0.21,
+                "3v3": 0.75,
+                "Rated Solo Shuffle": 0.24,
                 "2v2": 0
             },
             "recorderShare": 0,
             "pvpTalents": {
-                "Jinx": 0.94,
-                "Impish Instincts": 0.78,
-                "Nether Ward": 0.51,
-                "Gateway Mastery": 0.43,
-                "Rot and Decay": 0.23,
-                "Soul Rip": 0.06
+                "Jinx": 0.95,
+                "Impish Instincts": 0.81,
+                "Nether Ward": 0.48,
+                "Gateway Mastery": 0.45,
+                "Rot and Decay": 0.21,
+                "Soul Rip": 0.05
             },
             "interruptRounds": 0.01,
             "priorityKicks": {
-                "rounds": 231,
-                "chances": 2010,
-                "mine": 178,
-                "landed": 1263
+                "rounds": 273,
+                "chances": 2498,
+                "mine": 205,
+                "landed": 1606
             },
-            "died": 0.35,
+            "died": 0.34,
             "diedFirst": 0.27,
             "defensives": {
-                "goes": 375,
+                "goes": 446,
                 "self": {
-                    "Dark Pact": 0.63,
-                    "Demonic Healthstone": 0.39,
-                    "Unending Resolve": 0.28,
-                    "Gladiator's Medallion": 0.27,
-                    "Nether Ward": 0.13
+                    "Dark Pact": 0.61,
+                    "Demonic Healthstone": 0.41,
+                    "Unending Resolve": 0.27,
+                    "Gladiator's Medallion": 0.25,
+                    "Nether Ward": 0.11
                 },
                 "team": {
-                    "Holy Word: Serenity": 0.12,
-                    "Pain Suppression": 0.11,
-                    "Blessing of Sacrifice": 0.08,
-                    "Guardian Spirit": 0.06,
-                    "Evangelism": 0.06,
+                    "Pain Suppression": 0.12,
+                    "Holy Word: Serenity": 0.1,
+                    "Blessing of Sacrifice": 0.07,
                     "Leap of Faith": 0.05,
-                    "Lay on Hands": 0.05
+                    "Guardian Spirit": 0.05,
+                    "Evangelism": 0.05
                 }
             },
             "comps": [
+                {
+                    "specs": [
+                        254,
+                        256,
+                        265
+                    ],
+                    "games": 22,
+                    "won": 15
+                },
                 {
                     "specs": [
                         257,
                         259,
                         265
                     ],
-                    "games": 15,
+                    "games": 16,
                     "won": 9
                 },
                 {
@@ -387,15 +415,6 @@
                 },
                 {
                     "specs": [
-                        254,
-                        256,
-                        265
-                    ],
-                    "games": 12,
-                    "won": 8
-                },
-                {
-                    "specs": [
                         65,
                         265,
                         269
@@ -409,48 +428,48 @@
             "label": "Retribution Paladin",
             "window": "season",
             "healer": false,
-            "rounds": 328,
-            "players": 115,
+            "rounds": 360,
+            "players": 125,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-21",
             "mmr": {
-                "p25": 1961,
-                "p50": 2077,
-                "p75": 2143
+                "p25": 1964,
+                "p50": 2080,
+                "p75": 2144
             },
             "brackets": {
-                "3v3": 0.52,
-                "Rated Solo Shuffle": 0.48,
+                "3v3": 0.51,
+                "Rated Solo Shuffle": 0.49,
                 "2v2": 0
             },
             "recorderShare": 0,
             "pvpTalents": {
-                "Blessing of Sanctuary": 0.92,
+                "Blessing of Sanctuary": 0.93,
                 "Hallowed Ground": 0.76,
-                "Blessing of Spellwarding": 0.61,
-                "Searing Glare": 0.29,
-                "Luminescence": 0.29,
-                "Spreading the Word": 0.07
+                "Blessing of Spellwarding": 0.6,
+                "Searing Glare": 0.32,
+                "Luminescence": 0.27,
+                "Spreading the Word": 0.08
             },
-            "interruptRounds": 0.44,
+            "interruptRounds": 0.45,
             "priorityKicks": {
-                "rounds": 328,
-                "chances": 963,
-                "mine": 148,
-                "landed": 498
+                "rounds": 360,
+                "chances": 1074,
+                "mine": 170,
+                "landed": 553
             },
-            "died": 0.29,
+            "died": 0.28,
             "diedFirst": 0.19,
             "defensives": {
-                "goes": 456,
+                "goes": 497,
                 "self": {
                     "Divine Protection": 0.53,
                     "Lay on Hands": 0.21,
                     "Gladiator's Medallion": 0.2,
-                    "Divine Shield": 0.17,
+                    "Divine Shield": 0.16,
                     "Blessing of Sacrifice": 0.14,
                     "Blessing of Protection": 0.08,
-                    "Blessing of Spellwarding": 0.06
+                    "Blessing of Spellwarding": 0.07
                 },
                 "team": {
                     "Pain Suppression": 0.24,
@@ -466,7 +485,7 @@
                         254,
                         256
                     ],
-                    "games": 32,
+                    "games": 33,
                     "won": 18
                 },
                 {
@@ -475,8 +494,8 @@
                         253,
                         256
                     ],
-                    "games": 25,
-                    "won": 13
+                    "games": 30,
+                    "won": 16
                 },
                 {
                     "specs": [
@@ -499,20 +518,20 @@
                 {
                     "specs": [
                         70,
+                        71,
+                        270
+                    ],
+                    "games": 6,
+                    "won": 2
+                },
+                {
+                    "specs": [
+                        70,
                         252,
                         256
                     ],
                     "games": 5,
                     "won": 4
-                },
-                {
-                    "specs": [
-                        70,
-                        253,
-                        257
-                    ],
-                    "games": 5,
-                    "won": 2
                 }
             ]
         },
@@ -520,31 +539,31 @@
             "label": "Preservation Evoker",
             "window": "season",
             "healer": true,
-            "rounds": 99,
-            "players": 54,
+            "rounds": 108,
+            "players": 57,
             "from": "2026-08-28",
-            "to": "2026-10-31",
+            "to": "2026-11-03",
             "mmr": {
                 "p25": 2017,
-                "p50": 2092,
-                "p75": 2137
+                "p50": 2095,
+                "p75": 2139
             },
             "brackets": {
-                "3v3": 0.81,
-                "Rated Solo Shuffle": 0.18,
+                "3v3": 0.77,
+                "Rated Solo Shuffle": 0.22,
                 "2v2": 0.01
             },
             "recorderShare": 0.01,
             "pvpTalents": {
                 "Emerald Communion": 1,
                 "Nullifying Shroud": 0.99,
-                "Scouring Flame": 0.53,
-                "Obsidian Mettle": 0.37,
+                "Scouring Flame": 0.49,
+                "Obsidian Mettle": 0.42,
                 "Chrono Loop": 0.06
             },
             "interruptRounds": 0,
             "priorityKicks": null,
-            "died": 0.09,
+            "died": 0.08,
             "diedFirst": 0.01,
             "defensives": {
                 "goes": 17,
@@ -580,6 +599,15 @@
                 },
                 {
                     "specs": [
+                        70,
+                        71,
+                        1468
+                    ],
+                    "games": 4,
+                    "won": 0
+                },
+                {
+                    "specs": [
                         63,
                         71,
                         1468
@@ -598,21 +626,12 @@
                 },
                 {
                     "specs": [
-                        70,
-                        71,
+                        252,
+                        254,
                         1468
                     ],
                     "games": 3,
-                    "won": 0
-                },
-                {
-                    "specs": [
-                        70,
-                        253,
-                        1468
-                    ],
-                    "games": 3,
-                    "won": 0
+                    "won": 3
                 }
             ]
         },
@@ -620,53 +639,53 @@
             "label": "Frost Mage",
             "window": "season",
             "healer": false,
-            "rounds": 101,
-            "players": 34,
+            "rounds": 109,
+            "players": 36,
             "from": "2026-08-28",
-            "to": "2026-10-31",
+            "to": "2026-11-21",
             "mmr": {
                 "p25": 1965,
                 "p50": 2116,
                 "p75": 2172
             },
             "brackets": {
-                "3v3": 0.63,
-                "Rated Solo Shuffle": 0.36,
+                "3v3": 0.61,
+                "Rated Solo Shuffle": 0.39,
                 "2v2": 0.01
             },
             "recorderShare": 0,
             "pvpTalents": {
-                "Master Shepherd": 0.79,
-                "Overpowered Barrier": 0.78,
-                "Improved Mass Invisibility": 0.69,
-                "Snowdrift": 0.49,
-                "Ice Wall": 0.15,
-                "Frost Bomb": 0.08
+                "Overpowered Barrier": 0.8,
+                "Master Shepherd": 0.75,
+                "Improved Mass Invisibility": 0.71,
+                "Snowdrift": 0.45,
+                "Ice Wall": 0.2,
+                "Frost Bomb": 0.07
             },
-            "interruptRounds": 0.64,
+            "interruptRounds": 0.61,
             "priorityKicks": {
-                "rounds": 101,
-                "chances": 645,
-                "mine": 85,
-                "landed": 369
+                "rounds": 109,
+                "chances": 662,
+                "mine": 88,
+                "landed": 381
             },
-            "died": 0.3,
-            "diedFirst": 0.21,
+            "died": 0.31,
+            "diedFirst": 0.22,
             "defensives": {
-                "goes": 155,
+                "goes": 169,
                 "self": {
-                    "Alter Time": 0.52,
-                    "Greater Invisibility": 0.32,
+                    "Alter Time": 0.5,
+                    "Greater Invisibility": 0.34,
                     "Ice Block": 0.29,
                     "Gladiator's Medallion": 0.21,
                     "Mass Invisibility": 0.17
                 },
                 "team": {
-                    "Pain Suppression": 0.25,
-                    "Evangelism": 0.14,
-                    "Holy Word: Serenity": 0.1,
-                    "Leap of Faith": 0.07,
-                    "Guardian Spirit": 0.05
+                    "Pain Suppression": 0.24,
+                    "Evangelism": 0.13,
+                    "Holy Word: Serenity": 0.09,
+                    "Leap of Faith": 0.08,
+                    "Blessing of Sacrifice": 0.05
                 }
             },
             "comps": [
@@ -730,52 +749,70 @@
             "label": "Restoration Shaman",
             "window": "season",
             "healer": true,
-            "rounds": 97,
-            "players": 59,
+            "rounds": 128,
+            "players": 63,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1964,
-                "p50": 2045,
-                "p75": 2124
+                "p25": 2006,
+                "p50": 2095,
+                "p75": 2159
             },
             "brackets": {
-                "3v3": 0.66,
-                "Rated Solo Shuffle": 0.31,
-                "2v2": 0.03
+                "3v3": 0.7,
+                "Rated Solo Shuffle": 0.28,
+                "2v2": 0.02
             },
             "recorderShare": 0,
             "pvpTalents": {
-                "Grounding Totem": 0.92,
-                "Lightning Lasso": 0.65,
-                "Master of the Elements": 0.47,
-                "Static Field Totem": 0.43,
-                "Counterstrike Totem": 0.18,
-                "Totem of Wrath": 0.15,
-                "Call of Al'Akir": 0.07,
-                "Rain Dance": 0.06
+                "Grounding Totem": 0.94,
+                "Master of the Elements": 0.59,
+                "Lightning Lasso": 0.54,
+                "Static Field Totem": 0.52,
+                "Totem of Wrath": 0.13,
+                "Counterstrike Totem": 0.13,
+                "Rain Dance": 0.05,
+                "Call of Al'Akir": 0.05
             },
-            "interruptRounds": 0.38,
+            "interruptRounds": 0.4,
             "priorityKicks": {
-                "rounds": 55,
-                "chances": 644,
-                "mine": 40,
-                "landed": 409
+                "rounds": 74,
+                "chances": 1285,
+                "mine": 71,
+                "landed": 887
             },
-            "died": 0.11,
+            "died": 0.09,
             "diedFirst": 0.05,
             "defensives": {
-                "goes": 26,
+                "goes": 40,
                 "self": {
-                    "Astral Shift": 0.27,
+                    "Astral Shift": 0.23,
                     "Gladiator's Medallion": 0.23,
-                    "Spirit Link Totem": 0.08
+                    "Spirit Link Totem": 0.05
                 },
                 "team": {
-                    "Leap of Faith": 0.08
+                    "Leap of Faith": 0.05
                 }
             },
             "comps": [
+                {
+                    "specs": [
+                        258,
+                        259,
+                        264
+                    ],
+                    "games": 16,
+                    "won": 9
+                },
+                {
+                    "specs": [
+                        259,
+                        264,
+                        265
+                    ],
+                    "games": 9,
+                    "won": 5
+                },
                 {
                     "specs": [
                         258,
@@ -811,24 +848,6 @@
                     ],
                     "games": 3,
                     "won": 2
-                },
-                {
-                    "specs": [
-                        103,
-                        253,
-                        264
-                    ],
-                    "games": 2,
-                    "won": 0
-                },
-                {
-                    "specs": [
-                        252,
-                        253,
-                        264
-                    ],
-                    "games": 2,
-                    "won": 0
                 }
             ]
         },
@@ -1047,50 +1066,50 @@
             "label": "Fire Mage",
             "window": "season",
             "healer": false,
-            "rounds": 206,
-            "players": 69,
+            "rounds": 216,
+            "players": 73,
             "from": "2026-08-28",
-            "to": "2026-10-31",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1971,
-                "p50": 2037,
-                "p75": 2120
+                "p25": 1972,
+                "p50": 2039,
+                "p75": 2122
             },
             "brackets": {
-                "3v3": 0.83,
-                "Rated Solo Shuffle": 0.17
+                "3v3": 0.81,
+                "Rated Solo Shuffle": 0.19
             },
-            "recorderShare": 0.01,
+            "recorderShare": 0.04,
             "pvpTalents": {
                 "Improved Mass Invisibility": 0.95,
                 "Overpowered Barrier": 0.94,
                 "Master Shepherd": 0.73,
                 "Ice Wall": 0.33
             },
-            "interruptRounds": 0.55,
+            "interruptRounds": 0.56,
             "priorityKicks": {
-                "rounds": 206,
-                "chances": 1600,
-                "mine": 161,
-                "landed": 978
+                "rounds": 216,
+                "chances": 1734,
+                "mine": 174,
+                "landed": 1070
             },
-            "died": 0.38,
-            "diedFirst": 0.32,
+            "died": 0.39,
+            "diedFirst": 0.33,
             "defensives": {
-                "goes": 396,
+                "goes": 428,
                 "self": {
-                    "Alter Time": 0.49,
-                    "Greater Invisibility": 0.32,
-                    "Gladiator's Medallion": 0.23,
+                    "Alter Time": 0.46,
+                    "Greater Invisibility": 0.31,
+                    "Gladiator's Medallion": 0.22,
                     "Ice Block": 0.2,
                     "Mass Invisibility": 0.17
                 },
                 "team": {
-                    "Pain Suppression": 0.22,
-                    "Holy Word: Serenity": 0.16,
-                    "Leap of Faith": 0.1,
-                    "Evangelism": 0.1,
-                    "Guardian Spirit": 0.08,
+                    "Pain Suppression": 0.2,
+                    "Holy Word: Serenity": 0.17,
+                    "Leap of Faith": 0.09,
+                    "Evangelism": 0.09,
+                    "Guardian Spirit": 0.07,
                     "Ironbark": 0.06,
                     "Time Dilation": 0.06
                 }
@@ -1138,8 +1157,8 @@
                         257,
                         261
                     ],
-                    "games": 10,
-                    "won": 4
+                    "games": 12,
+                    "won": 5
                 },
                 {
                     "specs": [
@@ -1156,26 +1175,26 @@
             "label": "Discipline Priest",
             "window": "season",
             "healer": true,
-            "rounds": 856,
-            "players": 141,
+            "rounds": 917,
+            "players": 151,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-21",
             "mmr": {
-                "p25": 1986,
-                "p50": 2077,
-                "p75": 2137
+                "p25": 1991,
+                "p50": 2079,
+                "p75": 2140
             },
             "brackets": {
-                "3v3": 0.59,
-                "Rated Solo Shuffle": 0.39,
+                "3v3": 0.58,
+                "Rated Solo Shuffle": 0.4,
                 "2v2": 0.02
             },
             "recorderShare": 0.5,
             "pvpTalents": {
                 "Ultimate Radiance": 0.98,
-                "Phase Shift": 0.94,
+                "Phase Shift": 0.93,
                 "Inner Light": 0.77,
-                "Strength of Soul": 0.08,
+                "Strength of Soul": 0.09,
                 "Psychic Shroud": 0.07,
                 "Dark Archangel": 0.07
             },
@@ -1184,13 +1203,13 @@
             "died": 0.06,
             "diedFirst": 0.01,
             "defensives": {
-                "goes": 93,
+                "goes": 97,
                 "self": {
-                    "Fade": 0.43,
-                    "Pain Suppression": 0.35,
+                    "Fade": 0.44,
+                    "Pain Suppression": 0.36,
                     "Desperate Prayer": 0.28,
                     "Gladiator's Medallion": 0.24,
-                    "Evangelism": 0.22
+                    "Evangelism": 0.23
                 },
                 "team": []
             },
@@ -1219,8 +1238,17 @@
                         254,
                         256
                     ],
-                    "games": 32,
+                    "games": 33,
                     "won": 18
+                },
+                {
+                    "specs": [
+                        70,
+                        253,
+                        256
+                    ],
+                    "games": 30,
+                    "won": 16
                 },
                 {
                     "specs": [
@@ -1230,15 +1258,6 @@
                     ],
                     "games": 26,
                     "won": 15
-                },
-                {
-                    "specs": [
-                        70,
-                        253,
-                        256
-                    ],
-                    "games": 25,
-                    "won": 13
                 },
                 {
                     "specs": [
@@ -1255,52 +1274,52 @@
             "label": "Beast Mastery Hunter",
             "window": "season",
             "healer": false,
-            "rounds": 255,
-            "players": 75,
+            "rounds": 298,
+            "players": 84,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-21",
             "mmr": {
-                "p25": 1949,
-                "p50": 2024,
-                "p75": 2109
+                "p25": 1951,
+                "p50": 2039,
+                "p75": 2114
             },
             "brackets": {
-                "3v3": 0.76,
-                "Rated Solo Shuffle": 0.21,
+                "3v3": 0.69,
+                "Rated Solo Shuffle": 0.28,
                 "2v2": 0.03
             },
-            "recorderShare": 0.07,
+            "recorderShare": 0.1,
             "pvpTalents": {
                 "Survival Tactics": 0.97,
-                "Chimaeral Sting": 0.71,
-                "Scatter Shot": 0.61,
-                "Kindred Beasts": 0.47,
-                "The Beast Within": 0.21
+                "Chimaeral Sting": 0.68,
+                "Scatter Shot": 0.64,
+                "Kindred Beasts": 0.46,
+                "The Beast Within": 0.2
             },
             "interruptRounds": 0.52,
             "priorityKicks": {
-                "rounds": 255,
-                "chances": 2195,
-                "mine": 175,
-                "landed": 1429
+                "rounds": 298,
+                "chances": 2573,
+                "mine": 209,
+                "landed": 1677
             },
-            "died": 0.39,
-            "diedFirst": 0.29,
+            "died": 0.36,
+            "diedFirst": 0.28,
             "defensives": {
-                "goes": 370,
+                "goes": 414,
                 "self": {
-                    "Survival of the Fittest": 0.6,
-                    "Exhilaration": 0.47,
-                    "Aspect of the Turtle": 0.22,
+                    "Survival of the Fittest": 0.58,
+                    "Exhilaration": 0.45,
+                    "Aspect of the Turtle": 0.21,
+                    "Roar of Sacrifice": 0.21,
                     "Gladiator's Medallion": 0.2,
-                    "Roar of Sacrifice": 0.2,
                     "Master's Call": 0.09
                 },
                 "team": {
-                    "Pain Suppression": 0.28,
-                    "Leap of Faith": 0.16,
+                    "Pain Suppression": 0.27,
+                    "Leap of Faith": 0.14,
                     "Blessing of Sacrifice": 0.13,
-                    "Evangelism": 0.11,
+                    "Evangelism": 0.1,
                     "Holy Word: Serenity": 0.09,
                     "Lay on Hands": 0.06,
                     "Guardian Spirit": 0.05
@@ -1322,8 +1341,8 @@
                         253,
                         256
                     ],
-                    "games": 25,
-                    "won": 13
+                    "games": 30,
+                    "won": 16
                 },
                 {
                     "specs": [
@@ -1367,40 +1386,40 @@
             "label": "Holy Paladin",
             "window": "season",
             "healer": true,
-            "rounds": 231,
-            "players": 51,
+            "rounds": 243,
+            "players": 55,
             "from": "2026-08-28",
-            "to": "2026-10-31",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1916,
-                "p50": 1960,
-                "p75": 2034
+                "p25": 1920,
+                "p50": 1968,
+                "p75": 2036
             },
             "brackets": {
                 "3v3": 0.49,
                 "Rated Solo Shuffle": 0.47,
                 "2v2": 0.04
             },
-            "recorderShare": 0.63,
+            "recorderShare": 0.61,
             "pvpTalents": {
-                "Ultimate Sacrifice": 0.67,
-                "Spreading the Word": 0.66,
-                "Cleanse the Weak": 0.58,
-                "Blessing of Spellwarding": 0.51,
-                "Divine Vision": 0.33,
-                "Searing Glare": 0.16
+                "Ultimate Sacrifice": 0.65,
+                "Spreading the Word": 0.65,
+                "Cleanse the Weak": 0.56,
+                "Blessing of Spellwarding": 0.52,
+                "Divine Vision": 0.36,
+                "Searing Glare": 0.18
             },
             "interruptRounds": 0,
             "priorityKicks": null,
             "died": 0.16,
-            "diedFirst": 0.1,
+            "diedFirst": 0.09,
             "defensives": {
-                "goes": 72,
+                "goes": 74,
                 "self": {
-                    "Divine Protection": 0.51,
-                    "Aura Mastery": 0.24,
+                    "Divine Protection": 0.5,
+                    "Aura Mastery": 0.23,
                     "Divine Shield": 0.19,
-                    "Gladiator's Medallion": 0.17,
+                    "Gladiator's Medallion": 0.16,
                     "Blessing of Sacrifice": 0.11,
                     "Lay on Hands": 0.08,
                     "Blessing of Protection": 0.08
@@ -1468,14 +1487,14 @@
             "label": "Arms Warrior",
             "window": "season",
             "healer": false,
-            "rounds": 276,
-            "players": 107,
+            "rounds": 290,
+            "players": 115,
             "from": "2026-09-25",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1927,
-                "p50": 2045,
-                "p75": 2119
+                "p25": 1939,
+                "p50": 2052,
+                "p75": 2123
             },
             "brackets": {
                 "3v3": 0.51,
@@ -1485,36 +1504,36 @@
             "recorderShare": 0,
             "pvpTalents": {
                 "Sharpen Blade": 0.94,
-                "Disarm": 0.67,
+                "Disarm": 0.68,
                 "Storm of Destruction": 0.62,
                 "Berserker Roar": 0.32,
                 "Safeguard": 0.22,
-                "Rebound": 0.13,
+                "Rebound": 0.12,
                 "Master and Commander": 0.07
             },
             "interruptRounds": 0.5,
             "priorityKicks": {
-                "rounds": 276,
-                "chances": 725,
-                "mine": 147,
-                "landed": 351
+                "rounds": 290,
+                "chances": 791,
+                "mine": 159,
+                "landed": 380
             },
             "died": 0.31,
-            "diedFirst": 0.21,
+            "diedFirst": 0.22,
             "defensives": {
-                "goes": 353,
+                "goes": 371,
                 "self": {
-                    "Spell Reflection": 0.62,
+                    "Spell Reflection": 0.61,
                     "Die by the Sword": 0.37,
-                    "Rallying Cry": 0.27,
                     "Gladiator's Medallion": 0.26,
+                    "Rallying Cry": 0.26,
                     "Berserker Shout": 0.25
                 },
                 "team": {
-                    "Pain Suppression": 0.2,
-                    "Blessing of Sacrifice": 0.16,
+                    "Pain Suppression": 0.19,
+                    "Blessing of Sacrifice": 0.15,
+                    "Holy Word: Serenity": 0.08,
                     "Lay on Hands": 0.08,
-                    "Holy Word: Serenity": 0.07,
                     "Time Dilation": 0.06,
                     "Evangelism": 0.05
                 }
@@ -1531,21 +1550,21 @@
                 },
                 {
                     "specs": [
+                        71,
+                        252,
+                        256
+                    ],
+                    "games": 13,
+                    "won": 7
+                },
+                {
+                    "specs": [
                         70,
                         71,
                         256
                     ],
                     "games": 13,
                     "won": 8
-                },
-                {
-                    "specs": [
-                        71,
-                        252,
-                        256
-                    ],
-                    "games": 12,
-                    "won": 6
                 },
                 {
                     "specs": [
@@ -1567,12 +1586,12 @@
                 },
                 {
                     "specs": [
-                        63,
+                        70,
                         71,
-                        256
+                        270
                     ],
-                    "games": 5,
-                    "won": 3
+                    "games": 6,
+                    "won": 2
                 }
             ]
         },
@@ -1580,47 +1599,48 @@
             "label": "Windwalker Monk",
             "window": "season",
             "healer": false,
-            "rounds": 142,
-            "players": 49,
+            "rounds": 144,
+            "players": 50,
             "from": "2026-08-28",
-            "to": "2026-10-30",
+            "to": "2026-11-03",
             "mmr": {
                 "p25": 1947,
                 "p50": 2032,
-                "p75": 2089
+                "p75": 2091
             },
             "brackets": {
                 "3v3": 0.73,
-                "Rated Solo Shuffle": 0.23,
+                "Rated Solo Shuffle": 0.22,
                 "2v2": 0.05
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Turbo Fists": 1,
-                "Grapple Weapon": 0.82,
-                "Wind Waker": 0.56,
+                "Grapple Weapon": 0.81,
+                "Wind Waker": 0.57,
                 "Ride the Wind": 0.49,
                 "Rising Dragon Sweep": 0.12
             },
-            "interruptRounds": 0.45,
+            "interruptRounds": 0.46,
             "priorityKicks": {
-                "rounds": 142,
-                "chances": 404,
-                "mine": 81,
-                "landed": 211
+                "rounds": 144,
+                "chances": 429,
+                "mine": 83,
+                "landed": 228
             },
             "died": 0.33,
-            "diedFirst": 0.18,
+            "diedFirst": 0.19,
             "defensives": {
-                "goes": 123,
+                "goes": 132,
                 "self": {
-                    "Fortifying Brew": 0.32,
-                    "Gladiator's Medallion": 0.28
+                    "Fortifying Brew": 0.31,
+                    "Gladiator's Medallion": 0.29
                 },
                 "team": {
-                    "Pain Suppression": 0.16,
-                    "Blessing of Sacrifice": 0.08,
-                    "Evangelism": 0.05
+                    "Pain Suppression": 0.17,
+                    "Blessing of Sacrifice": 0.11,
+                    "Evangelism": 0.05,
+                    "Leap of Faith": 0.05
                 }
             },
             "comps": [
@@ -1684,53 +1704,52 @@
             "label": "Balance Druid",
             "window": "season",
             "healer": false,
-            "rounds": 74,
-            "players": 29,
+            "rounds": 88,
+            "players": 32,
             "from": "2026-09-30",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 2055,
+                "p25": 2057,
                 "p50": 2096,
                 "p75": 2128
             },
             "brackets": {
-                "3v3": 0.59,
-                "Rated Solo Shuffle": 0.41
+                "3v3": 0.52,
+                "Rated Solo Shuffle": 0.48
             },
             "recorderShare": 0,
             "pvpTalents": {
-                "Owlkin Adept": 0.88,
-                "Moonkin Aura": 0.8,
-                "Faerie Swarm": 0.69,
-                "High Winds": 0.26,
-                "Tireless Pursuit": 0.14,
-                "Star Burst": 0.08,
-                "Malorne's Swiftness": 0.08,
-                "Moon and Stars": 0.07
+                "Owlkin Adept": 0.89,
+                "Moonkin Aura": 0.83,
+                "Faerie Swarm": 0.6,
+                "High Winds": 0.22,
+                "Star Burst": 0.15,
+                "Moon and Stars": 0.13,
+                "Tireless Pursuit": 0.11,
+                "Malorne's Swiftness": 0.07
             },
-            "interruptRounds": 0.28,
+            "interruptRounds": 0.26,
             "priorityKicks": {
-                "rounds": 74,
-                "chances": 207,
-                "mine": 8,
-                "landed": 152
+                "rounds": 88,
+                "chances": 254,
+                "mine": 9,
+                "landed": 180
             },
-            "died": 0.36,
-            "diedFirst": 0.27,
+            "died": 0.33,
+            "diedFirst": 0.25,
             "defensives": {
-                "goes": 124,
+                "goes": 145,
                 "self": {
-                    "Barkskin": 0.59,
-                    "Frenzied Regeneration": 0.52,
+                    "Barkskin": 0.57,
+                    "Frenzied Regeneration": 0.5,
                     "Gladiator's Medallion": 0.27
                 },
                 "team": {
                     "Pain Suppression": 0.26,
-                    "Evangelism": 0.09,
-                    "Blessing of Sacrifice": 0.09,
+                    "Evangelism": 0.08,
+                    "Blessing of Sacrifice": 0.08,
                     "Leap of Faith": 0.06,
-                    "Lay on Hands": 0.05,
-                    "Blessing of Protection": 0.05
+                    "Lay on Hands": 0.05
                 }
             },
             "comps": [
@@ -1794,55 +1813,54 @@
             "label": "Marksmanship Hunter",
             "window": "season",
             "healer": false,
-            "rounds": 216,
-            "players": 70,
+            "rounds": 242,
+            "players": 78,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 2000,
-                "p50": 2101,
-                "p75": 2179
+                "p25": 2030,
+                "p50": 2117,
+                "p75": 2192
             },
             "brackets": {
-                "3v3": 0.67,
-                "Rated Solo Shuffle": 0.33
+                "3v3": 0.68,
+                "Rated Solo Shuffle": 0.32
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Survival Tactics": 1,
-                "Scatter Shot": 0.83,
-                "Chimaeral Sting": 0.76,
-                "Ranger's Finesse": 0.27,
+                "Scatter Shot": 0.85,
+                "Chimaeral Sting": 0.75,
+                "Ranger's Finesse": 0.28,
                 "Diamond Ice": 0.05
             },
-            "interruptRounds": 0.49,
+            "interruptRounds": 0.5,
             "priorityKicks": {
-                "rounds": 216,
-                "chances": 1876,
-                "mine": 143,
-                "landed": 1205
+                "rounds": 242,
+                "chances": 2075,
+                "mine": 162,
+                "landed": 1333
             },
             "died": 0.38,
-            "diedFirst": 0.28,
+            "diedFirst": 0.27,
             "defensives": {
-                "goes": 309,
+                "goes": 338,
                 "self": {
-                    "Survival of the Fittest": 0.56,
+                    "Survival of the Fittest": 0.57,
                     "Exhilaration": 0.41,
-                    "Gladiator's Medallion": 0.27,
                     "Roar of Sacrifice": 0.25,
+                    "Gladiator's Medallion": 0.25,
                     "Aspect of the Turtle": 0.19,
-                    "Master's Call": 0.13
+                    "Master's Call": 0.12
                 },
                 "team": {
-                    "Pain Suppression": 0.25,
-                    "Holy Word: Serenity": 0.13,
+                    "Pain Suppression": 0.26,
+                    "Holy Word: Serenity": 0.12,
                     "Blessing of Sacrifice": 0.12,
                     "Leap of Faith": 0.11,
                     "Evangelism": 0.07,
                     "Lay on Hands": 0.06,
-                    "Guardian Spirit": 0.05,
-                    "Anti-Magic Shell": 0.05
+                    "Time Dilation": 0.05
                 }
             },
             "comps": [
@@ -1852,8 +1870,17 @@
                         254,
                         256
                     ],
-                    "games": 32,
+                    "games": 33,
                     "won": 18
+                },
+                {
+                    "specs": [
+                        254,
+                        256,
+                        265
+                    ],
+                    "games": 22,
+                    "won": 15
                 },
                 {
                     "specs": [
@@ -1861,7 +1888,7 @@
                         254,
                         256
                     ],
-                    "games": 15,
+                    "games": 17,
                     "won": 7
                 },
                 {
@@ -1872,15 +1899,6 @@
                     ],
                     "games": 12,
                     "won": 6
-                },
-                {
-                    "specs": [
-                        254,
-                        256,
-                        265
-                    ],
-                    "games": 12,
-                    "won": 8
                 },
                 {
                     "specs": [
@@ -1906,51 +1924,51 @@
             "label": "Devourer Demon Hunter",
             "window": "season",
             "healer": false,
-            "rounds": 69,
-            "players": 25,
+            "rounds": 78,
+            "players": 27,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-21",
             "mmr": {
                 "p25": 1920,
-                "p50": 1962,
-                "p75": 2094
+                "p50": 1988,
+                "p75": 2088
             },
             "brackets": {
-                "Rated Solo Shuffle": 0.7,
-                "3v3": 0.3
+                "Rated Solo Shuffle": 0.69,
+                "3v3": 0.31
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Beckon": 1,
-                "Glimpse": 0.57,
-                "Armor of Souls": 0.54,
-                "Inevitable End": 0.36,
-                "Surrender to the Void": 0.29,
+                "Glimpse": 0.6,
+                "Armor of Souls": 0.47,
+                "Inevitable End": 0.44,
+                "Surrender to the Void": 0.26,
                 "Reverse Magic": 0.14,
-                "Detainment": 0.09
+                "Detainment": 0.08
             },
-            "interruptRounds": 0.54,
+            "interruptRounds": 0.58,
             "priorityKicks": {
-                "rounds": 69,
-                "chances": 79,
-                "mine": 10,
-                "landed": 51
+                "rounds": 78,
+                "chances": 95,
+                "mine": 13,
+                "landed": 60
             },
             "died": 0.26,
-            "diedFirst": 0.2,
+            "diedFirst": 0.19,
             "defensives": {
-                "goes": 71,
+                "goes": 89,
                 "self": {
-                    "Blur": 0.65,
-                    "Darkness": 0.32,
-                    "Gladiator's Medallion": 0.28
+                    "Blur": 0.63,
+                    "Darkness": 0.31,
+                    "Gladiator's Medallion": 0.26
                 },
                 "team": {
-                    "Pain Suppression": 0.18,
-                    "Holy Word: Serenity": 0.11,
-                    "Blessing of Sacrifice": 0.1,
-                    "Leap of Faith": 0.07,
-                    "Guardian Spirit": 0.06
+                    "Pain Suppression": 0.17,
+                    "Blessing of Sacrifice": 0.11,
+                    "Holy Word: Serenity": 0.09,
+                    "Lay on Hands": 0.07,
+                    "Leap of Faith": 0.07
                 }
             },
             "comps": [
@@ -1992,7 +2010,7 @@
                 },
                 {
                     "specs": [
-                        105,
+                        65,
                         252,
                         1480
                     ],
@@ -2002,10 +2020,10 @@
                 {
                     "specs": [
                         105,
-                        255,
+                        252,
                         1480
                     ],
-                    "games": 2,
+                    "games": 3,
                     "won": 2
                 }
             ]
@@ -2014,43 +2032,43 @@
             "label": "Holy Priest",
             "window": "season",
             "healer": true,
-            "rounds": 206,
-            "players": 92,
+            "rounds": 218,
+            "players": 101,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1954,
-                "p50": 2071,
-                "p75": 2152
+                "p25": 1959,
+                "p50": 2075,
+                "p75": 2165
             },
             "brackets": {
-                "3v3": 0.59,
-                "Rated Solo Shuffle": 0.41,
+                "3v3": 0.61,
+                "Rated Solo Shuffle": 0.39,
                 "2v2": 0
             },
-            "recorderShare": 0.09,
+            "recorderShare": 0.08,
             "pvpTalents": {
                 "Spirit of the Redeemer": 1,
                 "Phase Shift": 0.96,
-                "Psychic Shroud": 0.5,
-                "Sanctified Ground": 0.43,
+                "Psychic Shroud": 0.49,
+                "Sanctified Ground": 0.44,
                 "Purification": 0.11
             },
             "interruptRounds": 0,
             "priorityKicks": null,
-            "died": 0.06,
+            "died": 0.07,
             "diedFirst": 0,
             "defensives": {
-                "goes": 17,
+                "goes": 20,
                 "self": {
-                    "Holy Word: Serenity": 0.47,
-                    "Desperate Prayer": 0.29,
-                    "Fade": 0.24,
-                    "Healthstone": 0.12,
-                    "Holy Word: Sanctify": 0.12,
-                    "Gladiator's Medallion": 0.12,
-                    "Spirit of Redemption": 0.06,
-                    "Guardian Spirit": 0.06
+                    "Holy Word: Serenity": 0.4,
+                    "Desperate Prayer": 0.25,
+                    "Fade": 0.2,
+                    "Healthstone": 0.1,
+                    "Holy Word: Sanctify": 0.1,
+                    "Gladiator's Medallion": 0.1,
+                    "Spirit of Redemption": 0.05,
+                    "Guardian Spirit": 0.05
                 },
                 "team": []
             },
@@ -2061,7 +2079,7 @@
                         259,
                         265
                     ],
-                    "games": 15,
+                    "games": 16,
                     "won": 9
                 },
                 {
@@ -2070,8 +2088,8 @@
                         257,
                         261
                     ],
-                    "games": 10,
-                    "won": 4
+                    "games": 12,
+                    "won": 5
                 },
                 {
                     "specs": [
@@ -2088,7 +2106,7 @@
                         257,
                         259
                     ],
-                    "games": 6,
+                    "games": 7,
                     "won": 4
                 },
                 {
@@ -2115,54 +2133,55 @@
             "label": "Unholy Death Knight",
             "window": "season",
             "healer": false,
-            "rounds": 249,
-            "players": 92,
+            "rounds": 269,
+            "players": 101,
             "from": "2026-08-28",
-            "to": "2026-10-31",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1966,
-                "p50": 2078,
-                "p75": 2140
+                "p25": 1980,
+                "p50": 2079,
+                "p75": 2141
             },
             "brackets": {
-                "3v3": 0.58,
-                "Rated Solo Shuffle": 0.41,
+                "3v3": 0.59,
+                "Rated Solo Shuffle": 0.4,
                 "2v2": 0.01
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Necrotic Wounds": 1,
-                "Spellwarden": 0.78,
                 "Strangulate": 0.78,
-                "Life and Death": 0.2,
-                "Bloodforged Armor": 0.15,
-                "Doomburst": 0.06
+                "Spellwarden": 0.76,
+                "Life and Death": 0.18,
+                "Bloodforged Armor": 0.17,
+                "Doomburst": 0.05
             },
             "interruptRounds": 0.5,
             "priorityKicks": {
-                "rounds": 249,
-                "chances": 1212,
-                "mine": 181,
-                "landed": 696
+                "rounds": 269,
+                "chances": 1318,
+                "mine": 196,
+                "landed": 760
             },
-            "died": 0.34,
+            "died": 0.35,
             "diedFirst": 0.28,
             "defensives": {
-                "goes": 316,
+                "goes": 341,
                 "self": {
-                    "Anti-Magic Shell": 0.78,
-                    "Icebound Fortitude": 0.39,
-                    "Death Pact": 0.34,
-                    "Gladiator's Medallion": 0.25,
-                    "Lichborne": 0.24,
+                    "Anti-Magic Shell": 0.77,
+                    "Icebound Fortitude": 0.38,
+                    "Death Pact": 0.35,
+                    "Gladiator's Medallion": 0.24,
+                    "Lichborne": 0.23,
                     "Anti-Magic Zone": 0.18,
                     "Wraith Walk": 0.12
                 },
                 "team": {
-                    "Pain Suppression": 0.22,
+                    "Pain Suppression": 0.23,
                     "Blessing of Sacrifice": 0.09,
-                    "Time Dilation": 0.07,
                     "Holy Word: Serenity": 0.07,
+                    "Time Dilation": 0.06,
+                    "Roar of Sacrifice": 0.05,
                     "Obsidian Scales": 0.05,
                     "Evangelism": 0.05,
                     "Lay on Hands": 0.05
@@ -2184,7 +2203,7 @@
                         254,
                         256
                     ],
-                    "games": 15,
+                    "games": 17,
                     "won": 7
                 },
                 {
@@ -2202,8 +2221,8 @@
                         252,
                         256
                     ],
-                    "games": 12,
-                    "won": 6
+                    "games": 13,
+                    "won": 7
                 },
                 {
                     "specs": [
@@ -2229,51 +2248,62 @@
             "label": "Devastation Evoker",
             "window": "season",
             "healer": false,
-            "rounds": 30,
-            "players": 19,
+            "rounds": 39,
+            "players": 23,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-21",
             "mmr": {
-                "p25": 1902,
-                "p50": 1971,
-                "p75": 2070
+                "p25": 1936,
+                "p50": 1989,
+                "p75": 2095
             },
             "brackets": {
-                "3v3": 0.57,
-                "Rated Solo Shuffle": 0.4,
+                "3v3": 0.51,
+                "Rated Solo Shuffle": 0.46,
                 "2v2": 0.03
             },
             "recorderShare": 0.03,
             "pvpTalents": {
-                "Obsidian Mettle": 0.93,
-                "Unburdened Flight": 0.87,
-                "Scouring Flame": 0.87,
-                "Time Stop": 0.33
+                "Obsidian Mettle": 0.95,
+                "Scouring Flame": 0.85,
+                "Unburdened Flight": 0.74,
+                "Time Stop": 0.31,
+                "Nullifying Shroud": 0.15
             },
-            "interruptRounds": 0.53,
+            "interruptRounds": 0.54,
             "priorityKicks": {
-                "rounds": 30,
-                "chances": 142,
-                "mine": 12,
-                "landed": 82
+                "rounds": 39,
+                "chances": 247,
+                "mine": 26,
+                "landed": 151
             },
-            "died": 0.43,
-            "diedFirst": 0.3,
+            "died": 0.44,
+            "diedFirst": 0.33,
             "defensives": {
-                "goes": 31,
+                "goes": 46,
                 "self": {
-                    "Obsidian Scales": 0.42,
-                    "Gladiator's Medallion": 0.29,
-                    "Cauterizing Flame": 0.1
+                    "Obsidian Scales": 0.54,
+                    "Gladiator's Medallion": 0.28,
+                    "Cauterizing Flame": 0.2
                 },
                 "team": {
-                    "Holy Word: Serenity": 0.13,
-                    "Leap of Faith": 0.1,
-                    "Ironbark": 0.1,
-                    "Pain Suppression": 0.06
+                    "Holy Word: Serenity": 0.17,
+                    "Ironbark": 0.15,
+                    "Pain Suppression": 0.09,
+                    "Guardian Spirit": 0.09,
+                    "Leap of Faith": 0.07
                 }
             },
             "comps": [
+                {
+                    "specs": [
+                        71,
+                        257,
+                        1467
+                    ],
+                    "games": 2,
+                    "won": 2
+                },
                 {
                     "specs": [
                         71,
@@ -2289,53 +2319,53 @@
             "label": "Assassination Rogue",
             "window": "season",
             "healer": false,
-            "rounds": 258,
-            "players": 86,
+            "rounds": 296,
+            "players": 91,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1975,
-                "p50": 2041,
-                "p75": 2123
+                "p25": 1982,
+                "p50": 2069,
+                "p75": 2133
             },
             "brackets": {
-                "3v3": 0.71,
+                "3v3": 0.7,
                 "Rated Solo Shuffle": 0.28,
-                "2v2": 0.02
+                "2v2": 0.01
             },
-            "recorderShare": 0.32,
+            "recorderShare": 0.36,
             "pvpTalents": {
                 "Smoke Bomb": 0.99,
-                "Preemptive Maneuver": 0.83,
-                "Dismantle": 0.72,
-                "Hemotoxin": 0.32,
-                "Thick as Thieves": 0.07
+                "Preemptive Maneuver": 0.85,
+                "Dismantle": 0.75,
+                "Hemotoxin": 0.29,
+                "Thick as Thieves": 0.06
             },
-            "interruptRounds": 0.35,
+            "interruptRounds": 0.36,
             "priorityKicks": {
-                "rounds": 258,
-                "chances": 679,
-                "mine": 101,
-                "landed": 363
+                "rounds": 296,
+                "chances": 836,
+                "mine": 123,
+                "landed": 457
             },
-            "died": 0.38,
-            "diedFirst": 0.24,
+            "died": 0.4,
+            "diedFirst": 0.25,
             "defensives": {
-                "goes": 265,
+                "goes": 331,
                 "self": {
-                    "Feint": 0.67,
-                    "Crimson Vial": 0.5,
-                    "Vanish": 0.28,
+                    "Feint": 0.68,
+                    "Crimson Vial": 0.51,
+                    "Vanish": 0.29,
                     "Cloak of Shadows": 0.28,
-                    "Evasion": 0.25,
-                    "Gladiator's Medallion": 0.25,
-                    "Smoke Bomb": 0.18
+                    "Evasion": 0.24,
+                    "Gladiator's Medallion": 0.24,
+                    "Smoke Bomb": 0.2
                 },
                 "team": {
-                    "Pain Suppression": 0.17,
-                    "Holy Word: Serenity": 0.12,
+                    "Pain Suppression": 0.15,
+                    "Holy Word: Serenity": 0.11,
                     "Leap of Faith": 0.07,
-                    "Evangelism": 0.06
+                    "Evangelism": 0.05
                 }
             },
             "comps": [
@@ -2350,6 +2380,15 @@
                 },
                 {
                     "specs": [
+                        257,
+                        259,
+                        265
+                    ],
+                    "games": 16,
+                    "won": 9
+                },
+                {
+                    "specs": [
                         63,
                         105,
                         259
@@ -2359,11 +2398,11 @@
                 },
                 {
                     "specs": [
-                        257,
+                        258,
                         259,
-                        265
+                        264
                     ],
-                    "games": 15,
+                    "games": 16,
                     "won": 9
                 },
                 {
@@ -2383,15 +2422,6 @@
                     ],
                     "games": 12,
                     "won": 10
-                },
-                {
-                    "specs": [
-                        64,
-                        256,
-                        259
-                    ],
-                    "games": 8,
-                    "won": 4
                 }
             ]
         },
@@ -2509,47 +2539,48 @@
             "label": "Havoc Demon Hunter",
             "window": "season",
             "healer": false,
-            "rounds": 130,
-            "players": 50,
+            "rounds": 134,
+            "players": 52,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1975,
-                "p50": 2087,
-                "p75": 2173
+                "p25": 1979,
+                "p50": 2089,
+                "p75": 2177
             },
             "brackets": {
-                "3v3": 0.58,
-                "Rated Solo Shuffle": 0.42
+                "3v3": 0.6,
+                "Rated Solo Shuffle": 0.4
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Glimpse": 0.97,
-                "Blood Moon": 0.95,
-                "Reverse Magic": 0.72,
-                "Detainment": 0.24,
+                "Blood Moon": 0.96,
+                "Reverse Magic": 0.71,
+                "Detainment": 0.25,
                 "Rain from Above": 0.08
             },
             "interruptRounds": 0.52,
             "priorityKicks": {
-                "rounds": 130,
-                "chances": 294,
-                "mine": 60,
-                "landed": 152
+                "rounds": 134,
+                "chances": 332,
+                "mine": 76,
+                "landed": 166
             },
             "died": 0.28,
-            "diedFirst": 0.12,
+            "diedFirst": 0.13,
             "defensives": {
-                "goes": 103,
+                "goes": 105,
                 "self": {
-                    "Blur": 0.62,
-                    "Darkness": 0.22,
-                    "Gladiator's Medallion": 0.2
+                    "Blur": 0.63,
+                    "Darkness": 0.23,
+                    "Gladiator's Medallion": 0.21
                 },
                 "team": {
                     "Pain Suppression": 0.23,
-                    "Blessing of Sacrifice": 0.15,
-                    "Holy Word: Serenity": 0.05,
+                    "Blessing of Sacrifice": 0.14,
+                    "Holy Word: Serenity": 0.07,
+                    "Guardian Spirit": 0.05,
                     "Evangelism": 0.05,
                     "Blessing of Spellwarding": 0.05
                 }
@@ -2602,12 +2633,12 @@
                 },
                 {
                     "specs": [
+                        65,
                         252,
-                        257,
                         577
                     ],
                     "games": 4,
-                    "won": 3
+                    "won": 1
                 }
             ]
         },
@@ -2615,48 +2646,48 @@
             "label": "Feral Druid",
             "window": "season",
             "healer": false,
-            "rounds": 194,
-            "players": 27,
+            "rounds": 200,
+            "players": 28,
             "from": "2026-08-28",
-            "to": "2026-11-02",
+            "to": "2026-11-03",
             "mmr": {
                 "p25": 1960,
                 "p50": 2028,
                 "p75": 2132
             },
             "brackets": {
-                "3v3": 0.86,
-                "Rated Solo Shuffle": 0.13,
+                "3v3": 0.84,
+                "Rated Solo Shuffle": 0.16,
                 "2v2": 0.01
             },
-            "recorderShare": 0.53,
+            "recorderShare": 0.52,
             "pvpTalents": {
-                "Savage Momentum": 0.85,
-                "Strength of the Wild": 0.65,
-                "Wicked Claws": 0.62,
-                "High Winds": 0.41,
-                "Ferocious Wound": 0.32,
+                "Savage Momentum": 0.83,
+                "Strength of the Wild": 0.66,
+                "Wicked Claws": 0.64,
+                "High Winds": 0.4,
+                "Ferocious Wound": 0.35,
                 "Tireless Pursuit": 0.09
             },
-            "interruptRounds": 0.62,
+            "interruptRounds": 0.63,
             "priorityKicks": {
-                "rounds": 194,
-                "chances": 1044,
-                "mine": 167,
-                "landed": 579
+                "rounds": 200,
+                "chances": 1072,
+                "mine": 177,
+                "landed": 589
             },
-            "died": 0.27,
+            "died": 0.26,
             "diedFirst": 0.17,
             "defensives": {
-                "goes": 257,
+                "goes": 265,
                 "self": {
-                    "Barkskin": 0.53,
+                    "Barkskin": 0.54,
                     "Frenzied Regeneration": 0.38,
                     "Gladiator's Medallion": 0.21,
-                    "Survival Instincts": 0.2
+                    "Survival Instincts": 0.21
                 },
                 "team": {
-                    "Pain Suppression": 0.3,
+                    "Pain Suppression": 0.29,
                     "Evangelism": 0.11,
                     "Roar of Sacrifice": 0.06,
                     "Holy Word: Serenity": 0.06,
@@ -2724,57 +2755,66 @@
             "label": "Shadow Priest",
             "window": "season",
             "healer": false,
-            "rounds": 128,
-            "players": 53,
+            "rounds": 143,
+            "players": 54,
             "from": "2026-08-28",
-            "to": "2026-10-31",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1881,
-                "p50": 1989,
-                "p75": 2135
+                "p25": 1935,
+                "p50": 2031,
+                "p75": 2154
             },
             "brackets": {
-                "3v3": 0.52,
-                "Rated Solo Shuffle": 0.47,
+                "3v3": 0.57,
+                "Rated Solo Shuffle": 0.42,
                 "2v2": 0.01
             },
             "recorderShare": 0.02,
             "pvpTalents": {
-                "Phase Shift": 0.82,
-                "Driven to Madness": 0.75,
-                "Psyfiend": 0.74,
-                "Mindgames": 0.3,
-                "Cascading Horrors": 0.29,
+                "Phase Shift": 0.84,
+                "Driven to Madness": 0.78,
+                "Psyfiend": 0.77,
+                "Mindgames": 0.27,
+                "Cascading Horrors": 0.26,
                 "Mind Trauma": 0.05
             },
             "interruptRounds": 0,
             "priorityKicks": {
-                "rounds": 122,
-                "chances": 553,
-                "mine": 52,
-                "landed": 355
+                "rounds": 137,
+                "chances": 825,
+                "mine": 63,
+                "landed": 578
             },
             "died": 0.19,
-            "diedFirst": 0.11,
+            "diedFirst": 0.1,
             "defensives": {
-                "goes": 180,
+                "goes": 214,
                 "self": {
-                    "Fade": 0.79,
-                    "Desperate Prayer": 0.4,
-                    "Gladiator's Medallion": 0.27,
-                    "Dispersion": 0.2,
+                    "Fade": 0.75,
+                    "Desperate Prayer": 0.37,
+                    "Gladiator's Medallion": 0.24,
+                    "Dispersion": 0.18,
                     "Leap of Faith": 0.09
                 },
                 "team": {
-                    "Pain Suppression": 0.18,
-                    "Blessing of Sacrifice": 0.12,
-                    "Evangelism": 0.08,
-                    "Leap of Faith": 0.06,
-                    "Time Dilation": 0.06,
-                    "Holy Word: Serenity": 0.06
+                    "Pain Suppression": 0.15,
+                    "Blessing of Sacrifice": 0.1,
+                    "Evangelism": 0.07,
+                    "Leap of Faith": 0.05,
+                    "Time Dilation": 0.05,
+                    "Holy Word: Serenity": 0.05
                 }
             },
             "comps": [
+                {
+                    "specs": [
+                        258,
+                        259,
+                        264
+                    ],
+                    "games": 16,
+                    "won": 9
+                },
                 {
                     "specs": [
                         105,
@@ -2819,15 +2859,6 @@
                     ],
                     "games": 3,
                     "won": 3
-                },
-                {
-                    "specs": [
-                        258,
-                        264,
-                        265
-                    ],
-                    "games": 3,
-                    "won": 2
                 }
             ]
         },
@@ -2835,52 +2866,51 @@
             "label": "Arcane Mage",
             "window": "season",
             "healer": false,
-            "rounds": 40,
+            "rounds": 41,
             "players": 19,
             "from": "2026-09-25",
-            "to": "2026-10-29",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1967,
-                "p50": 2034,
+                "p25": 1986,
+                "p50": 2040,
                 "p75": 2123
             },
             "brackets": {
-                "Rated Solo Shuffle": 0.5,
-                "3v3": 0.5
+                "3v3": 0.51,
+                "Rated Solo Shuffle": 0.49
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Overpowered Barrier": 0.9,
                 "Chrono Shift": 0.78,
                 "Improved Mass Invisibility": 0.63,
-                "Master Shepherd": 0.33,
-                "Ice Wall": 0.33,
+                "Master Shepherd": 0.32,
+                "Ice Wall": 0.32,
                 "Kleptomania": 0.05
             },
-            "interruptRounds": 0.65,
+            "interruptRounds": 0.66,
             "priorityKicks": {
-                "rounds": 40,
-                "chances": 410,
-                "mine": 37,
-                "landed": 256
+                "rounds": 41,
+                "chances": 416,
+                "mine": 38,
+                "landed": 259
             },
-            "died": 0.58,
-            "diedFirst": 0.48,
+            "died": 0.56,
+            "diedFirst": 0.46,
             "defensives": {
-                "goes": 64,
+                "goes": 67,
                 "self": {
-                    "Alter Time": 0.56,
-                    "Greater Invisibility": 0.27,
-                    "Gladiator's Medallion": 0.22,
-                    "Mass Invisibility": 0.22,
-                    "Ice Block": 0.2
+                    "Alter Time": 0.55,
+                    "Greater Invisibility": 0.25,
+                    "Gladiator's Medallion": 0.21,
+                    "Mass Invisibility": 0.21,
+                    "Ice Block": 0.19
                 },
                 "team": {
-                    "Holy Word: Serenity": 0.17,
-                    "Pain Suppression": 0.11,
-                    "Guardian Spirit": 0.11,
-                    "Ironbark": 0.09,
-                    "Life Cocoon": 0.05
+                    "Holy Word: Serenity": 0.16,
+                    "Pain Suppression": 0.1,
+                    "Guardian Spirit": 0.1,
+                    "Ironbark": 0.09
                 }
             },
             "comps": [
@@ -2901,6 +2931,15 @@
                     ],
                     "games": 2,
                     "won": 1
+                },
+                {
+                    "specs": [
+                        62,
+                        259,
+                        264
+                    ],
+                    "games": 2,
+                    "won": 0
                 },
                 {
                     "specs": [
@@ -3037,42 +3076,42 @@
             "label": "Mistweaver Monk",
             "window": "season",
             "healer": true,
-            "rounds": 86,
-            "players": 53,
+            "rounds": 99,
+            "players": 59,
             "from": "2026-09-26",
-            "to": "2026-11-02",
+            "to": "2026-11-21",
             "mmr": {
-                "p25": 1936,
-                "p50": 2039,
-                "p75": 2143
+                "p25": 1939,
+                "p50": 2068,
+                "p75": 2151
             },
             "brackets": {
-                "3v3": 0.77,
-                "Rated Solo Shuffle": 0.21,
+                "3v3": 0.74,
+                "Rated Solo Shuffle": 0.24,
                 "2v2": 0.02
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Peaceweaver": 0.99,
-                "Zen Spheres": 0.99,
-                "Eminence": 0.69,
-                "Zen Focus Tea": 0.21,
-                "Counteract Magic": 0.07
+                "Zen Spheres": 0.98,
+                "Eminence": 0.71,
+                "Zen Focus Tea": 0.2,
+                "Counteract Magic": 0.06
             },
             "interruptRounds": 0,
             "priorityKicks": null,
-            "died": 0.12,
+            "died": 0.1,
             "diedFirst": 0.02,
             "defensives": {
-                "goes": 9,
+                "goes": 10,
                 "self": {
-                    "Invoke Chi-Ji, the Red Crane": 0.33,
-                    "Fortifying Brew": 0.33,
-                    "Healthstone": 0.11,
-                    "Gladiator's Medallion": 0.11
+                    "Invoke Chi-Ji, the Red Crane": 0.3,
+                    "Fortifying Brew": 0.3,
+                    "Healthstone": 0.1,
+                    "Gladiator's Medallion": 0.1
                 },
                 "team": {
-                    "Roar of Sacrifice": 0.11
+                    "Roar of Sacrifice": 0.1
                 }
             },
             "comps": [
@@ -3091,8 +3130,26 @@
                         71,
                         270
                     ],
+                    "games": 6,
+                    "won": 2
+                },
+                {
+                    "specs": [
+                        252,
+                        254,
+                        270
+                    ],
                     "games": 5,
                     "won": 1
+                },
+                {
+                    "specs": [
+                        252,
+                        253,
+                        270
+                    ],
+                    "games": 4,
+                    "won": 2
                 },
                 {
                     "specs": [
@@ -3105,30 +3162,12 @@
                 },
                 {
                     "specs": [
-                        252,
-                        254,
-                        270
-                    ],
-                    "games": 4,
-                    "won": 0
-                },
-                {
-                    "specs": [
                         71,
                         252,
                         270
                     ],
                     "games": 4,
                     "won": 1
-                },
-                {
-                    "specs": [
-                        259,
-                        265,
-                        270
-                    ],
-                    "games": 3,
-                    "won": 2
                 }
             ]
         },
@@ -3136,57 +3175,56 @@
             "label": "Subtlety Rogue",
             "window": "season",
             "healer": false,
-            "rounds": 105,
-            "players": 38,
+            "rounds": 114,
+            "players": 42,
             "from": "2026-08-28",
-            "to": "2026-10-31",
+            "to": "2026-11-03",
             "mmr": {
-                "p25": 1971,
-                "p50": 2074,
-                "p75": 2122
+                "p25": 1977,
+                "p50": 2076,
+                "p75": 2129
             },
             "brackets": {
-                "3v3": 0.5,
-                "Rated Solo Shuffle": 0.46,
+                "3v3": 0.54,
+                "Rated Solo Shuffle": 0.42,
                 "2v2": 0.04
             },
             "recorderShare": 0.01,
             "pvpTalents": {
                 "Smoke Bomb": 1,
-                "Preemptive Maneuver": 0.86,
+                "Preemptive Maneuver": 0.81,
                 "Dismantle": 0.75,
-                "Thick as Thieves": 0.23,
-                "Maneuverability": 0.07,
-                "Silhouette": 0.06
+                "Thick as Thieves": 0.27,
+                "Silhouette": 0.07,
+                "Maneuverability": 0.06
             },
-            "interruptRounds": 0.41,
+            "interruptRounds": 0.39,
             "priorityKicks": {
-                "rounds": 105,
-                "chances": 217,
+                "rounds": 114,
+                "chances": 258,
                 "mine": 26,
-                "landed": 106
+                "landed": 133
             },
             "died": 0.3,
-            "diedFirst": 0.17,
+            "diedFirst": 0.18,
             "defensives": {
-                "goes": 125,
+                "goes": 136,
                 "self": {
-                    "Feint": 0.74,
-                    "Crimson Vial": 0.51,
-                    "Gladiator's Medallion": 0.28,
+                    "Feint": 0.73,
+                    "Crimson Vial": 0.52,
+                    "Cloak of Shadows": 0.27,
                     "Vanish": 0.27,
-                    "Cloak of Shadows": 0.26,
+                    "Gladiator's Medallion": 0.27,
                     "Smoke Bomb": 0.26,
-                    "Evasion": 0.25
+                    "Evasion": 0.24
                 },
                 "team": {
                     "Holy Word: Serenity": 0.17,
                     "Pain Suppression": 0.15,
                     "Evangelism": 0.1,
-                    "Anti-Magic Shell": 0.06,
-                    "Blessing of Sacrifice": 0.06,
-                    "Guardian Spirit": 0.05,
-                    "Leap of Faith": 0.05
+                    "Blessing of Sacrifice": 0.07,
+                    "Guardian Spirit": 0.06,
+                    "Anti-Magic Shell": 0.05
                 }
             },
             "comps": [
@@ -3196,8 +3234,8 @@
                         257,
                         261
                     ],
-                    "games": 10,
-                    "won": 4
+                    "games": 12,
+                    "won": 5
                 },
                 {
                     "specs": [
@@ -3250,45 +3288,45 @@
             "label": "Survival Hunter",
             "window": "season",
             "healer": false,
-            "rounds": 36,
-            "players": 17,
+            "rounds": 37,
+            "players": 18,
             "from": "2026-08-28",
             "to": "2026-11-02",
             "mmr": {
-                "p25": 1934,
-                "p50": 1962,
+                "p25": 1942,
+                "p50": 1964,
                 "p75": 2081
             },
             "brackets": {
-                "3v3": 0.67,
-                "Rated Solo Shuffle": 0.33
+                "3v3": 0.68,
+                "Rated Solo Shuffle": 0.32
             },
             "recorderShare": 0,
             "pvpTalents": {
                 "Survival Tactics": 0.78,
-                "Chimaeral Sting": 0.72,
-                "Sticky Tar Bomb": 0.58,
-                "Scatter Shot": 0.53,
-                "Mending Bandage": 0.25,
+                "Chimaeral Sting": 0.7,
+                "Sticky Tar Bomb": 0.59,
+                "Scatter Shot": 0.51,
+                "Mending Bandage": 0.27,
                 "Tracker's Net": 0.14
             },
-            "interruptRounds": 0.42,
+            "interruptRounds": 0.41,
             "priorityKicks": {
-                "rounds": 36,
+                "rounds": 37,
                 "chances": 86,
                 "mine": 7,
                 "landed": 42
             },
-            "died": 0.36,
+            "died": 0.38,
             "diedFirst": 0.22,
             "defensives": {
-                "goes": 39,
+                "goes": 40,
                 "self": {
-                    "Survival of the Fittest": 0.38,
-                    "Exhilaration": 0.36,
+                    "Survival of the Fittest": 0.4,
+                    "Exhilaration": 0.35,
                     "Roar of Sacrifice": 0.23,
-                    "Aspect of the Turtle": 0.21,
-                    "Gladiator's Medallion": 0.15
+                    "Aspect of the Turtle": 0.2,
+                    "Gladiator's Medallion": 0.18
                 },
                 "team": {
                     "Holy Word: Serenity": 0.15,

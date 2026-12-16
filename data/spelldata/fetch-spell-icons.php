@@ -67,6 +67,13 @@
  *   --skip-download  Skip downloading icon files; only fetch metadata from the API
  *                    and update the icon_name column. Useful for dry runs or if the
  *                    files are already present from a previous run.
+ *   --recheck        Ask again about spells remembered as having no icon (see below).
+ *
+ * Remembered misses (2026-12-16): about 3,400 of the target spells are hidden records Blizzard
+ * has no media for, and asking about each one (and its siblings) took 2-3 hours a run. A spell
+ * that came back with no icon is written to storage/app/spell-icon-misses.json and not asked
+ * about again for MISS_RECHECK_DAYS, so the weekly job (wow:weekly-spell-refresh) only asks
+ * about new spells. A timeout or error is not a miss and is asked again next run.
  */
 
 // ---------------------------------------------------------------------------------------
@@ -167,12 +174,16 @@ try {
 
 $limitSpellIds = null;
 $skipDownload  = false;
+$recheck       = false;
+const MISS_RECHECK_DAYS = 90;
 
 foreach (array_slice($argv, 1) as $arg) {
     if (preg_match('/^--limit=(\d+)$/', $arg, $m)) {
         $limitSpellIds = (int) $m[1];
     } elseif ($arg === '--skip-download') {
         $skipDownload = true;
+    } elseif ($arg === '--recheck') {
+        $recheck = true;
     }
 }
 
@@ -717,8 +728,24 @@ foreach ($stmt->fetchAll() as $row) {
 }
 
 $skippedCount = $totalSpellIds - count($needsIcon);
+
+// Spells already asked about that came back with no icon, and when (spell_id => Y-m-d).
+$missFile = $projectRoot . '/storage/app/spell-icon-misses.json';
+$misses = is_file($missFile) ? (json_decode((string) file_get_contents($missFile), true) ?: []) : [];
+$rememberedSkips = 0;
+if (!$recheck) {
+    $cutoff = date('Y-m-d', strtotime('-' . MISS_RECHECK_DAYS . ' days'));
+    foreach ($needsIcon as $dbId => $target) {
+        if (($misses[$target['spell_id']] ?? '') >= $cutoff) {
+            unset($needsIcon[$dbId]);
+            $rememberedSkips++;
+        }
+    }
+}
+
 fwrite(STDOUT, "Processing " . count($needsIcon) . " spell_ids without icon_name already set.\n");
-fwrite(STDOUT, "Skipping {$skippedCount} spell_ids that already have icon_name.\n\n");
+fwrite(STDOUT, "Skipping {$skippedCount} spell_ids that already have icon_name.\n");
+fwrite(STDOUT, "Skipping {$rememberedSkips} spell_ids with no icon when asked in the last " . MISS_RECHECK_DAYS . " days (--recheck to ask again).\n\n");
 
 // Fetch icon metadata and download files
 $stats = [
@@ -767,6 +794,10 @@ foreach ($needsIcon as $spellDbId => $target) {
         if ($iconUrl === null) {
             fwrite(STDERR, "  [no-icon] spell_id {$spellId} has no icon asset (checked siblings too)\n");
             $stats['not_found']++;
+            $misses[$spellId] = date('Y-m-d');
+            if ($stats['not_found'] % 50 === 0) {
+                file_put_contents($missFile, json_encode($misses));
+            }
             continue;
         }
 
@@ -801,6 +832,8 @@ foreach ($needsIcon as $spellDbId => $target) {
         $stats['failed']++;
     }
 }
+
+file_put_contents($missFile, json_encode($misses));
 
 // ---------------------------------------------------------------------------------------
 // Hand-curated overrides — spells Blizzard's API doesn't index under any spell_id at all.

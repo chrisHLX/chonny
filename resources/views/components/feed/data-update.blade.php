@@ -50,6 +50,8 @@
         @endif
     @endif
 
+    <a href="{{ route('wow.updates') }}#update-{{ $item['update']->id }}" class="inline-block text-[12px] text-gold hover:underline mt-2">Every change, by class &rarr;</a>
+
     @if ($item['tooltips'] > 0)
         <p class="text-[12px] text-ink-subtle mt-2">
             Tooltip text changed on {{ $item['tooltips'] }} {{ Str::plural('ability', $item['tooltips']) }}.

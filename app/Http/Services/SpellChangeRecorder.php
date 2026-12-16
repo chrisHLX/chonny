@@ -5,6 +5,7 @@ namespace App\Http\Services;
 use App\Models\Spell;
 use App\Models\SpellChange;
 use App\Models\SpellDataUpdate;
+use App\Models\SpellEffect;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -21,6 +22,13 @@ use Illuminate\Support\Facades\DB;
  * talent, or a verified baseline ability. SimC's dump is thousands of hidden auras and proc
  * records; a changed duration on one of those is real data and meaningless in a feed.
  *
+ * EFFECTS (2026-12-16). A balance change mostly moves an effect's numbers, not a cooldown: a damage
+ * coefficient, a base value, the PvP modifier, often on the spec's own hidden aura ("Discipline
+ * Priest", effect #11: shadow damage +X% in PvP). captureEffect() records those four numbers as
+ * `e{index}.{column}` rows, kept for any spell a class owns (not only pressable ones, or the spec-aura
+ * tuning would be lost). The Updates page reads them; the Home feed still lists only the three fields
+ * above (SpellChange::isNumeric()).
+ *
  * A parser change in this codebase can also rewrite thousands of descriptions without the game
  * changing at all. Descriptions are therefore recorded (the detail is useful later) but the feed
  * never lists them individually — see SpellDataUpdate's rendering in <x-feed.data-update>.
@@ -33,6 +41,14 @@ class SpellChangeRecorder
         'charges' => 'Charges',
         'duration_seconds' => 'Duration',
         'description' => 'Tooltip',
+    ];
+
+    /** Effect column => how a player reads it. */
+    public const EFFECT_FIELDS = [
+        'base_value' => 'Base value',
+        'sp_coefficient' => 'Spell power coefficient',
+        'ap_coefficient' => 'Attack power coefficient',
+        'pvp_coefficient' => 'PvP modifier',
     ];
 
     /** @var array<int, array{spell_id:int, field:string, old:?string, new:?string}> */
@@ -58,6 +74,29 @@ class SpellChangeRecorder
             }
 
             $this->pending[] = ['spell_id' => $spell->id, 'field' => $field, 'old' => $old, 'new' => $new];
+        }
+    }
+
+    /** Call BEFORE saving an existing SpellEffect whose attributes have just been filled. */
+    public function captureEffect(SpellEffect $effect): void
+    {
+        if (! $effect->exists) {
+            return;
+        }
+
+        foreach (array_keys(self::EFFECT_FIELDS) as $field) {
+            if (! $effect->isDirty($field)) {
+                continue;
+            }
+
+            $old = $this->normalise($field, $effect->getRawOriginal($field));
+            $new = $this->normalise($field, $effect->getAttributes()[$field] ?? null);
+
+            if ($old === $new) {
+                continue;
+            }
+
+            $this->pending[] = ['spell_id' => (int) $effect->spell_id, 'field' => "e{$effect->effect_index}.{$field}", 'old' => $old, 'new' => $new];
         }
     }
 
@@ -90,8 +129,11 @@ class SpellChangeRecorder
         $merged = array_filter($merged, fn ($r) => $r['old'] !== $r['new']);
         $this->pending = [];
 
-        $visible = $this->visibleSpellIds(array_unique(array_column($merged, 'spell_id')));
-        $rows = array_values(array_filter($merged, fn ($r) => isset($visible[$r['spell_id']])));
+        $ids = array_unique(array_column($merged, 'spell_id'));
+        $visible = $this->visibleSpellIds($ids);
+        $classOwned = $this->classOwnedSpellIds($ids);
+        $rows = array_values(array_filter($merged, fn ($r) => isset($visible[$r['spell_id']])
+            || (SpellChange::isEffectField($r['field']) && isset($classOwned[$r['spell_id']]))));
 
         if ($rows === []) {
             return null;
@@ -118,6 +160,19 @@ class SpellChangeRecorder
 
             return $update;
         });
+    }
+
+    /** @return array<int, true> internal spells.id => true, for spells any class owns (any source). */
+    private function classOwnedSpellIds(array $spellIds): array
+    {
+        $ids = [];
+        foreach (array_chunk($spellIds, 1000) as $chunk) {
+            foreach (DB::table('spell_class_availability')->whereIn('spell_id', $chunk)->distinct()->pluck('spell_id') as $id) {
+                $ids[(int) $id] = true;
+            }
+        }
+
+        return $ids;
     }
 
     /** @return array<int, true> internal spells.id => true, for spells a player can press or pick. */

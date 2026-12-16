@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Support\ActiveTime;
 use App\Support\KickPriorities;
 
 /**
@@ -256,7 +257,9 @@ class RoundAnalysisService
         }
         unset($row);
 
-        return [
+        // Busy and idle time, and a shuffle round's end at its first death, read the one way every
+        // stored round is read (ActiveTime), so a new round and a corrected old one agree.
+        return ActiveTime::correct([
             'version' => self::VERSION,
             'won' => (int) ($metadata['result'] ?? 0) === 3,
             'mmr' => $this->mmr($end, $metadata),
@@ -281,7 +284,33 @@ class RoundAnalysisService
                 $this->habits($roster, $sideOf, $credit, $named, $dmg, $interrupts, $failed, $locked, $deaths, $metadata, $ccMap),
                 $metadata, $sideOf, $credit, $starts, $named, $interrupts, $locked, $deaths, $pos,
             ),
-        ];
+            'positions' => $this->positions($pos),
+        ], $metadata['startInfo']['bracket'] ?? null);
+    }
+
+    /**
+     * Where each player stood, a point a second (2026-12-16): the first placing in each second, to a
+     * tenth of a yard. Drawn on the game card's Map tab over the arena's floor (data/arena-layouts).
+     * About 15 KB a round; left out of the slim copy (RoundSlim), since only a game's own card reads it.
+     * Added without a VERSION bump, so rounds measured before it have none.
+     *
+     * @return array<string, list<array{0: float, 1: float, 2: float}>>
+     */
+    private function positions(array $pos): array
+    {
+        $out = [];
+        foreach ($pos as $guid => $list) {
+            usort($list, fn ($a, $b) => $a[0] <=> $b[0]);
+            $last = -1;
+            foreach ($list as [$t, $x, $y]) {
+                if ((int) floor($t) > $last && ($x != 0.0 || $y != 0.0)) {
+                    $last = (int) floor($t);
+                    $out[$guid][] = [round($t, 1), round($x, 1), round($y, 1)];
+                }
+            }
+        }
+
+        return $out;
     }
 
     // ------------------------------------------------------------------ spells used both ways

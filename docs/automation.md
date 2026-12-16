@@ -141,6 +141,34 @@ on a player's PC reports back when it fails**, so the daily email can't see it.
 
 ## On Chriso's PC
 
+### The weekly spell-data update (from 2026-12-16)
+
+**Wednesday 10am, Task Scheduler** (`MindCollector weekly spell check`; it runs at the next login if
+the PC was off then): `php artisan wow:weekly-spell-refresh` in `C:\Users\chris\Herd\chonny`, its
+output in `E:\MindCollector\spell-refresh\last-run.log`. It is the hand refresh of
+`spell-acquisition-model.md` with each judgement turned into a check that stops it:
+
+1. **Skips** unless the repo is clean, on the branch production runs, and level with GitHub: it
+   commits, pushes and deploys, so it must never carry unfinished work with it.
+2. Fetches SimC's dumps (`midnight` branch). **No new data** unless their build is newer than the site's
+   (rule 6a; `--force` for a data fix under the same build).
+3. Talent trees (best effort), filtered dumps, `import:spelldata wow`, icons, spell cache bump, kits,
+   matchup profiles. A best-effort step that runs past an hour is stopped and the job carries on.
+   Icons: about 3,400 target spells are hidden records Blizzard has no art for, and asking about them
+   all took 2-3 hours (the first run, 2026-12-16, hit the hour). A spell with no icon is remembered in
+   `storage/app/spell-icon-misses.json` and not asked about again for 90 days (`--recheck` asks again),
+   so a weekly run only asks about new spells.
+4. **Fails** if any spell names an icon file that isn't there, or the test suite fails more than the
+   baseline 12.
+5. Commits the changed `data/` and icons, pushes, runs `./deploy.sh` (whose import records the
+   changes in `spell_changes` on the server), then `ops:spell-update-report` on the server.
+
+**Every outcome is emailed** by the server (`ops:spell-update-report`: updated with the changes by
+class, no new data, skipped, or failed with why), and recorded in `storage/app/spell-refresh.json`,
+which the daily check reads: **Spell data** warns once a week passes with no check. The changes are
+on the site at `/wow/updates` (GameUpdatesService). By hand: `--dry-run` fetches and compares builds
+only; `--no-deploy` imports and checks here without committing (it skips the repo checks).
+
 - **The /ask bridge was removed** on 2026-11-27 (app 0.6.40), with the site's Gemini answers
   (`ForeverAskService`) and the addon's Ask tab: the built-in features cover it (Chriso). In git history.
 - **Not yet built:** a weekly usage read by `claude -p` from Task Scheduler, on plan usage (talked
@@ -148,7 +176,8 @@ on a player's PC reports back when it fails**, so the daily email can't see it.
 
 ## Not automated
 
-Backups. `wow:sync` on Chriso's PC. Publishing an app version. Spell-data patches. Guides. The usage
+Backups. `wow:sync` on Chriso's PC. Publishing an app version. Guides. Spell-data patches beyond the
+weekly check: curating talent builds, re-measuring empowered spells, looking at the site. The usage
 research (`project_usage_research` memory, a read-only report run by hand).
 
 ## Adding a task

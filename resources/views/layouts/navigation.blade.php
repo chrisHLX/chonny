@@ -147,6 +147,15 @@
             Player Lookup
         </a>
 
+        {{-- Latest updates (2026-12-16): each week's spell-data changes by class (GameUpdatesService). --}}
+        <a href="{{ route('wow.updates') }}"
+           class="sidebar-item {{ request()->routeIs('wow.updates') ? 'active' : '' }}">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Latest Updates
+        </a>
+
         <p class="px-3 pt-2.5 pb-0.5 text-[11px] font-bold text-ink-subtle uppercase tracking-[.12em]">Plan</p>
         <a href="{{ route('wow-comps') }}" wire:navigate
            class="sidebar-item {{ request()->routeIs('wow-comps') ? 'active' : '' }}">

@@ -2346,6 +2346,9 @@ class ImportSpellData extends Command
         if ($changed && $existed && $this->recordSpellChanges && $instance instanceof Spell) {
             $this->spellChanges->capture($instance);
         }
+        if ($changed && $existed && $this->recordSpellChanges && $instance instanceof SpellEffect) {
+            $this->spellChanges->captureEffect($instance);
+        }
 
         $instance->save();
 

@@ -69,6 +69,14 @@ count from a raw line, never from a reference). Checked three ways on the 996 ar
 sight is not (a player's own failed casts say "not in line of sight", nobody else's are logged).
 The exploration that established this: `docs/learning/fear-windows-2026-10-14.md`.
 
+**The arenas' floors, from the positions (2026-12-16).** Over enough games the floor is wherever anyone
+has stood and the pillars are the holes nobody stood in: `wow:arena-layouts` writes each arena with
+30+ archived games to `data/arena-layouts/{zone}.json` (half-yard cells, run lengths a row, north up),
+15 arenas from 40 to 167 games, the pillars sharp. The zone is `ARENA_MATCH_START`'s instance id
+(metadata `startInfo.zoneId`), named from the logs' own `ZONE_CHANGE` lines. The game card's Map tab
+draws it; line of sight could be read against the same grid (a segment crossing a hole), not done yet.
+A failed cast's "not in line of sight" can't draw the walls: `SPELL_CAST_FAILED` names no target.
+
 ## The format and patch each game was logged in (from 4 Oct 2026)
 
 WoW writes a header whenever logging starts, so before every arena the addon logs:

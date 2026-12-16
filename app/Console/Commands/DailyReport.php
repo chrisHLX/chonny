@@ -60,7 +60,7 @@ class DailyReport extends Command
     public function handle(): int
     {
         $names = ['site' => 'Website', 'queue' => 'Queue workers', 'failedJobs' => 'Failed jobs', 'leaderboards' => 'Leaderboards',
-            'errors' => 'Errors logged', 'disk' => 'Disk space', 'certificate' => 'HTTPS certificate'];
+            'errors' => 'Errors logged', 'disk' => 'Disk space', 'certificate' => 'HTTPS certificate', 'spellData' => 'Spell data'];
         foreach ($names as $check => $name) {
             try {
                 $this->{$check}();
@@ -238,6 +238,34 @@ class DailyReport extends Command
         $when = collect($parts)->only($stale)->map(fn ($ago, $r) => $ago === 'never' ? "{$r} has never been pulled" : "{$r} was last pulled {$ago}");
         $this->add('Leaderboards', 'FAIL', Str::ucfirst($when->implode(' and ')).', so the 6pm pull didn\'t run or failed.',
             ['The pull\'s log: storage/logs/leaderboards.log']);
+    }
+
+    /**
+     * The weekly spell-data check (wow:weekly-spell-refresh on Chriso's PC, then ops:spell-update-report
+     * here): when it last ran and what it found. Quiet until the first check is recorded.
+     */
+    private function spellData(): void
+    {
+        $path = storage_path('app/'.SpellUpdateReport::STATE);
+        if (! is_file($path)) {
+            return;
+        }
+        $state = json_decode((string) file_get_contents($path), true) ?: [];
+        $at = isset($state['checkedAt']) ? Carbon::parse($state['checkedAt']) : null;
+        $what = match ($state['result'] ?? null) {
+            'updated' => 'updated the site to build '.($state['build'] ?? '?'),
+            'none' => 'found no new game data (build '.($state['build'] ?? '?').')',
+            'skipped' => 'was skipped: '.($state['note'] ?? ''),
+            'failed' => 'failed: '.($state['note'] ?? ''),
+            default => 'left no result',
+        };
+        if (! $at || $at->lt(now()->subDays(8))) {
+            $this->add('Spell data', 'WARN', 'The weekly spell check last ran '.($at ? $at->diffForHumans() : 'never').' and '.$what.'. It runs from Task Scheduler on Chriso\'s PC, so the PC may have been off.',
+                ['The PC\'s log: E:\\MindCollector\\spell-refresh\\last-run.log']);
+
+            return;
+        }
+        $this->add('Spell data', ($state['result'] ?? '') === 'failed' ? 'WARN' : 'OK', 'The weekly spell check ran '.$at->diffForHumans().' and '.$what.'.');
     }
 
     /** Errors in laravel.log over the last day, the commonest first. */
