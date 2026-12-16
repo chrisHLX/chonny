@@ -50,5 +50,7 @@ the rules are in `docs/context.md`.
   to find the lines added since.
 - **Facts are the post's claims, not ours.** A number is as Blizzard gave it. Where a fact is wrong, correct the
   entry by hand and say so in the commit; the next run won't overwrite it unless Blizzard edits the post again.
+  Give a corrected fact a `note` saying who corrected it and why. For example, the raids opened on 11 December,
+  not on the 3 December date of Blizzard's "Raids Now Live!" post.
 - **To read an older post** (a backfill), use `php artisan context:refresh --url=<forum or news link> --no-deploy`,
   then commit.

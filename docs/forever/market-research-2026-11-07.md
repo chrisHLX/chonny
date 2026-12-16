@@ -174,7 +174,7 @@ exactly what the addon's price chart should catch.
 | When | What opens | Demand it creates |
 |---|---|---|
 | Now to mid-December | Levelling, dungeons, professions to 300 | Levelling materials by tier; first dungeon consumables |
-| **December 3** (Blizzard's "Forever Raids Now Live!" post; this table said December 9 until 2026-12-16) | Barrow Deeps (10), Hyjal Summit (20), Onyxia's Lair (40, attunement) | Natural flasks (Death Lotus, Demonsage, Marefoil), elixirs, food, mana and healing potions every raid week; enchants for raid gear; **fire resistance for Onyxia** |
+| **December 11** (Chriso, who played it; this table said December 9, and Blizzard's "Raids Now Live!" post is dated December 3) | Barrow Deeps (10), Hyjal Summit (20), Onyxia's Lair (40, attunement) | Natural flasks (Death Lotus, Demonsage, Marefoil), elixirs, food, mana and healing potions every raid week; enchants for raid gear; **fire resistance for Onyxia** |
 | Winter 2026 | Hardcore ruleset | Probably its own fresh market, with the same curve starting again from zero (unconfirmed) |
 | Spring 2027 | 2 raids (10 and 20), 2 dungeons, legendary questline, **PvP season refresh** | PvP consumables spike at the season start; new gear means re-enchanting |
 | Summer 2027 | Revamped raid, new raid, **PvP season refresh, professions and Legacy update** | Same again, plus the risk that new recipes change what is used |

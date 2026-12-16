@@ -153,28 +153,43 @@ taken from the Blizzard post.
 
   Elixirs that lasted 30 minutes were also lengthened to an hour. Whether this moved herb prices is the first
   marker test.
-- **The raids opened on 3 December, as Blizzard said.** The forum topic "World of Warcraft: Forever Raids Now
-  Live!" was created on 3 December (edited on 9 December), and Blizzard's date is the date (Chriso, 2026-12-16).
-  The market research had 9 December.
+- **The raids opened on 11 December** (Chriso, who played it). Blizzard's forum topic "World of Warcraft: Forever
+  Raids Now Live!" is dated 3 December (edited on 9 December), but nothing opened then. Its two facts carry
+  `date: 2026-12-11` and a `note` saying they were dated by hand.
+  - **A post's date is not always the event's date.** Where someone who was there says otherwise, they win; the
+    entry keeps the post's date and the facts get the real one.
 
-## The first test: the herbs (2026-12-16, US Horde, `forever:event-prices`)
+## The first test: the herbs (2026-12-16, US Horde)
 
-The idea being tested was "the elixir recipe change is why herb prices fell by half when the raids came out". On
-our scans it doesn't hold:
+The idea being tested was that "herb prices fell by half when the raid came out, and the elixir recipe change is a
+reason". On our scans it holds for several herbs. There are no scans on the 11th itself, so the comparison is the
+10th against the 12th, from the day-by-day history:
 
-- **The raids opening (3 December) sent the raid herbs up, not down.**
-  - Over 12 days each side: Dreamfoil +132%, Blindweed +143%, Gromsblood +100%, Arthas' Tears +73%, Black Lotus
-    +47%.
-  - Listings rose too, by +68% across all Alchemy reagents, as people farmed.
-- **Around the recipe change (11 December), nearly everything fell.** Over 4 days each side:
-  - the 68 reagents no change named fell a median 17%;
-  - the 15 the changes named fell 9%.
-  - The herbs with the biggest cuts rose anyway: Dreamfoil +25%, Gromsblood +9%.
-  - Death Lotus is the exception: down 64%, with listings up 157%. That fits more supply (the supply crates
-    "weighted toward raiding herbs", the same day) better than less demand.
-- **So, on this market:** a broad fall that week, with the recipe change showing no larger fall of its own. Other
-  things happened in the same days (raid nerfs on 15 December, the crates, a market settling after launch).
-  - Before going further: check the friend's realm and faction, and look at a longer window.
+- **Herbs climbed all week before the raids.** From 1 to 10 December:
+  - Sungrass 0.17 to 0.58g;
+  - Golden Sansam 0.19 to 0.50g;
+  - Arthas' Tears 0.25 to 0.70g;
+  - Gromsblood 0.43 to 0.93g.
+- **The day the raids opened, the herbs whose recipes were cut fell by about half.**
+  - From the 10th to the 12th: Sungrass −69%, Death Lotus −63%, Golden Sansam −56%, Arthas' Tears −51%,
+    Icecap −46%.
+  - Listings roughly doubled (Sungrass 4,773 to 9,220; Arthas' Tears 2,514 to 5,436).
+- **The raid herbs with no cut went the other way.** Demonsage went from 0.60 to 2.19g and Marefoil from 0.70 to
+  1.88g by the 15th. That is the closest thing to a control: the same raid opening, no recipe cut, and the price
+  rose.
+- **The flask herbs fell less and came back.** Gromsblood fell 25% and Dreamfoil 12%, and by the 15th both were
+  near their pre-raid highs. Flasks were cut from 30 to 20 of each, but raiders drink them every week.
+- **Three things happened on one day:**
+  - the raids opened;
+  - the recipes were cut;
+  - the supply crates gave more raiding herbs.
+
+  Sellers also unloaded what they had stockpiled for the raids. One market's prices can't fully separate these.
+  The uncut raid herbs rising while the cut ones fell is the best sign that the recipe change mattered.
+- `forever:event-prices 2026-12-11` compares the named reagents against all the other Alchemy reagents. That
+  mixes raid herbs with vendor goods, so its group medians (−9% named, −17% not named, 4 days each side) say less
+  than the herb-by-herb list above.
+
 ## On Forever prices (built 2026-12-16)
 
 - **In the addon, among the days.**
