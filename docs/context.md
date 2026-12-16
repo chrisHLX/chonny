@@ -157,6 +157,24 @@ taken from the Blizzard post.
   Live!" was created on 3 December (edited on 9 December), and Blizzard's date is the date (Chriso, 2026-12-16).
   The market research had 9 December.
 
+## The first test: the herbs (2026-12-16, US Horde, `forever:event-prices`)
+
+The idea being tested was "the elixir recipe change is why herb prices fell by half when the raids came out". On
+our scans it doesn't hold:
+
+- **The raids opening (3 December) sent the raid herbs up, not down.**
+  - Over 12 days each side: Dreamfoil +132%, Blindweed +143%, Gromsblood +100%, Arthas' Tears +73%, Black Lotus
+    +47%.
+  - Listings rose too, by +68% across all Alchemy reagents, as people farmed.
+- **Around the recipe change (11 December), nearly everything fell.** Over 4 days each side:
+  - the 68 reagents no change named fell a median 17%;
+  - the 15 the changes named fell 9%.
+  - The herbs with the biggest cuts rose anyway: Dreamfoil +25%, Gromsblood +9%.
+  - Death Lotus is the exception: down 64%, with listings up 157%. That fits more supply (the supply crates
+    "weighted toward raiding herbs", the same day) better than less demand.
+- **So, on this market:** a broad fall that week, with the recipe change showing no larger fall of its own. Other
+  things happened in the same days (raid nerfs on 15 December, the crates, a market settling after launch).
+  - Before going further: check the friend's realm and faction, and look at a longer window.
 ## On Forever prices (built 2026-12-16)
 
 - **In the addon, among the days.**
