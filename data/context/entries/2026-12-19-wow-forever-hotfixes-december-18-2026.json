@@ -1,0 +1,380 @@
+{
+    "id": "2026-12-19-wow-forever-hotfixes-december-18-2026",
+    "published": "2026-12-19T01:16:02Z",
+    "update": true,
+    "game": "forever",
+    "kind": "hotfixes",
+    "title": "WoW: Forever Hotfixes - December 18, 2026",
+    "source": {
+        "key": "news-24315281",
+        "name": "Blizzard",
+        "author": "Blizzard Entertainment",
+        "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+        "via": "https://www.mmo-champion.com/content/14801-WoW-Forever-Hotfixes-December-18-2026",
+        "hash": "52590458c3b5d194c48c9583ef5124f3"
+    },
+    "summary": "Hotfixes for WoW: Forever dated 16 to 18 December 2026. They cover a camping-buff rework, class fixes (Fury Enrage, Rain of Fire, Arcane Wrath), a large Barrow Deeps tuning pass, and new herb and consumable supply changes that should lower prices. Also holiday items, mounts and quest fixes.",
+    "facts": [
+        {
+            "text": "Camping buffs are no longer lost when a similar buff is received: the Camping buff drops to 0 value while the non-Camping buff is active, stays in place, and resumes when that buff expires or is cancelled. Example: Mana Well is set to 0mp5 while Blessing of Wisdom is on the player, even if that Blessing rank is weaker.",
+            "game": "forever",
+            "about": "system",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Mana Well",
+                "Blessing of Wisdom"
+            ],
+            "date": "2026-12-18"
+        },
+        {
+            "text": "Fixed Iron Will failing to grant reduction to fears and stuns.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Iron Will"
+            ],
+            "date": "2026-12-18"
+        },
+        {
+            "text": "The quest item for \"The Reliquary of Tyr\" can now be looted by multiple players in the same party.",
+            "game": "forever",
+            "about": "system",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "The Reliquary of Tyr"
+            ],
+            "date": "2026-12-18"
+        },
+        {
+            "text": "Maraudon: Shadowshard Fragments now drop for all members of a group.",
+            "game": "forever",
+            "about": "dungeon",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Shadowshard Fragments"
+            ],
+            "date": "2026-12-18"
+        },
+        {
+            "text": "Sonya Darkhallow: players should no longer get stuck in combat inside the Seat of the Raven, and Cache of the Wardens is lootable by all participants.",
+            "game": "forever",
+            "about": "raid",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Sonya Darkhallow",
+                "Cache of the Wardens"
+            ],
+            "date": "2026-12-18"
+        },
+        {
+            "text": "Paladins and warlocks missing apprentice riding after their level 40 class quest can be given the training for free by various NPCs.",
+            "game": "forever",
+            "about": "system",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-18"
+        },
+        {
+            "text": "Fixed creature-specific Attack Power set bonuses not correctly affecting Ranged Attack Power.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-18"
+        },
+        {
+            "text": "Leader of the Pack and Moonkin Aura no longer stack with the Camp Chair camping buff.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Druid",
+            "spec": null,
+            "names": [
+                "Leader of the Pack",
+                "Moonkin Aura",
+                "Camp Chair"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Arcane Wrath now benefits from the Gnome racial Eureka! and the Arcane Subtlety talent; Counterspell now benefits from Arcane Subtlety.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Mage",
+            "spec": null,
+            "names": [
+                "Arcane Wrath",
+                "Eureka!",
+                "Arcane Subtlety",
+                "Counterspell"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Rain of Fire's channel no longer benefits from Haste.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warlock",
+            "spec": null,
+            "names": [
+                "Rain of Fire"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Barrow Deeps: dead players can speak to a ghostly Fallen Warden near the Winterspring entrance to teleport their spirit to the Mount Hyjal entrance. Conquerer of the Deeps credit is now granted for killing Del'lynar Songwood and Sonya Darkhallow; affected players get the earlier completion credit but the Legacy Point only on their next completed Barrow Deeps.",
+            "game": "forever",
+            "about": "raid",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Barrow Deeps",
+                "Conquerer of the Deeps",
+                "Del'lynar Songwood",
+                "Sonya Darkhallow"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Council of Thorns and Anara Chillwind now reset when leaving their encounter space; Healing Ala'ro now begins the encounter.",
+            "game": "forever",
+            "about": "raid",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Council of Thorns",
+                "Anara Chillwind"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Nythus: yesterday's Crushing Brambles damage change was reverted entirely. The Wild King health cut from yesterday was meant to be 40%, not 60%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Nythus",
+                "Crushing Brambles",
+                "Wild King"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Red Winter Hat and Green Winter Hat are now Cosmetic (was Cloth), so all classes can wear them.",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Red Winter Hat",
+                "Green Winter Hat"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Darkmoon Card: Heroism no longer gains its bonus chance to activate in Cities and Strongholds at all times.",
+            "game": "forever",
+            "about": "item",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Darkmoon Card: Heroism"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Venomhide Ravasaur no longer requires Raptor Riding and now has a 3 second cast time.",
+            "game": "forever",
+            "about": "item",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Venomhide Ravasaur"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Herbs harvested per node increased by 100% on average (not scarce or zone/quest-specific resources).",
+            "game": "forever",
+            "about": "economy",
+            "change": "buff",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "High-level herbs (Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom, Icecap, Black Lotus, Demonsage, Marefoil) have a 1-3% chance to also contain 1 bonus Black Lotus.",
+            "game": "forever",
+            "about": "economy",
+            "change": "new",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Gromsblood",
+                "Golden Sansam",
+                "Dreamfoil",
+                "Mountain Silversage",
+                "Plaguebloom",
+                "Icecap",
+                "Black Lotus",
+                "Demonsage",
+                "Marefoil"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Enemies that drop food, mana potions and healing potions now drop mana potions twice as often and food somewhat less often.",
+            "game": "forever",
+            "about": "economy",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "These recipes now sell for 5 silver and are no longer Bind-on-Pickup: Soaring Pamplona, Bat Hachee, Savory Turtle Stew, Flank au Poivre, Bear Bruscitti, Swiftstrike Steak, Prehistoric Pulled Raptor, Clam Linguine.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Soaring Pamplona",
+                "Bat Hachee",
+                "Savory Turtle Stew",
+                "Flank au Poivre",
+                "Bear Bruscitti",
+                "Swiftstrike Steak",
+                "Prehistoric Pulled Raptor",
+                "Clam Linguine"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Formula: Enchant Bracer - Agility is no longer Bind-on-Pickup.",
+            "game": "forever",
+            "about": "profession",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Formula: Enchant Bracer - Agility"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Pattern: Pants of Conviction now requires the quest \"Friendly Advice\" to purchase when redeeming a Seal of Armorsmithing.",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Pattern: Pants of Conviction",
+                "Seal of Armorsmithing",
+                "Friendly Advice"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Archmage Xylem no longer offers the quest \"Craftmsan's Writ: Potion of Demonslaying\"; it is meant to come from the writ itself.",
+            "game": "forever",
+            "about": "profession",
+            "change": "fix",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Craftmsan's Writ: Potion of Demonslaying"
+            ],
+            "date": "2026-12-17"
+        },
+        {
+            "text": "Fury Warrior Enrage talent now grants the correct damage increase when the Warrior is hit by a critical strike.",
+            "game": "forever",
+            "about": "class",
+            "change": "fix",
+            "class": "Warrior",
+            "spec": "Fury",
+            "names": [
+                "Enrage"
+            ],
+            "date": "2026-12-16"
+        },
+        {
+            "text": "Barrow Deeps raid tuned down: all non-encounter enemies have health reduced by 15% and melee damage by 10%. Crystal Revenants are now immune to crowd control, Hungering Felhounds can no longer be Subjugated or Feared, and Blackmaw Totemics' Fire Nova damage is reduced by 45%.",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Barrow Deeps",
+                "Crystal Revenants",
+                "Hungering Felhounds",
+                "Fire Nova"
+            ],
+            "date": "2026-12-16"
+        },
+        {
+            "text": "Boss tuning in Barrow Deeps: health and damage cut across Khalith, Ravus and Darlissa, Del'lynar Songwood (health 20%, Runic Tempest damage 33%), Sonya Darkhallow (health 20%, Deepening Shadows damage 50%), Kathris, Council of Thorns (boss health 15%), Sylvestris Dusksong, Tracker Stillwind, Nythus (health 20%, melee 25%) and Onyxia (health 33%). Examples: Jagged Wounds lasts 15 seconds (was 20), Empowering Roar now increases damage by 5% (was 10%), Mass Insect Swarm hits 5 targets (was 10), Ruination hits 5 targets (was 8), Lunar Mark hits 3 targets (was 6), Tortured Mind hits 5 targets (was 7).",
+            "game": "forever",
+            "about": "raid",
+            "change": "nerf",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Jagged Wounds",
+                "Empowering Roar",
+                "Mass Insect Swarm",
+                "Ruination",
+                "Lunar Mark",
+                "Tortured Mind",
+                "Onyxia"
+            ],
+            "date": "2026-12-16"
+        },
+        {
+            "text": "Snowballs no longer trigger other effects except holiday cheer. Hyjal Berries can now drop from Hyjal Bears and local Deadwood Furbolgs.",
+            "game": "forever",
+            "about": "system",
+            "change": "change",
+            "class": null,
+            "spec": null,
+            "names": [
+                "Hyjal Berries"
+            ],
+            "date": "2026-12-16"
+        }
+    ],
+    "read": {
+        "by": "claude -p",
+        "model": "sonnet",
+        "at": "2026-12-20T22:01:54+00:00"
+    }
+}
