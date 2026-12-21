@@ -40,6 +40,10 @@ class BotDetector
         'siteauditbot', 'megaindex', 'netcraft', 'censys', 'expanse', 'internetmeasurement',
         'masscan', 'zgrab', 'l9explore', 'paloaltonetworks', 'shodan',
         'uptimerobot', 'pingdom', 'statuscake', 'betteruptime', 'site24x7', 'newrelicpinger',
+        // Crawlers that run the page's script, so they passed the beacon (2026-12-21: GoogleOther
+        // posted 242 beacons in 3 days, Meta's indexer 122); none says "bot".
+        'googleother', 'google-inspectiontool', 'storebot-google', 'meta-webindexer',
+        'meta-externalagent', 'meta-externalfetcher',
     ];
 
     /** Generic markers — a tool that did not bother to name itself but is plainly not a browser. */

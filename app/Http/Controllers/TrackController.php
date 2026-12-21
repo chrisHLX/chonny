@@ -92,7 +92,8 @@ class TrackController extends Controller
     /**
      * A browser ran the page: the layout's beacon sends the view's id and its signature, and the
      * view is marked confirmed. Only once, only within the hour, and only for an id the page was
-     * given, so a replayed or guessed id confirms nothing.
+     * given, so a replayed or guessed id confirms nothing. Never a declared crawler's view: Google's
+     * and Meta's crawlers run the page, and /admin counts any confirmed session as a visitor.
      */
     public function seen(Request $request)
     {
@@ -102,6 +103,7 @@ class TrackController extends Controller
             if ($id > 0 && hash_equals(PageViewEvent::signature($id), (string) $request->input('sig'))) {
                 PageViewEvent::whereKey($id)
                     ->whereNull('confirmed_at')
+                    ->where(fn ($q) => $q->where('is_bot', false)->orWhereNull('is_bot'))
                     ->where('created_at', '>=', now()->subHour())
                     ->update(['confirmed_at' => now()]);
             }
