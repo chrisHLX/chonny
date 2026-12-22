@@ -8,6 +8,7 @@ use App\Models\GameClass;
 use App\Models\PlayerRatingHistory;
 use App\Models\Specialization;
 use App\Models\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -93,9 +94,14 @@ class BattlenetCharacterSyncService
             throw new BattlenetAccountTakenException;
         }
 
-        // Fetched BEFORE anything is written: a failed list read must leave the previous link
-        // exactly as it was, not half-replaced.
-        $list = $this->client->accountCharacters($userToken);
+        // Fetched BEFORE anything is written. A region Battle.net refused leaves a list that is
+        // known to be partial: it is linked and its characters added, but nothing is deleted on
+        // its strength, and the exception goes back up (with the account) so the player is told.
+        try {
+            $list = $this->client->accountCharacters($userToken);
+        } catch (BattlenetCharacterListException $e) {
+            throw $e->withAccount($this->linkWithCharacters($user, $info, $e->characters, complete: false));
+        }
 
         return $this->linkWithCharacters($user, $info, $list);
     }
@@ -107,10 +113,11 @@ class BattlenetCharacterSyncService
      *
      * @param  array{id: int, battletag: string}  $info
      * @param  list<array<string, mixed>>  $list
+     * @param  bool  $complete  false when a region refused: add and update, delete nothing
      *
      * @throws BattlenetAccountTakenException
      */
-    public function linkWithCharacters(User $user, array $info, array $list): BattlenetAccount
+    public function linkWithCharacters(User $user, array $info, array $list, bool $complete = true): BattlenetAccount
     {
         $holder = BattlenetAccount::where('battlenet_id', $info['id'])->first();
 
@@ -118,13 +125,13 @@ class BattlenetCharacterSyncService
             throw new BattlenetAccountTakenException;
         }
 
-        return DB::transaction(function () use ($user, $info, $list) {
+        return DB::transaction(function () use ($user, $info, $list, $complete) {
             $account = BattlenetAccount::updateOrCreate(
                 ['user_id' => $user->id],
                 ['battlenet_id' => $info['id'], 'battletag' => $info['battletag']],
             );
 
-            $this->storeCharacterList($account, $list);
+            $this->storeCharacterList($account, $list, $complete);
             $account->forceFill(['characters_synced_at' => now()])->save();
 
             return $account;
@@ -137,8 +144,9 @@ class BattlenetCharacterSyncService
      * re-linked) is removed — and any guide attributed to it simply loses the attribution.
      *
      * @param  list<array<string, mixed>>  $list  BattlenetClient::accountCharacters()
+     * @param  bool  $complete  false for a list with a refused region: nothing is removed
      */
-    public function storeCharacterList(BattlenetAccount $account, array $list): void
+    public function storeCharacterList(BattlenetAccount $account, array $list, bool $complete = true): void
     {
         $classIds = $this->classIdsByBlizzardId();
         $kept = [];
@@ -159,6 +167,10 @@ class BattlenetCharacterSyncService
             );
 
             $kept[] = $character->id;
+        }
+
+        if (! $complete) {
+            return;
         }
 
         // Not through characters(): that relation is ordered, and SQLite (the test database)
@@ -308,7 +320,7 @@ class BattlenetCharacterSyncService
         // By Blizzard's id, not the row: the daily leaderboard pull writes the same history.
         $last = PlayerRatingHistory::where('region', $c->region)->where('blizzard_character_id', $c->blizzard_character_id)
             ->get()
-            ->mapWithKeys(fn ($h) => [$h->bracket.'|'.$h->season => \Illuminate\Support\Arr::last($h->points ?? [])]);
+            ->mapWithKeys(fn ($h) => [$h->bracket.'|'.$h->season => Arr::last($h->points ?? [])]);
 
         $changed = [];
         foreach ($ratings as $r) {

@@ -11,6 +11,9 @@
             @endif
             Add an email so we can reach you about your account. Your characters are linked as soon as you continue.
         </p>
+        @if (filled($gap ?? ''))
+            <p class="mt-2 text-[13px] text-ink-muted leading-snug">{{ $gap }}</p>
+        @endif
     </div>
 
     <form method="POST" action="{{ route('battlenet.finish.store') }}" class="space-y-4">

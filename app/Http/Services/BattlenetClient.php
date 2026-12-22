@@ -93,28 +93,42 @@ class BattlenetClient
      * Every WoW character on the account, across every supported region.
      *
      * A region the account has no WoW licence on answers 404 and is simply skipped. Any other
-     * failure throws: a partial list must never be treated as the whole list, because the caller
-     * deletes characters that are missing from it.
+     * failure is recorded and the remaining regions are still read; then the call throws
+     * BattlenetCharacterListException carrying what did arrive. A partial list must never be
+     * treated as the whole list, because the caller deletes characters that are missing from it;
+     * but it is still worth having (2026-12-20: a 403 on the US list used to stop the read before
+     * EU, KR and TW were asked, and fail the whole sign-in with it).
      *
      * @return list<array{region: string, id: int, name: string, realm_slug: string, realm_name: string, class_id: ?int, race: ?string, faction: ?string, level: int}>
+     *
+     * @throws BattlenetCharacterListException when a region refused
      */
     public function accountCharacters(string $userToken): array
     {
         $out = [];
+        $failed = [];
 
         foreach (config('services.battlenet.regions', ['us']) as $region) {
-            $response = $this->http()->withToken($userToken)
-                ->get("https://{$region}.api.blizzard.com/profile/user/wow", [
-                    'namespace' => "profile-{$region}",
-                    'locale' => 'en_US',
-                ]);
+            try {
+                $response = $this->http()->withToken($userToken)
+                    ->get("https://{$region}.api.blizzard.com/profile/user/wow", [
+                        'namespace' => "profile-{$region}",
+                        'locale' => 'en_US',
+                    ]);
+            } catch (ConnectionException) {
+                $failed[$region] = 'no answer';
+
+                continue;
+            }
 
             if ($response->status() === 404) {
                 continue;
             }
 
             if (! $response->successful()) {
-                throw new BattlenetApiException("Battle.net did not return the {$region} character list ({$response->status()}).");
+                $failed[$region] = $response->status();
+
+                continue;
             }
 
             foreach ($response->json('wow_accounts', []) as $wowAccount) {
@@ -136,6 +150,10 @@ class BattlenetClient
                     ];
                 }
             }
+        }
+
+        if ($failed) {
+            throw new BattlenetCharacterListException($out, $failed);
         }
 
         return $out;

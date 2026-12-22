@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Services\BattlenetAccountTakenException;
 use App\Http\Services\BattlenetApiException;
+use App\Http\Services\BattlenetCharacterListException;
 use App\Http\Services\BattlenetCharacterSyncService;
 use App\Http\Services\BattlenetClient;
+use App\Http\Services\IntendedCompService;
 use App\Http\Services\SocialSignupService;
 use App\Jobs\SyncBattlenetCharacter;
 use App\Models\BattlenetAccount;
@@ -13,6 +15,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -106,6 +109,7 @@ class BattlenetController extends Controller
         return view('auth.battlenet-finish', [
             'battletag' => $pending['battletag'],
             'characterCount' => count($pending['characters']),
+            'gap' => $pending['gap'] ?? '',
         ]);
     }
 
@@ -143,12 +147,13 @@ class BattlenetController extends Controller
 
         $request->session()->forget(self::PENDING_KEY);
         $count = $this->queueDetailSyncs($account);
+        $gap = filled($pending['gap'] ?? '') ? ' '.$pending['gap'] : '';
 
         // A comp remembered before signing up wins over Home — it is a more specific version of
         // the same intent. See IntendedCompService.
-        if ($toComp = app(\App\Http\Services\IntendedCompService::class)->redirectAfterAuth($user)) {
+        if ($toComp = app(IntendedCompService::class)->redirectAfterAuth($user)) {
             return $toComp->with('battlenet_status',
-                "Welcome to MindCollector, {$user->name}. We're fetching your characters now.");
+                "Welcome to MindCollector, {$user->name}. We're fetching your characters now.".$gap);
         }
 
         // Home, not My Characters: a new player signed up to plan games, and Home is where the
@@ -157,7 +162,7 @@ class BattlenetController extends Controller
         // an account, and must get them back (2026-10-11), as every other sign-in path does.
         return redirect()->intended(route('dashboard'))->with('battlenet_status',
             "Welcome to MindCollector, {$user->name}. We're fetching ratings, gear and talents for {$count} "
-            .Str::plural('character', $count).' now.');
+            .Str::plural('character', $count).' now.'.$gap);
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -174,12 +179,40 @@ class BattlenetController extends Controller
 
     private function linkToCurrentUser(User $user, string $token): RedirectResponse
     {
-        $account = $this->sync->linkAccount($user, $token);
+        [$account, $gap] = $this->link($user, $token);
         $count = $this->queueDetailSyncs($account);
 
         return redirect()->route('characters.index')->with('battlenet_status',
             "Linked {$account->battletag}. Fetching ratings, gear and talents for {$count} "
-            .Str::plural('character', $count).' — this takes a moment.');
+            .Str::plural('character', $count).' — this takes a moment.'.$gap);
+    }
+
+    /**
+     * linkAccount, with a refused region turned into a sentence rather than a failed sign-in: the
+     * account is linked either way, and the sentence (empty when nothing was refused) is added to
+     * the status the player sees.
+     *
+     * @return array{0: BattlenetAccount, 1: string}
+     */
+    private function link(User $user, string $token, ?array $info = null): array
+    {
+        try {
+            return [$this->sync->linkAccount($user, $token, $info), ''];
+        } catch (BattlenetCharacterListException $e) {
+            $this->logGap($e, $info['id'] ?? null);
+
+            return [$e->account, ' '.$e->note()];
+        }
+    }
+
+    /** A warning, not an error: the player got in, and the daily check counts errors. */
+    private function logGap(BattlenetCharacterListException $e, ?int $battlenetId): void
+    {
+        Log::warning('Battle.net refused part of a character list; signed in with the rest', [
+            'battlenet_id' => $battlenetId,
+            'refused' => $e->failed,
+            'characters_read' => count($e->characters),
+        ]);
     }
 
     private function signInOrStartSignup(Request $request, string $token): RedirectResponse
@@ -192,22 +225,35 @@ class BattlenetController extends Controller
         if ($account?->user) {
             Auth::login($account->user, remember: true);
 
-            $count = $this->queueDetailSyncs($this->sync->linkAccount($account->user, $token, $info));
+            [$linked, $gap] = $this->link($account->user, $token, $info);
+            $count = $this->queueDetailSyncs($linked);
 
-            $status = "Signed in as {$info['battletag']}. Refreshing {$count} ".Str::plural('character', $count).'.';
+            $status = "Signed in as {$info['battletag']}. Refreshing {$count} ".Str::plural('character', $count).'.'.$gap;
 
             // Same as every other sign-in path: a comp picked before signing in becomes a guide.
-            if ($toComp = app(\App\Http\Services\IntendedCompService::class)->redirectAfterAuth($account->user)) {
+            if ($toComp = app(IntendedCompService::class)->redirectAfterAuth($account->user)) {
                 return $toComp->with('battlenet_status', $status);
             }
 
             return redirect()->intended(route('dashboard'))->with('battlenet_status', $status);
         }
 
+        // A refused region doesn't stop a sign-up: Battle.net has already said who this is. They
+        // join with whatever regions did answer, and are told how to fetch the rest.
+        try {
+            $characters = $this->client->accountCharacters($token);
+            $gap = '';
+        } catch (BattlenetCharacterListException $e) {
+            $this->logGap($e, $info['id']);
+            $characters = $e->characters;
+            $gap = $e->note();
+        }
+
         $request->session()->put(self::PENDING_KEY, [
             'id' => $info['id'],
             'battletag' => $info['battletag'],
-            'characters' => $this->client->accountCharacters($token),
+            'characters' => $characters,
+            'gap' => $gap,
             'expires_at' => now()->addMinutes(self::PENDING_MINUTES)->timestamp,
         ]);
 

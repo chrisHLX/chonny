@@ -6,6 +6,7 @@ use App\Enums\UserGuideVisibility;
 use App\Http\Services\BattlenetCharacterSyncService;
 use App\Http\Services\CharacterTalentResolver;
 use App\Jobs\SyncBattlenetCharacter;
+use App\Livewire\Battlenet\Characters;
 use App\Livewire\Guides\Builder;
 use App\Livewire\Guides\Show;
 use App\Models\BattlenetAccount;
@@ -196,6 +197,94 @@ test('re-linking drops characters no longer on the account, and a guide signed w
     expect(BattlenetCharacter::pluck('name')->all())->toBe(['Keeper'])
         ->and($guide->fresh())->not->toBeNull()
         ->and($guide->fresh()->battlenet_character_id)->toBeNull();
+});
+
+/**
+ * A link where each region answers with its own list, or (null) refuses with a 403, the answer a
+ * real player got on the US list on 2026-12-20.
+ */
+function fakeBattlenetRegions(int $accountId, ?array $us, ?array $eu): void
+{
+    app()->instance('test.bnet.regions', compact('accountId', 'us', 'eu'));
+
+    Http::fake(function (Request $request) {
+        $url = $request->url();
+        $fake = app('test.bnet.regions');
+        $list = fn (?array $characters) => $characters === null
+            ? Http::response(['code' => 403, 'type' => 'BLZWEBAPI00000403', 'detail' => 'Forbidden'], 403)
+            : Http::response(['wow_accounts' => [['id' => 1, 'characters' => $characters]]]);
+
+        return match (true) {
+            str_contains($url, 'oauth.battle.net/token') => Http::response(['access_token' => 'user-token']),
+            str_contains($url, 'oauth.battle.net/userinfo') => Http::response(['id' => $fake['accountId'], 'battletag' => 'Tester#1234']),
+            str_contains($url, 'us.api.blizzard.com/profile/user/wow') => $list($fake['us']),
+            str_contains($url, 'eu.api.blizzard.com/profile/user/wow') => $list($fake['eu']),
+            default => Http::response(['code' => 404], 404),
+        };
+    });
+}
+
+test('a refused region links the account with the rest, and deletes nothing it could not see', function () {
+    bnetWorld();
+    Queue::fake();
+    $user = User::factory()->create();
+    fakeBattlenetRegions(555, [listCharacter(10, 'Usmain', 90)], []);
+    $this->actingAs($user)->withSession(['battlenet_oauth_state' => 's'])
+        ->get(route('battlenet.callback', ['state' => 's', 'code' => 'c']));
+
+    // Next time, the US list is refused and an EU character has appeared.
+    fakeBattlenetRegions(555, null, [listCharacter(20, 'Eumain', 90)]);
+    $this->actingAs($user)->withSession(['battlenet_oauth_state' => 's2'])
+        ->get(route('battlenet.callback', ['state' => 's2', 'code' => 'c']))
+        ->assertRedirect(route('characters.index'))
+        ->assertSessionHas('battlenet_status', fn ($s) => str_contains($s, 'Linked Tester#1234')
+            && str_contains($s, "didn't share your World of Warcraft characters in US (it answered 403)"))
+        ->assertSessionMissing('battlenet_error');
+
+    expect(BattlenetCharacter::orderBy('name')->pluck('name')->all())->toBe(['Eumain', 'Usmain']);
+});
+
+test('a guest whose US list is refused still signs up, with the regions that answered', function () {
+    bnetWorld();
+    Queue::fake();
+    fakeBattlenetRegions(777, null, [listCharacter(20, 'Eumain', 90)]);
+
+    $this->withSession(['battlenet_oauth_state' => 'st'])
+        ->get(route('battlenet.callback', ['state' => 'st', 'code' => 'c']))
+        ->assertRedirect(route('battlenet.finish'));
+
+    $this->get(route('battlenet.finish'))->assertOk()
+        ->assertSee('1 character')
+        ->assertSee('in US (it answered 403), so characters there may be missing', false);
+
+    $this->post(route('battlenet.finish.store'), ['email' => 'fresh@example.com', 'terms' => '1'])
+        ->assertRedirect(route('dashboard'))
+        ->assertSessionHas('battlenet_status', fn ($s) => str_contains($s, 'Welcome to MindCollector') && str_contains($s, 'in US'));
+
+    $user = User::where('email', 'fresh@example.com')->first();
+    expect($user->battlenetAccount->battlenet_id)->toBe(777)
+        ->and($user->battlenetAccount->characters()->pluck('name')->all())->toBe(['Eumain'])
+        ->and(auth()->id())->toBe($user->id);
+});
+
+test('a returning player whose lists are all refused is signed in, characters kept', function () {
+    bnetWorld();
+    Queue::fake();
+    $user = User::factory()->create();
+    fakeBattlenetRegions(555, [listCharacter(10, 'Usmain', 90)], []);
+    $this->actingAs($user)->withSession(['battlenet_oauth_state' => 's'])
+        ->get(route('battlenet.callback', ['state' => 's', 'code' => 'c']));
+    auth()->logout();
+
+    fakeBattlenetRegions(555, null, null);
+    $this->withSession(['battlenet_oauth_state' => 's2'])
+        ->get(route('battlenet.callback', ['state' => 's2', 'code' => 'c']))
+        ->assertRedirect(route('dashboard'))
+        ->assertSessionHas('battlenet_status', fn ($s) => str_contains($s, 'Signed in as Tester#1234')
+            && str_contains($s, 'in US and EU, so characters there may be missing'));
+
+    expect(auth()->id())->toBe($user->id)
+        ->and(BattlenetCharacter::pluck('name')->all())->toBe(['Usmain']);
 });
 
 test('unlinking removes the account and its characters but not the guides signed with them', function () {
@@ -641,7 +730,7 @@ test('my characters lists max-level characters only, the nine with the highest i
     }
     ownedCharacter($user->fresh(), ['name' => 'Alt', 'level' => 85, 'item_level' => 300, 'blizzard_character_id' => 2000]);
 
-    $component = \Livewire\Livewire::actingAs($user)->test(\App\Livewire\Battlenet\Characters::class);
+    $component = Livewire::actingAs($user)->test(Characters::class);
 
     expect($component->instance()->characters->pluck('name')->all())
         ->toBe(['Main11', 'Main10', 'Main9', 'Main8', 'Main7', 'Main6', 'Main5', 'Main4', 'Main3'])
