@@ -118,18 +118,26 @@ internal static class ForeverPages
     public static (int Kills, int Deaths) Tally(IEnumerable<VideoEntry> fights) =>
         (fights.Sum(v => v.Fight!.Killed.Count), fights.Count(v => v.Fight!.YouDied));
 
-    public static string Group(IReadOnlyList<VideoEntry> fights)
+    /// <summary>
+    /// A Forever game's page: its fights, with Rename and Delete game (0.6.51, ClipTools.GameSnippet).
+    /// <paramref name="tool"/> opens "rename" or "delete" at once; <paramref name="toast"/> is said as it opens.
+    /// </summary>
+    public static string Group(IReadOnlyList<VideoEntry> fights, string? tool = null, string? toast = null)
     {
         var first = fights[0];
         var zone = first.Fight!.Zone is { Length: > 0 } z ? z : "Fights";
+        var custom = fights.Select(v => v.GameTitle).FirstOrDefault(t => t != null);
         var (kills, deaths) = Tally(fights);
         var start = FoughtAt(first);
         var end = fights[^1].Fight!.Last;
         var tally = $"{start.ToString("ddd d MMM, HH:mm", CultureInfo.InvariantCulture)} to {end.ToString("HH:mm", CultureInfo.InvariantCulture)} · "
             + $"{fights.Count} fights · {kills} kill{(kills == 1 ? "" : "s")} · died {deaths} time{(deaths == 1 ? "" : "s")}";
-        return Wrap("WoW Forever · one game", zone, $"""
+        return Wrap("WoW Forever · one game", custom ?? zone, $"""
+            <div id="mc-orig" class="muted"{(custom == null ? " style=\"display:none\"" : "")}>{H(zone)}</div>
             <p class="muted">{H(tally)}</p>
+            <div id="mc-game-actions" style="margin:10px 0 0 -6px"></div>
             <div class="list">{FightList(fights, withZone: false, numbered: true)}</div>
+            {ClipTools.GameSnippet(first.Name, custom, zone, fights.Count, fights.Sum(v => v.Bytes) / 1048576.0, tool, toast)}
             """);
     }
 

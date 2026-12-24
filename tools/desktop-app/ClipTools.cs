@@ -38,6 +38,35 @@ internal static class ClipTools
         });
     }
 
+    /// <summary>
+    /// The player's own name for a Forever game (0.6.51), written into each of its clips' timing files
+    /// ("gameTitle"), so it travels with them like a clip's own name; empty or null puts the zone back.
+    /// </summary>
+    public static void SetGameTitle(string dir, IEnumerable<VideoEntry> clips, string? title)
+    {
+        title = Clean(title);
+        foreach (var v in clips)
+            Edit(dir, v.Name, node => { if (title.Length == 0) node.Remove("gameTitle"); else node["gameTitle"] = title; });
+    }
+
+    /// <summary>
+    /// Every clip of a Forever game to the Recycle Bin (0.6.51), each as Delete does it, and the game's
+    /// folder once it's empty. Null when all went, else why not, said for the player.
+    /// </summary>
+    public static async Task<string?> DeleteGameAsync(string dir, IReadOnlyList<VideoEntry> clips)
+    {
+        var left = 0;
+        string? why = null;
+        foreach (var v in clips)
+        {
+            var not = await DeleteAsync(dir, v);
+            if (not == null) continue;
+            left++;
+            why ??= not;
+        }
+        return why == null ? null : $"{left} of the {clips.Count} fights weren't deleted. {why}";
+    }
+
     public static void SetStarred(string dir, string name, bool on) =>
         Edit(dir, name, node => { if (on) node["starred"] = true; else node.Remove("starred"); });
 
@@ -210,6 +239,149 @@ internal static class ClipTools
         // JSON inside a script: "</" would end it.
         return "<script>window.MC_CLIP=" + data.Replace("</", "<\\/") + ";</script>" + Css + Script;
     }
+
+    /// <summary>
+    /// A Forever game's Rename and Delete (0.6.51), for its page (ForeverPages.Group): the same buttons
+    /// and dialogs as a clip's, acting on every clip in the game. Talks to the app with
+    /// {type: "game", first, action}; the app acts only on the game its page is showing
+    /// (MainForm.OnGameMessage). <paramref name="first"/> is the game's first clip, which names it.
+    /// </summary>
+    public static string GameSnippet(string first, string? title, string original, int fights, double mb, string? tool = null, string? toast = null)
+    {
+        var data = JsonSerializer.Serialize(new { first, title = title ?? "", original, fights, mb = Math.Round(mb), tool, toast, max = MaxName });
+        return "<script>window.MC_GAME=" + data.Replace("</", "<\\/") + ";</script>" + Css + GameScript;
+    }
+
+    private const string GameScript = """
+        <script>
+        (function () {
+          var G = window.MC_GAME; if (!G) return;
+          var I = { edit: '\uE70F', del: '\uE74D', ok: '\uE73E' };
+          function post(o) { o.type = 'game'; o.first = G.first; try { window.chrome.webview.postMessage(o); } catch (e) {} }
+          function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+          function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+          function typing(e) { var t = e.target; return t && (/input|textarea|select/i.test(t.tagName) || t.isContentEditable); }
+          function shown() { return G.title || G.original; }
+
+          var toastTimer;
+          function toast(text) {
+            var old = document.querySelector('.mc-toast'); if (old) old.remove();
+            var t = el('div', 'mc-toast', '<span class="i">' + I.ok + '</span>' + esc(text));
+            document.body.appendChild(t);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 400); }, 3200);
+          }
+          function button(icon, label, cls, tip) {
+            var b = el('button', 'mc-b' + (cls ? ' ' + cls : ''));
+            b.type = 'button';
+            b.innerHTML = '<span class="i">' + icon + '</span><span class="l">' + esc(label) + '</span>';
+            if (tip) b.title = tip;
+            return b;
+          }
+          var renB = button(I.edit, 'Rename', '', 'Rename the game (F2)');
+          var delB = button(I.del, 'Delete game', 'del', 'Delete every fight in this game (Del)');
+          var host = document.getElementById('mc-game-actions');
+          if (host) { host.appendChild(renB); host.appendChild(delB); }
+
+          var titleEl = document.querySelector('h1');
+          var origEl = document.getElementById('mc-orig');
+          function drawTitle() {
+            if (!titleEl) return;
+            titleEl.textContent = shown();
+            titleEl.appendChild(el('span', 'pen', I.edit));
+            if (origEl) origEl.style.display = G.title ? '' : 'none';
+          }
+          if (titleEl) { titleEl.id = 'mc-title'; titleEl.title = 'Rename (F2)'; titleEl.onclick = function () { rename(); }; }
+          drawTitle();
+
+          var open = null;
+          function dialog(html, onKey) {
+            close();
+            var v = el('div', 'mc-veil'), card = el('div', 'mc-card', html);
+            v.appendChild(card);
+            v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+            v.addEventListener('mousedown', function (e) { if (e.target === v) close(); });
+            v.addEventListener('keydown', function (e) {
+              e.stopPropagation();
+              if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+              if (onKey) onKey(e);
+            });
+            document.body.appendChild(v);
+            open = v;
+            return card;
+          }
+          function close() { if (open) { open.remove(); open = null; } }
+
+          function rename() {
+            var card = dialog(
+              '<h3>Rename this game</h3><p>Shown in your Fights list and on this page. Its clips and their files keep their own names.</p>' +
+              '<input type="text" spellcheck="false" autocomplete="off" maxlength="' + G.max + '" aria-label="Name">' +
+              '<div class="mc-count"></div>' +
+              '<div class="mc-row">' + (G.title ? '<button type="button" class="mc-link" data-r>Use the original name</button>' : '') +
+              '<button type="button" class="mc-b" data-c>Cancel</button><button type="button" class="mc-b gold" data-s>Save</button></div>',
+              function (e) { if (e.key === 'Enter') { e.preventDefault(); save(input.value); } });
+            var input = card.querySelector('input'), count = card.querySelector('.mc-count');
+            input.value = shown(); input.placeholder = G.original;
+            function counted() { count.textContent = input.value.length + ' / ' + G.max; }
+            input.addEventListener('input', counted); counted();
+            setTimeout(function () { input.focus(); input.select(); }, 0);
+            function save(t) {
+              t = (t || '').replace(/\s+/g, ' ').trim();
+              if (t === G.original) t = '';
+              var changed = t !== (G.title || '');
+              G.title = t; drawTitle(); close();
+              if (!changed) return;
+              post({ action: 'rename', title: t });
+              toast(t ? 'Renamed' : 'Back to the original name');
+            }
+            card.querySelector('[data-s]').onclick = function () { save(input.value); };
+            card.querySelector('[data-c]').onclick = close;
+            var r = card.querySelector('[data-r]'); if (r) r.onclick = function () { save(''); };
+          }
+
+          function remove() {
+            var facts = [G.fights + ' fight' + (G.fights === 1 ? '' : 's')];
+            if (G.mb) facts.push(G.mb + ' MB');
+            var card = dialog(
+              '<h3>Delete this game?</h3><p><b>' + esc(shown()) + '</b> · ' + facts.join(' · ') +
+              '<br>Every fight in it goes to the Recycle Bin, so you can get them back from there.</p>' +
+              '<div class="mc-row"><button type="button" class="mc-b" data-c>Cancel</button><button type="button" class="mc-b red" data-d>Delete game</button></div>');
+            var d = card.querySelector('[data-d]');
+            card.querySelector('[data-c]').onclick = close;
+            d.onclick = function () {
+              d.disabled = true; d.textContent = 'Deleting…';
+              card.querySelector('[data-c]').disabled = true;
+              post({ action: 'delete' });
+            };
+            setTimeout(function () { d.focus(); }, 0);
+          }
+          renB.onclick = rename;
+          delB.onclick = remove;
+
+          if (window.chrome && window.chrome.webview) window.chrome.webview.addEventListener('message', function (e) {
+            var m = e.data || {};
+            if (m.type === 'game-error') {
+              var card = open && open.querySelector('.mc-card');
+              if (card) {
+                var d = card.querySelector('[data-d]'); if (d) { d.disabled = false; d.textContent = 'Delete game'; }
+                var c = card.querySelector('[data-c]'); if (c) c.disabled = false;
+                var err = card.querySelector('.mc-err') || card.appendChild(el('div', 'mc-err'));
+                err.textContent = m.message;
+              } else toast(m.message);
+            }
+            if (m.type === 'game-open') { if (m.tool === 'rename') rename(); else if (m.tool === 'delete') remove(); }
+          });
+          document.addEventListener('keydown', function (e) {
+            if (open || typing(e)) return;
+            if (e.key === 'F2') { e.preventDefault(); rename(); }
+            else if (e.key === 'Delete') { e.preventDefault(); remove(); }
+          });
+
+          if (G.tool === 'rename') rename(); else if (G.tool === 'delete') remove();
+          if (G.toast) toast(G.toast);
+        })();
+        </script>
+        """;
 
     private const string Css = """
         <style>

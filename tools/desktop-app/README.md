@@ -449,6 +449,19 @@ attention to UI/UX"; crop was left out on purpose. Retail videos and Forever fig
   put in A's place plays at A's length until the address changes.
 - **Only the clip a page is showing can be changed** from it (`OnClipMessage` checks the name against
   `_shownVideo`): the Watch page comes from the website, and no page can name another file.
+- **A whole Forever game: rename and delete from outside its clips (0.6.51, 2026-12-25).** Chriso: "a
+  button to delete videos outside of the individual video so you can delete and rename the group from
+  outside". A game with several fights is one row in Fights, and had no menu: now a right-click on it
+  gives Open, Rename, Show in folder and Delete game (N fights), F2 and Del work on its row, and its page
+  has Rename and Delete game buttons, and its title renames when clicked (`ClipTools.GameSnippet`, the
+  clip's dialogs and look). The name is kept as `"gameTitle"` in every clip's timing file, so it stays
+  with them; the row and the page show it with the zone underneath, and search finds it. Delete game
+  sends each clip as Delete does, then the empty folder (with its copy of the log lines), to the Recycle
+  Bin; the row below opens in its place. Only the game a page is showing can be changed from it
+  (`OnGameMessage` checks its first clip against `_shownGroup`). `--game-test DIR TITLE [delete]` checks
+  it on a test copy (`game-test.txt`, `game-test.html`): on copies of two real games, the name with `&`
+  and `<` showed escaped, came off and went back on every clip, and delete took a 4-fight game's clips
+  and folder and left the other game.
 - **Checking it:** `--clip-test DIR NAME FROM TO [delete]` names, stars, trims and (optionally) deletes
   a clip in a test copy of a videos folder (`clip-test.txt`); `--clip-page DIR NAME OUT [tool] [toast]`
   writes a clip's page to look at in a browser; `--library-shot PATH` draws the list, search and menu

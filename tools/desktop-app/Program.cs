@@ -29,6 +29,8 @@ internal static class Program
         if (args.Length >= 5 && args[0] == "--cut") return Diagnostics.Cut(args);
         // --clip-test DIR NAME FROM TO [delete]: rename, star and trim a clip in a test copy of a videos folder, then delete it (ClipTools; clip-test.txt)
         if (args.Length >= 5 && args[0] == "--clip-test") return Diagnostics.ClipTest(args);
+        // --game-test DIR TITLE [delete]: name, read back and (optionally) delete a Forever game in a test copy of a videos folder (game-test.txt)
+        if (args.Length >= 3 && args[0] == "--game-test") return Diagnostics.GameTest(args);
         // --clip-page DIR NAME OUT [rename|trim|delete]: the clip's page as the app draws it, to look at in a browser
         if (args.Length >= 4 && args[0] == "--clip-page") return Diagnostics.ClipPage(args);
         // --library-shot PATH [query]: the clip list with its search, stars and menu, drawn off-screen to a PNG

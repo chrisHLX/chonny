@@ -239,10 +239,18 @@ internal sealed class MainForm : Form
             var i = _list.IndexFromPoint(e.Location);
             if (i >= 0 && i < _list.Items.Count && _list.Items[i] is LibraryRow { File: { } f } && f.StartsWith(VideoPrefix, StringComparison.Ordinal))
                 ShowClipMenu(f[VideoPrefix.Length..], i, e.Location);
+            else if (i >= 0 && i < _list.Items.Count && _list.Items[i] is LibraryRow { File: { } g } && g.StartsWith(GroupPrefix, StringComparison.Ordinal))
+                ShowGameMenu(g[GroupPrefix.Length..], i, e.Location);
         };
         _list.KeyDown += (_, e) =>
         {
             if (e.Control && e.KeyCode == Keys.F && _filter.Visible) { _filter.FocusSearch(); e.Handled = e.SuppressKeyPress = true; return; }
+            if (_list.SelectedFile is { } g && g.StartsWith(GroupPrefix, StringComparison.Ordinal))
+            {
+                if (e.KeyCode == Keys.F2) { OpenGameTool(g[GroupPrefix.Length..], "rename"); e.Handled = true; }
+                else if (e.KeyCode == Keys.Delete) { OpenGameTool(g[GroupPrefix.Length..], "delete"); e.Handled = true; }
+                return;
+            }
             if (_list.SelectedFile is not { } f || !f.StartsWith(VideoPrefix, StringComparison.Ordinal)) return;
             var name = f[VideoPrefix.Length..];
             if (e.KeyCode == Keys.F2) { OpenClipTool(name, "rename"); e.Handled = true; }
@@ -968,8 +976,9 @@ internal sealed class MainForm : Form
                 if (group.Count == 1) { yield return FightRow(group[0]); continue; }
                 var (kills, deaths) = ForeverPages.Tally(group);
                 var zone = group[0].Fight!.Zone ?? "Fights";
-                var sub = $"{ForeverPages.FoughtAt(group[0]):ddd d MMM, HH:mm} · {group.Count} fights";
-                yield return new LibraryRow(zone, sub, $"{kills}-{deaths}", Math.Sign(kills - deaths), GroupPrefix + group[0].Name);
+                var custom = group.Select(v => v.GameTitle).FirstOrDefault(t => t != null);
+                var sub = $"{(custom != null ? zone + " · " : "")}{ForeverPages.FoughtAt(group[0]):ddd d MMM, HH:mm} · {group.Count} fights";
+                yield return new LibraryRow(custom ?? zone, sub, $"{kills}-{deaths}", Math.Sign(kills - deaths), GroupPrefix + group[0].Name);
             }
             yield break;
         }
@@ -1019,7 +1028,7 @@ internal sealed class MainForm : Form
         if (_filter.StarredOnly && !v.Starred) return false;
         var q = _filter.Query;
         if (q.Length == 0) return true;
-        var said = new List<string?> { v.Custom, v.Bracket, v.Fight?.Title, v.Fight?.Zone, ForeverPages.FoughtAt(v).ToString("dddd d MMMM yyyy HH:mm") };
+        var said = new List<string?> { v.Custom, v.GameTitle, v.Bracket, v.Fight?.Title, v.Fight?.Zone, ForeverPages.FoughtAt(v).ToString("dddd d MMMM yyyy HH:mm") };
         if (v.Fight != null) said.AddRange(v.Fight.Opponents);
         if (!v.IsForever && GameOf(v) is { } g) { said.Add(g.Row.Title); said.Add(g.Row.Sub); }
         var hay = string.Join(" ", said.Where(x => x != null));
@@ -1031,14 +1040,20 @@ internal sealed class MainForm : Form
         : new LibraryRow("Nothing matches", _filter.StarredOnly ? "Among your starred clips. Try another word, or turn Starred off" : "Try a player, a zone, or a name you gave a clip");
 
     /// <summary>The game whose first fight's clip is <paramref name="firstVideo"/>.</summary>
-    private void ShowGroup(string firstVideo)
+    private string? _shownGroup;   // the Forever game whose page is open (its first clip): only it can be renamed or deleted from a page
+
+    private void ShowGroup(string firstVideo, string? tool = null, string? toast = null)
     {
         if (_view.CoreWebView2 == null) return;
-        var group = ForeverPages.Groups(ForeverFights()).FirstOrDefault(g => g[0].Name == firstVideo);
+        var group = GroupOf(firstVideo);
         if (group == null) { ShowForeverOverview(); return; }
         _shownFile = null;
-        Show(ForeverPages.Group(group));
+        Show(ForeverPages.Group(group, tool, toast));
+        _shownGroup = firstVideo;
     }
+
+    private List<VideoEntry>? GroupOf(string firstVideo) =>
+        ForeverPages.Groups(ForeverFights()).FirstOrDefault(g => g[0].Name == firstVideo);
 
     private void ShowOpponent(string name)
     {
@@ -1290,6 +1305,7 @@ internal sealed class MainForm : Form
     {
         if (_view.CoreWebView2 == null || _pages == null || html == _shown) return;
         if (!html.Contains(VideoLibrary.Host, StringComparison.Ordinal)) _shownVideo = null;   // not a video's page
+        _shownGroup = null;   // ShowGroup sets it again
         _shown = html;
         _pages.Show(html);
     }
@@ -1494,6 +1510,92 @@ internal sealed class MainForm : Form
         _list.MenuIndex = index;
         menu.Closed += (_, _) => { _list.MenuIndex = -1; BeginInvoke(menu.Dispose); };
         menu.Show(_list, at);
+    }
+
+    /// <summary>A Forever game's menu in the Fights list (0.6.51): open, rename, show in folder, delete every fight in it.</summary>
+    private void ShowGameMenu(string first, int index, Point at)
+    {
+        if (GroupOf(first) is not { } group) return;
+        var menu = DarkMenu.Create();
+        DarkMenu.Item(menu, "Open", () => OpenGameTool(first, null), bold: true);
+        DarkMenu.Item(menu, "Rename…", () => OpenGameTool(first, "rename"), "F2");
+        DarkMenu.Line(menu);
+        DarkMenu.Item(menu, "Show in folder", () => ShowInFolder(first));
+        DarkMenu.Line(menu);
+        DarkMenu.Item(menu, $"Delete game ({group.Count} fights)…", () => OpenGameTool(first, "delete"), "Del", danger: true);
+        _list.MenuIndex = index;
+        menu.Closed += (_, _) => { _list.MenuIndex = -1; BeginInvoke(menu.Dispose); };
+        menu.Show(_list, at);
+    }
+
+    /// <summary>Opens a game's page with Rename or Delete open (or neither); on its page already, the page opens it.</summary>
+    private void OpenGameTool(string first, string? tool)
+    {
+        SelectQuietly(GroupPrefix + first);
+        if (tool != null) _view.Focus();
+        if (_shownGroup == first && _view.CoreWebView2 != null)
+        {
+            if (tool != null) PostClip(new { type = "game-open", tool });
+            return;
+        }
+        ShowGroup(first, tool);
+    }
+
+    /// <summary>A game's page asked to rename or delete it (ClipTools.GameSnippet). Only ever the game that page is showing.</summary>
+    private async void OnGameMessage(JsonElement m)
+    {
+        var first = Str(m, "first").Replace('/', '\\');
+        if (first.Length == 0 || first != _shownGroup) return;
+        var dir = Recorder.VideosDir(_settings);
+        if (GroupOf(first) is not { } group) { PostClip(new { type = "game-error", message = "That game's fights are no longer in the videos folder." }); return; }
+        var name = "\u201C" + (group.Select(v => v.GameTitle).FirstOrDefault(t => t != null) ?? group[0].Fight?.Zone ?? "the game") + "\u201D";
+        try
+        {
+            switch (Str(m, "action"))
+            {
+                case "rename":
+                    ClipTools.SetGameTitle(dir, group, Str(m, "title"));
+                    LoadVideos();
+                    FillList();
+                    SelectQuietly(GroupPrefix + first);
+                    break;
+
+                case "delete":
+                {
+                    if (_clipBusy) return;
+                    _clipBusy = true;
+                    var at = -1;
+                    for (var i = 0; i < _list.Items.Count; i++)
+                        if (_list.Items[i] is LibraryRow r && r.File == GroupPrefix + first) { at = i; break; }
+                    string? why;
+                    try { why = await ClipTools.DeleteGameAsync(dir, group); }
+                    finally { _clipBusy = false; }
+                    LoadVideos();
+                    FillList();
+                    if (why != null)
+                    {
+                        Log($"Could not delete the game {first}: {why}");
+                        PostClip(new { type = "game-error", message = why });
+                        return;
+                    }
+                    Log($"Moved the {group.Count} fights of the game {first} to the Recycle Bin.");
+                    var said = $"Deleted {name} and its {group.Count} fights. They're in the Recycle Bin";
+                    SetStatus(said);
+                    // the row below takes its place, as in Explorer; else the one above; else the overview
+                    LibraryRow? next = at >= 0 && at < _list.Items.Count && _list.Items[at] is LibraryRow { File: not null } below ? below
+                        : at > 0 && at - 1 < _list.Items.Count && _list.Items[at - 1] is LibraryRow { File: not null } above ? above : null;
+                    if (next?.File is { } nf && nf.StartsWith(GroupPrefix, StringComparison.Ordinal)) { SelectQuietly(nf); ShowGroup(nf[GroupPrefix.Length..], toast: said); }
+                    else if (next?.File is { } vf && vf.StartsWith(VideoPrefix, StringComparison.Ordinal)) { SelectQuietly(vf); ShowVideo(vf[VideoPrefix.Length..], toast: said); }
+                    else ShowForeverOverview();
+                    break;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log($"Could not change the game {first}: {e.Message}");
+            PostClip(new { type = "game-error", message = e.Message });
+        }
     }
 
     /// <summary>
@@ -1775,6 +1877,7 @@ internal sealed class MainForm : Form
             var m = doc.RootElement;
             var type = Str(m, "type");
             if (type == "clip") { OnClipMessage(m.Clone()); return; }
+            if (type == "game") { OnGameMessage(m.Clone()); return; }
             if (type == "mark") { AddMark(); return; }
             if (type != "note") return;
 

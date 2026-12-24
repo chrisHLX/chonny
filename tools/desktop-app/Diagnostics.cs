@@ -458,6 +458,54 @@ internal static class Diagnostics
     /// the clip, trims it to FROM-TO seconds as the page's Save trim does, and reports its length and timing
     /// file before and after; with "delete", sends it to the Recycle Bin last. Writes clip-test.txt.
     /// </summary>
+    /// <summary>
+    /// `--game-test DIR TITLE [delete]` (0.6.51): on a test copy of a videos folder, names the first
+    /// Forever game with more than one fight, reads it back, writes its page to game-test.html, takes
+    /// the name off again, names it once more, and with `delete` sends the whole game to the Recycle
+    /// Bin and checks its clips and folder are gone (game-test.txt). Uses ClipTools as the window does.
+    /// </summary>
+    public static int GameTest(string[] args)
+    {
+        var report = new StringBuilder();
+        try
+        {
+            var (dir, title) = (Path.GetFullPath(args[1]), args[2]);
+            List<VideoEntry> Game(string first) => ForeverPages.Groups(VideoLibrary.Load(dir).Where(v => v.IsForever)).First(g => g[0].Name == first);
+            var groups = ForeverPages.Groups(VideoLibrary.Load(dir).Where(v => v.IsForever)).ToList();
+            foreach (var g in groups) report.AppendLine($"game: {g[0].Name} ({g.Count} fights, {g[0].Fight?.Zone}) named: {g[0].GameTitle ?? "-"}");
+            var game = groups.First(g => g.Count > 1);
+            var first = game[0].Name;
+
+            ClipTools.SetGameTitle(dir, game, "  " + title + "\n  ");
+            game = Game(first);
+            report.AppendLine($"named: every clip says {string.Join(" | ", game.Select(v => v.GameTitle ?? "-").Distinct())}");
+            var html = ForeverPages.Group(game, toast: "test");
+            File.WriteAllText(Path.Combine(AppSettings.Dir, "game-test.html"), html);
+            report.AppendLine($"page: title shown {html.Contains("<h1>" + System.Net.WebUtility.HtmlEncode(title.Trim()) + "</h1>")}, zone kept under it {html.Contains("id=\"mc-orig\" class=\"muted\">")}, buttons' script {html.Contains("window.MC_GAME=")}");
+
+            ClipTools.SetGameTitle(dir, game, "");
+            game = Game(first);
+            report.AppendLine($"name taken off: {game.All(v => v.GameTitle == null)}");
+            ClipTools.SetGameTitle(dir, game, title);
+            game = Game(first);
+
+            if (args.Contains("delete"))
+            {
+                var folder = Path.GetDirectoryName(VideoLibrary.FullPath(dir, first)!)!;
+                var why = ClipTools.DeleteGameAsync(dir, game).GetAwaiter().GetResult();
+                var left = VideoLibrary.Load(dir).Count(v => game.Any(x => x.Name == v.Name));
+                report.AppendLine($"deleted: {(why ?? "no problem")}; clips left {left}; folder gone {!Directory.Exists(folder)}; other games still there {VideoLibrary.Load(dir).Count(v => v.IsForever)}");
+            }
+            Write("game-test.txt", report.ToString());
+            return 0;
+        }
+        catch (Exception e)
+        {
+            Write("game-test.txt", report + $"Error: {e.GetType().Name}: {e.Message}");
+            return 1;
+        }
+    }
+
     public static int ClipTest(string[] args)
     {
         var report = new StringBuilder();

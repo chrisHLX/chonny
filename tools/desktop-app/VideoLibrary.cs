@@ -6,9 +6,10 @@ using System.Text.RegularExpressions;
 namespace MindCollector.Desktop;
 
 /// <summary>One video in the videos folder, with what its timing file says (Recorder.WriteSidecar), if it has one.</summary>
-public sealed record VideoEntry(string Name, DateTime Started, DateTime? Stopped, string? Bracket, IReadOnlyList<DateTime> Rounds, long Bytes, string? YouTubeId = null, ForeverFight? Fight = null, string? Custom = null, bool Starred = false)
+public sealed record VideoEntry(string Name, DateTime Started, DateTime? Stopped, string? Bracket, IReadOnlyList<DateTime> Rounds, long Bytes, string? YouTubeId = null, ForeverFight? Fight = null, string? Custom = null, bool Starred = false, string? GameTitle = null)
 {
     // Custom: the name the player gave it (ClipTools, 0.6.36), else null; Starred: kept as a favourite.
+    // GameTitle: the name the player gave the Forever game it's in (0.6.51), kept in each of its clips.
     public TimeSpan? Length => Stopped is { } s && s > Started ? s - Started : null;
 
     /// <summary>A WoW Forever fight's clip (ForeverRecorder): shown on the Forever side of the app, never under retail's Videos.</summary>
@@ -82,6 +83,7 @@ internal static class VideoLibrary
                 string? youtube = null;
                 ForeverFight? fight = null;
                 string? custom = null;
+                string? gameTitle = null;
                 var starred = false;
                 var rounds = new List<DateTime>();
                 var sidecar = path + Recorder.SidecarSuffix;
@@ -94,6 +96,7 @@ internal static class VideoLibrary
                     bracket = r.TryGetProperty("bracket", out var b) ? b.GetString() : null;
                     custom = r.TryGetProperty("title", out var ti) && ti.ValueKind == JsonValueKind.String && ti.GetString() is { Length: > 0 } name ? name : null;
                     starred = r.TryGetProperty("starred", out var st) && st.ValueKind == JsonValueKind.True;
+                    gameTitle = r.TryGetProperty("gameTitle", out var gt) && gt.ValueKind == JsonValueKind.String && gt.GetString() is { Length: > 0 } game ? game : null;
                     youtube = r.TryGetProperty("youtube", out var y) && y.ValueKind == JsonValueKind.Object && y.TryGetProperty("id", out var yid) ? yid.GetString() : null;
                     if (r.TryGetProperty("rounds", out var rs) && rs.ValueKind == JsonValueKind.Array)
                         foreach (var x in rs.EnumerateArray())
@@ -103,7 +106,7 @@ internal static class VideoLibrary
                             Names(f, "opponents"), Names(f, "killed"), f.TryGetProperty("youDied", out var d) && d.ValueKind == JsonValueKind.True,
                             Clock(f, "entered"), r.TryGetProperty("log", out var lg) && lg.ValueKind == JsonValueKind.String ? lg.GetString() : null);
                 }
-                list.Add(new VideoEntry(Path.GetRelativePath(dir, path), started, stopped, bracket, rounds, info.Length, youtube, fight, custom, starred));
+                list.Add(new VideoEntry(Path.GetRelativePath(dir, path), started, stopped, bracket, rounds, info.Length, youtube, fight, custom, starred, gameTitle));
             }
             catch { /* a video still being written, or a broken timing file: leave it out this time */ }
         }
