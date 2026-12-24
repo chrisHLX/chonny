@@ -20,13 +20,15 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+                // 'Inter Variable' is our own copy (app.css); plain 'Inter' still matches a
+                // locally installed copy.
+                sans: ['Inter Variable', 'Inter', ...defaultTheme.fontFamily.sans],
                 // Headings: Inter at heavy weight with tight tracking (.font-display in
                 // app.css), the way Spotify sets its titles. One family for the whole site:
                 // Archivo Black was a second and third webfont on every page (2026-10-11), and
                 // a serif (Marcellus) tried on 2026-10-29 read as fussy at small sizes and was
                 // dropped before it shipped.
-                display: ['Inter', ...defaultTheme.fontFamily.sans],
+                display: ['Inter Variable', 'Inter', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 // Surfaces: Spotify's neutral greys (2026-10-11), the same steps the site and

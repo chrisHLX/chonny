@@ -1,4 +1,2 @@
-import axios from 'axios';
-window.axios = axios;
-
-window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+// axios was set up here as window.axios, but nothing on the site used it (Livewire sends its own
+// requests): removed 2026-12-24, about 14 KB off every page's script.

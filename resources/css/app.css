@@ -1,5 +1,9 @@
-/* Inter loads from the page head (resources/views/partials/fonts.blade.php), not an @import here:
-   an @import is fetched only after this file arrives, which held up every page's first paint. */
+/* Inter is served from our own build since 2026-12-24 (@fontsource-variable/inter, one variable file
+   per script, so a page downloads only the Latin part it uses). Before, Google Fonts' stylesheet held
+   up every page's first paint while the browser connected to two more servers, about three round
+   trips each, which from Europe to Sydney is most of a second; and it sent every visitor's address
+   to Google. Vite inlines this import at build time, so it costs no extra request. */
+@import '@fontsource-variable/inter';
 
 @tailwind base;
 @tailwind components;
