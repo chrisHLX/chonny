@@ -51,6 +51,13 @@ public sealed class LiveGame
     public event Action<DateTime?, DateTime>? RoundStarted;
 
     /// <summary>
+    /// A game finished (0.6.49, 2026-12-24): its ARENA_MATCH_END, or leaving the arena, is in the log.
+    /// Once per game, on the reader's thread. The app sends it then, instead of waiting for the log to
+    /// go quiet and for its next ten-second tick.
+    /// </summary>
+    public event Action? Ended;
+
+    /// <summary>
     /// Worth showing: arrived or playing, with the log written in the last 20 minutes (not 90s, as
     /// the developer app had it: WoW can write nothing for minutes mid-round), or ended a minute ago.
     /// </summary>
@@ -79,6 +86,7 @@ public sealed class LiveGame
         var body = line[(sep + 2)..];
         DateTime? started = null;
         DateTime? visit = null;
+        var ended = false;
 
         lock (_gate)
         {
@@ -99,11 +107,11 @@ public sealed class LiveGame
                 {
                     State = "ended";
                     EndedAtUtc = DateTime.UtcNow;
+                    ended = true;
                 }
                 Version++;
-                return;
             }
-            if (body.StartsWith("ARENA_MATCH_START,", StringComparison.Ordinal))
+            else if (body.StartsWith("ARENA_MATCH_START,", StringComparison.Ordinal))
             {
                 if (GameTrigger.LineTime(line) is not { } at) return;
                 // No arrival seen (the app started mid-game, or the zone-in was not written): this START opens the visit.
@@ -131,10 +139,10 @@ public sealed class LiveGame
             }
             else if (body.StartsWith("ARENA_MATCH_END,", StringComparison.Ordinal))
             {
+                ended = State != "ended";
                 State = "ended";
                 EndedAtUtc = DateTime.UtcNow;
                 Version++;
-                return;
             }
             else
             {
@@ -165,6 +173,7 @@ public sealed class LiveGame
             }
         }
         if (started is { } s) RoundStarted?.Invoke(visit, s);
+        if (ended) Ended?.Invoke();
     }
 
     private void NewVisit(string zone, DateTime at)

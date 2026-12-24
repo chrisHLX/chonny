@@ -597,6 +597,8 @@ internal static class Diagnostics
     /// `--check-live LOG [FROM-LINE]`: replays a log through LiveGame, as "This game" reads it, and
     /// lists each round's players (team, spec, name, you) as they stood when the next round began or
     /// the game ended. For checking the reading against a game whose teams are known.
+    /// From 0.6.49 also each "game ended" (LiveGame.Ended, when the app now sends), and for the first
+    /// eight, what the sender would find in the log cut off at that line: the game must be there.
     /// </summary>
     public static int CheckLive(string path, int fromLine)
     {
@@ -611,18 +613,55 @@ internal static class Diagnostics
             foreach (var p in s["players"]!.AsArray())
                 report.AppendLine($"    {p!["side"],-5} {p["name"],-16} {p["spec"],-24} {((bool)p["you"]! ? "you" : "")}");
         }
+        var n = 0;
+        long pos = 0;
+        var ends = new List<(int Line, long Offset)>();
+        live.Ended += () => { ends.Add((n, pos)); report.AppendLine($"  >> game ended at line {n}: the app sends now"); };
         try
         {
-            using var reader = new StreamReader(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+            // Bytes per line end, so each "ended" knows where in the file it stood.
+            int eol;
+            using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            {
+                int b, prev = 0;
+                while ((b = fs.ReadByte()) >= 0 && b != '\n') prev = b;
+                eol = prev == '\r' ? 2 : 1;
+            }
+            using var reader = new StreamReader(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete), new UTF8Encoding(false), detectEncodingFromByteOrderMarks: false);
             string? line;
-            var n = 0;
             while ((line = reader.ReadLine()) != null)
             {
+                pos += Encoding.UTF8.GetByteCount(line) + eol;
                 if (++n < fromLine) continue;
                 if (line.Contains("ARENA_MATCH_START,", StringComparison.Ordinal)) Dump("before the next round");
                 live.OnLine(line);
                 if (line.Contains("ARENA_MATCH_END,", StringComparison.Ordinal)) { Dump("at the end"); report.AppendLine(); }
             }
+            report.AppendLine($"{ends.Count} game end(s). What the sender finds in the log as it stood at each (WoW running, so only finished rounds):");
+            var cut = Path.Combine(Path.GetTempPath(), $"mc-check-live-{Environment.ProcessId}.txt");
+            var before = 0;
+            try
+            {
+                foreach (var (at, offset) in ends.Take(8))
+                {
+                    using (var src = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                    using (var dst = new FileStream(cut, FileMode.Create))
+                    {
+                        var buf = new byte[1 << 20];
+                        for (long left = offset; left > 0;)
+                        {
+                            var got = src.Read(buf, 0, (int)Math.Min(buf.Length, left));
+                            if (got <= 0) break;
+                            dst.Write(buf, 0, got);
+                            left -= got;
+                        }
+                    }
+                    var scan = RoundScanner.Scan(cut, 0, closeOpenRound: false);
+                    report.AppendLine($"    line {at}: {scan.Rounds.Count} round(s) ready, {scan.Rounds.Count - before} new; last marker an END: {scan.LastMarkerIsEnd}; a round left open: {scan.OpenRound}");
+                    before = scan.Rounds.Count;
+                }
+            }
+            finally { File.Delete(cut); }
             Write("check-live.txt", report.ToString());
             return 0;
         }

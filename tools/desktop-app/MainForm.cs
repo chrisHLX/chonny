@@ -52,6 +52,14 @@ internal sealed class MainForm : Form
     private bool _exiting;
     private int _refreshesLeft;
 
+    // A card sooner after a game (0.6.49, 2026-12-24; README "To improve later", 27 Oct): about 25s
+    // went on waiting for the log to be quiet (8s) and for the next ten-second tick, and the server
+    // took 2. Now the game's end in the live log sends it a second later (_endSync), and the list is
+    // asked again every two seconds until the new page is in it (_fastRefreshUntil).
+    private DateTime? _endSync;
+    private DateTime _fastRefreshUntil;
+    private bool _refreshing;
+
     public MainForm(bool startMinimized, bool firstRun = false)
     {
         // Started with Windows: on the taskbar, one click away, taking no focus from a game. It used
@@ -77,6 +85,9 @@ internal sealed class MainForm : Form
         _notes = new NoteBook(_settings, Log);
         _notes.Changed += () => _notesChanged = true;
         _live.RoundStarted += (visit, start) => _notes.OnRoundStarted(visit, start);
+        // On the recorder's thread; also fired by the catch-up read at start, which only means one
+        // ordinary pass then. Several ends before the next second are one pass.
+        _live.Ended += () => BeginInvoke(() => _endSync ??= DateTime.Now.AddSeconds(1));
         _recorder = new Recorder(_settings, Log, _live);
         _recorder.RecordingChanged += on => BeginInvoke(() =>
         {
@@ -678,7 +689,7 @@ internal sealed class MainForm : Form
         await FlushNotesAsync();
     }
 
-    private async Task SyncAsync(bool manual)
+    private async Task SyncAsync(bool manual, bool justEnded = false)
     {
         if (string.IsNullOrEmpty(_settings.Key))
         {
@@ -691,8 +702,9 @@ internal sealed class MainForm : Form
         {
             if (manual) SetStatus("Looking for new games…");
             // Off the window's thread: a long log is read and sent without freezing the app.
-            var result = await Task.Run(() => _syncer.RunAsync(manual, CancellationToken.None));
+            var result = await Task.Run(() => _syncer.RunAsync(manual, CancellationToken.None, justEnded));
             _syncNote = null;
+            if (result.Sent > 0 && justEnded) _fastRefreshUntil = DateTime.Now.AddSeconds(45);
             if (result.Sent > 0)
             {
                 _tray.ShowBalloonTip(4000, $"{result.Sent} round(s) sent", "Your pages are being built on the website; they appear here in a minute or so.", ToolTipIcon.Info);
@@ -723,7 +735,8 @@ internal sealed class MainForm : Form
 
     private async Task RefreshIndexAsync()
     {
-        if (string.IsNullOrEmpty(_settings.Key)) return;
+        if (string.IsNullOrEmpty(_settings.Key) || _refreshing) return;
+        _refreshing = true;
         try
         {
             using var api = new ApiClient(_settings.ServerUrl, _settings.Key);
@@ -732,6 +745,7 @@ internal sealed class MainForm : Form
             // Rebuilding them every ten seconds made the open page flash and jump to the top.
             var raw = fresh.RootElement.GetRawText();
             if (raw == _indexRaw && _index != null) { fresh.Dispose(); return; }
+            _fastRefreshUntil = default;   // the new game is in: back to the ten-second checks
             _indexRaw = raw;
             _index?.Dispose();
             _index = fresh;
@@ -744,6 +758,7 @@ internal sealed class MainForm : Form
         }
         catch (ApiClient.KeyRejectedException e) { SetStatus(e.Message); }
         catch (Exception e) { Log($"Could not load your games: {e.Message}"); }
+        finally { _refreshing = false; }
     }
 
     // ------------------------------------------------------------------ the list
@@ -1693,6 +1708,13 @@ internal sealed class MainForm : Form
             if (_shownFile != null) await ShowPageAsync(_shownFile);
         }
         if (active && DateTime.Now >= _nextPlayersAsk) await AskPlayersAsync();
+        // A game just ended: send it now (waits for a pass already running, then goes).
+        if (_endSync is { } send && DateTime.Now >= send && !_busy)
+        {
+            _endSync = null;
+            await SyncAsync(manual: false, justEnded: true);
+        }
+        if (DateTime.Now < _fastRefreshUntil && _lightTick % 2 == 0) await RefreshIndexAsync();
     }
 
     /// <summary>The state to "This game", only when something on it changed (the clock runs in the page).</summary>

@@ -48,7 +48,12 @@ public sealed class Syncer
     public static bool WowRunning() =>
         Process.GetProcessesByName("Wow").Length > 0 || Process.GetProcessesByName("WowT").Length > 0 || Process.GetProcessesByName("WowB").Length > 0;
 
-    public async Task<PassResult> RunAsync(bool manual, CancellationToken ct)
+    /// <param name="justEnded">
+    /// A game's end was just read from the live log (LiveGame.Ended, 0.6.49): the newest log is read
+    /// now, not after 8 quiet seconds. Safe for the same reason 8 was: a live log is read only to its
+    /// last finished round, and that round's END is already in the file.
+    /// </param>
+    public async Task<PassResult> RunAsync(bool manual, CancellationToken ct, bool justEnded = false)
     {
         var key = _settings.Key;
         // Not connected yet: nothing to send to, and nothing worth saying every ten seconds.
@@ -105,7 +110,7 @@ public sealed class Syncer
             var unchanged = progress.SeenLength == f.Length && progress.SeenWriteTicks == f.LastWriteTimeUtc.Ticks;
             if (unchanged && progress.Offset >= f.Length) continue;
             if (!manual && unchanged) continue;
-            if (!manual && DateTime.Now - f.LastWriteTime < Quiet) continue;
+            if (!manual && !(justEnded && f.FullName == logs.FirstOrDefault()?.FullName) && DateTime.Now - f.LastWriteTime < Quiet) continue;
             todo.Add(f);
         }
         var logsDone = 0;

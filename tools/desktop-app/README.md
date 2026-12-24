@@ -660,12 +660,21 @@ Discord. Adding a tester, and what Google needs to open it to everyone: `docs/yo
 
 ## To improve later
 
-- **A card sooner after a game (noted 2026-10-27, held until it is quieter).** Measured on a player's game
+- **A card sooner after a game: built in 0.6.49 (2026-12-24), described below; the note is kept for the
+  numbers.** Measured on a player's game
   of 27 Oct 01:56:38 UTC: sent and "done" at 01:57:01, card written 01:57:03, opened 01:57:25. Of the
   ~25s, the server takes 2; the rest is the app waiting for the log to be quiet (`Syncer.Quiet`, 8s)
   and for its next tick (`MainForm._timer`, 10s). Send a round as soon as its ARENA_MATCH_END (or
   ZONE_CHANGE) is in the log, for example with a FileSystemWatcher on the live log, instead of
   waiting for the quiet period and the tick: about 5-10s from the end of a game to its card.
+  **How 0.6.49 does it:** `LiveGame.Ended` fires once per game, on ARENA_MATCH_END or on leaving the
+  arena (a Solo Shuffle: once, after its last round), from the lines the recorder already reads each
+  second. A second later the window runs a pass with `justEnded`, which reads the newest log without
+  the 8 quiet seconds (safe: a live log is read only to its last finished round), and then asks for
+  the list every two seconds for up to 45s, until the new game is in it. Checked with `--check-live`,
+  which now cuts the log at each "ended" and lists what the sender finds there: a 3v3 log of 17
+  games (3 Nov) and a Solo Shuffle (16 Dec) had every finished game ready, and the END that calls
+  "done", at the line where it fired. Not yet timed on a live game.
 
 ## Getting it (2026-10-11): one file, one click
 
