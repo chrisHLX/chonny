@@ -97,6 +97,25 @@ public sealed class AppSettings
     /// </summary>
     public bool ShareForeverFights { get; set; } = true;
 
+    /// <summary>
+    /// Send the app's problems (error lines from Activity, a crash) and a daily check-in to the website
+    /// (Reporter, 0.6.50), so a failure on a player's PC reaches the daily check email. On unless
+    /// turned off (Chriso's call, 2026-12-24); never anything from the games, files or screen.
+    /// </summary>
+    public bool ReportProblems { get; set; } = true;
+
+    /// <summary>When the last check-in reached the website (Reporter): one a day.</summary>
+    public DateTime? LastCheckinUtc { get; set; }
+
+    /// <summary>When a sync pass last read a round from a log (Syncer), for the check-in.</summary>
+    public DateTime? LastFoundUtc { get; set; }
+
+    /// <summary>When the website last answered a sent round (stored, skipped or refused), for the check-in.</summary>
+    public DateTime? LastSentUtc { get; set; }
+
+    /// <summary>Rounds the last pass with anything to read could not send, for the check-in.</summary>
+    public int FailedRounds { get; set; }
+
     /// <summary>Forever's Logs folder (World of Warcraft\_forever_\Logs); found by DetectForeverLogs when empty.</summary>
     public string? ForeverLogsDir { get; set; }
 

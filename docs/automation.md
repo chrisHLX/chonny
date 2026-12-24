@@ -39,6 +39,12 @@ and named in the subject ("all clear" otherwise):
 - **Errors logged:** errors in `laravel.log` in the last 24 hours, the commonest three (a warning at 20).
 - **Disk space:** a warning under 15% free.
 - **HTTPS certificate:** days left.
+- **Desktop app** (from app 0.6.50, 2026-12-24; quiet until the first report): what the players' apps
+  sent about themselves (`app_reports`, `Api\CoachReportController`). The last day's problems (error
+  lines from the app's Activity) and crashes by player and version, then from each app's newest
+  check-in this week: a game read from a log but not answered by the website for over an hour, rounds
+  the last pass could not send, WoW's Logs folder not found, a version behind the one served. Network
+  failures on the player's side are listed without asking for a look. Removes reports over 90 days old.
 - **In the last 24 hours:** new accounts by name, arena rounds and Forever scans by player, the last deploy.
 - **Game cards** (from 2026-12-02): by player, the cards opened in the last 24 hours, the tabs pressed on
   them and the timelines opened; then the tabs over the last 7 days, since a day is a handful of presses.
@@ -137,7 +143,9 @@ The desktop app (`tools/desktop-app/README.md`) runs on its own once installed: 
 (OBS), uploads each finished arena log, builds the local review, checks `/api/coach/version` every
 hour and downloads a new version while WoW is open, and re-sends old games when the site's measure
 version goes up. The Observer addon's auction scans go out after an AH scan and a reload. **Nothing
-on a player's PC reports back when it fails**, so the daily email can't see it.
+on a player's PC reported back when it failed** until app 0.6.50 (2026-12-24): now the app sends its
+problems, crashes and a daily check-in (`Reporter`, on unless turned off in its Settings), and the
+daily email's "Desktop app" shows them. An app older than 0.6.50, or with reporting off, is still unseen.
 
 ## On Chriso's PC
 

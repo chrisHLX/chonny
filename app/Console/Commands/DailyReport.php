@@ -2,15 +2,20 @@
 
 namespace App\Console\Commands;
 
+use App\Http\Controllers\AppDownloadController;
+use App\Http\Controllers\TrackController;
 use App\Jobs\QueueHeartbeat;
+use App\Models\AppReport;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
+use Symfony\Component\Console\Output\OutputInterface;
 use Throwable;
 
 /**
@@ -60,7 +65,7 @@ class DailyReport extends Command
     public function handle(): int
     {
         $names = ['site' => 'Website', 'queue' => 'Queue workers', 'failedJobs' => 'Failed jobs', 'leaderboards' => 'Leaderboards',
-            'errors' => 'Errors logged', 'disk' => 'Disk space', 'certificate' => 'HTTPS certificate', 'spellData' => 'Spell data', 'contextCheck' => 'Context'];
+            'errors' => 'Errors logged', 'disk' => 'Disk space', 'certificate' => 'HTTPS certificate', 'spellData' => 'Spell data', 'contextCheck' => 'Context', 'desktopApp' => 'Desktop app'];
         foreach ($names as $check => $name) {
             try {
                 $this->{$check}();
@@ -85,7 +90,7 @@ class DailyReport extends Command
         $text = $this->text($problems->count());
 
         if ($this->option('html')) {
-            $this->getOutput()->write($this->html($problems->count()), false, \Symfony\Component\Console\Output\OutputInterface::OUTPUT_RAW);
+            $this->getOutput()->write($this->html($problems->count()), false, OutputInterface::OUTPUT_RAW);
 
             return self::SUCCESS;
         }
@@ -326,6 +331,70 @@ class DailyReport extends Command
             $recent->count().' '.Str::plural('error', $recent->count()).' in the last 24 hours. The commonest:', $top);
     }
 
+    /**
+     * What the players' apps reported about themselves (app 0.6.50, 2026-12-24; app_reports): the
+     * last day's problems and crashes, and from each app's newest check-in in the last week, games
+     * found in the log but not sent, rounds waiting to send, and an app behind the newest version.
+     * An app that has not checked in is not a problem: the player may not have played. Network
+     * failures on the player's side ("No such host", a timeout) are listed but do not ask for a look.
+     * Also removes reports older than AppReport::KEEP_DAYS. Quiet until the first report arrives.
+     */
+    private function desktopApp(): void
+    {
+        AppReport::where('created_at', '<', now()->subDays(AppReport::KEEP_DAYS))->delete();
+        if (! AppReport::exists()) {
+            return;
+        }
+
+        $since = now()->subDay();
+        $name = fn (AppReport $r) => ($r->user?->name ?: 'unnamed').($r->app_version ? ' ('.$r->app_version.')' : '');
+        $problems = AppReport::with('user:id,name')->whereIn('kind', ['error', 'crash'])->where('created_at', '>=', $since)->get();
+        $network = fn (string $m) => (bool) preg_match('/no such host|timed out|timeout|could not reach|connection|network|ssl|an error occurred while sending|name or service not known|nodename|actively refused/i', $m);
+
+        $items = [];
+        $look = false;
+        foreach ($problems->groupBy(fn ($r) => $r->kind.'|'.$r->user_id.'|'.$r->message)->sortByDesc(fn ($g) => ($g->first()->kind === 'crash' ? 1000000 : 0) + $g->sum('count')) as $group) {
+            $r = $group->first();
+            $n = (int) $group->sum('count');
+            $crash = $r->kind === 'crash';
+            $look = $look || $crash || ! $network((string) $r->message);
+            $items[] = ($crash ? 'Crash: ' : '').$name($r).': '.Str::limit($this->clean((string) $r->message), 160).($n > 1 ? " ({$n}×)" : '');
+        }
+        $shown = array_slice($items, 0, 10);
+        if (count($items) > 10) {
+            $shown[] = (count($items) - 10).' more kinds of problem.';
+        }
+
+        $newest = AppDownloadController::servedVersion();
+        $checkins = AppReport::with('user:id,name')->where('kind', 'checkin')->where('created_at', '>=', now()->subDays(7))
+            ->orderByDesc('created_at')->get()->unique('user_id');
+        foreach ($checkins as $c) {
+            $d = $c->data ?? [];
+            $found = isset($d['lastFound']) ? Carbon::parse($d['lastFound'], 'UTC') : null;
+            $sent = isset($d['lastSent']) ? Carbon::parse($d['lastSent'], 'UTC') : null;
+            if ($found && (! $sent || $found->gt($sent->copy()->addHour()))) {
+                $look = true;
+                $shown[] = $name($c).': found a game in the log '.$found->diffForHumans().' but '.($sent ? 'last sent one '.$sent->diffForHumans() : 'has never sent one').'.';
+            }
+            if (($d['failedRounds'] ?? 0) > 0) {
+                $look = true;
+                $shown[] = $name($c).': '.$this->counted((int) $d['failedRounds'], 'round').' could not be sent, checked in '.$c->created_at->diffForHumans().'.';
+            }
+            if (array_key_exists('logsFolder', $d) && ! $d['logsFolder']) {
+                $shown[] = $name($c).': the app has not found WoW\'s Logs folder.';
+            }
+            if ($newest && $c->app_version && version_compare($c->app_version, $newest, '<')) {
+                $shown[] = $name($c).' is on '.$c->app_version.', not '.$newest.' (it updates when WoW is closed).';
+            }
+        }
+
+        $day = $checkins->where('created_at', '>=', $since);
+        $summary = ($problems->isEmpty() ? 'No problems reported in the last 24 hours. ' : $this->counted((int) $problems->sum('count'), 'problem').' reported in the last 24 hours. ')
+            .($day->isEmpty() ? 'No app checked in today' : $this->counted($day->count(), 'app').' checked in today: '.$this->names($day->map($name)))
+            .'.';
+        $this->add('Desktop app', $look ? 'WARN' : 'OK', $summary, $shown);
+    }
+
     /** Room left on the disk. */
     private function disk(): void
     {
@@ -407,8 +476,8 @@ class DailyReport extends Command
             ->groupBy('page_view_events.user_id', 'users.name', 'page', 'slot')->get();
         $tabs = fn ($rows) => $rows->where('page', 'card_tab')->groupBy('slot')->map->sum('n')
             // The most pressed first; a tie in the card's own order.
-            ->sortBy(fn ($n, $slot) => sprintf('%06d-%02d', 999999 - $n, (int) array_search($slot, array_keys(\App\Http\Controllers\TrackController::CARD_TABS))))
-            ->map(fn ($n, $slot) => (\App\Http\Controllers\TrackController::CARD_TABS[$slot] ?? $slot).' '.$n)->implode(', ');
+            ->sortBy(fn ($n, $slot) => sprintf('%06d-%02d', 999999 - $n, (int) array_search($slot, array_keys(TrackController::CARD_TABS))))
+            ->map(fn ($n, $slot) => (TrackController::CARD_TABS[$slot] ?? $slot).' '.$n)->implode(', ');
 
         $day = $read(now()->subDay());
         $players = $day->groupBy('user_id')->map(function ($rows) use ($tabs) {
@@ -441,7 +510,7 @@ class DailyReport extends Command
     }
 
     /** "9, all from Muroto" or "12: Muroto 9, Sean 3". */
-    private function byPlayer(\Illuminate\Support\Collection $rows): string
+    private function byPlayer(Collection $rows): string
     {
         $total = (int) $rows->sum('n');
 
@@ -469,7 +538,7 @@ class DailyReport extends Command
     }
 
     private const FOOTER = [
-        "Not checked here: the desktop app on players' PCs, and backups (none are automated).",
+        "Not checked here: backups (none are automated), and players' apps older than 0.6.50 or with reporting turned off in Settings.",
         "If this email doesn't arrive one morning, the server or its schedule is down.",
     ];
 

@@ -658,6 +658,31 @@ one of its testers, the index says `youtubeInvite: true` and the Videos tab's fi
 **YouTube uploads: testers for now**; clicking it opens Your games' YouTube box, which says to ask on
 Discord. Adding a tester, and what Google needs to open it to everyone: `docs/youtube-verification.md`.
 
+## Problem reports (0.6.50, 2026-12-24)
+
+Until this, nothing on a player's PC reached us when it went wrong: the daily check email could not
+tell an app that stopped sending from a player who stopped playing. `Reporter` sends, to
+`POST /api/coach/report` with the player's key:
+
+- **Problems:** every Activity line that says something went wrong (`Reporter.IsProblem`: "Could not",
+  "Couldn't", "Error:", a refused or untaken round, the Logs folder not found, a failed cut), one entry
+  per message with a count. At most every fifteen minutes, up to 50 kinds a batch; what is left when the
+  app closes waits in `reports-pending.json`.
+- **Crashes:** an exception nothing caught (the window's thread, another thread, a task nobody waited
+  for) goes to `crash.json` as it happens, and is sent on the next tick or the next start. On the
+  window's thread the app now says so in a box and carries on, as WinForms' own Continue did.
+- **A check-in, once a day:** the app's and Windows' versions, when a round was last read from a log
+  (`LastFoundUtc`) and last answered by the website (`LastSentUtc`), the newest log's time, the rounds
+  the last pass could not send, whether WoW's Logs folder is found.
+
+Scrubbed before sending (`Reporter.Scrub`) and again on the website (`AppReport::scrub`): the Windows
+user's folder becomes `%USERPROFILE%`, any other `C:\Users\name` loses the name, email addresses,
+keys and long tokens go. On unless "Send the app's problems to MindCollector" is turned off in
+Settings (Chriso's call); off clears what is waiting. Shown in the daily check email's "Desktop app"
+(docs/automation.md); kept 90 days. `--report-once --server URL --key KEY` sends a test batch, a
+crash and the check-in straight away (`report-once.txt`); its body, caught on 2026-12-24, is
+`tests/fixtures/app-report-0.6.50.json`, which `CoachReportTest` sends to the website as it is.
+
 ## To improve later
 
 - **A card sooner after a game: built in 0.6.49 (2026-12-24), described below; the note is kept for the
@@ -751,6 +776,8 @@ Each switch writes its report to the app's data folder (`%APPDATA%\MindCollector
   WoW Logs folder (`install-addon.txt`). Checked against a fake WoW folder: installs when missing,
   leaves an identical or a foreign copy alone, updates its own copy, replaces a foreign one only
   with `--replace`, and writes nothing to a folder that is not WoW.
+- `MindCollector.exe --report-once --server URL --key KEY` sends a test problem report now (Problem
+  reports, above; `report-once.txt`). Run it with `MINDCOLLECTOR_DATA` set.
 - `MindCollector.exe --sync-once --server URL --key KEY --logs FOLDER [--move FOLDER]` runs one sync
   pass (`sync-once.txt`).
 - `MindCollector.exe --check-recorder LOG [LOG...]` replays logs through the recording rules and lists

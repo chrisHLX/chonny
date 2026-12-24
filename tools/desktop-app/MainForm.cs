@@ -17,6 +17,7 @@ namespace MindCollector.Desktop;
 internal sealed class MainForm : Form
 {
     private readonly AppSettings _settings = AppSettings.Load();
+    private readonly Reporter _reporter;
     private readonly Syncer _syncer;
     private readonly Recorder _recorder;
     private readonly ForeverRecorder _forever;
@@ -67,6 +68,7 @@ internal sealed class MainForm : Form
         // knowing it was there or where their games were (2026-11-02).
         if (startMinimized) WindowState = FormWindowState.Minimized;
         _firstRun = firstRun;
+        _reporter = new Reporter(_settings);
         _syncer = new Syncer(_settings, Log);
         _syncer.Progress += p => BeginInvoke(() =>
         {
@@ -687,6 +689,7 @@ internal sealed class MainForm : Form
         }
         await SyncAsync(manual: false);
         await FlushNotesAsync();
+        try { await _reporter.TickAsync(CancellationToken.None); } catch { }
     }
 
     private async Task SyncAsync(bool manual, bool justEnded = false)
@@ -1954,6 +1957,7 @@ internal sealed class MainForm : Form
             _activity.Add(line);
             if (_activity.Count > 500) _activity.RemoveRange(0, 100);
         }
+        _reporter?.Note(text);   // a problem goes to the website too (Reporter, 0.6.50)
     }
 
     private void ShowActivity()
@@ -2024,7 +2028,7 @@ internal sealed class MainForm : Form
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) { _timer.Dispose(); _liveTimer.Dispose(); _recorder.Dispose(); _forever.Dispose(); _tray.Dispose(); _index?.Dispose(); }
+        if (disposing) { _reporter.SaveForLater(); _timer.Dispose(); _liveTimer.Dispose(); _recorder.Dispose(); _forever.Dispose(); _tray.Dispose(); _index?.Dispose(); }
         base.Dispose(disposing);
     }
 }

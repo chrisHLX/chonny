@@ -17,6 +17,7 @@ internal sealed class SettingsForm : Form
     private readonly CheckBox _observer = Check("Install the Auction House addon in Forever: prices, professions, and what you look at");
     private readonly CheckBox _shareScans = Check("Share my auction house scans and get everyone's prices back (prices only)");
     private readonly CheckBox _shareFights = Check("Send my saved Forever fights' combat log lines to MindCollector, to improve fight detection (no video)");
+    private readonly CheckBox _reportProblems = Check("Send the app's problems to MindCollector, so they can be fixed (errors, crashes and a daily check-in; nothing from your games or files)");
     private readonly TrackBar _lead = Slider(0, 120, 5);
     private readonly TrackBar _tail = Slider(0, 60, 1);
     private readonly TextBox _videos = Box();
@@ -55,6 +56,7 @@ internal sealed class SettingsForm : Form
         _observer.Checked = settings.ForeverObserver;
         _shareScans.Checked = settings.ShareScans;
         _shareFights.Checked = settings.ShareForeverFights;
+        _reportProblems.Checked = settings.ReportProblems;
         _lead.Value = Math.Clamp(settings.ForeverLeadSeconds, _lead.Minimum, _lead.Maximum);
         _tail.Value = Math.Clamp(settings.ForeverTailSeconds, _tail.Minimum, _tail.Maximum);
         _videos.Text = Recorder.VideosDir(settings);
@@ -84,6 +86,7 @@ internal sealed class SettingsForm : Form
         Row(grid, "Move logs to", _move, Browse(_move), "Logs go here once every round in them is sent, so WoW's folder stays small.");
         CheckRow(grid, null, _moveLogs);
         CheckRow(grid, null, _startup);
+        CheckRow(grid, null, _reportProblems);
         CheckRow(grid, "Recording", _record);
         CheckRow(grid, null, _forever);
         CheckRow(grid, null, _shareFights);
@@ -207,6 +210,7 @@ internal sealed class SettingsForm : Form
         _settings.ForeverObserver = _observer.Checked;
         _settings.ShareScans = _shareScans.Checked;
         _settings.ShareForeverFights = _shareFights.Checked;
+        _settings.ReportProblems = _reportProblems.Checked;
         _settings.ForeverLeadSeconds = _lead.Value;
         _settings.ForeverTailSeconds = _tail.Value;
         _settings.VideosDir = string.IsNullOrWhiteSpace(_videos.Text) ? null : _videos.Text.Trim();

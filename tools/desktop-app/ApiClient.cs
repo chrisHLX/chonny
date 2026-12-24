@@ -247,6 +247,19 @@ public sealed class ApiClient : IDisposable
         return (known, pending);
     }
 
+    /// <summary>
+    /// POST /api/coach/report (0.6.50): the app's problems and its check-in (Reporter). True when the
+    /// website took it, or refused it for good (a bad batch or key: sending it again gets the same
+    /// answer); false to try again later (no connection, rate-limited, the server down).
+    /// </summary>
+    public async Task<bool> ReportAsync(object report, CancellationToken ct)
+    {
+        using var content = new StringContent(JsonSerializer.Serialize(report), Encoding.UTF8, "application/json");
+        using var res = await _http.PostAsync($"{_base}/api/coach/report", content, ct);
+        var code = (int)res.StatusCode;
+        return code is >= 200 and < 300 || (code is >= 400 and < 500 && code != 429);
+    }
+
     /// <summary>What the website says for one upload to YouTube (CoachYouTubeController::prepare).</summary>
     public sealed record YouTubePrep(string Status, string? Token, string? Title, string? Description, List<string> Tags, string? Connect, string? Reason);
 

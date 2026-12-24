@@ -18,6 +18,8 @@ Route::get('/coach/app-version', [\App\Http\Controllers\AppDownloadController::c
 // Notes, Ctrl+Shift+M marks, and the players in the game being played, from the app (CoachAppController).
 Route::post('/coach/note', [\App\Http\Controllers\Api\CoachAppController::class, 'note'])->name('api.coach.note');
 Route::post('/coach/players', [\App\Http\Controllers\Api\CoachAppController::class, 'players'])->name('api.coach.players');
+// The app's problems and its daily check-in (0.6.50, 2026-12-24; Api\CoachReportController).
+Route::post('/coach/report', [\App\Http\Controllers\Api\CoachReportController::class, 'store'])->name('api.coach.report');
 // A game card opened, a tab on it pressed, its timeline opened, in the app or on the site (TrackController::card,
 // 2026-12-02). No key: the card names its game, and the game says whose it is.
 Route::post('/coach/seen', [\App\Http\Controllers\TrackController::class, 'card'])->middleware('throttle:120,1,card-seen')->name('api.coach.seen');

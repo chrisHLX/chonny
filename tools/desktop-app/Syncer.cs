@@ -124,10 +124,12 @@ public sealed class Syncer
             var live = wow && f.FullName == newest;
             var scan = RoundScanner.Scan(f.FullName, progress.Offset, closeOpenRound: !live);
             var failedHere = 0;
+            if (scan.Rounds.Count > 0) _settings.LastFoundUtc = DateTime.UtcNow;   // for the check-in (Reporter)
 
             foreach (var round in scan.Rounds)
             {
                 var result = await api.SendRoundAsync(round.Text, ct);
+                if (result.Status is "stored" or "skipped" or "rejected") _settings.LastSentUtc = DateTime.UtcNow;
                 switch (result.Status)
                 {
                     case "stored":
@@ -194,6 +196,11 @@ public sealed class Syncer
             await LocalSyncAsync(logs, ct);
 
         if (_settings.MoveLogs) MoveFinishedLogs(wow, newest);
+        if (todo.Count > 0)
+        {
+            _settings.FailedRounds = failed;
+            _settings.Save();
+        }
         return new(sent, skipped, failed, calledDone);
     }
 

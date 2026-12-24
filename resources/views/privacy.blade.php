@@ -155,6 +155,15 @@
                         If you turn on recording, the app records your arena games with OBS on your own PC. The videos
                         stay on your PC. We never receive, store or host them.
                     </p>
+                    <h3 class="text-[13px] font-semibold text-ink mt-4 mb-1">Problem reports</h3>
+                    <p>
+                        So we can fix the app when it goes wrong on your PC, it sends us the problems it runs into (the
+                        error lines from its Activity list, and a crash's error message) and once a day a short check-in:
+                        its version and Windows version, when it last found and last sent a game, and how many games are
+                        waiting to send. Folder paths have your Windows user name taken out, and nothing from your games,
+                        your files or your screen is included. We keep these reports for 90 days. You can turn them off
+                        in the app's Settings ("Send the app's problems to MindCollector").
+                    </p>
                     <h3 class="text-[13px] font-semibold text-ink mt-4 mb-1">YouTube API Services</h3>
                     <p>
                         If you choose to link your YouTube account, MindCollector uses YouTube API Services to upload the

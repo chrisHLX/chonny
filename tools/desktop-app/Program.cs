@@ -8,6 +8,7 @@ internal static class Program
         // Diagnostics, for a tester to run and send back, and for checking a build without the window.
         if (args.Length >= 2 && args[0] == "--check-log") return Diagnostics.CheckLog(args[1]);
         if (args.Length >= 1 && args[0] == "--sync-once") return Diagnostics.SyncOnce(args);
+        if (args.Length >= 1 && args[0] == "--report-once") return Diagnostics.ReportOnce(args);
         if (args.Length >= 3 && args[0] == "--install-addon") return Diagnostics.InstallAddon(args[2], replace: args.Contains("--replace"), forever: args.Contains("--forever"), observer: args.Contains("--observer"));
         if (args.Length >= 3 && args[0] == "--context-pages") return Diagnostics.ContextPagesCheck(args);
         if (args.Length >= 1 && args[0] == "--check-observer") return Diagnostics.CheckObserver(args.Length > 1 ? args[1] : null);
@@ -77,6 +78,17 @@ internal static class Program
             show.Set();
             return 0;
         }
+
+        // Anything nothing caught (0.6.50): kept in crash.json, and sent to the website by Reporter
+        // unless turned off in Settings. On the window's thread the app carries on, as WinForms'
+        // own Continue did; elsewhere the app is going down, or (a task) it carries on.
+        Application.ThreadException += (_, e) =>
+        {
+            Reporter.WriteCrash(e.Exception);
+            MessageBox.Show($"MindCollector hit a problem it didn't expect and keeps running:\n\n{e.Exception.Message}", "MindCollector", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        };
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception ex) Reporter.WriteCrash(ex); };
+        TaskScheduler.UnobservedTaskException += (_, e) => { Reporter.WriteCrash(e.Exception.InnerException ?? e.Exception); e.SetObserved(); };
 
         ApplicationConfiguration.Initialize();
         var form = new MainForm(startMinimized: startMinimized, firstRun: firstRun);

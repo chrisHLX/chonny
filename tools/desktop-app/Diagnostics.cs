@@ -90,6 +90,45 @@ internal static class Diagnostics
         }
     }
 
+    /// <summary>
+    /// `--report-once --server URL --key KEY` (0.6.50): what Reporter sends, straight away: three Activity
+    /// lines (two of them problems, one twice, one with a path under the Windows user's folder), a
+    /// crash, and the check-in. Run with MINDCOLLECTOR_DATA set. report-once.txt says what was kept and
+    /// whether the website took it.
+    /// </summary>
+    public static int ReportOnce(string[] args)
+    {
+        string? Arg(string name) => Array.IndexOf(args, name) is var i && i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+        var log = new StringBuilder();
+        var settings = AppSettings.Load();
+        settings.ServerUrl = Arg("--server") ?? settings.ServerUrl;
+        if (Arg("--key") is { } key) settings.Key = key;
+        settings.ReportProblems = true;
+        settings.Save();
+        try
+        {
+            var reporter = new Reporter(settings);
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            foreach (var line in new[] { "Sent 3 round(s). The website is building your pages.", $"Could not move WoWCombatLog-1.txt into {home}\\Videos: in use", $"Could not move WoWCombatLog-1.txt into {home}\\Videos: in use", "Error: No such host is known. (mindcollector.com:443)" })
+            {
+                var problem = Reporter.IsProblem(line);
+                log.AppendLine($"{(problem ? "problem" : "not one")}: {line}");
+                reporter.Note(line);
+            }
+            try { throw new InvalidOperationException("a test crash from --report-once"); }
+            catch (Exception e) { Reporter.WriteCrash(e); }
+            var taken = reporter.TickAsync(CancellationToken.None, now: true).GetAwaiter().GetResult();
+            log.AppendLine(taken ? "The website took the report." : "Not taken: kept for the next try.");
+            Write("report-once.txt", log.ToString());
+            return taken ? 0 : 2;
+        }
+        catch (Exception e)
+        {
+            Write("report-once.txt", log + $"Error: {e.GetType().Name}: {e.Message}");
+            return 1;
+        }
+    }
+
     /// <summary>`--install-addon --logs FOLDER [--replace]`: what the app does at start, reported to install-addon.txt.</summary>
     public static int InstallAddon(string logsDir, bool replace, bool forever = false, bool observer = false)
     {

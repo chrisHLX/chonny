@@ -1,0 +1,35 @@
+{
+  "appVersion": "0.6.50",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "problems": [
+    {
+      "kind": "error",
+      "message": "Could not move WoWCombatLog-1.txt into %USERPROFILE%\\Videos: in use",
+      "count": 2,
+      "first": "2026-12-24 10:29:09",
+      "last": "2026-12-24 10:29:09"
+    },
+    {
+      "kind": "error",
+      "message": "Error: No such host is known. (mindcollector.com:443)",
+      "count": 1,
+      "first": "2026-12-24 10:29:09",
+      "last": "2026-12-24 10:29:09"
+    },
+    {
+      "kind": "crash",
+      "message": "System.InvalidOperationException: a test crash from --report-once\nat MindCollector.Desktop.Diagnostics.ReportOnce(String[] args)",
+      "count": 1,
+      "first": "2026-12-24 10:29:09",
+      "last": "2026-12-24 10:29:09"
+    }
+  ],
+  "checkin": {
+    "startedAt": "2026-12-24 10:29:09",
+    "lastFound": null,
+    "lastSent": null,
+    "newestLog": null,
+    "failedRounds": 0,
+    "logsFolder": true
+  }
+}
