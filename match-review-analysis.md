@@ -1855,3 +1855,64 @@ What he saw in them:
 - Diminishing returns, and well-timed immunities (Fade, a trinket) are worth a great deal in these
   moments.
 "Those 2 moments are rich with mistakes and good plays": the falls are the unit worth reviewing.
+
+### 25 Dec: Power Infusion with the Evoker's Deep Breath, and control taken with Fade ready
+
+Skylake (Disc) with Sinixlol (Devastation) and Ontheclock (Unholy), 8 games of 3v3 on 25 Dec
+(08:16 to 08:52): 4 won, 4 lost (the first two lost, four won, the last two lost). A lead, not advice.
+Tool: `tools/match-review/ccready.php --since=2026-12-25`.
+
+**The player's explanation:** "we were losing, I asked when to PI, they said when the Dev flies, I did
+and we won." **It does not hold as stated.** The first PI went on the Evoker in all 8 games, and within
+about 6 s of the first Deep Breath event in all 8, the two opening losses included. PI against the first
+Deep Breath event: wins −3.4, −4.2, +0.3, −3.7 s; losses −5.3, +1.1, −5.8, and in the last game after
+both events (−4.3 / −12). The pairing did not separate wins from losses tonight.
+
+- In the raw log (08:29 game) Deep Breath, 433874, is cast twice about 15 s apart. Before the first:
+  Dragonrage, Hover, Oppressing Roar; about 1 s after it the enemies carry "Deep Breath", "Melt Armor"
+  and "Terror of the Skies"; about 4 s later Tip the Scales and Fire Breath. In the wins PI landed with
+  that sequence. What the two events are (takeoff and landing, the stun), and so when PI belongs, is
+  for the player to say, not inferred here.
+- The enemy comps changed too (the four wins were 43 to 140 s against Havoc/Ret/RSham, Disc/Ret/MM,
+  Arms/Ele/Pres, HPriest/Destro/Sub). Eight games cannot split comp from timing.
+
+**Control on Skylake with an answer ready.** 61 lockouts landed on Skylake from the enemy. For 32 of
+them Fade (20 s in the kit) had not been pressed in the 20 s before. That is a question, not 32 misses:
+many are stuns or instant control Fade cannot answer, and which control Fade and Shadow Word: Death
+each answer is not in the data yet. Death has no cooldown in the kit, so whether it was ready is unread.
+
+- **Last game (08:52, lost, Devourer DH / Disc / Frost Mage):** Polymorph from the Mage at 1:54, held the
+  full 6.0 s. Fade last pressed 35 s before, Death 57 s before. The DK died at 2:05 and the Evoker at
+  2:11, 5 to 11 s after the Polymorph ended. The player's read ("I shouldn't have been polymorphed with
+  Fade and Death available") fits the log. The earlier Polymorph (0:23, after a Dragon's Breath) came
+  7 s after a Fade, so Fade was not ready then.
+- 08:44 (lost, Balance Druid): 8 Cyclones landed on Skylake, most with Fade not pressed inside its
+  cooldown. Whether Fade or Death answers Cyclone is for the player to say.
+
+**What the system already sees and does not.** Moments records control that never landed after a
+Fade, Death, Grounding and the like (`GameMomentsService::avoided`); `ccavoid.php` reads failed
+control. Nothing yet reads control that landed while such an answer was ready, or a buff against the
+partner's burst it was meant for. Both need curated lists from the player before they become a measure.
+
+### 25 Dec (later): what the logs say about Fade, Death and the Evoker, with no human rule
+
+The user's direction the same day: the system finds the rules itself. Step 1 of the research split
+(`E:/MindCollector/research/WORKSPLIT.md`, `mechanics/README.md`), with `tools/match-review/mechanics.py`
+over 957 Midnight raw rounds and every player in them.
+
+- **Fade stops control only through Phase Shift, pressed in the last ~1 s.** Control on a target with
+  Phase Shift landed 11% against 92% (348 tries; 9% before 11 Oct, 14% after). Fade pressed 0-1 s before:
+  7-13% landed; 1-1.5 s before: 94%. It covers stuns too (Hammer of Justice 2%, Kidney Shot 0%). The
+  game text agrees ("avoiding all attacks and spells for 1 sec").
+- **Shadow Word: Death showed no effect on control** at any timing (93% landed when pressed 0-0.25 s
+  before, 59 tries), and control casts did not fail more often after one.
+- **So the earlier reading of tonight changes.** "Fade not pressed within its cooldown for 32 of 61
+  lockouts" was the wrong question: Fade has to go out in the last second of the cast. The 1:54
+  Polymorph in the last game is still one Fade could have stopped (Fade was 35 s off cooldown), but
+  the user's "Death available" does not help on this evidence.
+- **The Evoker:** Deep Breath goes out in pairs 2-14 s apart, both stunning (Terror of the Skies); the
+  burst runs Deep Breath, Dragonrage 2.6 s later, then Tip the Scales, Fire Breath, Eternity Surge.
+  Power Infusion on a Devastation lines up with Dragonrage and Tip the Scales (x4.4 and x4.1 against
+  chance), with Deep Breath 2-6 s before. 24 presses, 10 of them tonight: a lead.
+- Method check: interrupts and immunities come out on top with no list given. DR resets at ~20 s
+  (75% landed at 18-20 s, 93% at 20-22 s), as `GameMomentsService::DR_RESET` already assumed.
