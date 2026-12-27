@@ -72,7 +72,7 @@
                         <p class="text-[13px] text-ink-muted mt-1">{{ $c['name'] }}, {{ $c['spec'] }}, over {{ $c['games'] }} {{ Str::plural('game', $c['games']) }}</p>
                         @if ($f = $c['focus'])
                             <p class="text-[16px] font-bold text-ink mt-2 leading-snug">{{ $f['title'] }}</p>
-                            <p class="text-[13px] text-ink mt-1">You {{ $f['you'] }}, other {{ $c['spec'] }}s {{ $f['others'] }}</p>
+                            <p class="text-[13px] text-ink mt-1">You {{ $f['you'] }}, {{ $f['against'] ?? 'other '.$c['spec'].'s' }} {{ $f['others'] }}</p>
                             <p class="text-[12.5px] text-ink-muted mt-1">{{ $f['what'] }}</p>
                         @elseif ($c['focusKnown'])
                             <p class="text-[13.5px] text-ink mt-2">On what decides games, nothing stands out behind other {{ $c['spec'] }}s.</p>

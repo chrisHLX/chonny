@@ -87,7 +87,7 @@ class ImprovementService
     /** The population norms, read once for the evidence lines. */
     private ?array $norms = null;
 
-    public function __construct(private SpellIconIndex $icons) {}
+    public function __construct(private SpellIconIndex $icons, private PlaysService $plays) {}
 
     /**
      * Rounds and code the pages are drawn from, so the command can skip an unchanged build.
@@ -100,7 +100,7 @@ class ImprovementService
         $rounds .= '|'.md5(json_encode(array_map(fn ($x) => $x['gladSeasons'] ?? null, $xp)));
         $code = implode('|', array_map(fn ($f) => $f.':'.filemtime($f), [__FILE__, resource_path('views/desktop/improve.blade.php'),
             resource_path('views/desktop/partials/styles.blade.php'), resource_path('views/desktop/partials/spark.blade.php'),
-            app_path('Support/DefensiveFit.php'), DefensiveFit::path()]));
+            app_path('Support/DefensiveFit.php'), DefensiveFit::path(), ...PlaysService::files()]));
         // Which spells dispel comes from the spell data, so a re-import can move the page.
         $code .= '|spells:'.app(TalentSelectionService::class)->spellCacheVersion();
 
@@ -124,7 +124,9 @@ class ImprovementService
             : ['a' => ['players' => $payload['analysis']['players'], 'dispels' => $payload['analysis']['dispels'] ?? []]]))->map(fn ($x) => $x[1]));
 
         // One row per (round, player): every player in every stored round, both teams.
-        $rows = collect(ArenaRound::readSlim($user->id, function (array $payload, ArenaRound $round) use ($dispelSets) {
+        // And your plays in it (PlaysService), with the game to open them in.
+        $played = [];
+        $rows = collect(ArenaRound::readSlim($user->id, function (array $payload, ArenaRound $round) use ($dispelSets, &$played) {
             if (empty($payload['analysis']['players'])) {
                 return null;
             }
@@ -136,6 +138,15 @@ class ImprovementService
                 'taken' => array_map(fn ($p) => (int) ($p['damageTaken'] ?? 0), $payload['throughput']['players'] ?? []),
             ];
 
+            if ($you = collect($r['a']['players'])->firstWhere('logger', true)) {
+                $played[$you['name']][$you['spec']][] = [
+                    'at' => $r['at'], 'lobby' => $round->lobby_id, 'shuffle' => str_contains((string) $round->bracket, 'Shuffle'),
+                    'foes' => collect($r['a']['players'])->where('side', '!=', $you['side'])->map(fn ($p) => ['spec' => $p['spec'], 'ext' => $p['specExternalId'] ?? 0, 'class' => $p['classSlug'] ?? ''])->values()->all(),
+                    'won' => $r['a']['won'] ?? null,
+                    'plays' => $this->plays->forRound($r['a'], $round->bracket),
+                ];
+            }
+
             return array_map(fn ($p) => $this->measure($r, $p, $dispelSets[$p['spec']] ?? []), $r['a']['players']);
         }))->flatMap(fn ($x) => $x[1]);
 
@@ -145,18 +156,37 @@ class ImprovementService
             $mine = $mine->where('spec', $spec)->values();
             $others = $rows->where('spec', $spec)->where('you', false)->where('full', '!=', $full)->values();
             $model = $this->model($full, $spec, $mine, $others, $dispelSets[$spec] ?? []);
+            $model['plays'] = $this->plays->model($spec, $this->inOrder($played[$full][$spec] ?? []));
+            $model['watch'] = (bool) config('desktop.web_assets');
             $out[$full] = [
                 'name' => $model['name'],
                 'spec' => $spec,
                 'games' => $mine->count(),
                 // The one thing to work on, for the signed-in home page (RecentGamesService), which
                 // reads the index rather than drawing this page.
-                'focus' => $model['focus'] ? array_intersect_key($model['focus'], array_flip(['title', 'what', 'you', 'others'])) : null,
+                'focus' => match (true) {
+                    $model['plays'] !== null => ['title' => $model['plays']['focus']['title'], 'what' => $model['plays']['focus']['how'], 'against' => 'stronger players',
+                        'you' => PlaysService::show($model['plays']['focus']['you'], $model['plays']['focus']['unit']), 'others' => PlaysService::show($model['plays']['focus']['strong'], $model['plays']['focus']['unit'])],
+                    $model['focus'] !== null => array_intersect_key($model['focus'], array_flip(['title', 'what', 'you', 'others'])),
+                    default => null,
+                },
                 'html' => view('desktop.improve', ['m' => $model])->render(),
             ];
         }
 
         return $out;
+    }
+
+    /** Your rounds oldest first, each with its place in its lobby (`r`), which the Watch page counts from 0. */
+    private function inOrder(array $rounds): array
+    {
+        usort($rounds, fn ($x, $y) => strcmp($x['at'], $y['at']));
+        $seen = [];
+        foreach ($rounds as &$r) {
+            $r['r'] = $seen[$r['lobby']] = isset($seen[$r['lobby']]) ? $seen[$r['lobby']] + 1 : 0;
+        }
+
+        return $rounds;
     }
 
     // ------------------------------------------------------------------ measuring

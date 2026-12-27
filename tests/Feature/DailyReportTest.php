@@ -175,8 +175,8 @@ class DailyReportTest extends TestCase
         $seen('card_tab', 'damage', now()->subDays(3));
 
         $this->artisan('ops:daily-report', ['--dry-run' => true])
-            ->expectsOutputToContain('Game cards: Muroto: 2 opened; tabs Basics 2, Moments 1; 1 timeline')
-            ->expectsOutputToContain('Card tabs, last 7 days: Basics 2, Moments 1, Damage & healing 1 (2 cards opened, 1 timeline)')
+            ->expectsOutputToContain('Game cards: Muroto: 2 opened; tabs Basics 2, Improve 1; 1 timeline')
+            ->expectsOutputToContain('Card tabs, last 7 days: Basics 2, Improve 1, Damage & healing 1 (2 cards opened, 1 timeline)')
             ->assertSuccessful();
     }
 }

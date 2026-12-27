@@ -1,0 +1,126 @@
+{
+    "spec": "Feral Druid",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "stunned",
+            "measure": "stunnedAtCooldown",
+            "title": "Stun first",
+            "how": "Maim, then Incarnation.",
+            "unit": "%",
+            "cooldown": "Incarnation: Avatar of Ashamane",
+            "sides": 3,
+            "strong": 31,
+            "weaker": 11,
+            "icon": "Maim",
+            "button": "Maim",
+            "heads": [
+                "Target",
+                "Stun",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Maim"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Incarnation: Avatar of Ashamane"
+                    }
+                ],
+                "left": "",
+                "right": "Stunned"
+            },
+            "players": [
+                27,
+                9
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Incarnation runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Incarnation: Avatar of Ashamane",
+            "sides": 3,
+            "strong": 42,
+            "weaker": 30,
+            "icon": "Cyclone",
+            "button": "Cyclone",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Incarnation: Avatar of Ashamane"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Cyclone"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                27,
+                8
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 31.2,
+            "weaker": 24.9,
+            "icon": "Shred",
+            "players": [
+                26,
+                9
+            ]
+        }
+    ]
+}

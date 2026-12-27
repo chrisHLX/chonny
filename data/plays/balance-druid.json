@@ -1,0 +1,167 @@
+{
+    "spec": "Balance Druid",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Incarnation runs.",
+            "unit": "%",
+            "cooldown": "Incarnation: Chosen of Elune",
+            "sides": 3,
+            "strong": 41,
+            "weaker": 15,
+            "icon": "Cyclone",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Incarnation: Chosen of Elune"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Cyclone"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                65,
+                10
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Incarnation runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Incarnation: Chosen of Elune",
+            "sides": 3,
+            "strong": 51,
+            "weaker": 18,
+            "icon": "Cyclone",
+            "button": "Cyclone",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Incarnation: Chosen of Elune"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Cyclone"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                65,
+                10
+            ]
+        },
+        {
+            "key": "stunned",
+            "measure": "stunnedAtCooldown",
+            "title": "Stun first",
+            "how": "Mighty Bash, then Incarnation.",
+            "unit": "%",
+            "cooldown": "Incarnation: Chosen of Elune",
+            "sides": 3,
+            "strong": 21,
+            "weaker": 2,
+            "icon": "Mighty Bash",
+            "button": "Mighty Bash",
+            "heads": [
+                "Target",
+                "Stun",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Mighty Bash"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Incarnation: Chosen of Elune"
+                    }
+                ],
+                "left": "",
+                "right": "Stunned"
+            },
+            "players": [
+                70,
+                10
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 28.6,
+            "weaker": 22.5,
+            "icon": "Starsurge",
+            "players": [
+                67,
+                10
+            ]
+        }
+    ]
+}

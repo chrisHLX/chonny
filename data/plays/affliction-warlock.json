@@ -1,0 +1,190 @@
+{
+    "spec": "Affliction Warlock",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "avoid-nether-ward",
+            "measure": "avoidCast",
+            "title": "Nether Ward the cast",
+            "how": "Press Nether Ward just before the cast ends.",
+            "unit": "%",
+            "cooldown": 45,
+            "window": 3,
+            "pvpTalent": "Nether Ward",
+            "button": "Nether Ward",
+            "strong": 19,
+            "weaker": null,
+            "icon": "Nether Ward",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": -5,
+                "end": 0,
+                "zone": [
+                    -3,
+                    0
+                ],
+                "marks": [
+                    {
+                        "at": -1.6,
+                        "spell": "Nether Ward"
+                    },
+                    {
+                        "at": 0,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "Too early",
+                "right": "In time"
+            },
+            "players": [
+                25,
+                5
+            ]
+        },
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Summon Darkglare runs.",
+            "unit": "%",
+            "cooldown": "Summon Darkglare",
+            "sides": 3,
+            "strong": 27,
+            "weaker": 16,
+            "icon": "Fear",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Summon Darkglare"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Fear"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                127,
+                24
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Summon Darkglare runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Summon Darkglare",
+            "sides": 3,
+            "strong": 37,
+            "weaker": 23,
+            "icon": "Fear",
+            "button": "Fear",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Summon Darkglare"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Fear"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                127,
+                24
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Spell Lock.",
+            "unit": "%",
+            "buttonCooldown": 24,
+            "sides": 3,
+            "button": "Spell Lock",
+            "strong": 21,
+            "weaker": 8,
+            "icon": "Spell Lock",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                99,
+                17
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 21.4,
+            "weaker": 16.4,
+            "icon": "Unstable Affliction",
+            "players": [
+                135,
+                24
+            ]
+        }
+    ]
+}

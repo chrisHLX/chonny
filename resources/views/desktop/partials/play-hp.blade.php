@@ -1,0 +1,2 @@
+{{-- Whose health paid for it, as the Summary draws a go. --}}
+<span class="pl-hp">@if ($hp)<span class="l"><span style="color: {{ $hp['who']['color'] }}">{{ $hp['who']['name'] }}</span> @if ($hp['died'])@include('desktop.partials.icon', ['n' => 'skull']) died @else{{ $hp['to'] }}%@endif</span><span class="h"><i style="left: {{ $hp['to'] }}%; width: {{ max(1, $hp['from'] - $hp['to']) }}%; background: {{ $hp['who']['color'] }}"></i></span>@endif</span>

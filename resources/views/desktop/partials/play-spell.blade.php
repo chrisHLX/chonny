@@ -1,0 +1,2 @@
+{{-- One spell: $s from PlaysService (img, spell, secs), $cls 'lit' (you did it), 'off' (you didn't) or ''. --}}
+<span class="pl-s {{ $cls ?? '' }}" title="{{ $s['spell'] }}{{ ($cls ?? '') === 'off' ? ', not used' : '' }}">@if ($s['img'])<img loading="lazy" src="{{ $s['img'] }}" alt="{{ $s['spell'] }}{{ ($cls ?? '') === 'off' ? ', not used' : '' }}">@else<i>{{ mb_substr($s['spell'], 0, 2) }}</i>@endif @if (($s['secs'] ?? null) !== null && $s['secs'] >= 0.1)<b>{{ rtrim(rtrim(number_format($s['secs'], 1), '0'), '.') }}s</b>@endif</span>

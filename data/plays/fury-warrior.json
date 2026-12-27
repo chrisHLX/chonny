@@ -1,0 +1,147 @@
+{
+    "spec": "Fury Warrior",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "partner",
+            "measure": "withPartner",
+            "title": "Go together",
+            "how": "Press Recklessness within 5 seconds of your partner's big cooldown.",
+            "unit": "%",
+            "within": 5,
+            "cooldown": "Recklessness",
+            "sides": 3,
+            "strong": 56,
+            "weaker": 27,
+            "icon": "Recklessness",
+            "heads": [
+                "Target",
+                "Partner",
+                "Lowest"
+            ],
+            "players": [
+                32,
+                8
+            ]
+        },
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Recklessness runs.",
+            "unit": "%",
+            "cooldown": "Recklessness",
+            "sides": 3,
+            "strong": 21,
+            "weaker": 11,
+            "icon": "Storm Bolt",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Recklessness"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Storm Bolt"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                36,
+                8
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Recklessness runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Recklessness",
+            "sides": 3,
+            "strong": 36,
+            "weaker": 29,
+            "icon": "Storm Bolt",
+            "button": "Storm Bolt",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Recklessness"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Storm Bolt"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                36,
+                8
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 30.7,
+            "weaker": 28.0,
+            "icon": "Rampage",
+            "players": [
+                35,
+                9
+            ]
+        }
+    ]
+}

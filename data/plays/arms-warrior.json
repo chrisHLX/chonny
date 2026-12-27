@@ -1,0 +1,168 @@
+{
+    "spec": "Arms Warrior",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "avoid-spell-reflection",
+            "measure": "avoidCast",
+            "title": "Reflect the cast",
+            "how": "Press Spell Reflection just before the cast ends.",
+            "unit": "%",
+            "cooldown": 25,
+            "window": 1.5,
+            "button": "Spell Reflection",
+            "strong": 18,
+            "weaker": 7,
+            "icon": "Spell Reflection",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": -3.5,
+                "end": 0,
+                "zone": [
+                    -1.5,
+                    0
+                ],
+                "marks": [
+                    {
+                        "at": -0.8250000000000001,
+                        "spell": "Spell Reflection"
+                    },
+                    {
+                        "at": 0,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "Too early",
+                "right": "In time"
+            },
+            "players": [
+                46,
+                20
+            ]
+        },
+        {
+            "key": "healer-goes",
+            "measure": "healerInGoes",
+            "title": "Control their healer",
+            "how": "Use Intimidating Shout on them as your team goes in.",
+            "unit": "%",
+            "strong": 48,
+            "weaker": 42,
+            "icon": "Intimidating Shout",
+            "button": "Intimidating Shout",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                153,
+                44
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Pummel.",
+            "unit": "%",
+            "buttonCooldown": 15,
+            "sides": 3,
+            "button": "Pummel",
+            "strong": 15,
+            "weaker": 6,
+            "icon": "Pummel",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                116,
+                29
+            ]
+        },
+        {
+            "key": "with-colossus-smash",
+            "measure": "withCooldown",
+            "title": "Add Colossus Smash",
+            "how": "Press it with Avatar when it's ready.",
+            "unit": "%",
+            "within": 5,
+            "buttonCooldown": 34,
+            "cooldown": "Avatar",
+            "sides": 3,
+            "button": "Colossus Smash",
+            "strong": 91,
+            "weaker": 85,
+            "icon": "Colossus Smash",
+            "heads": [
+                "Target",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Avatar"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Colossus Smash"
+                    }
+                ],
+                "left": "",
+                "right": "Within 5s"
+            },
+            "players": [
+                140,
+                34
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 35.1,
+            "weaker": 29.4,
+            "icon": "Mortal Strike",
+            "players": [
+                140,
+                36
+            ]
+        }
+    ]
+}

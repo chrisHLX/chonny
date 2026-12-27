@@ -1,0 +1,106 @@
+{
+    "spec": "Devourer Demon Hunter",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Predator's Wake runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Predator's Wake",
+            "sides": 3,
+            "strong": 29,
+            "weaker": 15,
+            "icon": "Void Nova",
+            "button": "Void Nova",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Predator's Wake"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Void Nova"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                22,
+                8
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Disrupt.",
+            "unit": "%",
+            "buttonCooldown": 15,
+            "sides": 3,
+            "button": "Disrupt",
+            "strong": 29,
+            "weaker": 16,
+            "icon": "Disrupt",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                28,
+                10
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 27.4,
+            "weaker": 23.6,
+            "icon": "Reap",
+            "players": [
+                31,
+                12
+            ]
+        }
+    ]
+}

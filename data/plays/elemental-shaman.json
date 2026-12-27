@@ -1,0 +1,147 @@
+{
+    "spec": "Elemental Shaman",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Ascendance runs.",
+            "unit": "%",
+            "cooldown": "Ascendance",
+            "sides": 3,
+            "strong": 18,
+            "weaker": null,
+            "icon": "Hex",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Ascendance"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Hex"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                34,
+                2
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Ascendance runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Ascendance",
+            "sides": 3,
+            "strong": 32,
+            "weaker": null,
+            "icon": "Hex",
+            "button": "Hex",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Ascendance"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Hex"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                34,
+                2
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Wind Shear.",
+            "unit": "%",
+            "buttonCooldown": 12,
+            "sides": 3,
+            "button": "Wind Shear",
+            "strong": 44,
+            "weaker": null,
+            "icon": "Wind Shear",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                29,
+                1
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 26.6,
+            "weaker": null,
+            "icon": "Lava Burst",
+            "players": [
+                33,
+                2
+            ]
+        }
+    ]
+}

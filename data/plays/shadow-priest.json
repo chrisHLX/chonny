@@ -1,0 +1,124 @@
+{
+    "spec": "Shadow Priest",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Voidform runs.",
+            "unit": "%",
+            "cooldown": "Voidform",
+            "sides": 3,
+            "strong": 54,
+            "weaker": 35,
+            "icon": "Silence",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Voidform"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Silence"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                50,
+                14
+            ]
+        },
+        {
+            "key": "avoid-fade",
+            "measure": "avoidCast",
+            "title": "Fade the cast",
+            "how": "Press Fade in the last second of the cast.",
+            "unit": "%",
+            "cooldown": 20,
+            "window": 1,
+            "pvpTalent": "Phase Shift",
+            "button": "Fade",
+            "strong": 16,
+            "weaker": null,
+            "icon": "Fade",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": -3,
+                "end": 0,
+                "zone": [
+                    -1,
+                    0
+                ],
+                "marks": [
+                    {
+                        "at": -0.55,
+                        "spell": "Fade"
+                    },
+                    {
+                        "at": 0,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "Too early",
+                "right": "In time"
+            },
+            "players": [
+                19,
+                3
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 28.7,
+            "weaker": 20.9,
+            "icon": "Shadow Word: Pain",
+            "players": [
+                51,
+                13
+            ]
+        }
+    ]
+}

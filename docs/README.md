@@ -64,6 +64,9 @@ Read before writing advice, a tip, or a "how the top plays" line.
 | `docs/learning/population-findings-2026-10-07-trading.md` | current | Defensive trading: what wins is an answer back for the next go. Stacked reductions multiply. |
 | `docs/learning/population-findings-2026-10-07-top-tier.md` | current | The best games: how the top plays differently, and that what decides its games is the same as below. |
 | `docs/learning/population-findings-2026-10-10-decisions.md` | current | Defensive choices judged within the same situation; "pressed nothing" is a choice. |
+| `docs/learning/population-findings-2026-12-28-players.md` | current | What better players do whatever they play (5,545 players): which habits mark them, which don't, and a Priest avoiding control as the worked example. |
+| `docs/plays.md` | current | Improve and Moments as one thing: a spec's plays, how each is read, and how to add a spec. |
+| `docs/learning/plays-study-2026-12-28.md` | current | Where every spec's play numbers come from, how plays were chosen, and what is weak or missing. |
 | `docs/learning/fear-windows-2026-10-14.md` | current | Exploration: positions in the log and Psychic Scream windows. |
 | `data/arena-logs/GCD and Go Analysis.md` | reference | Reconstructing what is pressed in a go from raw casts, correcting for off-GCD abilities (2026-08-17). |
 | `data/arena-logs/spec-cooldowns/` | reference | Per-spec cooldown tables from the archive. |

@@ -1,0 +1,189 @@
+{
+    "spec": "Frost Death Knight",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "stunned",
+            "measure": "stunnedAtCooldown",
+            "title": "Stun first",
+            "how": "Frostwyrm's Fury, then Pillar of Frost.",
+            "unit": "%",
+            "cooldown": "Pillar of Frost",
+            "sides": 3,
+            "strong": 36,
+            "weaker": null,
+            "icon": "Frostwyrm's Fury",
+            "button": "Frostwyrm's Fury",
+            "heads": [
+                "Target",
+                "Stun",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Frostwyrm's Fury"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Pillar of Frost"
+                    }
+                ],
+                "left": "",
+                "right": "Stunned"
+            },
+            "players": [
+                22,
+                5
+            ]
+        },
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Pillar of Frost runs.",
+            "unit": "%",
+            "cooldown": "Pillar of Frost",
+            "sides": 3,
+            "strong": 73,
+            "weaker": null,
+            "icon": "Strangulate",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Pillar of Frost"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Strangulate"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                18,
+                5
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Pillar of Frost runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Pillar of Frost",
+            "sides": 3,
+            "strong": 65,
+            "weaker": null,
+            "icon": "Strangulate",
+            "button": "Strangulate",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Pillar of Frost"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Strangulate"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                18,
+                5
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Mind Freeze.",
+            "unit": "%",
+            "buttonCooldown": 15,
+            "sides": 3,
+            "button": "Mind Freeze",
+            "strong": 23,
+            "weaker": null,
+            "icon": "Mind Freeze",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                15,
+                5
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 31.8,
+            "weaker": null,
+            "icon": "Obliterate",
+            "players": [
+                20,
+                5
+            ]
+        }
+    ]
+}

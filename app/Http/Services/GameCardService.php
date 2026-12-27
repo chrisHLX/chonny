@@ -39,6 +39,7 @@ class GameCardService
         private SpellIconIndex $icons,
         private GameBasicsService $basics,
         private GameMomentsService $moments,
+        private PlaysService $plays,
         private ImprovementService $improvement,
         private CooldownLedgerService $ledger,
         private ArenaLogService $arena,
@@ -353,8 +354,8 @@ class GameCardService
     {
         // GameBasicsService and the norms it reads draw the Basics tab, so they redraw it too.
         // The defensive tags sort each death's ready defensives (DefensiveFit), so a tag change redraws.
-        // GameMomentsService draws the Moments tab.
-        $files = array_merge([__FILE__, app_path('Http/Services/GameBasicsService.php'), app_path('Http/Services/GameMomentsService.php'), \App\Console\Commands\BuildPopulation::normsPath(),
+        // PlaysService and GameMomentsService draw the Improve tab.
+        $files = array_merge([__FILE__, app_path('Http/Services/GameBasicsService.php'), app_path('Http/Services/GameMomentsService.php'), ...PlaysService::files(), \App\Console\Commands\BuildPopulation::normsPath(),
             app_path('Support/DefensiveFit.php'), DefensiveFit::path(), app_path('Http/Services/KillTargetService.php')],
             // The Watch page is a desktop view but no card draws it (2026-10-26: every change to it
             // redrew every player's cards, and the largest account's build timed out after deploys).
@@ -404,7 +405,8 @@ class GameCardService
             'checks' => $this->pool ? null : $this->checkRows($a['checks'] ?? null, $players),
             'notes' => $this->noteRows($notes[$round->id] ?? [], $round),
             'basics' => $this->pool ? null : $this->basicsModel([$a]),
-            'moments' => $this->pool ? null : $this->momentsModel([[null, $a]]),
+            'plays' => $plays = $this->pool ? null : $this->plays->forGame([[null, $a]], $round->bracket),
+            'moments' => $this->pool ? null : $this->momentsModel([[null, $a]], $plays),
             'tiles' => $this->tiles($a, $players),
             'killTargets' => $this->killTargetsModel($a, $players),
             'ccBreaks' => $this->ccBreaksModel($a, $players),
@@ -633,16 +635,20 @@ class GameCardService
     }
 
     /**
-     * The Moments tab: each round's moments (GameMomentsService), with icons. `$rounds` is a list of
-     * [label or null, analysis]; a shuffle labels each moment with its round.
+     * Each round's moments (GameMomentsService), with icons, under the plays on the Improve tab. `$rounds` is
+     * a list of [label or null, analysis]; a shuffle labels each moment with its round. A moment a play
+     * already covers (control avoided) is left to the play.
      */
-    private function momentsModel(array $rounds): ?array
+    private function momentsModel(array $rounds, ?array $plays = null): ?array
     {
         $all = [];
         $measured = false;
         foreach ($rounds as [$label, $a]) {
             $measured = $measured || (($a['version'] ?? 0) >= 16);
             foreach ($this->moments->forRound($a, $this->dispellable) as $m) {
+                if ($m['kind'] === 'avoid' && in_array('fade', array_column($plays ?? [], 'key'), true)) {
+                    continue;
+                }
                 $all[] = $m + ['round' => $label];
             }
         }
@@ -715,7 +721,8 @@ class GameCardService
             'breakdown' => $this->breakdownModel($rounds, $roster, teams: false),
             'byRound' => $this->byRoundModel($rounds, $roster),
             'basics' => $this->basicsModel($rounds->map(fn (ArenaRound $r) => $this->payload($r)['analysis'])->all()),
-            'moments' => $this->momentsModel($rounds->values()->map(fn (ArenaRound $r, $i) => ['Round '.($i + 1), $this->payload($r)['analysis']])->all()),
+            'plays' => $plays = $this->plays->forGame($labelled = $rounds->values()->map(fn (ArenaRound $r, $i) => ['Round '.($i + 1), $this->payload($r)['analysis']])->all(), $first->bracket),
+            'moments' => $this->momentsModel($labelled, $plays),
         ];
     }
 

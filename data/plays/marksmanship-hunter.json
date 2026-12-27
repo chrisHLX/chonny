@@ -1,0 +1,191 @@
+{
+    "spec": "Marksmanship Hunter",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Counter Shot.",
+            "unit": "%",
+            "buttonCooldown": 24,
+            "sides": 3,
+            "button": "Counter Shot",
+            "strong": 30,
+            "weaker": 9,
+            "icon": "Counter Shot",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                85,
+                12
+            ]
+        },
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Trueshot runs.",
+            "unit": "%",
+            "cooldown": "Trueshot",
+            "sides": 3,
+            "strong": 52,
+            "weaker": 41,
+            "icon": "Freezing Trap",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Trueshot"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Freezing Trap"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                127,
+                17
+            ]
+        },
+        {
+            "key": "with-explosive-shot",
+            "measure": "withCooldown",
+            "title": "Add Explosive Shot",
+            "how": "Press it with Trueshot when it's ready.",
+            "unit": "%",
+            "within": 5,
+            "buttonCooldown": 30,
+            "cooldown": "Trueshot",
+            "sides": 3,
+            "button": "Explosive Shot",
+            "strong": 36,
+            "weaker": 19,
+            "icon": "Explosive Shot",
+            "heads": [
+                "Target",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Trueshot"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Explosive Shot"
+                    }
+                ],
+                "left": "",
+                "right": "Within 5s"
+            },
+            "players": [
+                121,
+                16
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Trueshot runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Trueshot",
+            "sides": 3,
+            "strong": 48,
+            "weaker": 40,
+            "icon": "Freezing Trap",
+            "button": "Freezing Trap",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Trueshot"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Freezing Trap"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                127,
+                17
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 24.1,
+            "weaker": 19.3,
+            "icon": "Aimed Shot",
+            "players": [
+                130,
+                16
+            ]
+        }
+    ]
+}

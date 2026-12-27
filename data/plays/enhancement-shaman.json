@@ -1,0 +1,148 @@
+{
+    "spec": "Enhancement Shaman",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "stunned",
+            "measure": "stunnedAtCooldown",
+            "title": "Stun first",
+            "how": "Capacitor Totem, then Doom Winds.",
+            "unit": "%",
+            "cooldown": "Doom Winds",
+            "sides": 3,
+            "strong": 18,
+            "weaker": null,
+            "icon": "Capacitor Totem",
+            "button": "Capacitor Totem",
+            "heads": [
+                "Target",
+                "Stun",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Capacitor Totem"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Doom Winds"
+                    }
+                ],
+                "left": "",
+                "right": "Stunned"
+            },
+            "players": [
+                30,
+                3
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Doom Winds runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Doom Winds",
+            "sides": 3,
+            "strong": 32,
+            "weaker": null,
+            "icon": "Hex",
+            "button": "Hex",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Doom Winds"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Hex"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                28,
+                3
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Wind Shear.",
+            "unit": "%",
+            "buttonCooldown": 12,
+            "sides": 3,
+            "button": "Wind Shear",
+            "strong": 37,
+            "weaker": null,
+            "icon": "Wind Shear",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                24,
+                2
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 29.4,
+            "weaker": null,
+            "icon": "Stormstrike",
+            "players": [
+                30,
+                3
+            ]
+        }
+    ]
+}

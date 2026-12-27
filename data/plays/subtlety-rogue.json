@@ -1,0 +1,167 @@
+{
+    "spec": "Subtlety Rogue",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "stunned",
+            "measure": "stunnedAtCooldown",
+            "title": "Stun first",
+            "how": "Cheap Shot, then Shadow Blades.",
+            "unit": "%",
+            "cooldown": "Shadow Blades",
+            "sides": 3,
+            "strong": 68,
+            "weaker": 40,
+            "icon": "Cheap Shot",
+            "button": "Cheap Shot",
+            "heads": [
+                "Target",
+                "Stun",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Cheap Shot"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Shadow Blades"
+                    }
+                ],
+                "left": "",
+                "right": "Stunned"
+            },
+            "players": [
+                76,
+                12
+            ]
+        },
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Shadow Blades runs.",
+            "unit": "%",
+            "cooldown": "Shadow Blades",
+            "sides": 3,
+            "strong": 54,
+            "weaker": 40,
+            "icon": "Cheap Shot",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Shadow Blades"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Cheap Shot"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                66,
+                12
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Shadow Blades runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Shadow Blades",
+            "sides": 3,
+            "strong": 57,
+            "weaker": 46,
+            "icon": "Cheap Shot",
+            "button": "Cheap Shot",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Shadow Blades"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Cheap Shot"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                66,
+                12
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 26.8,
+            "weaker": 24.6,
+            "icon": "Eviscerate",
+            "players": [
+                73,
+                13
+            ]
+        }
+    ]
+}

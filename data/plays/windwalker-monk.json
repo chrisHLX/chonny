@@ -1,0 +1,189 @@
+{
+    "spec": "Windwalker Monk",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Zenith runs.",
+            "unit": "%",
+            "cooldown": "Zenith",
+            "sides": 3,
+            "strong": 36,
+            "weaker": 27,
+            "icon": "Paralysis",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Zenith"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Paralysis"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                48,
+                19
+            ]
+        },
+        {
+            "key": "stunned",
+            "measure": "stunnedAtCooldown",
+            "title": "Stun first",
+            "how": "Leg Sweep, then Zenith.",
+            "unit": "%",
+            "cooldown": "Zenith",
+            "sides": 3,
+            "strong": 32,
+            "weaker": 21,
+            "icon": "Leg Sweep",
+            "button": "Leg Sweep",
+            "heads": [
+                "Target",
+                "Stun",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Leg Sweep"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Zenith"
+                    }
+                ],
+                "left": "",
+                "right": "Stunned"
+            },
+            "players": [
+                50,
+                19
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Zenith runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Zenith",
+            "sides": 3,
+            "strong": 44,
+            "weaker": 38,
+            "icon": "Paralysis",
+            "button": "Paralysis",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Zenith"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Paralysis"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                48,
+                19
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Spear Hand Strike.",
+            "unit": "%",
+            "buttonCooldown": 15,
+            "sides": 3,
+            "button": "Spear Hand Strike",
+            "strong": 16,
+            "weaker": 12,
+            "icon": "Spear Hand Strike",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                43,
+                10
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 28.6,
+            "weaker": 26.9,
+            "icon": "Tiger Palm",
+            "players": [
+                51,
+                18
+            ]
+        }
+    ]
+}

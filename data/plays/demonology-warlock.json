@@ -1,0 +1,60 @@
+{
+    "spec": "Demonology Warlock",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "healer-goes",
+            "measure": "healerInGoes",
+            "title": "Control their healer",
+            "how": "Use Fear on them as your team goes in.",
+            "unit": "%",
+            "strong": 76,
+            "weaker": null,
+            "icon": "Fear",
+            "button": "Fear",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                15,
+                4
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 24.3,
+            "weaker": null,
+            "icon": "Demonbolt",
+            "players": [
+                9,
+                3
+            ]
+        }
+    ]
+}

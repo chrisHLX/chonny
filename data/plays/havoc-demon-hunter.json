@@ -1,0 +1,212 @@
+{
+    "spec": "Havoc Demon Hunter",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "with-essence-break",
+            "measure": "withCooldown",
+            "title": "Add Essence Break",
+            "how": "Press it with Metamorphosis when it's ready.",
+            "unit": "%",
+            "within": 5,
+            "buttonCooldown": 32,
+            "cooldown": "Metamorphosis",
+            "sides": 3,
+            "button": "Essence Break",
+            "strong": 68,
+            "weaker": 26,
+            "icon": "Essence Break",
+            "heads": [
+                "Target",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Metamorphosis"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Essence Break"
+                    }
+                ],
+                "left": "",
+                "right": "Within 5s"
+            },
+            "players": [
+                60,
+                8
+            ]
+        },
+        {
+            "key": "avoid-vengeful-retreat",
+            "measure": "avoidCast",
+            "title": "Retreat from the cast",
+            "how": "Press Vengeful Retreat in the last second of the cast.",
+            "unit": "%",
+            "cooldown": 25,
+            "window": 1,
+            "button": "Vengeful Retreat",
+            "strong": 17,
+            "weaker": 0,
+            "icon": "Vengeful Retreat",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": -3,
+                "end": 0,
+                "zone": [
+                    -1,
+                    0
+                ],
+                "marks": [
+                    {
+                        "at": -0.55,
+                        "spell": "Vengeful Retreat"
+                    },
+                    {
+                        "at": 0,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "Too early",
+                "right": "In time"
+            },
+            "players": [
+                28,
+                9
+            ]
+        },
+        {
+            "key": "answer-go",
+            "measure": "answerGo",
+            "title": "Answer their go",
+            "how": "Press Blur when they go on you.",
+            "unit": "%",
+            "buttons": {
+                "Blur": 60
+            },
+            "sides": 3,
+            "strong": 62,
+            "weaker": 29,
+            "icon": "Blur",
+            "heads": [
+                "They go",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                52,
+                12
+            ]
+        },
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Metamorphosis runs.",
+            "unit": "%",
+            "cooldown": "Metamorphosis",
+            "sides": 3,
+            "strong": 26,
+            "weaker": 14,
+            "icon": "Chaos Nova",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Metamorphosis"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Chaos Nova"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                78,
+                13
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Disrupt.",
+            "unit": "%",
+            "buttonCooldown": 15,
+            "sides": 3,
+            "button": "Disrupt",
+            "strong": 23,
+            "weaker": 10,
+            "icon": "Disrupt",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                59,
+                11
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 22.1,
+            "weaker": 14.7,
+            "icon": "Chaos Strike",
+            "players": [
+                78,
+                14
+            ]
+        }
+    ]
+}

@@ -1,0 +1,103 @@
+{
+    "spec": "Arcane Mage",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Arcane Surge runs.",
+            "unit": "%",
+            "cooldown": "Arcane Surge",
+            "sides": 3,
+            "strong": 23,
+            "weaker": 16,
+            "icon": "Polymorph",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Arcane Surge"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                28,
+                15
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Counterspell.",
+            "unit": "%",
+            "buttonCooldown": 23,
+            "sides": 3,
+            "button": "Counterspell",
+            "strong": 27,
+            "weaker": 15,
+            "icon": "Counterspell",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                23,
+                15
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 23.1,
+            "weaker": 17.1,
+            "icon": "Arcane Barrage",
+            "players": [
+                27,
+                15
+            ]
+        }
+    ]
+}

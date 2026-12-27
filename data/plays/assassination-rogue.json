@@ -1,0 +1,179 @@
+{
+    "spec": "Assassination Rogue",
+    "source": "docs/learning/population-findings-2026-12-28-players.md",
+    "plays": [
+        {
+            "key": "silence",
+            "measure": "controlInCooldown",
+            "title": "Silence their healer",
+            "how": "Deathmark, then Vanish and Garrote their healer.",
+            "unit": "%",
+            "cooldown": "Deathmark",
+            "control": "Garrote - Silence",
+            "sides": 3,
+            "strong": 22,
+            "weaker": 7,
+            "icon": "Garrote",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    6,
+                    9
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Deathmark"
+                    },
+                    {
+                        "at": 5,
+                        "spell": "Vanish"
+                    },
+                    {
+                        "at": 6,
+                        "spell": "Garrote"
+                    }
+                ],
+                "left": "0s",
+                "right": "Silenced"
+            }
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Deathmark runs. A partner's counts.",
+            "unit": "%",
+            "cooldown": "Deathmark",
+            "seconds": 8,
+            "least": 2,
+            "sides": 3,
+            "strong": 50,
+            "weaker": 24,
+            "icon": "Blind",
+            "button": "Blind",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Deathmark"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Blind"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            }
+        },
+        {
+            "key": "stunned",
+            "measure": "stunnedAtCooldown",
+            "title": "Stun first",
+            "how": "Stun, then Deathmark.",
+            "unit": "%",
+            "cooldown": "Deathmark",
+            "sides": 3,
+            "strong": 44,
+            "weaker": 19,
+            "icon": "Kidney Shot",
+            "button": "Kidney Shot",
+            "heads": [
+                "Target",
+                "Stun",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    6
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Kidney Shot"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Deathmark"
+                    }
+                ],
+                "left": "",
+                "right": "Stunned"
+            }
+        },
+        {
+            "key": "kingsbane",
+            "measure": "withCooldown",
+            "title": "Add Kingsbane",
+            "how": "Press it with Deathmark when it's ready.",
+            "unit": "%",
+            "cooldown": "Deathmark",
+            "button": "Kingsbane",
+            "within": 5,
+            "buttonCooldown": 60,
+            "sides": 3,
+            "strong": 80,
+            "weaker": 77,
+            "icon": "Kingsbane",
+            "heads": [
+                "Target",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Deathmark"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Kingsbane"
+                    }
+                ],
+                "left": "",
+                "right": "Within 5s"
+            }
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "sides": 3,
+            "strong": 29.4,
+            "weaker": 26.2,
+            "icon": "Mutilate"
+        }
+    ]
+}

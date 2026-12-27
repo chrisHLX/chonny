@@ -1,0 +1,168 @@
+{
+    "spec": "Discipline Priest",
+    "source": "docs/learning/population-findings-2026-12-28-players.md",
+    "plays": [
+        {
+            "key": "dispel",
+            "measure": "dispelControl",
+            "title": "Dispel your partner",
+            "how": "Take the control off them with Purify.",
+            "unit": "%",
+            "buttonCooldown": 8,
+            "removes": [
+                "Polymorph",
+                "Hammer of Justice",
+                "Psychic Scream",
+                "Fear",
+                "Sleep Walk",
+                "Freezing Trap",
+                "Howl of Terror",
+                "Ring of Frost",
+                "Strangulate",
+                "Seduction",
+                "Silence",
+                "Song of Chi-Ji",
+                "Blinding Light",
+                "Repentance"
+            ],
+            "sides": 3,
+            "button": "Purify",
+            "strong": 68,
+            "weaker": 43,
+            "icon": "Purify",
+            "heads": [
+                "Partner held",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                105,
+                22
+            ]
+        },
+        {
+            "key": "fade",
+            "measure": "avoidCast",
+            "title": "Fade the cast",
+            "how": "Press Fade in the last second of the cast.",
+            "unit": "%",
+            "button": "Fade",
+            "cooldown": 20,
+            "window": 1.0,
+            "pvpTalent": "Phase Shift",
+            "strong": 23,
+            "weaker": 12,
+            "icon": "Fade",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": -3,
+                "end": 0,
+                "zone": [
+                    -1,
+                    0
+                ],
+                "marks": [
+                    {
+                        "at": -0.55,
+                        "spell": "Fade"
+                    },
+                    {
+                        "at": 0,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "Too early",
+                "right": "In time"
+            }
+        },
+        {
+            "key": "healer-goes",
+            "measure": "healerInGoes",
+            "title": "Control their healer",
+            "how": "Scream them as your team goes in.",
+            "unit": "%",
+            "strong": 44,
+            "weaker": 30,
+            "icon": "Psychic Scream",
+            "button": "Psychic Scream",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ]
+        },
+        {
+            "key": "mind-blast",
+            "measure": "perMinute",
+            "title": "Mind Blast",
+            "how": "Press it when it's ready.",
+            "unit": "a minute",
+            "spells": [
+                "Mind Blast"
+            ],
+            "at": "any",
+            "sides": 3,
+            "strong": 1.4,
+            "weaker": 0.9,
+            "icon": "Mind Blast"
+        },
+        {
+            "key": "damage-casts",
+            "measure": "perMinute",
+            "title": "Damage casts",
+            "how": "Keep casting at enemies between heals.",
+            "unit": "a minute",
+            "spells": [
+                "Penance",
+                "Smite",
+                "Mind Blast",
+                "Shadow Word: Pain",
+                "Shadow Word: Death",
+                "Void Blast",
+                "Holy Nova",
+                "Mindgames",
+                "Shadowfiend",
+                "Voidwraith"
+            ],
+            "at": "notAlly",
+            "sides": 3,
+            "strong": 10.4,
+            "weaker": 6.8,
+            "icon": "Smite"
+        },
+        {
+            "key": "pain-suppression",
+            "measure": "answerCooldown",
+            "title": "Save Pain Suppression",
+            "how": "Keep it for these.",
+            "unit": "%",
+            "button": "Pain Suppression",
+            "from": -1,
+            "to": 8,
+            "sides": 3,
+            "cooldowns": {
+                "Affliction Warlock": "Summon Darkglare",
+                "Assassination Rogue": "Deathmark",
+                "Balance Druid": "Incarnation: Chosen of Elune",
+                "Elemental Shaman": "Ascendance",
+                "Enhancement Shaman": "Doom Winds",
+                "Fire Mage": "Combustion",
+                "Fury Warrior": "Recklessness",
+                "Survival Hunter": "Takedown",
+                "Windwalker Monk": "Zenith"
+            },
+            "strong": 32,
+            "weaker": 28,
+            "icon": "Pain Suppression",
+            "heads": [
+                "They press",
+                "You",
+                "Lowest"
+            ]
+        }
+    ]
+}

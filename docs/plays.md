@@ -1,0 +1,36 @@
+# Plays: Improve and Moments as one thing (2026-12-28, local only until Chriso has seen it)
+
+**Why.** Improve said how much; Moments said when; neither named the action to practise. Chriso, 28 Dec: the unit is a
+**decision** (a chance, and what the player did with it), against stronger players given the same chance, not how often
+a spell is pressed. A moment is the evidence for a play, so the two tabs became one.
+
+- **Improve page** (`desktop/improve` → `partials/plays`): one play to practise, you against stronger and weaker players, the last
+  session, the moments to watch, then the other plays, each opening to its own moments. The older measures sit under "All your
+  measures". A spec with no plays keeps the older page.
+- **Game card, Improve tab** (was Moments; its id and tracking key are still `moments`): the same plays in that one game, then
+  "More moments", those no play covers (`GameMomentsService`). A spec with no plays shows its moments.
+- **Watch** opens the timeline at the moment: `watch-{lobby}.html#r=ROUND&t=SECONDS`, round from 0. The desktop app draws pages from
+  a string, so it passes the same text as `window.mcAt`. App 0.6.51 and older open the timeline at its start.
+
+**How it looks** (Chriso, 28 Dec: "simplify the wording and represent it as visually as we can similar to the summary page"). A chance is a row
+of icons, not a sentence: when, who and what they cast, your button (gold ring if you made the play, grey if not), whose health paid, Watch.
+The timing is drawn (`picture` in the spec's file). On a card, plays about one cooldown share a table: a row a press, a column a play.
+The older moments are folded under "More moments".
+
+**Where it lives.** `PlaysService` reads one round's chances from the stored `timeline` (version 16 on), about 0.4 ms a round. No
+`RoundAnalysisService::VERSION` bump, no change to `RoundSlim`, no AI call, nothing sent by the app again.
+`data/plays/{spec}.json` lists a spec's plays, most telling first, with what stronger and weaker players do.
+
+**Every spec (28 Dec).** 32 specs have a file. Discipline and Assassination are the two lists Chriso checked (Discipline's dispel play was added from the study); the rest were written by one rule from
+`docs/learning/plays-study-2026-12-28.md`; to refresh them run its scripts, don't edit numbers by hand. `players` is how many stronger and weaker players
+a figure rests on; `weaker: null` means too few to show, and the page leaves that bar out. No file yet for Outlaw, Augmentation or the tanks
+(too few games), so they keep the older page. `data/plays/shared/main-cooldowns.json` holds each damage spec's main cooldown.
+
+**Measures.** `avoidCast`, `groundCast`, `kickControl`, `dispelControl`, `answerGo`, `answerCooldown`, `healerInGoes`, `controlInPartner`, `healerInCooldown`,
+`controlInCooldown`, `stunnedAtCooldown`, `withCooldown`, `withPartner`, `perMinute`. Change one and the numbers must be worked out again.
+
+**What decides the one play.** The first in the file where you are under 88% of the stronger players' rate, on 20 or more
+chances. "You" is your latest 200 chances (50 rounds for a play counted by the minute), so practice shows.
+
+**Left out, and why.** Mass Dispel on Ice Block and Deathmark into a defensive need the defensive uptimes, which `RoundSlim` drops; adding them
+recuts every player's copies on the server. Pain Suppression's numbers are an early sign (44 weaker players), and Assassination has 19 weaker players.

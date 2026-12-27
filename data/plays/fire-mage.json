@@ -1,0 +1,189 @@
+{
+    "spec": "Fire Mage",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "stunned",
+            "measure": "stunnedAtCooldown",
+            "title": "Stun first",
+            "how": "Press Combustion into a partner's stun.",
+            "unit": "%",
+            "cooldown": "Combustion",
+            "sides": 3,
+            "strong": 26,
+            "weaker": 11,
+            "icon": "Storm Bolt",
+            "button": "Storm Bolt",
+            "heads": [
+                "Target",
+                "Stun",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Storm Bolt"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Combustion"
+                    }
+                ],
+                "left": "",
+                "right": "Stunned"
+            },
+            "players": [
+                84,
+                16
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Combustion runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Combustion",
+            "sides": 3,
+            "strong": 46,
+            "weaker": 33,
+            "icon": "Polymorph",
+            "button": "Polymorph",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Combustion"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                79,
+                16
+            ]
+        },
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Combustion runs.",
+            "unit": "%",
+            "cooldown": "Combustion",
+            "sides": 3,
+            "strong": 29,
+            "weaker": 23,
+            "icon": "Polymorph",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Combustion"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                79,
+                16
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Counterspell.",
+            "unit": "%",
+            "buttonCooldown": 23,
+            "sides": 3,
+            "button": "Counterspell",
+            "strong": 30,
+            "weaker": 20,
+            "icon": "Counterspell",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                68,
+                14
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 34.7,
+            "weaker": 28.9,
+            "icon": "Fire Blast",
+            "players": [
+                83,
+                16
+            ]
+        }
+    ]
+}

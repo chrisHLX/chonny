@@ -1,0 +1,1 @@
+@if ($url)<a class="pl-go" href="{{ $url }}#r={{ $r }}&amp;t={{ (int) $t }}" title="Watch" aria-label="Watch {{ sprintf('%d:%02d', intdiv((int) $t, 60), (int) $t % 60) }}">@include('desktop.partials.icon', ['n' => 'play'])</a>@else<span></span>@endif

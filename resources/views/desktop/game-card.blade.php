@@ -12,6 +12,7 @@
      made every number too small to read. IE11 in the desktop app ignores this tag. --}}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 @include('desktop.partials.styles')
+@include('desktop.partials.plays-styles')
 <script>
     // Tabs. The app reads the open tab from the title and opens the same one on the next card.
     function showTab(name) {
@@ -64,7 +65,7 @@
 </script>
 </head>
 {{-- The teams open first (2026-10-29): who was in the game, their titles and ratings, is what players
-     come for. Moments sit right beside it, ahead of the rest. --}}
+     come for. Improve (this game's plays and moments) sits right beside it, ahead of the rest. --}}
 <body onload="showTab('summary'); seen('open')">
 
 {{-- ============================== header. A game (2026-10-30, Chriso: "the first thing you see is actually
@@ -153,8 +154,8 @@
     @php $noteCount = count($g['notes']) + count($g['gameNotes']); @endphp
     <div class="tabs">
         <a id="b-summary" onclick="clickTab('summary')">Summary</a>
-        {{-- Basics, Moments and Notes are about the uploader's own play: not on a pooled card. --}}
-        @if (empty($g['pool']))<a id="b-moments" onclick="clickTab('moments')">Moments @if (! empty($g['moments']))<span class="cnt">{{ count($g['moments']) }}</span>@endif</a>@endif
+        {{-- Basics, Improve and Notes are about the uploader's own play: not on a pooled card. --}}
+        @if (empty($g['pool']))<a id="b-moments" onclick="clickTab('moments')">Improve</a>@endif
         @if (empty($g['pool']))<a id="b-basics" onclick="clickTab('basics')">Basics</a>@endif
         <a id="b-damage" onclick="clickTab('damage')">Damage &amp; healing</a>
         <a id="b-numbers" onclick="clickTab('numbers')">Numbers</a>
@@ -253,7 +254,7 @@
     </div>
 
     <div class="tab" id="t-moments">
-        @include('desktop.partials.moments', ['m' => $g['moments'] ?? null])
+        @include('desktop.partials.game-plays', ['p' => $g['plays'] ?? null, 'watch' => $g['watch'] ?? null, 'm' => $g['moments'] ?? null])
     </div>
     @endif
 
@@ -310,7 +311,7 @@
     @php $noteCount = count($g['gameNotes']) + collect($g['rounds'])->sum(fn ($r) => count($r['notes'])); @endphp
     <div class="tabs">
         <a id="b-summary" onclick="clickTab('summary')">Rounds</a>
-        <a id="b-moments" onclick="clickTab('moments')">Moments @if (! empty($g['moments']))<span class="cnt">{{ count($g['moments']) }}</span>@endif</a>
+        <a id="b-moments" onclick="clickTab('moments')">Improve</a>
         <a id="b-basics" onclick="clickTab('basics')">Basics</a>
         <a id="b-damage" onclick="clickTab('damage')">Damage &amp; healing</a>
         @if (collect($g['rounds'])->contains(fn ($r) => ! empty($r['map'])))<a id="b-map" onclick="clickTab('map')">Map</a>@endif
@@ -412,7 +413,7 @@
     </div>
 
     <div class="tab" id="t-moments">
-        @include('desktop.partials.moments', ['m' => $g['moments'] ?? null])
+        @include('desktop.partials.game-plays', ['p' => $g['plays'] ?? null, 'watch' => $g['watch'] ?? null, 'm' => $g['moments'] ?? null])
     </div>
 
     <div class="tab" id="t-damage">

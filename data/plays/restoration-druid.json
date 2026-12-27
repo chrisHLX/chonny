@@ -1,0 +1,113 @@
+{
+    "spec": "Restoration Druid",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "dispel",
+            "measure": "dispelControl",
+            "title": "Dispel your partner",
+            "how": "Take the control off them with Nature's Cure.",
+            "unit": "%",
+            "buttonCooldown": 8,
+            "removes": [
+                "Polymorph",
+                "Hammer of Justice",
+                "Psychic Scream",
+                "Fear",
+                "Sleep Walk",
+                "Freezing Trap",
+                "Howl of Terror",
+                "Ring of Frost",
+                "Strangulate",
+                "Seduction",
+                "Silence",
+                "Song of Chi-Ji",
+                "Blinding Light",
+                "Repentance"
+            ],
+            "sides": 3,
+            "button": "Nature's Cure",
+            "strong": 66,
+            "weaker": 34,
+            "icon": "Nature's Cure",
+            "heads": [
+                "Partner held",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                69,
+                13
+            ]
+        },
+        {
+            "key": "save-ironbark",
+            "measure": "answerCooldown",
+            "title": "Save Ironbark",
+            "how": "Keep it for these.",
+            "unit": "%",
+            "from": -1,
+            "to": 8,
+            "cooldowns": {
+                "Affliction Warlock": "Summon Darkglare",
+                "Assassination Rogue": "Deathmark",
+                "Balance Druid": "Incarnation: Chosen of Elune",
+                "Elemental Shaman": "Ascendance",
+                "Enhancement Shaman": "Doom Winds",
+                "Fire Mage": "Combustion",
+                "Fury Warrior": "Recklessness",
+                "Survival Hunter": "Takedown",
+                "Windwalker Monk": "Zenith"
+            },
+            "buttonCooldown": 70,
+            "sides": 3,
+            "button": "Ironbark",
+            "strong": 45,
+            "weaker": 36,
+            "icon": "Ironbark",
+            "heads": [
+                "They press",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                64,
+                14
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep casting at enemies between heals.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 6.6,
+            "weaker": 4.3,
+            "icon": "Starsurge",
+            "players": [
+                110,
+                22
+            ]
+        }
+    ]
+}

@@ -1,0 +1,147 @@
+{
+    "spec": "Beast Mastery Hunter",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Bestial Wrath runs.",
+            "unit": "%",
+            "cooldown": "Bestial Wrath",
+            "sides": 3,
+            "strong": 58,
+            "weaker": 34,
+            "icon": "Freezing Trap",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Bestial Wrath"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Freezing Trap"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                88,
+                28
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Bestial Wrath runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Bestial Wrath",
+            "sides": 3,
+            "strong": 46,
+            "weaker": 38,
+            "icon": "Freezing Trap",
+            "button": "Freezing Trap",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Bestial Wrath"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Freezing Trap"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                88,
+                28
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Counter Shot.",
+            "unit": "%",
+            "buttonCooldown": 24,
+            "sides": 3,
+            "button": "Counter Shot",
+            "strong": 25,
+            "weaker": 19,
+            "icon": "Counter Shot",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                53,
+                24
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 26.1,
+            "weaker": 20.3,
+            "icon": "Kill Command",
+            "players": [
+                86,
+                28
+            ]
+        }
+    ]
+}

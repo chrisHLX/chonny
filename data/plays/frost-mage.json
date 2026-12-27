@@ -1,0 +1,191 @@
+{
+    "spec": "Frost Mage",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Counterspell.",
+            "unit": "%",
+            "buttonCooldown": 23,
+            "sides": 3,
+            "button": "Counterspell",
+            "strong": 36,
+            "weaker": 15,
+            "icon": "Counterspell",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                23,
+                17
+            ]
+        },
+        {
+            "key": "with-flurry",
+            "measure": "withCooldown",
+            "title": "Add Flurry",
+            "how": "Press it with Frozen Orb when it's ready.",
+            "unit": "%",
+            "within": 5,
+            "buttonCooldown": 13,
+            "cooldown": "Frozen Orb",
+            "sides": 3,
+            "button": "Flurry",
+            "strong": 87,
+            "weaker": 73,
+            "icon": "Flurry",
+            "heads": [
+                "Target",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    5
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Frozen Orb"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Flurry"
+                    }
+                ],
+                "left": "",
+                "right": "Within 5s"
+            },
+            "players": [
+                30,
+                24
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Frozen Orb runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Frozen Orb",
+            "sides": 3,
+            "strong": 32,
+            "weaker": 22,
+            "icon": "Polymorph",
+            "button": "Polymorph",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Frozen Orb"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                30,
+                24
+            ]
+        },
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Frozen Orb runs.",
+            "unit": "%",
+            "cooldown": "Frozen Orb",
+            "sides": 3,
+            "strong": 21,
+            "weaker": 14,
+            "icon": "Polymorph",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Frozen Orb"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                30,
+                24
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 23.7,
+            "weaker": 20.8,
+            "icon": "Ice Lance",
+            "players": [
+                29,
+                22
+            ]
+        }
+    ]
+}

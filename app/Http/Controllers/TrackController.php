@@ -48,7 +48,7 @@ class TrackController extends Controller
      * The game card's tabs (resources/views/desktop/game-card.blade.php), by their ids. The label a
      * player sees for `summary` is Summary on a 2v2 or 3v3 card and Rounds on a Solo Shuffle one.
      */
-    public const CARD_TABS = ['summary' => 'Summary', 'moments' => 'Moments', 'basics' => 'Basics', 'damage' => 'Damage & healing', 'numbers' => 'Numbers', 'notes' => 'Notes'];
+    public const CARD_TABS = ['summary' => 'Summary', 'moments' => 'Improve', 'basics' => 'Basics', 'damage' => 'Damage & healing', 'numbers' => 'Numbers', 'notes' => 'Notes'];
 
     /**
      * A game card, in the app or on the site (2026-12-02, Chriso: "add a measure to see what tabs

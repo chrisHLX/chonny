@@ -24,6 +24,32 @@ product itself. The map of this work: `match-review.md`.
 
 The spell data below stays the foundation: every coaching read sees a button only through it.
 
+## Skill is a habit, expressed through a spec, against a comp (2026-12-28)
+
+Chriso's model, and the way MindCollector should look for what makes a player better:
+
+1. **The habit is general.** Avoiding crowd control, controlling the enemy healer in your goes, kicking, staying
+   active. A habit belongs to the player, whatever they play.
+2. **The spec decides how it is done.** Avoiding control as a Discipline Priest is line of sight, a timed Fade
+   (with Phase Shift), fear immunity. A Preservation Evoker does it by flying. Same habit, different buttons.
+3. **The comp decides what it asks for.** Against heavy control, such as mage and warlock, the same habit may
+   need other timing, talents and playstyle than it does against a melee team.
+
+So a read goes down three levels: which habit, how this spec does it, and what better players of the spec do
+about it against this kind of comp. It applies to every habit and role, damage included.
+
+**The comparison is with better players, not with the players you meet.** Matchmaking pairs equals, so win
+rates sit near 50% and the opponents of your own spec are about your level. "Better" comes from outside the
+games being read (best rating, Gladiator seasons). Each player counts once, is set against their own spec, and
+a result has to hold in two separate halves of the players.
+
+**Comps are grouped by what they ask of you** (how much control they aim at you, cast or instant), not by exact
+matchup: nearly every exact matchup has too few games to read.
+
+**A habit has to earn its place.** It is shown as something to work on only if better players do it more. If it
+goes with winning but not with better players, the page says so. First test, and what it changed:
+`docs/learning/population-findings-2026-12-28-players.md`.
+
 ## The platform (2026-10-17)
 
 **MindCollector is a platform, one game at a time.** The same idea (read a player's own games against
@@ -282,3 +308,4 @@ Sections in `CLAUDE.md` and elsewhere describing the older learning-platform dir
 7. **Improvement as a validated feedback loop (2026-10-23)** — the coach is judged by whether its reads are right, change what a player does, and improve results, not by how good its explanations sound. The reasoning behind it becomes Training, a section across every game.
 8. **A library of how arena is played (2026-10-26)** — the best players' games made searchable by competitive situation, with their timelines and video; a player's own analysis is how the library fills. To be proved with about a hundred high-rated games before more is built.
 9. **Data players own, tools that read it (current, 2026-12-01)** — the library becomes the players' own data, shared on their terms; tools (built by anyone) read the games a person picks, and credits pay the players whose games were read. The first tool compares two players of one spec (`docs/tools.md`).
+10. **Skill as habits (2026-12-28)** — how the coach of stage 5 finds what to work on: a general habit, how the spec does it, what the comp asks, read against better players rather than the ones you meet.

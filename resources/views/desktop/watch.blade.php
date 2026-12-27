@@ -968,6 +968,17 @@
     }
 
     setOffset(recorded ? recorded.offset : 0);
+
+    // Opened at a moment (2026-12-28): the Improve tab's Watch buttons link here with #r=ROUND&t=SECONDS.
+    // The desktop app draws this page from a string, with no address, and sets mcAt instead.
+    var at = /^#r=(\d+)&t=(\d+)/.exec(window.mcAt || location.hash);
+    if (at && rounds[+at[1]]) {
+        var go = function () { seek(rounds[+at[1]], Math.max(0, at[2] - LEAD - 2)); };
+        if (blankMode || vid.readyState >= 1) { go(); } else {
+            var once = false;
+            vid.addEventListener('loadedmetadata', function () { if (!once) { once = true; go(); } });
+        }
+    }
 })();
 </script>
 </body>

@@ -1,0 +1,189 @@
+{
+    "spec": "Unholy Death Knight",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "own-control",
+            "measure": "controlInCooldown",
+            "title": "Control their healer",
+            "how": "Your own control on them while Army of the Dead runs.",
+            "unit": "%",
+            "cooldown": "Army of the Dead",
+            "sides": 3,
+            "strong": 56,
+            "weaker": 30,
+            "icon": "Strangulate",
+            "heads": [
+                "Their healer",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    10
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Army of the Dead"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Strangulate"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                127,
+                19
+            ]
+        },
+        {
+            "key": "avoid-anti-magic-shell",
+            "measure": "avoidCast",
+            "title": "Shell the cast",
+            "how": "Press Anti-Magic Shell in the last second of the cast.",
+            "unit": "%",
+            "cooldown": 40,
+            "window": 1,
+            "button": "Anti-Magic Shell",
+            "strong": 13,
+            "weaker": null,
+            "icon": "Anti-Magic Shell",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": -3,
+                "end": 0,
+                "zone": [
+                    -1,
+                    0
+                ],
+                "marks": [
+                    {
+                        "at": -0.55,
+                        "spell": "Anti-Magic Shell"
+                    },
+                    {
+                        "at": 0,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "Too early",
+                "right": "In time"
+            },
+            "players": [
+                30,
+                1
+            ]
+        },
+        {
+            "key": "healer-locked",
+            "measure": "healerInCooldown",
+            "title": "Lock their healer",
+            "how": "2 seconds or more of control while Army of the Dead runs. A partner's counts.",
+            "unit": "%",
+            "seconds": 8,
+            "least": 2,
+            "cooldown": "Army of the Dead",
+            "sides": 3,
+            "strong": 53,
+            "weaker": 39,
+            "icon": "Strangulate",
+            "button": "Strangulate",
+            "heads": [
+                "Their healer",
+                "Control",
+                "Lowest"
+            ],
+            "picture": {
+                "start": 0,
+                "end": 12,
+                "zone": [
+                    0,
+                    8
+                ],
+                "marks": [
+                    {
+                        "at": 0,
+                        "spell": "Army of the Dead"
+                    },
+                    {
+                        "at": 1.6,
+                        "spell": "Strangulate"
+                    }
+                ],
+                "left": "",
+                "right": "Any time here"
+            },
+            "players": [
+                127,
+                19
+            ]
+        },
+        {
+            "key": "kick",
+            "measure": "kickControl",
+            "title": "Kick their control",
+            "how": "Stop Polymorph, Fear, Cyclone and Hex with Mind Freeze.",
+            "unit": "%",
+            "buttonCooldown": 15,
+            "sides": 3,
+            "button": "Mind Freeze",
+            "strong": 28,
+            "weaker": 16,
+            "icon": "Mind Freeze",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                87,
+                14
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep pressing.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 39.0,
+            "weaker": 30.6,
+            "icon": "Vampiric Strike",
+            "players": [
+                127,
+                19
+            ]
+        }
+    ]
+}

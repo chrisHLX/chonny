@@ -1,0 +1,121 @@
+{
+    "spec": "Restoration Shaman",
+    "source": "docs/learning/plays-study-2026-12-28.md",
+    "plays": [
+        {
+            "key": "dispel",
+            "measure": "dispelControl",
+            "title": "Dispel your partner",
+            "how": "Take the control off them with Purify Spirit.",
+            "unit": "%",
+            "buttonCooldown": 8,
+            "removes": [
+                "Polymorph",
+                "Hammer of Justice",
+                "Psychic Scream",
+                "Fear",
+                "Sleep Walk",
+                "Freezing Trap",
+                "Howl of Terror",
+                "Ring of Frost",
+                "Strangulate",
+                "Seduction",
+                "Silence",
+                "Song of Chi-Ji",
+                "Blinding Light",
+                "Repentance"
+            ],
+            "sides": 3,
+            "button": "Purify Spirit",
+            "strong": 67,
+            "weaker": 44,
+            "icon": "Purify Spirit",
+            "heads": [
+                "Partner held",
+                "You",
+                "Lowest"
+            ],
+            "players": [
+                45,
+                9
+            ]
+        },
+        {
+            "key": "ground",
+            "measure": "groundCast",
+            "title": "Ground the cast",
+            "how": "Drop Grounding Totem just before the cast ends.",
+            "unit": "%",
+            "buttonCooldown": 30,
+            "window": 3.5,
+            "pvpTalent": "Grounding Totem",
+            "button": "Grounding Totem",
+            "strong": 24,
+            "weaker": 13,
+            "icon": "Grounding Totem",
+            "heads": [
+                "They cast",
+                "You",
+                "Lowest"
+            ],
+            "picture": {
+                "start": -6,
+                "end": 0,
+                "zone": [
+                    -3,
+                    0
+                ],
+                "marks": [
+                    {
+                        "at": -1.6,
+                        "spell": "Grounding Totem"
+                    },
+                    {
+                        "at": 0,
+                        "spell": "Polymorph"
+                    }
+                ],
+                "left": "Too early",
+                "right": "In time"
+            },
+            "players": [
+                56,
+                15
+            ]
+        },
+        {
+            "key": "casts",
+            "measure": "perMinute",
+            "title": "Casts on enemies",
+            "how": "Keep casting at enemies between heals.",
+            "unit": "a minute",
+            "spells": null,
+            "at": "enemy",
+            "except": [
+                "Crusading Strikes",
+                "Empyrean Hammer",
+                "Combustion",
+                "Exterminate",
+                "Shadowy Apparition",
+                "Shadowy Apparitions",
+                "Throw Glaive",
+                "Shattered Souls",
+                "Soul Fragment",
+                "Blaze of Light",
+                "Doom Winds",
+                "Odyn's Fury Off-Hand",
+                "Secret Technique",
+                "Reclamation",
+                "Fatebound Coin (Tails)"
+            ],
+            "sides": 3,
+            "strong": 6.5,
+            "weaker": 5.0,
+            "icon": "Lava Burst",
+            "players": [
+                73,
+                16
+            ]
+        }
+    ]
+}
