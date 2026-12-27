@@ -1219,7 +1219,12 @@ internal sealed class MainForm : Form
 
     private bool _pageShown;
 
-    private async Task ShowPageAsync(string file)
+    /// <summary>A Watch link's place in the game (#r=ROUND&t=SECONDS, from the Improve tab), for a page drawn from a string.</summary>
+    private static string AtMoment(string html, string? at)
+        => at != null && System.Text.RegularExpressions.Regex.IsMatch(at, "^#r=\\d{1,2}&t=\\d{1,5}$")
+            ? html.Replace("<head>", $"<head><script>window.mcAt = \"{at}\";</script>", StringComparison.OrdinalIgnoreCase) : html;
+
+    private async Task ShowPageAsync(string file, string? moment = null)
     {
         _pageShown = true;
         if (string.IsNullOrEmpty(file) || string.IsNullOrEmpty(_settings.Key) || _view.CoreWebView2 == null) return;
@@ -1228,7 +1233,7 @@ internal sealed class MainForm : Form
         if (System.Text.RegularExpressions.Regex.Match(file, "^watch-([0-9a-f]{32})\\.html$") is { Success: true } watch
             && GamePlayedAt(watch.Groups[1].Value) is { } playedAt && (VideoFor(playedAt) ?? VideoLibrary.ForGame(LoadVideos(), playedAt)) is { } local)
         {
-            ShowVideo(local.Name);
+            ShowVideo(local.Name, at: moment);
             return;
         }
         try
@@ -1248,7 +1253,7 @@ internal sealed class MainForm : Form
                 withBase = at >= 0 ? withBase.Insert(at, bar) : withBase + bar;
             }
             _shownFile = file;
-            Show(withBase);
+            Show(AtMoment(withBase, moment));
         }
         catch (Exception e)
         {
@@ -1290,7 +1295,7 @@ internal sealed class MainForm : Form
         e.Cancel = true;
         var site = new Uri(_settings.ServerUrl);
         if (uri.Host == site.Host && uri.AbsolutePath.EndsWith(".html", StringComparison.OrdinalIgnoreCase) && !uri.AbsolutePath.StartsWith("/storage/"))
-            await ShowPageAsync(Path.GetFileName(uri.AbsolutePath));
+            await ShowPageAsync(Path.GetFileName(uri.AbsolutePath), uri.Fragment);
         else
             OpenUrl(e.Uri);
     }
@@ -1456,7 +1461,7 @@ internal sealed class MainForm : Form
 
     /// <param name="tool">"rename", "trim" or "delete": opened as the page loads (the list's menu, F2, Del).</param>
     /// <param name="toast">A line the page shows as it opens: what just happened.</param>
-    private async void ShowVideo(string name, string? tool = null, string? toast = null)
+    private async void ShowVideo(string name, string? tool = null, string? toast = null, string? at = null)
     {
         if (_view.CoreWebView2 == null) return;
         name = name.Replace('/', '\\');   // a link's path inside the videos folder
@@ -1480,7 +1485,7 @@ internal sealed class MainForm : Form
                     html = VideoLibrary.WithSrc(html, v);   // a trimmed file at a new address, not the old one from the cache
                     html = html.Contains("</body>", StringComparison.OrdinalIgnoreCase)
                         ? html.Replace("</body>", snippet + "</body>", StringComparison.OrdinalIgnoreCase) : html + snippet;
-                    Show(html.Replace("<head>", $"<head><base href=\"{_settings.ServerUrl}/\">", StringComparison.OrdinalIgnoreCase));
+                    Show(AtMoment(html.Replace("<head>", $"<head><base href=\"{_settings.ServerUrl}/\">", StringComparison.OrdinalIgnoreCase), at));
                     return;
                 }
             }

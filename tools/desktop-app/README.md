@@ -671,6 +671,12 @@ one of its testers, the index says `youtubeInvite: true` and the Videos tab's fi
 **YouTube uploads: testers for now**; clicking it opens Your games' YouTube box, which says to ask on
 Discord. Adding a tester, and what Google needs to open it to everyone: `docs/youtube-verification.md`.
 
+## Watch opens at the moment (0.6.52, 2026-12-28)
+
+A Watch link on the Improve page or a game's Improve tab ends in `#r=ROUND&t=SECONDS`. The window draws pages from a string, so a page
+has no address to read that from: `AtMoment` passes it as `window.mcAt`, and `watch.blade.php` reads either. Older versions open the
+timeline at its start (`docs/plays.md`).
+
 ## Problem reports (0.6.50, 2026-12-24)
 
 Until this, nothing on a player's PC reached us when it went wrong: the daily check email could not
