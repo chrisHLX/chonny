@@ -54,6 +54,10 @@ DR_RESET = 20.0                    # seconds after a control ends before its kin
 WANT = {'SPELL_CAST_START', 'SPELL_CAST_SUCCESS', 'SPELL_AURA_APPLIED', 'SPELL_AURA_REFRESH',
         'SPELL_AURA_REMOVED', 'SPELL_AURA_BROKEN', 'SPELL_AURA_BROKEN_SPELL', 'SPELL_MISSED',
         'SPELL_INTERRUPT', 'UNIT_DIED', 'SPELL_SUMMON'}
+# Lines whose advanced fields describe the unit hit or healed: health and position samples for situations.py.
+# Field 12 is that unit, 14/15 its health and maximum, 26/27 its position (12.1 logs); a swing's are 9 lower.
+HP_EVENTS = {'SPELL_DAMAGE': 12, 'SPELL_PERIODIC_DAMAGE': 12, 'SPELL_HEAL': 12, 'SPELL_PERIODIC_HEAL': 12,
+             'SWING_DAMAGE': 9, 'SWING_DAMAGE_LANDED': 9}
 AURA_CODE = {'SPELL_AURA_APPLIED': 'A', 'SPELL_AURA_REFRESH': 'F', 'SPELL_AURA_REMOVED': 'R',
              'SPELL_AURA_BROKEN': 'R', 'SPELL_AURA_BROKEN_SPELL': 'R'}
 
@@ -80,8 +84,27 @@ def extract(path):
     """One raw log -> one round: players, and every event that touches a player or a pet."""
     r = {'file': os.path.basename(path), 'bracket': None, 'date': None, 'players': {}, 'owner': {},
          'casts': [], 'starts': [], 'auras': [], 'misses': [], 'kicks': [], 'deaths': [], 'names': {},
-         'winner': None, 'end': 0.0}
+         'winner': None, 'end': 0.0, 'hp': [], 'pos': []}
     t0 = None
+    last_hp, last_pos = {}, {}
+
+    def sample(t, p, i):
+        # One health sample per unit per 0.5 s, one position per second.
+        g = p[i]
+        if not g.startswith('Player-') or len(p) <= i + 15:
+            return
+        try:
+            cur, mx = int(p[i + 2]), int(p[i + 3])
+            x, y = float(p[i + 14]), float(p[i + 15])
+        except ValueError:
+            return
+        if mx > 0 and t - last_hp.get(g, -9) >= 0.5:
+            last_hp[g] = t
+            r['hp'].append((t, g, round(100 * cur / mx)))
+        if t - last_pos.get(g, -9) >= 1.0:
+            last_pos[g] = t
+            r['pos'].append((t, g, round(x, 1), round(y, 1)))
+
     try:
         fh = gzip.open(path, 'rt', encoding='utf-8', errors='replace')
         for line in fh:
@@ -103,6 +126,9 @@ def extract(path):
             if ev == 'ARENA_MATCH_END':
                 r['winner'] = int(body.split(',')[1])
                 r['end'] = stamp(head) - t0 if t0 else 0.0
+                continue
+            if t0 is not None and ev in HP_EVENTS:
+                sample(round(stamp(head) - t0, 3), body.split(','), HP_EVENTS[ev])
                 continue
             if ev not in WANT or t0 is None:
                 continue
@@ -128,6 +154,8 @@ def extract(path):
                 if len(p) > 13 and p[13] != NIL and p[12] == src:
                     r['owner'][src] = p[13]
                 r['casts'].append((t, src, spell, dst if dst != NIL else ''))
+                if len(p) > 27 and p[12] == src:
+                    sample(t, p, 12)
             elif ev == 'SPELL_CAST_START':
                 r['starts'].append((t, src, spell))
             elif ev in AURA_CODE:
