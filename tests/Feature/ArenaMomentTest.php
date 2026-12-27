@@ -306,6 +306,22 @@ class ArenaMomentTest extends TestCase
         $this->assertEqualsWithDelta(3.0, $timeline['control'][0]['to'] - $timeline['control'][0]['from'], 0.01);
     }
 
+    public function test_a_cosmetic_polymorph_counts_as_control(): void
+    {
+        // Each cosmetic Polymorph lands under its own id; the spell data tags 118 only (2026-12-28).
+        $this->spell(118, 'Polymorph', 15, 'Incapacitate');
+
+        $timeline = app(ArenaMomentService::class)->readTimeline([
+            $this->aura('SPELL_AURA_APPLIED', 'Player-A', 'Player-F', 161354, 'Polymorph', '10:00:10.0000'),
+            $this->aura('SPELL_AURA_REMOVED', 'Player-A', 'Player-F', 161354, 'Polymorph', '10:00:13.0000'),
+            $this->aura('SPELL_AURA_APPLIED', 'Player-A', 'Player-F', 118, 'Polymorph', '10:00:40.0000'),
+            $this->aura('SPELL_AURA_REMOVED', 'Player-A', 'Player-F', 118, 'Polymorph', '10:00:43.0000'),
+        ], app(ArenaMomentService::class)->roster($this->metadata()));
+
+        $this->assertSame([['Polymorph', 'Incapacitate'], ['Polymorph', 'Incapacitate']],
+            array_map(fn ($c) => [$c['spell'], $c['dr']], $timeline['control']));
+    }
+
     public function test_a_garrote_bleed_is_not_read_as_a_silence(): void
     {
         // 703 is curated as a Silence because pressing it silences, but its aura in the log is the

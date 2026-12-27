@@ -1,5 +1,5 @@
 {
-    "_about": "Auras the combat log writes for crowd control under a name of their own, so no spell row carries them. crowdControl() adds each one by id, as `dr`, and the timeline credits the span to `as`, the button that was pressed. A list here and not a spell row, because a row would put the aura in the spec's kit and the Comps pages as a second, pressable spell. Found by tools/match-review/cdaudit.php, list 4 (docs/plan-overlay.md, \"Keeping cooldowns right\"). Hand-curated from the log: each entry names the aura's own measurement.",
+    "_about": "Auras the combat log writes for crowd control under a name of their own, so no spell row carries them. crowdControl() adds each one by id, as `dr`, and the timeline credits the span to `as`, the button that was pressed. A list here and not a spell row, because a row would put the aura in the spec's kit and the Comps pages as a second, pressable spell. Found by tools/match-review/cdaudit.php, list 4 (docs/plan-overlay.md, \"Keeping cooldowns right\"). Hand-curated from the log: each entry names the aura's own measurement. Since 2026-12-28 it also holds other versions of a control the spell data tags under one id only: cosmetic Polymorphs and Hexes, and versions a talent swaps in. tools/match-review/ccvariants.py finds them in the raw logs: an aura that shares a control's name and that its target almost never casts through (0.42 casts a second or less; free players cast 0.87). An aura that shares the name and is cast through (Rake's bleed, Charge, Ring of Frost 321329) is not control and does not belong here.",
     "auras": [
         {
             "auraId": 356727,
@@ -7,6 +7,125 @@
             "dr": "Silence",
             "as": "Chimaeral Sting",
             "note": "Chimaeral Sting's silence, the second of its three venoms. From 120 raw logs (2026-11-01): 51 of 80 casts reached it, a median 3.2s after the press (1.6s to 3.5s), lasting 3s. The curated line on 356719 tags only the cast, which writes no aura of that name, so every press was missing from the control spans."
+        },
+        {
+            "auraId": 161354,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 237 times, a median 3.0s, 0.02 casts a second by its target."
+        },
+        {
+            "auraId": 61305,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 142 times, a median 3.0s, 0.03 casts a second by its target."
+        },
+        {
+            "auraId": 28271,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 62 times, a median 3.0s, 0.04 casts a second by its target."
+        },
+        {
+            "auraId": 391622,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 44 times, a median 2.4s, 0 casts a second by its target."
+        },
+        {
+            "auraId": 28272,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 35 times, a median 2.4s, 0 casts a second by its target."
+        },
+        {
+            "auraId": 460392,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 29 times, a median 3.0s, 0.02 casts a second by its target."
+        },
+        {
+            "auraId": 277787,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 7 times, a median 3.0s, 0 casts a second by its target."
+        },
+        {
+            "auraId": 277792,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 6 times, a median 6.0s, 0 casts a second by its target."
+        },
+        {
+            "auraId": 161353,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 5 times, a median 3.0s, 0 casts a second by its target."
+        },
+        {
+            "auraId": 61721,
+            "name": "Polymorph",
+            "dr": "Incapacitate",
+            "as": "Polymorph",
+            "note": "A cosmetic Polymorph; the spell data tags 118 only. In the raw logs to 2026-12-25: 1 time, a median 6.0s, 0 casts a second by its target."
+        },
+        {
+            "auraId": 210873,
+            "name": "Hex",
+            "dr": "Incapacitate",
+            "as": "Hex",
+            "note": "A cosmetic Hex; the spell data tags 51514 only. In the raw logs to 2026-12-25: 39 times, a median 3.0s, 0.01 casts a second by its target."
+        },
+        {
+            "auraId": 269352,
+            "name": "Hex",
+            "dr": "Incapacitate",
+            "as": "Hex",
+            "note": "A cosmetic Hex; the spell data tags 51514 only. In the raw logs to 2026-12-25: 25 times, a median 3.0s, 0.15 casts a second by its target."
+        },
+        {
+            "auraId": 211015,
+            "name": "Hex",
+            "dr": "Incapacitate",
+            "as": "Hex",
+            "note": "A cosmetic Hex; the spell data tags 51514 only. In the raw logs to 2026-12-25: 4 times, a median 4.1s, 0 casts a second by its target."
+        },
+        {
+            "auraId": 221527,
+            "name": "Imprison",
+            "dr": "Incapacitate",
+            "as": "Imprison",
+            "note": "Another version of Imprison; the spell data tags 217832 only. In the raw logs to 2026-12-25: 145 times, a median 4.0s, 0.03 casts a second by its target."
+        },
+        {
+            "auraId": 203337,
+            "name": "Freezing Trap",
+            "dr": "Incapacitate",
+            "as": "Freezing Trap",
+            "note": "Another version of Freezing Trap; the spell data tags 3355 only. In the raw logs to 2026-12-25: 70 times, a median 4.0s, 0.03 casts a second by its target."
+        },
+        {
+            "auraId": 130616,
+            "name": "Fear",
+            "dr": "Disorient",
+            "as": "Fear",
+            "note": "Another version of Fear; the spell data tags 118699. In the raw logs to 2026-12-25: 9 times, a median 2.8s, 0.04 casts a second by its target."
+        },
+        {
+            "auraId": 357768,
+            "name": "Paralysis",
+            "dr": "Incapacitate",
+            "as": "Paralysis",
+            "note": "Another version of Paralysis; the spell data tags 115078. In the raw logs to 2026-12-25: 6 times, a median 1.1s, 0 casts a second by its target."
         }
     ]
 }
