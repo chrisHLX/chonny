@@ -779,12 +779,18 @@ def cmd_cooldowns(args):
         cd = float(data['cooldown']) if data and data['cooldown'] else None
         ch = data['charges'] if data else ''
         below = sum(1 for x in g if cd and x < 0.9 * cd)
+        # A press can log several cast lines (The Hunt's charge and impact, a channel's ticks), which makes
+        # p5 the gap between lines. No two real presses of a 15 s+ one-charge cooldown come within 10 s,
+        # so p5 of the gaps of 10 s or more is the cooldown measure for those (situations.py uses it).
+        long = [x for x in g if x >= 10]
+        p5_long = f'{long[min(len(long) - 1, int(0.05 * len(long)))]:.1f}' if len(long) >= 20 else ''
         rows.append((key[0], key[1], ','.join(map(str, sorted(ids[key]))), casts[key], len(who[key]), len(g),
                      f'{g[0]:.1f}', f'{q(0.05):.1f}', f'{q(0.10):.1f}', f'{q(0.25):.1f}', f'{q(0.5):.1f}',
-                     f'{cd:g}' if cd else '', ch, pct(below, len(g)) if cd else ''))
+                     f'{cd:g}' if cd else '', ch, pct(below, len(g)) if cd else '', p5_long))
     rows.sort()
     write_tsv('cooldowns.tsv', ['spec', 'spell', 'ids', 'casts', 'players', 'gaps', 'min', 'p5', 'p10', 'p25',
-                                'median', 'data_cooldown', 'data_charges', 'gaps_under_90pct_of_data'], rows)
+                                'median', 'data_cooldown', 'data_charges', 'gaps_under_90pct_of_data',
+                                'p5_of_gaps_over_10s'], rows)
     print(f'cooldowns.tsv: {len(rows)} spec/spell pairs with 20+ gaps between presses')
     if want or spec_f:
         print(f'  {"spec":14} {"spell":28} {"casts":>6} {"gaps":>5} {"min":>5} {"p5":>5} {"p10":>5} {"p25":>5} {"med":>5}  data cd/charges  under data')

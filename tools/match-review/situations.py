@@ -74,6 +74,27 @@ def kinds():
     return by_id, by_name
 
 
+def observed_gaps():
+    """(spec name, spell) -> the logs' shortest usual gap between presses, from gaps of 10 s or more (so the
+    several cast lines one press can log do not count), for buttons with 20+ such gaps."""
+    out = {}
+    path = f'{M.OUT}/cooldowns.tsv'
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as fh:
+            for row in csv.DictReader(fh, delimiter='\t'):
+                if row.get('p5_of_gaps_over_10s'):
+                    out[(row['spec'], row['spell'])] = float(row['p5_of_gaps_over_10s'])
+    return out
+
+
+def kit_contradicted(spec, spell, cd, charges, gaps):
+    """The logs' gap for a one-charge kit cooldown they contradict (pressed again in under half of it), else
+    None. Talents shorten some (Retribution's Avenging Wrath 30 s, Holy's Guardian Spirit 71 s), some are
+    pressed twice (Alter Time's return) and some have none (stored kits give Pyroblast 30 s; it is pressed whenever it is up)."""
+    g = gaps.get((spec, spell))
+    return round(g, 1) if charges == 1 and g is not None and cd and g < 0.5 * cd else None
+
+
 def observed_cooldowns():
     """(spec name, spell) -> (cooldown, charges): p5 of the gaps between presses, charges from the spell data."""
     out = {}
@@ -87,6 +108,10 @@ def observed_cooldowns():
             charges = int(row['data_charges']) if row['data_charges'] else 1
             # Two charges show as short gaps: the p5 is then not the cooldown, the spell data is.
             cd = data_cd if charges > 1 and data_cd else p5
+            # One press can log several cast lines (The Hunt): where the spell data gives a real cooldown,
+            # measure it from the gaps of 10 s or more instead.
+            if charges == 1 and cd < 10 and data_cd and data_cd >= 15 and row.get('p5_of_gaps_over_10s'):
+                cd = float(row['p5_of_gaps_over_10s'])
             if cd >= 10:
                 out[(row['spec'], row['spell'])] = (round(cd, 1), charges)
     return out
@@ -215,8 +240,10 @@ HEALERS = {'Discipline', 'Holy', 'Restoration', 'Mistweaver', 'Preservation'}
 # ---------------------------------------------------------------- export: stored rounds
 
 def export_stored(opts):
-    _spells, _specs = M.game_data()
+    _spells, specs = M.game_data()
     _, cc_name = kinds()
+    gaps = observed_gaps()
+    dropped = collections.Counter()
     path = opts.get('file', STORED)
     by_date = collections.defaultdict(list)
     goes = []
@@ -229,13 +256,16 @@ def export_stored(opts):
             if (a.get('version') or 0) < 16 or not a.get('timeline'):
                 skipped += 1
                 continue
-            rnd = stored_round(row, a, cc_name)
+            rnd = stored_round(row, a, cc_name, specs, gaps, dropped)
             if rnd:
                 by_date[rnd['date'][:7]].append(rnd)
                 g = stored_goes(rnd, a)
                 if g:
                     goes.append(g)
     print(f'{n} stored rounds, {skipped} too old to carry a timeline')
+    if dropped:
+        print(f'  kit cooldowns the logs contradict, set to the logs\' gap ({sum(dropped.values())} buttons): ' +
+              ', '.join(f'{sp} {cd:g}->{g:g} s ({k})' for (sp, cd, g), k in dropped.most_common(14)))
     write(by_date, 'stored')
     path = f'{OUT}/goes-stored.jsonl.gz'
     with gzip.open(path, 'wt', encoding='utf-8', compresslevel=6) as fh:
@@ -261,7 +291,7 @@ def stored_goes(rnd, a):
     return {'round': rnd['round'], 'source': 'stored', 'goes': out} if out else None
 
 
-def stored_round(row, a, cc_name):
+def stored_round(row, a, cc_name, specs=None, gaps=None, dropped=None):
     players = sorted(a['players'], key=lambda p: (0 if p['side'] == 'us' else 1, p['guid']))
     u = {p['guid']: i for i, p in enumerate(players)}
     tl = a['timeline']
@@ -303,10 +333,22 @@ def stored_round(row, a, cc_name):
     ev.sort(key=lambda e: e[0])
     length = max([e[0] for e in ev] or [0.0])
     mmr = a.get('mmr') or {}
+    def kit(p):
+        spec = (specs or {}).get(p.get('specExternalId'), '')
+        out = []
+        for k in p.get('kit') or []:
+            if not k.get('cd'):
+                continue
+            seen = kit_contradicted(spec, k['name'], k['cd'], k.get('charges', 1), gaps) if gaps else None
+            if seen is not None:
+                if dropped is not None:
+                    dropped[(k['name'], k['cd'], seen)] += 1
+                out.append({'spell': k['name'], 'cd': seen, 'charges': 1, 'from': 'observed'})
+                continue
+            out.append({'spell': k['name'], 'cd': k.get('cd'), 'charges': k.get('charges', 1), 'from': 'kit'})
+        return out
     units = [{'u': u[p['guid']], 'team': 0 if p['side'] == 'us' else 1, 'spec': p.get('specExternalId'),
-              'healer': bool(p.get('healer')), 'player': h(p['guid']),
-              'kit': [{'spell': k['name'], 'cd': k.get('cd'), 'charges': k.get('charges', 1), 'from': 'kit'}
-                      for k in p.get('kit') or [] if k.get('cd')]} for p in players]
+              'healer': bool(p.get('healer')), 'player': h(p['guid']), 'kit': kit(p)} for p in players]
     rec = next((u[p['guid']] for p in players if p.get('logger')), None)
     return {'format': FORMAT, 'source': 'stored', 'has': ['cast', 'aura', 'cc', 'kick', 'death', 'hp'],
             'round': h(f"{row.get('match_id')}:{row.get('sequence')}"),
