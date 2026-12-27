@@ -173,7 +173,11 @@ output in `E:\MindCollector\spell-refresh\last-run.log`. It is the hand refresh 
 
 **Every outcome is emailed** by the server (`ops:spell-update-report`: updated with the changes by
 class, no new data, skipped, or failed with why), and recorded in `storage/app/spell-refresh.json`,
-which the daily check reads: **Spell data** warns once a week passes with no check. The changes are
+which the daily check reads: **Spell data** warns once a week passes with no check, when the last
+check failed or was skipped, and when none has been recorded at all (2026-12-27: it was quiet until
+the first result, and the first weekly run, 23 Dec, was stopped midway, so a week without spell
+updates showed nothing). The server only hears from a run that finishes. The context check below
+warns the same way. The changes are
 on the site at `/wow/updates` (GameUpdatesService). By hand: `--dry-run` fetches and compares builds
 only; `--no-deploy` imports and checks here without committing (it skips the repo checks).
 

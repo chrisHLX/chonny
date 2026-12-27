@@ -247,58 +247,60 @@ class DailyReport extends Command
 
     /**
      * The weekly spell-data check (wow:weekly-spell-refresh on Chriso's PC, then ops:spell-update-report
-     * here): when it last ran and what it found. Quiet until the first check is recorded.
+     * here): when it last ran and what it found. A warning with no result recorded at all, and for a
+     * skip as well as a failure (2026-12-27): it was quiet until the first result, and the first run
+     * (23 Dec) was stopped midway, so a week of no spell updates showed nothing; and a skip (the repo
+     * on the PC not clean) leaves the spell data as stale as a failure does.
      */
     private function spellData(): void
     {
-        $path = storage_path('app/'.SpellUpdateReport::STATE);
-        if (! is_file($path)) {
-            return;
-        }
-        $state = json_decode((string) file_get_contents($path), true) ?: [];
-        $at = isset($state['checkedAt']) ? Carbon::parse($state['checkedAt']) : null;
-        $what = match ($state['result'] ?? null) {
+        $this->weeklyCheck('Spell data', 'weekly spell check', SpellUpdateReport::STATE, 'spell-refresh', fn (array $state) => match ($state['result'] ?? null) {
             'updated' => 'updated the site to build '.($state['build'] ?? '?'),
             'none' => 'found no new game data (build '.($state['build'] ?? '?').')',
             'skipped' => 'was skipped: '.($state['note'] ?? ''),
             'failed' => 'failed: '.($state['note'] ?? ''),
             default => 'left no result',
-        };
-        if (! $at || $at->lt(now()->subDays(8))) {
-            $this->add('Spell data', 'WARN', 'The weekly spell check last ran '.($at ? $at->diffForHumans() : 'never').' and '.$what.'. It runs from Task Scheduler on Chriso\'s PC, so the PC may have been off.',
-                ['The PC\'s log: E:\\MindCollector\\spell-refresh\\last-run.log']);
-
-            return;
-        }
-        $this->add('Spell data', ($state['result'] ?? '') === 'failed' ? 'WARN' : 'OK', 'The weekly spell check ran '.$at->diffForHumans().' and '.$what.'.');
+        });
     }
 
     /**
-     * The context check (context:refresh on Chriso's PC every 3-4 days, then ops:context-report
-     * here; docs/context.md). Quiet until the first check is recorded.
+     * One of the PC's Task Scheduler checks, from the state file its server report writes: WARN when
+     * none is recorded, when the last is over 8 days old, or when it failed or was skipped.
      */
-    private function contextCheck(): void
+    private function weeklyCheck(string $label, string $name, string $stateFile, string $logDir, \Closure $what): void
     {
-        $path = storage_path('app/'.ContextReport::STATE);
+        $log = 'The PC\'s log: E:\\MindCollector\\'.$logDir.'\\last-run.log';
+        $path = storage_path('app/'.$stateFile);
         if (! is_file($path)) {
+            $this->add($label, 'WARN', "No {$name} has been recorded on the server yet. It runs from Task Scheduler on Chriso's PC and reports here only when it finishes, so it hasn't finished a run.", [$log]);
+
             return;
         }
         $state = json_decode((string) file_get_contents($path), true) ?: [];
         $at = isset($state['checkedAt']) ? Carbon::parse($state['checkedAt']) : null;
-        $what = match ($state['result'] ?? null) {
+        $text = $what($state);
+        if (! $at || $at->lt(now()->subDays(8))) {
+            $this->add($label, 'WARN', 'The '.$name.' last ran '.($at ? $at->diffForHumans() : 'never').' and '.$text.'. It runs from Task Scheduler on Chriso\'s PC, so the PC may have been off.', [$log]);
+
+            return;
+        }
+        $this->add($label, in_array($state['result'] ?? '', ['failed', 'skipped'], true) ? 'WARN' : 'OK', 'The '.$name.' ran '.$at->diffForHumans().' and '.$text.'.');
+    }
+
+    /**
+     * The context check (context:refresh on Chriso's PC every 3-4 days, then ops:context-report
+     * here; docs/context.md). Warns as the spell check does (weeklyCheck, 2026-12-27): it was quiet
+     * until the first result and called a skip OK, and it skipped all week on a repo left unclean.
+     */
+    private function contextCheck(): void
+    {
+        $this->weeklyCheck('Context', 'context check', ContextReport::STATE, 'context', fn (array $state) => match ($state['result'] ?? null) {
             'added' => 'added '.($state['added'] ?? 0).' Blizzard '.Str::plural('post', (int) ($state['added'] ?? 0)),
             'none' => 'found nothing new from Blizzard',
             'skipped' => 'was skipped: '.($state['note'] ?? ''),
             'failed' => 'failed: '.($state['note'] ?? ''),
             default => 'left no result',
-        };
-        if (! $at || $at->lt(now()->subDays(8))) {
-            $this->add('Context', 'WARN', 'The context check last ran '.($at ? $at->diffForHumans() : 'never').' and '.$what.'. It runs from Task Scheduler on Chriso\'s PC, so the PC may have been off.',
-                ['The PC\'s log: E:\\MindCollector\\context\\last-run.log']);
-
-            return;
-        }
-        $this->add('Context', ($state['result'] ?? '') === 'failed' ? 'WARN' : 'OK', 'The context check ran '.$at->diffForHumans().' and '.$what.'.');
+        });
     }
 
     /** Errors in laravel.log over the last day, the commonest first. */
