@@ -1,7 +1,7 @@
 {
     "class": "Death Knight",
     "talent_tree_id": 750,
-    "fetched_at": "2026-12-16T04:15:27+00:00",
+    "fetched_at": "2026-12-27T00:19:00+00:00",
     "source": "Blizzard Game Data API (static-us, en_US)",
     "class_talents": {
         "nodes": [
@@ -718,7 +718,7 @@
                         "talent_name": "Death Strike",
                         "spell_id": 49998,
                         "spell_name": "Death Strike",
-                        "description": "Focuses dark power into a strike that deals 62 Physical damage and heals you for 20.00% of all damage taken in the last 5 sec, minimum 7.0% of maximum health.",
+                        "description": "Focuses dark power into a strike that deals 61 Physical damage and heals you for 20.00% of all damage taken in the last 5 sec, minimum 7.0% of maximum health.",
                         "cast_time": "Instant",
                         "cooldown": null,
                         "range": "Melee Range"
@@ -2652,7 +2652,7 @@
                             "talent_name": "Exterminate",
                             "spell_id": 441378,
                             "spell_name": "Exterminate",
-                            "description": "After Reaper's Mark explodes, your next 2 Obliterates or Frostscythes cost 1 Rune and summon 2 scythes to strike your enemies.\r\n\r\nThe first scythe strikes your target for 153 Shadowfrost damage and the second scythe strikes all enemies around your target for 62 Shadowfrost damage. Deals reduced damage beyond 8 targets.",
+                            "description": "After Reaper's Mark explodes, your next 2 Obliterates or Frostscythes cost 1 Rune and summon 2 scythes to strike your enemies.\r\n\r\nThe first scythe strikes your target for 156 Shadowfrost damage and the second scythe strikes all enemies around your target for 62 Shadowfrost damage. Deals reduced damage beyond 8 targets.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
@@ -2799,7 +2799,7 @@
                             "talent_name": "Heart Strike",
                             "spell_id": 206930,
                             "spell_name": "Heart Strike",
-                            "description": "Instantly strike the target and 1 other nearby enemy, causing 69 Physical damage, and reducing enemies' movement speed by 20% for 8 sec.",
+                            "description": "Instantly strike the target and 1 other nearby enemy, causing 68 Physical damage, and reducing enemies' movement speed by 20% for 8 sec.",
                             "cast_time": "Instant",
                             "cooldown": null,
                             "range": "Melee Range"
@@ -2968,7 +2968,7 @@
                             "talent_name": "Marrowrend",
                             "spell_id": 195182,
                             "spell_name": "Marrowrend",
-                            "description": "Smash the target, dealing 77 Physical damage and generating 3 charges of Bone Shield.\r\n\r\n Bone Shield\r\nSurrounds you with a barrier of whirling bones, increasing Armor by 110. Each melee attack against you consumes a charge. Lasts 30 sec or until all charges are consumed.",
+                            "description": "Smash the target, dealing 78 Physical damage and generating 3 charges of Bone Shield.\r\n\r\n Bone Shield\r\nSurrounds you with a barrier of whirling bones, increasing Armor by 110. Each melee attack against you consumes a charge. Lasts 30 sec or until all charges are consumed.",
                             "cast_time": "Instant",
                             "cooldown": null,
                             "range": "Melee Range"
@@ -3881,7 +3881,7 @@
                             "talent_name": "Exterminate",
                             "spell_id": 441378,
                             "spell_name": "Exterminate",
-                            "description": "After Reaper's Mark explodes, your next 2 Obliterates or Frostscythes cost 1 Rune and summon 2 scythes to strike your enemies.\r\n\r\nThe first scythe strikes your target for 155 Shadowfrost damage and the second scythe strikes all enemies around your target for 63 Shadowfrost damage. Deals reduced damage beyond 8 targets.",
+                            "description": "After Reaper's Mark explodes, your next 2 Obliterates or Frostscythes cost 1 Rune and summon 2 scythes to strike your enemies.\r\n\r\nThe first scythe strikes your target for 154 Shadowfrost damage and the second scythe strikes all enemies around your target for 62 Shadowfrost damage. Deals reduced damage beyond 8 targets.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
@@ -4486,7 +4486,7 @@
                             "talent_name": "Bloody Reflection",
                             "spell_id": 1279633,
                             "spell_name": "Bloody Reflection",
-                            "description": "While Blood Shield is active, taking direct damage reflects 38 Shadow damage back to the attacker. Blood Shield can now absorb up to 65% of your maximum health.",
+                            "description": "While Blood Shield is active, taking direct damage reflects 39 Shadow damage back to the attacker. Blood Shield can now absorb up to 65% of your maximum health.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
@@ -4741,7 +4741,7 @@
                             "talent_name": "Sanguinary Burst",
                             "spell_id": 1263781,
                             "spell_name": "Sanguinary Burst",
-                            "description": "When Blood Mist ends it deals 97 Shadow damage to 8 nearby enemies, healing you for 18% of the damage dealt. The damage is increased by 2% for every 1 Runic Power spent while Blood Mist was active.",
+                            "description": "When Blood Mist ends it deals 96 Shadow damage to 8 nearby enemies, healing you for 18% of the damage dealt. The damage is increased by 2% for every 1 Runic Power spent while Blood Mist was active.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
@@ -4938,7 +4938,7 @@
                             "talent_name": "Scourge Strike",
                             "spell_id": 55090,
                             "spell_name": "Scourge Strike",
-                            "description": "An unholy strike that deals 47 Shadow damage and causing your plagues on the target to erupt, dealing their damage an additional time at 35% effectiveness.\r\n\r\nApplies Virulent Plague or spreads it to a nearby enemy.",
+                            "description": "An unholy strike that deals 46 Shadow damage and causing your plagues on the target to erupt, dealing their damage an additional time at 35% effectiveness.\r\n\r\nApplies Virulent Plague or spreads it to a nearby enemy.",
                             "cast_time": "Instant",
                             "cooldown": null,
                             "range": "30 yd range"
@@ -5606,7 +5606,7 @@
                             "talent_name": "Festering Scythe",
                             "spell_id": 455397,
                             "spell_name": "Festering Scythe",
-                            "description": "Festering Strike now follows up with a Festering Scythe that costs no Runes.\r\n\r\nFestering Scythe\r\nSlashes through all enemies within 14 yds in front of you, dealing 34 Shadow damage and hastening all of your plagues on targets hit to deal damage 35% faster for 25 sec.",
+                            "description": "Festering Strike now follows up with a Festering Scythe that costs no Runes.\r\n\r\nFestering Scythe\r\nSlashes through all enemies within 14 yds in front of you, dealing 36 Shadow damage and hastening all of your plagues on targets hit to deal damage 35% faster for 25 sec.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
@@ -5666,7 +5666,7 @@
                             "talent_name": "Soul Reaper",
                             "spell_id": 343294,
                             "spell_name": "Soul Reaper",
-                            "description": "Rupture the soul of your enemy, dealing 157 Shadowfrost damage and causing the foe to take 20% increased damage from your diseases and minions for 8 sec.\r\n\r\nOnly usable on enemies below 35% maximum health.\r\n\r\nConsumes up to 3 Lesser Ghoul stacks to summon them instantly.",
+                            "description": "Rupture the soul of your enemy, dealing 155 Shadowfrost damage and causing the foe to take 20% increased damage from your diseases and minions for 8 sec.\r\n\r\nOnly usable on enemies below 35% maximum health.\r\n\r\nConsumes up to 3 Lesser Ghoul stacks to summon them instantly.",
                             "cast_time": "Instant",
                             "cooldown": "15 sec cooldown",
                             "range": "Melee Range"
@@ -6885,7 +6885,7 @@
                             "talent_name": "Forbidden Knowledge",
                             "spell_id": 1242158,
                             "spell_name": "Forbidden Knowledge",
-                            "description": "Army of the Dead siphons the power of the fallen, transforming Death Coil and Epidemic into Necrotic Coil and Graveyard for 30 sec.\r\n\r\nNecrotic Coil\r\nUnleash a vortex of necrotic energy and bone, dealing 72 Shadowstrike damage up to 3 foes and 22 Shadow damage to all pierced enemies.\r\n\r\nGraveyard\r\nThe dead erupt beneath all foes with Virulent Plague, dealing 38 Shadow damage and 18 Shadow damage to enemies nearby.",
+                            "description": "Army of the Dead siphons the power of the fallen, transforming Death Coil and Epidemic into Necrotic Coil and Graveyard for 30 sec.\r\n\r\nNecrotic Coil\r\nUnleash a vortex of necrotic energy and bone, dealing 72 Shadowstrike damage up to 3 foes and 22 Shadow damage to all pierced enemies.\r\n\r\nGraveyard\r\nThe dead erupt beneath all foes with Virulent Plague, dealing 39 Shadow damage and 18 Shadow damage to enemies nearby.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
@@ -7675,7 +7675,7 @@
                             "talent_name": "Exterminate",
                             "spell_id": 441378,
                             "spell_name": "Exterminate",
-                            "description": "After Reaper's Mark explodes, your next 2 Obliterates or Frostscythes cost 1 Rune and summon 2 scythes to strike your enemies.\r\n\r\nThe first scythe strikes your target for 156 Shadowfrost damage and the second scythe strikes all enemies around your target for 61 Shadowfrost damage. Deals reduced damage beyond 8 targets.",
+                            "description": "After Reaper's Mark explodes, your next 2 Obliterates or Frostscythes cost 1 Rune and summon 2 scythes to strike your enemies.\r\n\r\nThe first scythe strikes your target for 155 Shadowfrost damage and the second scythe strikes all enemies around your target for 61 Shadowfrost damage. Deals reduced damage beyond 8 targets.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
@@ -8232,7 +8232,7 @@
                             "talent_name": "Frostwyrm's Fury",
                             "spell_id": 279302,
                             "spell_name": "Frostwyrm's Fury",
-                            "description": "Summons a frostwyrm who breathes on all enemies within 40 yd in front of you, dealing 104 Frost damage, stunning enemies for 3 sec, and slowing movement speed by 50% for 10 sec.",
+                            "description": "Summons a frostwyrm who breathes on all enemies within 40 yd in front of you, dealing 101 Frost damage, stunning enemies for 3 sec, and slowing movement speed by 50% for 10 sec.",
                             "cast_time": "Instant",
                             "cooldown": "1.5 min cooldown",
                             "range": null
@@ -8504,7 +8504,7 @@
                             "talent_name": "Avalanche",
                             "spell_id": 207142,
                             "spell_name": "Avalanche",
-                            "description": "Casting Howling Blast with Rime active causes jagged icicles to fall on enemies nearby your target, applying Razorice and dealing 7 Frost damage.",
+                            "description": "Casting Howling Blast with Rime active causes jagged icicles to fall on enemies nearby your target, applying Razorice and dealing 8 Frost damage.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
@@ -8892,7 +8892,7 @@
                             "talent_name": "Frostbane",
                             "spell_id": 455993,
                             "spell_name": "Frostbane",
-                            "description": "Each foe struck with Glacial Advance has a chance to transform your next Frost Strike into Frostbane. The chance increases with the number of Razorice stacks on the target.\r\n\r\nFrostbane\r\nStart a frozen onslaught that strikes twice, unleashing the chilling essence of winter, dealing 24 Frost damage to all enemies caught in its wake with each strike.\r\n\r\nEach enemy struck reduces the damage dealt to the next foe by 5%, down to 40%.",
+                            "description": "Each foe struck with Glacial Advance has a chance to transform your next Frost Strike into Frostbane. The chance increases with the number of Razorice stacks on the target.\r\n\r\nFrostbane\r\nStart a frozen onslaught that strikes twice, unleashing the chilling essence of winter, dealing 25 Frost damage to all enemies caught in its wake with each strike.\r\n\r\nEach enemy struck reduces the damage dealt to the next foe by 5%, down to 40%.",
                             "cast_time": "Passive",
                             "cooldown": null,
                             "range": null
