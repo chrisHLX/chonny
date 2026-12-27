@@ -1,5 +1,5 @@
 """
-The situation format: exporters and the one shared reader (format 1, drafted 25 Dec).
+The situation format: exporters and the one shared reader (format 1, agreed with chat B 27 Dec).
 
 The spec is E:/MindCollector/research/situations/FORMAT.md. A file holds what happened (units and
 timed events); the state at any moment is derived here, so the logs, the stored rounds and the sim
@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mechanics as M  # noqa: E402
 
 FORMAT = 1
+INSTANT = 0.05    # a start whose cast comes within this is a proc-made instant, not a hard cast
 OUT = 'E:/MindCollector/research/situations'
 META = 'E:/MindCollector/arena-logs/metadata'
 STORED = 'E:/MindCollector/server-rounds/rounds-2026-12-13.jsonl.gz'
@@ -124,31 +125,44 @@ def log_round(r, spells, specs, cc_id, cds):
         return u.get(M.root(r, g)) if g else None
 
     ev = []
+    cast_at = collections.defaultdict(list)       # (source, spell) -> times, to spot instant "starts"
     for t, src, spell, dst in r['casts']:
+        cast_at[(src, spell)].append(t)
         a = unit(src)
         if a is not None:
-            ev.append([t, 'cast', a, names.get(spell, str(spell)), unit(dst)])
+            extra = {'id': spell, 'pet': True} if M.root(r, src) != src else {'id': spell}
+            ev.append([t, 'cast', a, names.get(spell, str(spell)), unit(dst), extra])
+    for v in cast_at.values():
+        v.sort()
     for t, src, spell in r['starts']:
         a = unit(src)
-        if a is not None:
-            ev.append([t, 'start', a, names.get(spell, str(spell))])
+        if a is None:
+            continue
+        # A proc can make a cast-time spell instant: the log still writes a start, with its cast at the same moment.
+        ts = cast_at.get((src, spell), [])
+        k = bisect.bisect_left(ts, t)
+        if k < len(ts) and ts[k] - t < INSTANT:
+            continue
+        ev.append([t, 'start', a, names.get(spell, str(spell)), {'id': spell}])
     for t, code, src, dst, spell, buff in r['auras']:
         b = u.get(dst)
         if b is None or code == 'F':
             continue
         name = names.get(spell, str(spell))
         if spell in cc_id and not buff:
-            ev.append([t, 'cc+' if code == 'A' else 'cc-', unit(src), b, name, cc_id[spell]])
+            ev.append([t, 'cc+' if code == 'A' else 'cc-', unit(src), b, name, cc_id[spell], {'id': spell}])
         else:
-            ev.append([t, 'aura+' if code == 'A' else 'aura-', unit(src), b, name, 'buff' if buff else 'debuff'])
+            ev.append([t, 'aura+' if code == 'A' else 'aura-', unit(src), b, name, 'buff' if buff else 'debuff',
+                       {'id': spell}])
     for t, src, dst, spell, typ in r['misses']:
         b = u.get(dst)
         if b is not None:
-            ev.append([t, 'miss', unit(src), b, names.get(spell, str(spell)), typ])
+            ev.append([t, 'miss', unit(src), b, names.get(spell, str(spell)), typ, {'id': spell}])
     for t, src, dst, spell, extra in r['kicks']:
         b = u.get(dst)
         if b is not None:
-            ev.append([t, 'kick', unit(src), b, names.get(spell, str(spell)), names.get(extra, str(extra)) if extra else None])
+            ev.append([t, 'kick', unit(src), b, names.get(spell, str(spell)),
+                       names.get(extra, str(extra)) if extra else None, {'id': spell}])
     for t, g in r['deaths']:
         if g in u:
             ev.append([t, 'death', u[g]])
@@ -205,6 +219,7 @@ def export_stored(opts):
     _, cc_name = kinds()
     path = opts.get('file', STORED)
     by_date = collections.defaultdict(list)
+    goes = []
     n = skipped = 0
     with gzip.open(path, 'rt', encoding='utf-8') as fh:
         for line in fh:
@@ -217,8 +232,33 @@ def export_stored(opts):
             rnd = stored_round(row, a, cc_name)
             if rnd:
                 by_date[rnd['date'][:7]].append(rnd)
+                g = stored_goes(rnd, a)
+                if g:
+                    goes.append(g)
     print(f'{n} stored rounds, {skipped} too old to carry a timeline')
     write(by_date, 'stored')
+    path = f'{OUT}/goes-stored.jsonl.gz'
+    with gzip.open(path, 'wt', encoding='utf-8', compresslevel=6) as fh:
+        for g in goes:
+            fh.write(json.dumps(g, separators=(',', ':'), ensure_ascii=False) + '\n')
+    print(f'  {path}: goes for {len(goes)} rounds (an annotation, for comparison only)')
+
+
+def stored_goes(rnd, a):
+    """MindCollector's goes for one stored round, units for guids and round times for go times.
+    A hand-defined concept: for comparing with where a model finds turning points, never an input or label."""
+    players = sorted(a['players'], key=lambda p: (0 if p['side'] == 'us' else 1, p['guid']))
+    u = {p['guid']: i for i, p in enumerate(players)}
+    out = []
+    for g in a.get('goes') or []:
+        f = float(g['from'])
+        out.append({'team': 0 if g.get('side') == 'us' else 1, 'from': round(f, 1), 'to': round(float(g['to']), 1),
+                    'tight': bool(g.get('good')), 'target': u.get(g.get('target')), 'kill': u.get(g.get('kill')),
+                    'kill_later': bool(g.get('killLater')),
+                    'links': [[round(f + l['t'], 1), l['spell'], l.get('cat'), u.get(l.get('by')), u.get(l.get('on'))]
+                              for l in g.get('links') or []],
+                    'forced': [[round(f + c['t'], 1), c['spell'], u.get(c.get('who'))] for c in g.get('forced') or []]})
+    return {'round': rnd['round'], 'source': 'stored', 'goes': out} if out else None
 
 
 def stored_round(row, a, cc_name):

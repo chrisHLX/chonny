@@ -1916,3 +1916,5 @@ over 957 Midnight raw rounds and every player in them.
   chance), with Deep Breath 2-6 s before. 24 presses, 10 of them tonight: a lead.
 - Method check: interrupts and immunities come out on top with no list given. DR resets at ~20 s
   (75% landed at 18-20 s, 93% at 20-22 s), as `GameMomentsService::DR_RESET` already assumed.
+  Corrected 27 Dec: Garrote's bleed (703) had been counted as a Silence; without it, 66% at 18-20 s and
+  92% at 20-22 s, and the third control in a chain lands 6% (immune). Fade and Phase Shift unchanged.

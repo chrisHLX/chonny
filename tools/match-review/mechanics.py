@@ -9,6 +9,7 @@ spell, from every player in every archived game. A player's read is one candidat
   python tools/match-review/mechanics.py answers [--show=Fade,Shadow Word: Death]
   python tools/match-review/mechanics.py cooldowns [--spell=Fade,...] [--spec=Discipline]
   python tools/match-review/mechanics.py around "Deep Breath" [--spec=Devastation] [--pair=X]
+  python tools/match-review/mechanics.py ccverify               lockout kinds checked against play (run first)
   python tools/match-review/mechanics.py dr
   python tools/match-review/mechanics.py stopped                 control casts that never finish, by enemy press
   python tools/match-review/mechanics.py timing --answer=Fade [--buff=Phase Shift]
@@ -29,6 +30,7 @@ Method notes (also in match-review-operations.md once settled):
   attempts; z is (landed - expected) over its binomial spread.
 - Held out: every rate is shown before and after a date cutoff (default: the median round date).
 """
+import bisect
 import collections
 import csv
 import datetime
@@ -202,7 +204,8 @@ def cmd_extract(_args):
 
 # ---------------------------------------------------------------- shared
 
-def game_data():
+def game_data(raw=False):
+    """Spell rows and spec names. Unless raw, a control kind the logs contradict (`ccverify`) is blanked."""
     spells, specs = {}, {}
     with open(f'{OUT}/spells.tsv', encoding='utf-8') as fh:
         for row in csv.DictReader(fh, delimiter='\t'):
@@ -210,6 +213,12 @@ def game_data():
     with open(f'{OUT}/specs.tsv', encoding='utf-8') as fh:
         for row in csv.DictReader(fh, delimiter='\t'):
             specs[int(row['spec_id'])] = row['spec']
+    if not raw and os.path.exists(f'{OUT}/cc-verify.tsv'):
+        with open(f'{OUT}/cc-verify.tsv', encoding='utf-8') as fh:
+            for row in csv.DictReader(fh, delimiter='\t'):
+                sid = int(row['spell_id'])
+                if row['verdict'] == 'not control' and sid in spells:
+                    spells[sid] = dict(spells[sid], cc_kind='')
     return spells, specs
 
 
@@ -549,6 +558,60 @@ def cmd_dr(args):
         print(f'  {b:2}-{b + 2:2}s {"+" if b == 30 else " "} {n:6} tries, landed {pct(land, n):>4}, immune {pct(imm, n):>4}')
 
 
+# ---------------------------------------------------------------- ccverify
+
+CC_VERIFY_RATIO = 0.75   # a lockout whose target casts at 3/4 of everyone's usual rate is not locking anything
+
+
+def cmd_ccverify(args):
+    """Check each lockout kind in the spell data against play: under a real stun, silence, disorient or
+    incapacitate the target almost never casts. An aura its target keeps casting through is not control
+    (Garrote's bleed, 703, carries the Silence of its talent in the spell data). Writes cc-verify.tsv,
+    which game_data() then applies to every command and to situations.py."""
+    _pos, opts = args
+    spells, _ = game_data(raw=True)
+    rs, names, _c = rounds(opts)
+    lock = {k.strip() for k in LOCKOUT.split(',')}
+    stat = collections.defaultdict(lambda: [0, 0.0, 0, []])   # windows, seconds, casts inside, durations
+    for r in rs:
+        casts = collections.defaultdict(list)
+        for t, src, _spell, _dst in r['casts']:
+            casts[root(r, src)].append(t)
+        for v in casts.values():
+            v.sort()
+        open_ = {}
+        for t, code, _src, dst, spell, buff in sorted(r['auras'], key=lambda a: a[0]):
+            if buff or (spells.get(spell) or {}).get('cc_kind') not in lock or dst not in r['players']:
+                continue
+            if code == 'A':
+                open_[(dst, spell)] = t
+            elif code == 'R' and (dst, spell) in open_:
+                s = open_.pop((dst, spell))
+                if t - s <= 0.5:
+                    continue
+                ts = casts.get(dst, [])
+                inside = bisect.bisect_left(ts, t - 0.2) - bisect.bisect_right(ts, s + 0.2)   # not the edges
+                st = stat[spell]
+                st[0] += 1
+                st[1] += t - s
+                st[2] += max(inside, 0)
+                st[3].append(t - s)
+    base = sum(len(r['casts']) for r in rs) / max(sum(r['end'] * len(r['players']) for r in rs), 1)
+    rows = []
+    for sid, (w, secs, n, ds) in stat.items():
+        rate = n / secs if secs else 0.0
+        verdict = 'too few' if w < 20 else 'not control' if rate >= CC_VERIFY_RATIO * base else 'control'
+        rows.append((sid, names.get(sid, spells[sid]['name']), spells[sid]['cc_kind'], w,
+                     round(statistics.median(ds), 1), round(rate, 2), round(base, 2), verdict))
+    rows.sort(key=lambda x: -x[5])
+    write_tsv('cc-verify.tsv', ['spell_id', 'name', 'kind', 'windows', 'median_s', 'casts_per_s',
+                                'everyone_casts_per_s', 'verdict'], rows)
+    print(f'{len(rs)} rounds; everyone casts {base:.2f} a second. Casts a second by the target while the aura is on:')
+    for x in rows[:12]:
+        print(f'  {x[5]:.2f}  {x[1][:30]:30} ({x[0]}) {x[2]:12} {x[3]:5} windows, median {x[4]} s  {x[7]}')
+    print(f'  ... {len(rows)} lockout auras, {sum(x[7] == "not control" for x in rows)} not control -> cc-verify.tsv')
+
+
 # ---------------------------------------------------------------- timing
 
 def cmd_timing(args):
@@ -875,7 +938,7 @@ def main():
         return
     cmd, args = sys.argv[1], parse_args(sys.argv[2:])
     {'extract': cmd_extract, 'answers': cmd_answers, 'cooldowns': cmd_cooldowns, 'around': cmd_around,
-     'dr': cmd_dr, 'stopped': cmd_stopped, 'timing': cmd_timing}[cmd](args)
+     'dr': cmd_dr, 'stopped': cmd_stopped, 'timing': cmd_timing, 'ccverify': cmd_ccverify}[cmd](args)
 
 
 if __name__ == '__main__':
