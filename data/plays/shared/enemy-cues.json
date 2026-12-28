@@ -1,0 +1,222 @@
+{
+ "about": "What each spec brings that a play answers: control with a cast time, and control of 3 seconds or more a dispel in data/plays can remove, each with the percent of its rounds it was used in (20% or more; specs with 40 rounds or more). From the 13 Dec 2026 rounds: E:/MindCollector/research/players/before.",
+ "specs": {
+  "Affliction Warlock": {
+   "casts": {
+    "Fear": 78
+   },
+   "removable": {
+    "Fear": 39,
+    "Howl of Terror": 35
+   }
+  },
+  "Arcane Mage": {
+   "casts": {
+    "Polymorph": 81
+   },
+   "removable": {
+    "Polymorph": 42,
+    "Ring of Frost": 23
+   }
+  },
+  "Arms Warrior": {
+   "casts": {},
+   "removable": {}
+  },
+  "Assassination Rogue": {
+   "casts": {},
+   "removable": {}
+  },
+  "Augmentation Evoker": {
+   "casts": {
+    "Sleep Walk": 90
+   },
+   "removable": {
+    "Sleep Walk": 66
+   }
+  },
+  "Balance Druid": {
+   "casts": {
+    "Cyclone": 90
+   },
+   "removable": {}
+  },
+  "Beast Mastery Hunter": {
+   "casts": {},
+   "removable": {
+    "Freezing Trap": 69
+   }
+  },
+  "Demonology Warlock": {
+   "casts": {
+    "Fear": 92
+   },
+   "removable": {
+    "Fear": 78,
+    "Howl of Terror": 52
+   }
+  },
+  "Destruction Warlock": {
+   "casts": {
+    "Fear": 81,
+    "Seduction": 29
+   },
+   "removable": {
+    "Fear": 44,
+    "Seduction": 24,
+    "Howl of Terror": 21
+   }
+  },
+  "Devastation Evoker": {
+   "casts": {
+    "Sleep Walk": 86
+   },
+   "removable": {
+    "Sleep Walk": 53
+   }
+  },
+  "Devourer Demon Hunter": {
+   "casts": {},
+   "removable": {}
+  },
+  "Discipline Priest": {
+   "casts": {
+    "Mind Control": 26
+   },
+   "removable": {
+    "Psychic Scream": 49
+   }
+  },
+  "Elemental Shaman": {
+   "casts": {
+    "Hex": 76
+   },
+   "removable": {}
+  },
+  "Enhancement Shaman": {
+   "casts": {
+    "Hex": 68
+   },
+   "removable": {}
+  },
+  "Feral Druid": {
+   "casts": {
+    "Cyclone": 85
+   },
+   "removable": {}
+  },
+  "Fire Mage": {
+   "casts": {
+    "Polymorph": 96
+   },
+   "removable": {
+    "Polymorph": 64
+   }
+  },
+  "Frost Death Knight": {
+   "casts": {},
+   "removable": {
+    "Strangulate": 63
+   }
+  },
+  "Frost Mage": {
+   "casts": {
+    "Polymorph": 91
+   },
+   "removable": {
+    "Polymorph": 56
+   }
+  },
+  "Fury Warrior": {
+   "casts": {},
+   "removable": {}
+  },
+  "Havoc Demon Hunter": {
+   "casts": {},
+   "removable": {}
+  },
+  "Holy Paladin": {
+   "casts": {},
+   "removable": {
+    "Hammer of Justice": 79,
+    "Blinding Light": 24
+   }
+  },
+  "Holy Priest": {
+   "casts": {
+    "Mind Control": 43
+   },
+   "removable": {
+    "Psychic Scream": 61
+   }
+  },
+  "Marksmanship Hunter": {
+   "casts": {},
+   "removable": {
+    "Freezing Trap": 69
+   }
+  },
+  "Mistweaver Monk": {
+   "casts": {},
+   "removable": {
+    "Song of Chi-Ji": 30
+   }
+  },
+  "Preservation Evoker": {
+   "casts": {
+    "Sleep Walk": 93
+   },
+   "removable": {
+    "Sleep Walk": 71
+   }
+  },
+  "Restoration Druid": {
+   "casts": {
+    "Cyclone": 87
+   },
+   "removable": {}
+  },
+  "Restoration Shaman": {
+   "casts": {
+    "Hex": 71
+   },
+   "removable": {}
+  },
+  "Retribution Paladin": {
+   "casts": {},
+   "removable": {
+    "Hammer of Justice": 80,
+    "Blinding Light": 23
+   }
+  },
+  "Shadow Priest": {
+   "casts": {
+    "Mind Control": 25
+   },
+   "removable": {
+    "Silence": 89,
+    "Psychic Scream": 70
+   }
+  },
+  "Subtlety Rogue": {
+   "casts": {},
+   "removable": {}
+  },
+  "Survival Hunter": {
+   "casts": {},
+   "removable": {
+    "Freezing Trap": 81
+   }
+  },
+  "Unholy Death Knight": {
+   "casts": {},
+   "removable": {
+    "Strangulate": 74
+   }
+  },
+  "Windwalker Monk": {
+   "casts": {},
+   "removable": {}
+  }
+ }
+}

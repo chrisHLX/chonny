@@ -449,6 +449,12 @@ attention to UI/UX"; crop was left out on purpose. Retail videos and Forever fig
   put in A's place plays at A's length until the address changes.
 - **Only the clip a page is showing can be changed** from it (`OnClipMessage` checks the name against
   `_shownVideo`): the Watch page comes from the website, and no page can name another file.
+- **0.7.0 (2026-12-28).** Settings in five sections that save as you change them (`SettingsForm`; `--settings-test`, `--settings-shot`). The
+  bottom bar is Sync, the recording light and Settings; Update, Activity and Website moved into Settings > About. `WhatsNew` shows one page
+  the first time a version with something to say opens (change `For` and the text for the next one). Offline is said once and logged once.
+  This game lists your plays against the team (`LiveGame.Matchup`, `ApiClient.AgainstAsync`; `--check-live` prints what it asked). `Logger`
+  is found again each arena visit: it stuck to the first character played, so after switching, no side was yours. `ForeverRecorder.MakeLonger`
+  gives each longer clip its own temporary name: a fight that went on twice reused one and failed with 0x80070323.
 - **A whole Forever game: rename and delete from outside its clips (0.6.51, 2026-12-25).** Chriso: "a
   button to delete videos outside of the individual video so you can delete and rename the group from
   outside". A game with several fights is one row in Fights, and had no menu: now a right-click on it

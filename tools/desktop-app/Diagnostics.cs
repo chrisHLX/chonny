@@ -732,6 +732,7 @@ internal static class Diagnostics
         var report = new StringBuilder();
         var live = new LiveGame();
         var empty = new Dictionary<string, System.Text.Json.JsonElement>();
+        (string Spec, List<string> Them)? matchup = null;   // as "This game" asks the website for your plays (0.7.0)
         void Dump(string why)
         {
             var s = live.Snapshot(empty);
@@ -739,6 +740,8 @@ internal static class Diagnostics
             report.AppendLine($"{s["zone"]} · {s["bracket"]} · round {s["round"]} ({why})");
             foreach (var p in s["players"]!.AsArray())
                 report.AppendLine($"    {p!["side"],-5} {p["name"],-16} {p["spec"],-24} {((bool)p["you"]! ? "you" : "")}");
+            report.AppendLine(matchup is { } m ? $"    plays asked for: {m.Spec} against {string.Join(", ", m.Them)}" : "    plays never asked for");
+            matchup = null;
         }
         var n = 0;
         long pos = 0;
@@ -762,6 +765,7 @@ internal static class Diagnostics
                 if (++n < fromLine) continue;
                 if (line.Contains("ARENA_MATCH_START,", StringComparison.Ordinal)) Dump("before the next round");
                 live.OnLine(line);
+                if (n % 50 == 0) matchup ??= live.Matchup();
                 if (line.Contains("ARENA_MATCH_END,", StringComparison.Ordinal)) { Dump("at the end"); report.AppendLine(); }
             }
             report.AppendLine($"{ends.Count} game end(s). What the sender finds in the log as it stood at each (WoW running, so only finished rounds):");

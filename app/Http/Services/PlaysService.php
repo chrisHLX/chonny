@@ -88,6 +88,71 @@ class PlaysService
         ], $files));
     }
 
+    /**
+     * Your plays for the team in front of you, the ones they give you most chances at first (2026-12-28). What an enemy
+     * brings decides which plays come up (three chances a round to kick a Balance Druid's control, 0.2 against a
+     * Discipline Priest), while how often stronger players make a play mostly follows the play: so this picks and
+     * orders, and quotes each play's own rate. data/plays/shared/enemy-cues.json; docs/plays.md, "Against a team".
+     *
+     * @param  array<int, string>  $them  the enemy specs
+     * @return array<int, array{title: string, how: string, icon: ?string, unit: string, strong: float|int, cues: array<int, array{spell: ?string, icon: ?string, spec: string, color: string}>}>
+     */
+    public function against(string $spec, array $them, int $most = 4): array
+    {
+        $brings = self::$cues ??= json_decode(file_get_contents(base_path('data/plays/shared/enemy-cues.json')), true)['specs'];
+        $healer = collect($them)->first(fn ($s) => in_array($s, self::HEALERS, true));
+        $rows = [];
+        foreach (self::definition($spec)['plays'] ?? [] as $n => $play) {
+            if (isset($play['sides']) && $play['sides'] !== count($them)) {
+                continue;
+            }
+            $cues = [];
+            foreach (array_unique($them) as $foe) {
+                $spells = match ($play['measure']) {
+                    'avoidCast' => $brings[$foe]['casts'] ?? [],
+                    'kickControl', 'groundCast' => array_diff_key($brings[$foe]['casts'] ?? [], array_flip(self::NEVER_STOPPED)),
+                    'dispelControl' => array_intersect_key($brings[$foe]['removable'] ?? [], array_flip($play['removes'])),
+                    'answerCooldown' => isset($play['cooldowns'][$foe]) ? [$play['cooldowns'][$foe] => 100] : [],
+                    default => [],
+                };
+                foreach ($spells as $spell => $share) {
+                    $cues[] = ['spell' => $spell, 'spec' => $foe, 'share' => $share];
+                }
+            }
+            if ($cues === [] && $healer !== null && in_array($play['measure'], ['healerInGoes', 'controlInPartner', 'healerInCooldown', 'controlInCooldown'], true)) {
+                $cues[] = ['spell' => null, 'spec' => $healer, 'share' => 0];   // always there: after what this team in particular brings
+            }
+            if ($cues !== []) {
+                usort($cues, fn ($a, $b) => $b['share'] <=> $a['share']);
+                $rows[] = ['play' => $play, 'cues' => $cues, 'order' => [-array_sum(array_column($cues, 'share')), $n]];
+            }
+        }
+        usort($rows, fn ($a, $b) => $a['order'] <=> $b['order']);
+        $rows = array_slice($rows, 0, $most);
+
+        $icons = $this->icons->for(array_values(array_unique(array_filter(array_merge(...array_map(fn ($r) => [$r['play']['icon'], ...array_column($r['cues'], 'spell')], $rows ?: [['play' => ['icon' => null], 'cues' => []]]))))));
+        $specs = Specialization::query()->with('gameClass')->get()->keyBy(fn ($s) => $s->name.' '.$s->gameClass?->name);
+
+        return array_map(fn ($r) => [
+            'title' => $r['play']['title'],
+            'how' => $r['play']['how'],
+            'icon' => DesktopAsset::icon(($icons[$r['play']['icon']] ?? null)?->icon_name),
+            'unit' => $r['play']['unit'],
+            'strong' => $r['play']['strong'],
+            'cues' => array_map(fn ($c) => [
+                'spell' => $c['spell'],
+                'icon' => $c['spell'] !== null ? DesktopAsset::icon(($icons[$c['spell']] ?? null)?->icon_name)
+                    : (($specs[$c['spec']] ?? null)?->icon_name ? DesktopAsset::url('spec-icons/'.$specs[$c['spec']]->icon_name) : null),
+                'spec' => $c['spec'],
+                'color' => config('wow_classes.colors')[($specs[$c['spec']] ?? null)?->gameClass?->slug] ?? '#B3B3B3',
+            ], array_slice($r['cues'], 0, 4)),
+        ], $rows);
+    }
+
+    private static ?array $cues = null;
+
+    private const HEALERS = ['Discipline Priest', 'Holy Priest', 'Holy Paladin', 'Restoration Druid', 'Restoration Shaman', 'Mistweaver Monk', 'Preservation Evoker'];
+
     /** The files a page of plays is drawn from, for the pages' signatures. */
     public static function files(): array
     {

@@ -32,5 +32,13 @@ a figure rests on; `weaker: null` means too few to show, and the page leaves tha
 **What decides the one play.** The first in the file where you are under 88% of the stronger players' rate, on 20 or more
 chances. "You" is your latest 200 chances (50 rounds for a play counted by the minute), so practice shows.
 
+**Against a team (28 Dec).** `PlaysService::against(your spec, their specs)`: your plays for the team in front of you, on each comp's page
+(`plays-against`) and on the app's This game (`POST /api/coach/against`, asked once a matchup). From 3,537 rounds: **who you face decides which
+plays come up** (chances to kick a control: Balance Druid 3.0 a round, Discipline Priest 0.2), while how often stronger players make one mostly
+follows the play (their control on a healer is 48 to 54% whoever the healer is). Kicks differ most (Fire Mage 37%, Restoration Druid 14%), but
+that mixes in who has which kick, so the page quotes the play's own rate. `data/plays/shared/enemy-cues.json` holds what each spec brings;
+scripts: `E:/MindCollector/research/players/before/` (study.php K 8 OUT, ana.py, write_cues.py). WoW's log names the enemy team only as the
+gates open, so This game can't show it in the prep room.
+
 **Left out, and why.** Mass Dispel on Ice Block and Deathmark into a defensive need the defensive uptimes, which `RoundSlim` drops; adding them
 recuts every player's copies on the server. Pain Suppression's numbers are an early sign (44 weaker players), and Assassination has 19 weaker players.

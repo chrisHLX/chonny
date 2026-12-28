@@ -17,6 +17,8 @@ Route::get('/coach/app-version', [\App\Http\Controllers\AppDownloadController::c
 
 // Notes, Ctrl+Shift+M marks, and the players in the game being played, from the app (CoachAppController).
 Route::post('/coach/note', [\App\Http\Controllers\Api\CoachAppController::class, 'note'])->name('api.coach.note');
+// Your plays for the team in front of you, asked once a round as the gates open (app 0.7).
+Route::post('/coach/against', [\App\Http\Controllers\Api\CoachAppController::class, 'against'])->middleware('throttle:30,1,app-against')->name('api.coach.against');
 Route::post('/coach/players', [\App\Http\Controllers\Api\CoachAppController::class, 'players'])->name('api.coach.players');
 // The app's problems and its daily check-in (0.6.50, 2026-12-24; Api\CoachReportController).
 Route::post('/coach/report', [\App\Http\Controllers\Api\CoachReportController::class, 'store'])->name('api.coach.report');

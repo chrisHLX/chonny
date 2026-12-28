@@ -104,4 +104,16 @@ class CoachAppTest extends TestCase
             ]);
         Queue::assertPushed(FetchPlayerExperience::class, fn ($job) => $job->players === ['New-Realm-US']);
     }
+
+    public function test_the_app_gets_your_plays_for_the_team_in_front_of_you(): void
+    {
+        $body = ['spec' => 'Discipline Priest', 'them' => ['Fire Mage', 'Assassination Rogue', 'Restoration Druid']];
+        $this->postJson('/api/coach/against', $body)->assertUnauthorized();
+
+        $key = User::factory()->create()->issueCoachToken();
+        $ask = fn (array $b) => $this->withHeader('Authorization', 'Bearer '.$key)->postJson('/api/coach/against', $b);
+        $ask($body)->assertOk()->assertJsonFragment(['title' => 'Fade the cast'])->assertJsonStructure(['plays' => [['title', 'how', 'icon', 'strong', 'cues' => [['spell', 'icon', 'spec', 'color']]]]]);
+        $ask(['spec' => 'Discipline Priest', 'them' => 'x'])->assertStatus(422);
+        $ask(['spec' => 'Spec 999', 'them' => ['Fire Mage']])->assertOk()->assertExactJson(['plays' => []]);
+    }
 }

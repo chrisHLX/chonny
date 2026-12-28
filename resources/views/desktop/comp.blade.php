@@ -163,6 +163,8 @@
     <div class="box small muted">Fewer than 10 games, so treat these patterns as early signs.</div>
 @endif
 
+@includeWhen(! empty($c['plays']), 'desktop.partials.plays-against', ['plays' => $c['plays'] ?? []])
+
 {{-- ============================== enemy goes --}}
 <div class="section">
     <div class="label">@include('desktop.partials.icon', ['n' => 'swords'])Enemy goes <span class="aside">{{ $g['count'] }} in all, {{ $g['perGame'] }} a game{{ $g['firstAt'] !== null ? ', the first at '.$g['firstAt'].'s (median)' : '' }}. Killed one of you: {{ $g['killed'] }}</span></div>

@@ -70,7 +70,7 @@ class CompLibraryService
     /** What changes every page's drawing: this code, its view, the kick lists and the spell data. */
     public function codeSignature(): string
     {
-        return implode('|', array_map(fn ($f) => $f.':'.filemtime($f), [__FILE__, resource_path('views/desktop/comp.blade.php'), resource_path('views/desktop/partials/styles.blade.php'), app_path('Support/SpellTips.php')]))
+        return implode('|', array_map(fn ($f) => $f.':'.filemtime($f), [__FILE__, resource_path('views/desktop/comp.blade.php'), resource_path('views/desktop/partials/styles.blade.php'), app_path('Support/SpellTips.php'), resource_path('views/desktop/partials/plays-against.blade.php'), ...PlaysService::files()]))
             // What to kick on them reads the priority files (KickPriorities).
             .'|kicks:'.KickPriorities::signature()
             // Tooltips come from the spell data.
@@ -144,11 +144,21 @@ class CompLibraryService
                 'name' => $model['name'], 'nick' => $model['nick'], 'games' => $model['games'],
                 'won' => $model['record'][0], 'lost' => $model['record'][1], 'last' => $model['last'],
                 'characters' => $model['characters'],
-                'html' => view('desktop.comp', ['c' => $model])->render(),
+                'html' => view('desktop.comp', ['c' => $model + ['plays' => $this->plays($games)]])->render(),
             ];
         }
 
         return $out;
+    }
+
+    /** Your plays against this comp, for the spec you met it on most and the healer it ran most (PlaysService::against). */
+    private function plays(array $games): array
+    {
+        $games = collect($games);
+        $me = $games->map(fn ($g) => collect($g['a']['players'])->firstWhere('logger', true)['spec'] ?? null)->filter()->countBy()->sortDesc()->keys()->first();
+        $healer = $games->map(fn ($g) => $g['healer']['spec'] ?? null)->filter()->countBy()->sortDesc()->keys()->first();
+
+        return $me === null ? [] : app(PlaysService::class)->against($me, array_values(array_filter([...array_column($games->first()['dps'], 'spec'), $healer])));
     }
 
     private function model(string $key, Collection $games): array

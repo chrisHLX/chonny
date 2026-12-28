@@ -26,6 +26,13 @@ internal static class ThisGamePage
         .p:first-of-type{border-top:0}
         .p .n{font-weight:700}.p .s{font-size:12px;color:#B3B3B3;margin-left:6px}
         .p .x{font-size:12px;color:#B3B3B3;white-space:nowrap}
+        .plays{background:#181818;border-radius:8px;padding:12px 14px 4px;margin-bottom:22px}.plays:empty{display:none}
+        .plays h2{font-size:13px;color:#B3B3B3;margin:0 0 6px;font-weight:700}
+        .pl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 0;border-top:1px solid #282828}
+        .pl>img{width:40px;height:40px;border-radius:8px}.pl b{display:block;font-size:16px}.pl .h{font-size:13px;color:#B3B3B3}
+        .cues{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:flex-end;max-width:360px}
+        .cue{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600}.cue img{width:28px;height:28px;border-radius:6px}
+        @media(max-width:640px){.cues{grid-column:2/-1;justify-content:flex-start}}
         .box{background:#181818;border-radius:8px;padding:14px}
         textarea{width:100%;box-sizing:border-box;min-height:64px;background:#232323;color:#fff;border:1px solid #3E3E3E;border-radius:6px;padding:9px 10px;font:14px 'Segoe UI',Arial;resize:vertical}
         textarea:focus{outline:none;border-color:#C8952C}
@@ -47,6 +54,7 @@ internal static class ThisGamePage
         <div class="eyebrow">This game</div>
         <h1 id="title">Not in an arena</h1>
         <div class="clock" id="clock">When you zone into an arena, the players show here as the gates open.</div>
+        <div class="plays" id="plays"></div>
         <div class="teams" id="teams"></div>
         <div class="box">
           <textarea id="text" placeholder="A note on this game. Enter saves it."></textarea>
@@ -86,6 +94,10 @@ internal static class ThisGamePage
             (p.side==='us'?us:p.side==='them'?them:other).push(row);
           });
           el('teams').innerHTML=(us.length||other.length?'<div class="team"><h2>Your team</h2>'+us.concat(other).join('')+'</div>':'')+(them.length?'<div class="team"><h2>Enemy team</h2>'+them.join('')+'</div>':'');
+          // your plays for this team (0.7.0): what to press, and which of their spells it answers
+          el('plays').innerHTML=(S.plays&&S.plays.length&&(live))?'<h2>Your plays against them</h2>'+S.plays.map(function(p){
+            return '<div class="pl">'+(p.icon?'<img src="'+esc(p.icon)+'" alt="">':'<span></span>')+'<div><b>'+esc(p.title)+'</b><span class="h">'+esc(p.how)+'</span></div><div class="cues">'
+              +p.cues.map(function(c){return '<span class="cue" style="color:'+esc(c.color)+'">'+(c.icon?'<img src="'+esc(c.icon)+'" alt="">':'')+esc(c.spell||c.spec)+'</span>'}).join('')+'</div></div>'}).join(''):'';
           el('add').textContent=mark?'Write on this mark':(S.state==='live'||S.state==='ended')&&S.round?(S.shuffle?'Add to round '+S.round:'Add to this game'):S.state==='prep'?'Add to the next round':'Add as a note';
           var html='';
           (S.notes||[]).forEach(function(n){

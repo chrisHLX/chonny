@@ -187,12 +187,25 @@ public sealed class LiveGame
         _players.Clear();
         _unnamed = 0;
         EndedAtUtc = null;
+        Logger = null;   // you may be on another character than last game (until 0.7.0 the first one stuck, and no side was yours)
     }
 
     /// <summary>The full names of everyone named so far, to look their experience up.</summary>
     public List<string> Names()
     {
         lock (_gate) return _players.Where(p => p.Name != null).Select(p => p.Name!).ToList();
+    }
+
+    /// <summary>Your spec and the enemy's, once the log has said which player is you (0.7.0). Null before.</summary>
+    public (string Spec, List<string> Them)? Matchup()
+    {
+        lock (_gate)
+        {
+            var me = Logger == null ? null : _players.FirstOrDefault(p => p.Guid == Logger);
+            if (me == null || State != "live") return null;
+            var them = _players.Where(p => p.Team != me.Team).Select(p => SpecName(p.Spec)).Order(StringComparer.Ordinal).ToList();
+            return them.Count == 0 ? null : (SpecName(me.Spec), them);
+        }
     }
 
     /// <summary>What "This game" draws: the arena, the round, a clock from the gates, and both teams.</summary>

@@ -156,6 +156,29 @@ class PlaysServiceTest extends TestCase
         $this->assertStringNotContainsString('Your focus', $html, 'one focus on the page');
     }
 
+    public function test_plays_against_a_team_follow_what_that_team_brings(): void
+    {
+        $plays = app(PlaysService::class);
+        $titles = fn (array $them) => array_column($plays->against('Discipline Priest', $them), 'title');
+
+        // A mage and a druid cast control: Fade and the big cooldown come first, their healer last.
+        $casters = $plays->against('Discipline Priest', ['Fire Mage', 'Assassination Rogue', 'Restoration Druid']);
+        $this->assertSame('Control their healer', end($casters)['title']);
+        $fade = collect($casters)->firstWhere('title', 'Fade the cast');
+        $this->assertSame(['Polymorph', 'Cyclone'], array_column($fade['cues'], 'spell'));
+        // Cyclone can't be dispelled, so only the Polymorph is a dispel.
+        $this->assertSame(['Polymorph'], array_column(collect($casters)->firstWhere('title', 'Dispel your partner')['cues'], 'spell'));
+
+        // Nothing to Fade and no big cooldown it saves for: neither play is listed.
+        $melee = $titles(['Arms Warrior', 'Unholy Death Knight', 'Holy Paladin']);
+        $this->assertNotContains('Fade the cast', $melee);
+        $this->assertNotContains('Save Pain Suppression', $melee);
+
+        // A 3v3 play stays out of a 2v2, and a spec with no plays gets none.
+        $this->assertNotContains('Dispel your partner', $titles(['Fire Mage', 'Restoration Druid']));
+        $this->assertSame([], $plays->against('Outlaw Rogue', ['Fire Mage']));
+    }
+
     public function test_every_definition_names_a_measure_and_both_levels(): void
     {
         foreach (glob(base_path('data/plays/*.json')) as $file) {

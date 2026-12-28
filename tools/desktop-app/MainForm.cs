@@ -1848,6 +1848,7 @@ internal sealed class MainForm : Form
             if (_shownFile != null) await ShowPageAsync(_shownFile);
         }
         if (active && DateTime.Now >= _nextPlayersAsk) await AskPlayersAsync();
+        if (active) await AskPlaysAsync();
         // A game just ended: send it now (waits for a pass already running, then goes).
         if (_endSync is { } send && DateTime.Now >= send && !_busy)
         {
@@ -1877,6 +1878,8 @@ internal sealed class MainForm : Form
             notes.Add(new System.Text.Json.Nodes.JsonObject { ["id"] = n.Id, ["kind"] = n.Kind, ["text"] = n.Text, ["when"] = when, ["sent"] = n.Sent });
         }
         state["notes"] = notes;
+        if (_live.Matchup() is { } m && _plays.GetValueOrDefault(PlaysKey(m)) is { Length: > 0 } plays)
+            state["plays"] = System.Text.Json.Nodes.JsonNode.Parse(plays);
         state["waiting"] = new System.Text.Json.Nodes.JsonArray(_notes.Waiting(start).Select(n => (System.Text.Json.Nodes.JsonNode)n.Text).ToArray());
         state["type"] = "state";
         try { _view.CoreWebView2.PostWebMessageAsJson(state.ToJsonString()); } catch { }
@@ -1902,6 +1905,26 @@ internal sealed class MainForm : Form
         }
         catch { /* the website without the endpoint yet, or offline: the names still show */ }
     }
+
+    /// <summary>Your plays against each team met since the app opened, by matchup: "" while asked for or when the website had none.</summary>
+    private readonly Dictionary<string, string> _plays = [];
+
+    /// <summary>"This game" (0.7.0): your plays for this team, asked once per matchup. Without them the page is as it was.</summary>
+    private async Task AskPlaysAsync()
+    {
+        if (string.IsNullOrEmpty(_settings.Key) || _live.Matchup() is not { } m) return;
+        var key = PlaysKey(m);
+        if (!_plays.TryAdd(key, "")) return;
+        try
+        {
+            using var api = new ApiClient(_settings.ServerUrl, _settings.Key);
+            _plays[key] = await api.AgainstAsync(m.Spec, m.Them, CancellationToken.None);
+            _sentVersion = -1;
+        }
+        catch { /* offline, or a website without it yet: the players still show */ }
+    }
+
+    private static string PlaysKey((string Spec, List<string> Them) m) => $"{m.Spec}|{string.Join('|', m.Them)}";
 
     /// <summary>Messages from the app's own pages (ThisGamePage): a note, or a mark.</summary>
     private void OnPageMessage(object? sender, CoreWebView2WebMessageReceivedEventArgs e)

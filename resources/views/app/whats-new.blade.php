@@ -111,8 +111,9 @@
 
     <section class="mt-12">
         <h2 class="text-[22px] font-bold text-ink mb-4">Also in this version</h2>
-        <div class="grid sm:grid-cols-3 gap-4">
+        <div class="grid sm:grid-cols-2 gap-4">
             @foreach ([
+                ['Your plays against each team', 'When the gates open, This game lists what to look for against the team you\'re facing, like Polymorph to Fade. The same list is on every comp\'s page.'],
                 ['Settings in five sections', 'Arena games, recording and WoW Forever each have their own page, and changes save as you make them.'],
                 ['Longer WoW Forever clips', 'When a fight carried on after its clip was saved, the longer clip sometimes failed. We found the cause and fixed it.'],
                 ['Quieter offline', 'If your internet drops, the app says so once and tries again by itself.'],

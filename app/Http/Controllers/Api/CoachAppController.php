@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Services\PlayerExperienceService;
+use App\Http\Services\PlaysService;
 use App\Jobs\BuildCoachPages;
 use App\Jobs\FetchPlayerExperience;
 use App\Models\ArenaNote;
@@ -110,5 +111,32 @@ class CoachAppController extends Controller
         }
 
         return response()->json(['players' => array_filter($known, fn ($x) => $x !== null), 'pending' => $missing]);
+    }
+
+    /**
+     * Your plays for the team in front of you, for "This game" (app 0.7, PlaysService::against). WoW's log names the enemy
+     * team only as the gates open, so the app asks then, once a round. Reads files and icons, nothing of the player's.
+     */
+    public function against(Request $request, PlaysService $plays): JsonResponse
+    {
+        $user = User::forCoachToken($request->bearerToken());
+        if (! $user) {
+            return response()->json(['status' => 'unauthorised'], 401);
+        }
+        $v = Validator::make($request->all(), [
+            'spec' => ['required', 'string', 'max:40'],
+            'them' => ['required', 'array', 'min:1', 'max:3'],
+            'them.*' => ['string', 'max:40'],
+        ]);
+        if ($v->fails()) {
+            return response()->json(['status' => 'rejected', 'reason' => $v->errors()->first()], 422);
+        }
+
+        config(['desktop.web_assets' => true]);
+        $full = fn (?string $u) => $u === null ? null : url($u);
+        $rows = array_map(fn ($p) => ['icon' => $full($p['icon']), 'cues' => array_map(fn ($c) => ['icon' => $full($c['icon'])] + $c, $p['cues'])] + $p,
+            $plays->against($request->input('spec'), array_values($request->input('them'))));
+
+        return response()->json(['plays' => $rows]);
     }
 }

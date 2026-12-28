@@ -247,6 +247,16 @@ public sealed class ApiClient : IDisposable
         return (known, pending);
     }
 
+    /// <summary>POST /api/coach/against (0.7.0): your plays for the enemy team, as JSON for "This game" to draw.</summary>
+    public async Task<string> AgainstAsync(string spec, IEnumerable<string> them, CancellationToken ct)
+    {
+        using var content = new StringContent(JsonSerializer.Serialize(new { spec, them }), Encoding.UTF8, "application/json");
+        using var res = await _http.PostAsync($"{_base}/api/coach/against", content, ct);
+        res.EnsureSuccessStatusCode();
+        using var doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync(ct));
+        return doc.RootElement.GetProperty("plays").GetRawText();
+    }
+
     /// <summary>
     /// POST /api/coach/report (0.6.50): the app's problems and its check-in (Reporter). True when the
     /// website took it, or refused it for good (a bad batch or key: sending it again gets the same
