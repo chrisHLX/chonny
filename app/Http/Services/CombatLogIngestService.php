@@ -441,7 +441,7 @@ class CombatLogIngestService
                 continue;
             }
 
-            $fields = str_getcsv($body);
+            $fields = str_getcsv($body, ',', '"', '\\');
             $dead = $fields[5] ?? null;
 
             if (! $dead || ! str_starts_with($dead, 'Player-')) {
@@ -498,7 +498,7 @@ class CombatLogIngestService
             }
 
             // Ordinary event: source then destination, each GUID / "name" / flags / raidFlags.
-            $fields = str_getcsv($body);
+            $fields = str_getcsv($body, ',', '"', '\\');
 
             foreach ([[1, 2, 3], [5, 6, 7]] as [$guidAt, $nameAt, $flagsAt]) {
                 $guid = $fields[$guidAt] ?? null;

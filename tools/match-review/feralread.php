@@ -90,7 +90,7 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
         } elseif ($ev === 'ARENA_MATCH_END') {
             $end = explode(',', $body);
         } elseif ($ev === 'SPELL_CAST_SUCCESS') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (! isset($roster[$f[1]])) {
                 continue;
             }
@@ -101,12 +101,12 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
             $casts[] = ['t' => $t, 'src' => $f[1], 'spell' => $f[10], 'energy' => (int) $cost[0], 'energyNow' => (int) $cur[0],
                 'cp' => isset($cost[1]) ? (int) $cost[1] : null];
         } elseif (in_array($ev, ['SPELL_AURA_APPLIED', 'SPELL_AURA_REFRESH', 'SPELL_AURA_REMOVED'], true)) {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (isset($roster[$f[5]])) {
                 $auras[] = ['dst' => $f[5], 'src' => $f[1], 'name' => (int) $f[9] === INCARN_FLAG ? 'Incarnation (Prowl flag)' : $f[10], 'ev' => $ev, 't' => $t, 'type' => $f[12] ?? ''];
             }
         } elseif (in_array($ev, ['SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'SWING_DAMAGE_LANDED'], true)) {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $swing = $ev === 'SWING_DAMAGE_LANDED';
             $amount = $f[count($f) - ($swing ? 10 : 11)] ?? null;
             if (is_numeric($amount) && isset($roster[$f[5]]) && isset($roster[$f[1]])) {

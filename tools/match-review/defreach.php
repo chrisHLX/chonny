@@ -51,7 +51,7 @@ foreach (glob(dirname($arena->metadataPath('x')).'/*.json') as $file) {
         if (count($parts) < 2) {
             continue;
         }
-        $f = str_getcsv($parts[1]);
+        $f = str_getcsv($parts[1], ',', '"', '\\');
         $event = $f[0] ?? '';
         $name = $f[10] ?? '';
         if (! isset($byName[$name]) || ! isset($team[$f[1] ?? ''])) {

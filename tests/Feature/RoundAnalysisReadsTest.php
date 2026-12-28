@@ -17,7 +17,6 @@ class RoundAnalysisReadsTest extends TestCase
     private function invokePrivate(string $method, array $args)
     {
         $m = new ReflectionMethod(RoundAnalysisService::class, $method);
-        $m->setAccessible(true);
 
         return $m->invokeArgs(app(RoundAnalysisService::class), $args);
     }

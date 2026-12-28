@@ -68,7 +68,7 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $mf) {
         if (! ($isStart || $isDone || $isInt)) {
             continue;
         }
-        $f = str_getcsv(rtrim(explode('  ', $line, 2)[1] ?? ''));
+        $f = str_getcsv(rtrim(explode('  ', $line, 2)[1] ?? ''), ',', '"', '\\');
         if ($isInt) {
             $who = $spec[$f[5]] ?? null;        // the player whose cast was stopped
             $id = (int) ($f[12] ?? 0);

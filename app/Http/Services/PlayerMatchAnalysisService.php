@@ -227,7 +227,7 @@ class PlayerMatchAnalysisService
                 continue;
             }
 
-            $f = str_getcsv($rest);
+            $f = str_getcsv($rest, ',', '"', '\\');
             $event = $f[0] ?? '';
             if (! str_starts_with($event, 'SPELL_')) {
                 continue;

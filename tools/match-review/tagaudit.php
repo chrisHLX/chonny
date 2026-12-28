@@ -127,7 +127,7 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
         if (! in_array($e, ['SPELL_CAST_SUCCESS', 'SPELL_SUMMON', 'SPELL_AURA_APPLIED', 'SPELL_AURA_REMOVED', 'UNIT_DIED', 'SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'RANGE_DAMAGE', 'SWING_DAMAGE_LANDED'], true)) {
             continue;
         }
-        $f = str_getcsv($body);
+        $f = str_getcsv($body, ',', '"', '\\');
         if ($e === 'SPELL_SUMMON') {
             $owner[$f[5]] = $f[1];
         } elseif ($e === 'SPELL_CAST_SUCCESS') {

@@ -21,7 +21,7 @@ $add = function ($who, $k, $v) use (&$rows) { $rows[$who][$k] = ($rows[$who][$k]
 while (($line = gzgets($in)) !== false) {
     $body = substr($line, strpos($line, '  ') + 2);
     $event = strtok($body, ',');
-    $f = str_getcsv(rtrim($body));
+    $f = str_getcsv(rtrim($body), ',', '"', '\\');
     if ($event === 'ARENA_MATCH_START') { echo 'Bracket: ', $f[3] ?? '?', "\n"; }
     if ($event === 'COMBATANT_INFO') { $team[$f[1]] = $f[2]; continue; }
     if (! in_array($event, ['SWING_DAMAGE', 'SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'RANGE_DAMAGE', 'SWING_DAMAGE_LANDED', 'SPELL_MISSED', 'SPELL_PERIODIC_MISSED', 'SWING_MISSED', 'RANGE_MISSED', 'SPELL_HEAL', 'SPELL_PERIODIC_HEAL', 'SPELL_ABSORBED'], true)) continue;

@@ -82,7 +82,7 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
         if (! in_array($e, ['SPELL_CAST_START', 'SPELL_CAST_SUCCESS', 'SPELL_CAST_FAILED', 'SPELL_INTERRUPT', 'SPELL_AURA_APPLIED', 'SPELL_AURA_REMOVED', 'UNIT_DIED'], true)) {
             continue;
         }
-        $f = str_getcsv($body);
+        $f = str_getcsv($body, ',', '"', '\\');
         if ($e === 'UNIT_DIED') {
             if (str_starts_with($f[5], 'Player-') && end($f) === '0') {
                 $died[$f[5]] ??= $t;

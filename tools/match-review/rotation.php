@@ -130,7 +130,7 @@ foreach ($games as $m) {
         $body = explode('  ', $line, 2)[1] ?? '';
         $event = strtok($body, ',');
         if ($event === 'SPELL_SUMMON') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if ($f[1] === $guid) {
                 $pets[$f[5]] = true;
             }
@@ -139,7 +139,7 @@ foreach ($games as $m) {
         }
         // Buffs on the player (their own procs and cooldowns, and anything a teammate put on them).
         if (in_array($event, ['SPELL_AURA_APPLIED', 'SPELL_AURA_REMOVED', 'SPELL_AURA_APPLIED_DOSE', 'SPELL_AURA_REFRESH'], true) && str_contains($body, ',BUFF')) {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if ($f[5] === $guid) {
                 if ($event === 'SPELL_AURA_REMOVED') {
                     unset($active[$f[10]]);
@@ -151,7 +151,7 @@ foreach ($games as $m) {
             continue;
         }
         if ($event === 'SPELL_CAST_SUCCESS') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if ($f[1] !== $guid && ! str_starts_with($f[1], 'Player-') && ($f[13] ?? '') === $guid) {
                 $pets[$f[1]] = true;
             }
@@ -180,7 +180,7 @@ foreach ($games as $m) {
             continue;
         }
         if (in_array($event, ['SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'RANGE_DAMAGE', 'SWING_DAMAGE_LANDED'], true)) {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (($f[1] === $guid || isset($pets[$f[1]])) && str_starts_with($f[5], 'Player-') && $f[5] !== $guid) {
                 $swing = str_starts_with($event, 'SWING');
                 $amount = $f[count($f) - ($swing ? 10 : 11)] ?? null;

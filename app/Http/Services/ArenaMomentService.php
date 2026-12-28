@@ -225,7 +225,7 @@ class ArenaMomentService
                 continue;
             }
 
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $src = $f[1] ?? '';
             $dst = $f[5] ?? '';
             $spellId = (int) ($f[9] ?? 0);

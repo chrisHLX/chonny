@@ -70,7 +70,7 @@ foreach (glob($metaDir.'/*.json') as $file) {
             continue;
         }
         $s = mktime((int) $m[4], (int) $m[5], (int) $m[6], (int) $m[1], (int) $m[2], (int) $m[3]) + (float) ('0.'.$m[7]);
-        $f = str_getcsv(explode('  ', $line, 2)[1] ?? '');
+        $f = str_getcsv(explode('  ', $line, 2)[1] ?? '', ',', '"', '\\');
         $t0 ??= $s;
         $t = $s - $t0;
         $casts[$f[1]][] = $t;

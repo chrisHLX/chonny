@@ -71,7 +71,7 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
             $p = explode(',', $body, 4);
             $team[$p[1]] = $p[2];
         } elseif ($event === 'SPELL_DISPEL') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $dispels[] = ['t' => $t, 'src' => $f[1], 'dst' => $f[5], 'spell' => $f[10], 'removed' => $f[13], 'type' => $f[15] ?? ''];
             // Purify alone decides what is purifiable: Mass Dispel removes Cyclone (seen 4 times),
             // which is a long cooldown, not a chance a priest is expected to take.
@@ -79,7 +79,7 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
                 $purifiable[$f[13]] = ($purifiable[$f[13]] ?? 0) + 1;
             }
         } elseif ($event === 'SPELL_AURA_APPLIED' || $event === 'SPELL_AURA_REMOVED') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (! str_starts_with($f[5], 'Player-') || ($f[12] ?? '') !== 'DEBUFF') {
                 continue;
             }
@@ -92,14 +92,14 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
                 unset($open[$k]);
             }
         } elseif (str_ends_with($event, '_DAMAGE') && $event !== 'ENVIRONMENTAL_DAMAGE') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (str_starts_with($f[5], 'Player-')) {
                 $n = count($f);
                 // amount: 11 from the end of a spell damage line, 10 for a swing (CombatantThroughputService)
                 $dmgTaken[$f[5]] = ($dmgTaken[$f[5]] ?? 0) + max(0, (int) ($f[$n - (str_starts_with($event, 'SWING') ? 10 : 11)] ?? 0));
             }
         } elseif ($event === 'SPELL_CAST_SUCCESS') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (str_starts_with($f[1], 'Player-') && in_array($f[10], ['Purify', 'Mass Dispel', 'Psychic Scream', 'Dispel Magic'], true)) {
                 $casts[] = ['t' => $t, 'src' => $f[1], 'spell' => $f[10]];
             }

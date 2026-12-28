@@ -100,7 +100,6 @@ class KickPrioritiesTest extends TestCase
         $locked = ['P-1' => [[39.0, 45.0]]];
 
         $m = new ReflectionMethod(RoundAnalysisService::class, 'priorityKicks');
-        $m->setAccessible(true);
         $out = $m->invokeArgs(app(RoundAnalysisService::class), [$habits, $metadata, $sideOf, $credit, $starts, $named, $interrupts, $locked, []]);
 
         $p = $out['P-1']['priority'];
@@ -125,7 +124,6 @@ class KickPrioritiesTest extends TestCase
         $named = [['src' => 'P-1', 'spell' => 'Silence', 't' => 10.8, 'dst' => 'E-1', 'id' => 15487]];
 
         $m = new ReflectionMethod(RoundAnalysisService::class, 'priorityKicks');
-        $m->setAccessible(true);
         $out = $m->invokeArgs(app(RoundAnalysisService::class), [['P-1' => [], 'P-2' => [], 'E-1' => []], $metadata,
             fn (?string $g) => str_starts_with((string) $g, 'P-') ? 'us' : 'them', fn (string $s) => $s, $starts, $named, [], [], []]);
 
@@ -160,7 +158,6 @@ class KickPrioritiesTest extends TestCase
         ];
 
         $m = new ReflectionMethod(RoundAnalysisService::class, 'priorityKicks');
-        $m->setAccessible(true);
         $out = $m->invokeArgs(app(RoundAnalysisService::class), [['P-1' => [], 'E-1' => []], $metadata,
             fn (?string $g) => str_starts_with((string) $g, 'P-') ? 'us' : 'them', fn (string $s) => $s, $starts, $named, [], [], [], $pos]);
 

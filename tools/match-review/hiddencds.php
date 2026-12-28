@@ -69,7 +69,7 @@ foreach (glob(dirname($arena->metadataPath('x')).'/*.json') as $file) {
             continue;
         }
         $t = $m[1] * 3600 + $m[2] * 60 + $m[3] + (float) ('0.'.$m[4]);
-        $f = str_getcsv(explode('  ', $line, 2)[1] ?? '');
+        $f = str_getcsv(explode('  ', $line, 2)[1] ?? '', ',', '"', '\\');
         $src = $f[1] ?? '';
         $name = (string) ($f[10] ?? '');
         if (! isset($specOf[$src]) || ! isset($byName[$name]) || ($onlySpec && (string) $specOf[$src] !== $onlySpec)) {

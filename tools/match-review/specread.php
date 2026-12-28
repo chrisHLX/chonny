@@ -142,13 +142,13 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
             continue;
         }
         if ($event === 'SPELL_SUMMON') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $owner[$f[5]] = $f[1];
 
             continue;
         }
         if ($event === 'SPELL_CAST_SUCCESS') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (! str_starts_with($f[1], 'Player-') && str_starts_with($f[13] ?? '', 'Player-')) {
                 $owner[$f[1]] ??= $f[13];
             }
@@ -163,13 +163,13 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
             continue;
         }
         if ($event === 'SPELL_INTERRUPT') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $kicks[] = ['t' => $t, 'src' => $f[1], 'dst' => $f[5], 'spell' => $f[10], 'what' => $f[count($f) - 2] ?? ''];
 
             continue;
         }
         if ($event === 'SPELL_AURA_APPLIED' || $event === 'SPELL_AURA_REMOVED') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (! isset($roster[$f[5]])) {
                 continue;
             }
@@ -184,7 +184,7 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
             continue;
         }
         if ($event === 'SPELL_HEAL' || $event === 'SPELL_PERIODIC_HEAL') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $n = count($f);
             if (isset($roster[$f[5]]) && is_numeric($f[$n - 5] ?? null) && is_numeric($f[$n - 3] ?? null)) {
                 $heal[] = ['t' => $t, 'src' => $f[1], 'dst' => $f[5], 'amount' => max(0, (int) $f[$n - 5] - (int) $f[$n - 3]), 'spell' => $f[10]];
@@ -195,7 +195,7 @@ foreach (glob(ARCHIVE.'/metadata/*.json') as $file) {
         if (! in_array($event, ['SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'RANGE_DAMAGE', 'SWING_DAMAGE_LANDED'], true)) {
             continue;
         }
-        $f = str_getcsv($body);
+        $f = str_getcsv($body, ',', '"', '\\');
         $swing = str_starts_with($event, 'SWING');
         $amount = $f[count($f) - ($swing ? 10 : 11)] ?? null;
         if (! is_numeric($amount) || ! isset($roster[$f[5]]) || $f[1] === $f[5]) {

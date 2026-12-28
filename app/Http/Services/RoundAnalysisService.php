@@ -966,13 +966,13 @@ class RoundAnalysisService
                 continue;
             }
             if ($event === 'SPELL_SUMMON') {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 $owner[$f[5]] = $f[1];
 
                 continue;
             }
             if ($event === 'SPELL_CAST_SUCCESS') {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 if (! str_starts_with($f[1], 'Player-') && str_starts_with($f[13] ?? '', 'Player-')) {
                     $owner[$f[1]] ??= $f[13];
                 }
@@ -986,7 +986,7 @@ class RoundAnalysisService
                 continue;
             }
             if ($event === 'SPELL_CAST_START') {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 if (isset($roster[$f[1]])) {
                     $starts[] = ['src' => $f[1], 'id' => (int) $f[9], 'spell' => $f[10], 't' => $t];
                 }
@@ -994,7 +994,7 @@ class RoundAnalysisService
                 continue;
             }
             if ($event === 'SPELL_CAST_FAILED') {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 if (isset($roster[$f[1]])) {
                     $failed[] = ['who' => $f[1], 'spell' => $f[10], 't' => $t, 'why' => $f[count($f) - 1]];
                 }
@@ -1002,7 +1002,7 @@ class RoundAnalysisService
                 continue;
             }
             if ($event === 'SPELL_HEAL' || $event === 'SPELL_PERIODIC_HEAL') {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 $place($f, 12);
                 $amount = $f[count($f) - 5] ?? null;
                 $over = $f[count($f) - 3] ?? null;
@@ -1019,7 +1019,7 @@ class RoundAnalysisService
                 continue;
             }
             if ($event === 'SPELL_ABSORBED') {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 $amount = $f[count($f) - 3] ?? null;
                 if (isset($roster[$f[5]]) && is_numeric($amount)) {
                     $absorbs[] = ['src' => $f[count($f) - 10] ?? '', 'dst' => $f[5], 'spell' => $f[count($f) - 5] ?? '?', 'amount' => (int) $amount];
@@ -1028,7 +1028,7 @@ class RoundAnalysisService
                 continue;
             }
             if ($event === 'SPELL_INTERRUPT') {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 if (isset($roster[$f[5]])) {
                     // ...,kick id,kick name,school,stopped id,stopped name,school
                     $interrupts[] = ['t' => $t, 'src' => $f[1], 'dst' => $f[5], 'spell' => $f[10], 'stopped' => $f[13] ?? '?', 'stoppedId' => (int) ($f[12] ?? 0)];
@@ -1038,7 +1038,7 @@ class RoundAnalysisService
             }
             if ($event === 'SPELL_DISPEL') {
                 // ...,dispel spell id,name,school,removed id,removed name,school,BUFF|DEBUFF
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 if (isset($roster[$f[5]])) {
                     $dispels[] = ['t' => $t, 'src' => $f[1], 'dst' => $f[5], 'spell' => $f[10], 'removed' => $f[13] ?? '?', 'type' => $f[15] ?? ''];
                 }
@@ -1046,7 +1046,7 @@ class RoundAnalysisService
                 continue;
             }
             if (($event === 'SPELL_AURA_APPLIED' || $event === 'SPELL_AURA_REMOVED') && str_contains($body, ',DEBUFF')) {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 if (isset($roster[$f[5]])) {
                     $k = $f[5].'|'.$f[10].'|'.$f[1];
                     if ($event === 'SPELL_AURA_APPLIED') {
@@ -1060,7 +1060,7 @@ class RoundAnalysisService
                 continue;
             }
             if (($event === 'SPELL_AURA_APPLIED' || $event === 'SPELL_AURA_REMOVED') && str_contains($body, ',BUFF')) {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 if (isset($roster[$f[5]])) {
                     $k = $f[5].'|'.$f[10];
                     if ($event === 'SPELL_AURA_APPLIED') {
@@ -1074,7 +1074,7 @@ class RoundAnalysisService
                 continue;
             }
             if ($event === 'SWING_DAMAGE') {
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 $place($f, 9);
                 $amount = $f[count($f) - 10] ?? null;
                 $absorbed = (int) ($f[count($f) - 4] ?? 0);
@@ -1091,7 +1091,7 @@ class RoundAnalysisService
             }
             if (in_array($event, ['SPELL_MISSED', 'SPELL_PERIODIC_MISSED', 'RANGE_MISSED', 'SWING_MISSED'], true) && str_contains($body, ',ABSORB,')) {
                 // ...,ABSORB,isOffHand,amount absorbed,... (the miss type is field 9 on a swing, 12 on a spell)
-                $f = str_getcsv($body);
+                $f = str_getcsv($body, ',', '"', '\\');
                 $swing = $event === 'SWING_MISSED';
                 $at = $swing ? 9 : 12;
                 $amount = $f[$at + 2] ?? null;
@@ -1112,7 +1112,7 @@ class RoundAnalysisService
             if (! in_array($event, self::DAMAGE_EVENTS, true)) {
                 continue;
             }
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $swing = str_starts_with($event, 'SWING');
             $place($f, $swing ? 9 : 12);
             $amount = $f[count($f) - ($swing ? 10 : 11)] ?? null;

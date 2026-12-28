@@ -86,7 +86,7 @@ class BuildArenaLayouts extends Command
             if (! $swing && ! str_starts_with($body, 'SPELL') && ! str_starts_with($body, 'RANGE')) {
                 continue;
             }
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $start = $swing ? 9 : 12;
             if (! isset($f[$start + 15]) || ! str_starts_with($f[$start], 'Player-') || ! is_numeric($f[$start + 14]) || ! is_numeric($f[$start + 15])) {
                 continue;

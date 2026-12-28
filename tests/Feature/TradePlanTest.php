@@ -37,7 +37,6 @@ class TradePlanTest extends TestCase
     public function test_stacked_reductions_multiply_and_the_last_one_adds_less(): void
     {
         $stack = new ReflectionMethod(TradePlanService::class, 'stack');
-        $stack->setAccessible(true);
 
         $out = $stack->invoke(app(TradePlanService::class), [
             ['spell' => 'Barkskin', 'reduction' => 0.2],

@@ -28,7 +28,7 @@ class CreditService
     }
 
     // 🟣 Add AI Credits (e.g. after Stripe payment)
-    public function addAiCredits(int $user, int $amount, string $description = null)
+    public function addAiCredits(int $user, int $amount, ?string $description = null)
     {
         return DB::transaction(function () use ($user, $amount, $description) {
             $credit = $this->getUserCredits($user);
@@ -46,7 +46,7 @@ class CreditService
     }
 
     // 🟣 Deduct AI Credits (for AI generations)
-    public function spendAiCredits(int $user, int $amount, string $description = null)
+    public function spendAiCredits(int $user, int $amount, ?string $description = null)
     {
         return DB::transaction(function () use ($user, $amount, $description) {
             $credit = $this->getUserCredits($user);
@@ -68,7 +68,7 @@ class CreditService
     }
 
     // 🟢 Reward Learned Credits (for contributing/using AI)
-    public function rewardLearnedCredits(int $user, int $amount, string $description = null)
+    public function rewardLearnedCredits(int $user, int $amount, ?string $description = null)
     {
         return DB::transaction(function () use ($user, $amount, $description) {
             $credit = $this->getUserCredits($user);
@@ -85,7 +85,7 @@ class CreditService
     }
 
     // 🟢 Spend Learned Credits (hints, retries, unlocks)
-    public function spendLearnedCredits($user, int $amount, string $description = null)
+    public function spendLearnedCredits($user, int $amount, ?string $description = null)
     {
         $credit = $this->getUserCredits($user);
 

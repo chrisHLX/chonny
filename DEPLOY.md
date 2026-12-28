@@ -15,6 +15,15 @@ concurrent `/wow-comps` is about 1.45s each). No PHP tuning changes that; a seco
 is `pm.max_children = 12`, `pm.max_requests = 500`. Size workers from **PSS** in
 `/proc/<pid>/smaps_rollup`, never `ps` RSS: OPcache's 192 MB is shared, so RSS overstates badly.
 
+**Moving to PHP 8.5** (8.2 gets no security fixes after 31 Dec 2026). The code is ready: the full suite
+passes on 8.5 (the known 12 aside, 2026-12-28) and this PC runs it. Two things to know. PHP 8.4 fixed how
+`round()` treats a number on the edge, so a new game's times can differ by 0.1s from one analysed on 8.2;
+no re-send is needed. And three sites share the one PHP-FPM (mindcollector, hydraulic-id, zmstrophies):
+install 8.5 beside 8.2, copy the `[www]` pool and the opcache settings across, move one site's
+`fastcgi_pass` at a time, then the `php` command and the queue workers. Keep 8.2 installed until all is
+well: putting the socket line back is the way back. `deploy.sh` restarts the version `php` points to.
+`composer.json` keeps its 8.2 platform pin until the server has moved.
+
 **Queue workers:** 2 Supervisor-managed (`laravel-worker_00`, `mindcollector-worker`), each
 `queue:work --queue=cards,default`, 90s timeout. `cards` is a game's card alone (`BuildCoachPages` with
 `cardsOnly`), taken before anything on `default`. A job on a queue no worker reads never runs: a new

@@ -85,7 +85,6 @@ class GameBasicsTest extends TestCase
     public function test_every_number_in_a_line_comes_from_the_evidence_table_or_is_left_out(): void
     {
         $evidence = new ReflectionMethod(GameBasicsService::class, 'evidence');
-        $evidence->setAccessible(true);
         $service = app(GameBasicsService::class);
 
         $this->assertSame('', $evidence->invoke($service, 'no-such-evidence', ' {with}% against {without}%'),
@@ -111,7 +110,6 @@ class GameBasicsTest extends TestCase
         ]]]);
 
         $m = new ReflectionMethod(BuildPopulation::class, 'goOutcomes');
-        $m->setAccessible(true);
         $out = $m->invoke(app(BuildPopulation::class), $games);
 
         $this->assertSame(['n' => 4, 'killRate' => 0.25], $out['all']);

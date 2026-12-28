@@ -121,7 +121,7 @@ class BuildCastTimes extends Command
             if (! str_contains(substr($body, 0, 40), 'Player-')) {
                 continue;
             }
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $who = $f[1] ?? '';
             if (! str_starts_with($who, 'Player-') || ! isset($f[10])) {
                 continue;

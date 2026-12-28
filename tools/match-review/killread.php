@@ -135,7 +135,7 @@ foreach ($games as $m) {
         $body = explode('  ', $line, 2)[1] ?? '';
         $event = strtok($body, ',');
         if ($event === 'SPELL_INTERRUPT') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (isset($roster[$f[5]])) {
                 $interrupts[] = ['t' => round($s - $t0, 2), 'src' => $f[1], 'dst' => $f[5], 'spell' => $f[10], 'interrupted' => $f[count($f) - 2] ?? ''];
             }
@@ -143,7 +143,7 @@ foreach ($games as $m) {
             continue;
         }
         if (($event === 'SPELL_AURA_APPLIED' || $event === 'SPELL_AURA_REMOVED') && str_contains($body, ',BUFF')) {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (isset($roster[$f[5]])) {
                 $k = $f[5].'|'.$f[10];
                 if ($event === 'SPELL_AURA_APPLIED') {
@@ -157,13 +157,13 @@ foreach ($games as $m) {
             continue;
         }
         if ($event === 'SPELL_SUMMON') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $owner[$f[5]] = $f[1];
 
             continue;
         }
         if ($event === 'SPELL_CAST_SUCCESS') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             if (! str_starts_with($f[1], 'Player-') && str_starts_with($f[13] ?? '', 'Player-')) {
                 $owner[$f[1]] ??= $f[13];
             }
@@ -173,7 +173,7 @@ foreach ($games as $m) {
         // Healing: effective = amount - overheal (offsets from the END, see "What the combat log
         // actually says"). Absorbs credited to the shield's caster. `hot` marks periodic healing.
         if ($event === 'SPELL_HEAL' || $event === 'SPELL_PERIODIC_HEAL') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $n = count($f);
             if (isset($roster[$f[5]]) && is_numeric($f[$n - 5] ?? null) && is_numeric($f[$n - 3] ?? null)) {
                 $heal[] = ['t' => round($s - $t0, 2), 'src' => $f[1], 'dst' => $f[5],
@@ -183,7 +183,7 @@ foreach ($games as $m) {
             continue;
         }
         if ($event === 'SPELL_ABSORBED') {
-            $f = str_getcsv($body);
+            $f = str_getcsv($body, ',', '"', '\\');
             $n = count($f);
             if (isset($roster[$f[5]]) && is_numeric($f[$n - 3] ?? null)) {
                 $heal[] = ['t' => round($s - $t0, 2), 'src' => $f[$n - 10], 'dst' => $f[5],
@@ -195,7 +195,7 @@ foreach ($games as $m) {
         if (! in_array($event, ['SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'RANGE_DAMAGE', 'SWING_DAMAGE_LANDED'], true)) {
             continue;
         }
-        $f = str_getcsv($body);
+        $f = str_getcsv($body, ',', '"', '\\');
         $swing = str_starts_with($event, 'SWING');
         $amount = $f[count($f) - ($swing ? 10 : 11)] ?? null;
         if (! is_numeric($amount) || ! isset($roster[$f[5]]) || $f[1] === $f[5]) {

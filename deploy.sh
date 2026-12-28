@@ -161,11 +161,13 @@ php artisan view:clear
 php artisan route:clear
 php artisan config:clear
 
-echo "==> Restarting php8.2-fpm — THE step that actually clears stale OPcache bytecode."
+# The version the server runs, so this keeps working across a PHP upgrade.
+PHP_FPM="php$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')-fpm"
+echo "==> Restarting ${PHP_FPM} — THE step that actually clears stale OPcache bytecode."
 echo "    (opcache.validate_timestamps is Off on this box — without this restart, already-"
 echo "    running workers keep executing whatever code was compiled at their last restart,"
 echo "    regardless of what git pull just changed on disk.)"
-sudo systemctl restart php8.2-fpm
+sudo systemctl restart "$PHP_FPM"
 
 echo "==> Restarting queue workers (they hold class definitions in memory for their whole run;"
 echo "    same staleness risk as php-fpm, different mechanism — a long-lived CLI process, not"
@@ -174,7 +176,7 @@ php artisan queue:restart
 
 echo "==> Writing the deployed-commit fingerprint (storage/app/deployed-commit.txt) — read by"
 echo "    TalentSelectionService::deployedCodeFingerprint() and folded into every"
-echo "    wow_spell_references:* cache key. Written HERE, strictly AFTER the php8.2-fpm restart"
+echo "    wow_spell_references:* cache key. Written HERE, strictly AFTER the PHP-FPM restart"
 echo "    above, on purpose: this guarantees the fingerprint only ever changes to a new value"
 echo "    once the process serving requests is actually running the code that value describes —"
 echo "    closing the exact race that made bumping spellCacheVersion() alone insufficient during"
@@ -294,7 +296,7 @@ if [[ "$SMOKE_FAILED" -eq 1 ]]; then
     echo ""
     echo "!!! SMOKE TEST FAILED — one or more pages did not return 200. Check ${LOG_FILE} and"
     echo "!!! storage/logs/laravel.log immediately. Consider: is this the same OPcache/stale-"
-    echo "!!! cache class of bug? Try: sudo systemctl restart php8.2-fpm, then bump the spell"
+    echo "!!! cache class of bug? Try: sudo systemctl restart ${PHP_FPM}, then bump the spell"
     echo "!!! cache version again, then re-check."
     exit 1
 fi
