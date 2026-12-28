@@ -5,7 +5,7 @@ method: `docs/history/deploy-incidents-2026.md`.
 
 ## The box
 
-Ubuntu 22.04 on Vultr, `45.76.116.44` (`mindcollector.com`), Nginx + PHP-FPM 8.2, code at
+Ubuntu 22.04 on Vultr, `45.76.116.44` (`mindcollector.com`), Nginx + PHP-FPM 8.5, code at
 `/var/www/mindcollector`, deployed from `github.com/chrisHLX/chonny`. No CI/CD. **Production runs
 whatever branch is checked out there**: push it, then deploy.
 
@@ -15,14 +15,19 @@ concurrent `/wow-comps` is about 1.45s each). No PHP tuning changes that; a seco
 is `pm.max_children = 12`, `pm.max_requests = 500`. Size workers from **PSS** in
 `/proc/<pid>/smaps_rollup`, never `ps` RSS: OPcache's 192 MB is shared, so RSS overstates badly.
 
-**Moving to PHP 8.5** (8.2 gets no security fixes after 31 Dec 2026). The code is ready: the full suite
-passes on 8.5 (the known 12 aside, 2026-12-28) and this PC runs it. Two things to know. PHP 8.4 fixed how
-`round()` treats a number on the edge, so a new game's times can differ by 0.1s from one analysed on 8.2;
-no re-send is needed. And three sites share the one PHP-FPM (mindcollector, hydraulic-id, zmstrophies):
-install 8.5 beside 8.2, copy the `[www]` pool and the opcache settings across, move one site's
-`fastcgi_pass` at a time, then the `php` command and the queue workers. Keep 8.2 installed until all is
-well: putting the socket line back is the way back. `deploy.sh` restarts the version `php` points to.
-`composer.json` keeps its 8.2 platform pin until the server has moved.
+**PHP 8.5 since 2026-12-28** (8.5.13; 8.2 gets no security fixes after 31 Dec 2026). All three sites
+(mindcollector, zmstrophies, hydraulic-id) share `php8.5-fpm`; the `php` command, cron and both queue
+workers use it too. OPcache is built into 8.5, so its settings are in
+`/etc/php/8.5/fpm/conf.d/99-mindcollector.ini`. 8.2 is installed but stopped and disabled.
+**Way back:** `systemctl enable --now php8.2-fpm`, put `php8.2-fpm.sock` back in the three files in
+`/etc/nginx/sites-available`, `nginx -t`, reload nginx, `update-alternatives --set php /usr/bin/php8.2`,
+`php artisan queue:restart`. The settings from before are in `/root/php85-backup-20261228`, with
+`/root/php85-probe.sh`, which prints every checked page's status and size.
+PHP 8.4 fixed how `round()` treats a number on the edge, so a new game's times can differ by 0.1s from
+one analysed on 8.2; no re-send is needed. `composer.json` still has its 8.2 platform pin: it can go.
+**The package source is frozen:** the `ondrej/php` PPA gets no more updates (its label now says
+deprecated, which makes `apt-get update` report an error for it). PHP fixes now come from
+packages.sury.org; the move is the PPA page's own steps, not done yet.
 
 **Queue workers:** 2 Supervisor-managed (`laravel-worker_00`, `mindcollector-worker`), each
 `queue:work --queue=cards,default`, 90s timeout. `cards` is a game's card alone (`BuildCoachPages` with
@@ -101,7 +106,7 @@ version (2026-08-28, real 500s on `/wow-comps`).
    the previous build's assets kept for pages already open. `npm run build` empties `public/build`
    first, which made every page a 500 while it ran.
 5. `migrate --force`; `view:clear`, `route:clear`, `config:clear`.
-6. **Restarts `php8.2-fpm`**, the step that clears stale bytecode, and `queue:restart`.
+6. **Restarts PHP-FPM** (the version `php` points to), the step that clears stale bytecode, and `queue:restart`.
 7. **Writes `storage/app/deployed-commit.txt`**, folded into every `wow_spell_references:*` and
    `wow_cc_formula:*` key by `TalentSelectionService::deployedCodeFingerprint()`, so every deploy busts
    those caches. Strictly after the restart: the fingerprint must only change once the code it
