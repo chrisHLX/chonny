@@ -50,12 +50,12 @@ return [
             'tagline' => 'Ladder replay analysis. Find out why you lost, check your build against the clock, and look up every unit, building and upgrade.',
             // Open already, before the rest (2026-10-18), each at a route of the game's own.
             'now' => [
+                ['title' => 'Units and buildings', 'body' => 'What everything costs, how long it takes, and the quickest way to get to it from your first base.', 'route' => 'sc2-units', 'cta' => 'Look one up'],
                 ['title' => 'Unit and tech quizzes', 'body' => 'Terran, Protoss and Zerg: costs, supply, build times, the tech tree and what each unit can hit, from the game\'s own data.', 'route' => 'sc2-quiz', 'cta' => 'Take a quiz'],
                 ['title' => 'How do you play?', 'body' => 'Thirteen questions about the calls you make on the ladder, and a read on your style. No right answers.', 'route' => 'sc2-diagnostic', 'cta' => 'Start'],
             ],
             'coming' => [
                 ['title' => 'Replay reviews', 'body' => 'Drop in your replays and get each game broken down: your build against the clock, workers and army over time, supply blocks, and where the game was won or lost.'],
-                ['title' => 'Unit and build reference', 'body' => 'Every unit, building and upgrade with its cost, build time and what it beats, from the game\'s own data.'],
                 ['title' => 'See what to improve', 'body' => 'Your games compared with the players you face, and each session against the ones before.'],
             ],
         ],

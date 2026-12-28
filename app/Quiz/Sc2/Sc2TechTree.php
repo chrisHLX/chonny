@@ -75,6 +75,48 @@ class Sc2TechTree
         return $this->races ??= $this->build();
     }
 
+    /**
+     * Everything to build before this unit or building, itself last, each with when it can start and finish:
+     * seconds after the first base is up, if every step starts the moment the steps it needs are done. That
+     * is the earliest the tech allows, before any mining. A step with no confirmed build time leaves its end null.
+     *
+     * @return array<int, array{unit: Sc2Unit, start: int, end: ?int}>
+     */
+    public function stepsTo(Sc2Unit $unit): array
+    {
+        $byLabel = collect($this->race($unit->race))->keyBy('label');
+        $steps = [];
+        $visit = function (Sc2Unit $u) use (&$visit, &$steps, $byLabel): int {
+            if (isset($steps[$u->key])) {
+                return $steps[$u->key]['end'] ?? $steps[$u->key]['start'];
+            }
+            // Read off the data, except an add-on, which is built on the building that needs it.
+            $before = array_filter([$u->madeAt, $u->needs, $u->morphsFrom], fn ($l) => $l !== null);
+            if (in_array($u->key, ['BarracksTechLab', 'BarracksReactor'], true)) {
+                $before[] = 'Barracks'; // the first building that can hold one; the data has no maker for an add-on
+            }
+            $start = 0;
+            foreach ($before as $label) {
+                $b = $byLabel[$label] ?? null;
+                if ($b !== null && ! in_array($b->key, self::BASE_HALLS, true)) {
+                    $start = max($start, $visit($b));
+                }
+            }
+            if ($u->needsAddon !== null && isset($byLabel[$u->needsAddon], $byLabel[$u->madeAt])) {
+                $lab = $byLabel[$u->needsAddon];
+                $on = $visit($byLabel[$u->madeAt]);
+                $steps[$lab->key] = ['unit' => $lab, 'start' => $on, 'end' => $on + (int) $lab->seconds];
+                $start = max($start, $on + (int) $lab->seconds);
+            }
+            $steps[$u->key] = ['unit' => $u, 'start' => $start, 'end' => $u->seconds === null ? null : $start + $u->seconds];
+
+            return $steps[$u->key]['end'] ?? $start;
+        };
+        $visit($unit);
+
+        return array_values($steps);
+    }
+
     private function roster(): array
     {
         return $this->roster ??= json_decode((string) file_get_contents($this->path(self::ROSTER)), true) ?: ['races' => []];

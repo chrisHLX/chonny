@@ -40,6 +40,7 @@ class PageUsage extends Component
         'landing' => 'WoW home (/wow, visitors)',
         'wow_sample' => 'Sample game (/wow/sample, and Your games signed out)',
         'sc2_home' => 'StarCraft II home (/sc2)',
+        'sc2_units' => 'StarCraft II units and buildings (/sc2/units)',
         'sc2_quiz' => 'StarCraft II quizzes (/sc2/quiz)',
         'sc2_quiz_play' => 'StarCraft II quiz (playing)',
         'sc2_diagnostic' => 'StarCraft II diagnostic (/sc2/diagnostic)',

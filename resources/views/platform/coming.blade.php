@@ -1,6 +1,6 @@
 {{-- A game that is coming to MindCollector (PlatformController::game): what is open already, what
      it will have, and "tell me when it's ready". --}}
-<x-app-layout :title="$game['name'].' on MindCollector: '.($now ? 'Quizzes' : 'Coming Soon')"
+<x-app-layout :title="$game['name'].' on MindCollector: '.($now ? 'Units and Quizzes' : 'Coming Soon')"
               :description="$game['name'].' on MindCollector: '.$game['tagline'].' Ask to be told when it opens.'">
 <div class="max-w-4xl mx-auto px-4 py-6 sm:py-10 space-y-5">
 
@@ -14,7 +14,7 @@
         <div class="flex items-start gap-4 sm:gap-5">
             <x-mc-icon :name="$game['icon']" class="w-14 h-14 sm:w-20 sm:h-20 shrink-0" style="color: {{ $game['color'] }}" />
             <div class="min-w-0">
-                <p class="page-eyebrow" style="color: {{ $game['color'] }}">{{ $now ? 'Quizzes open now, more coming' : 'Coming soon' }}</p>
+                <p class="page-eyebrow" style="color: {{ $game['color'] }}">{{ $now ? 'Open now, more coming' : 'Coming soon' }}</p>
                 <h1 class="page-title">{{ $game['name'] }}</h1>
             </div>
         </div>

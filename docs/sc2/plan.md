@@ -8,6 +8,12 @@ more and 5.0.17 put it back). `Sc2TechTree` reads both. The first thing built on
 (`/sc2/quiz`, `App\Quiz\Sc2`); the unit reference pages are next on the same reader. What else
 it starts with is Chriso's call (`VISION.md`, "The platform").
 
+**Units and buildings page (2026-12-28):** `/sc2/units/{race}` (`Sc2UnitsController`, `Sc2TechTree::stepsTo`): cost,
+time, supply, and the quickest way to each unit, building time only. Every later patch was read for it (5.0.15 to
+5.0.17, Blizzard's notes). **Health, damage, range and speed are left off the page:** the notes put the Ghost at 125
+health (our data says 100) and the Mothership at 2.25 speed (ours is 2.82), so the rest can't be trusted until a new
+extraction from an installed game. Liquipedia refuses automated reads.
+
 What the extraction gets wrong or leaves out, found while building the quizzes: costs are
 cumulative (a Baneling's includes its Zergling, a Zerg building's its Drone; `Sc2TechTree` takes
 them off); several units have no weapon in it (Battlecruiser, Void Ray, Sentry, Oracle, Carrier,
