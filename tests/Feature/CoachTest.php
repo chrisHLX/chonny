@@ -25,7 +25,7 @@ class CoachTest extends TestCase
     {
         foreach (User::pluck('id') as $id) {
             File::deleteDirectory(BuildCoachPages::dir($id));
-            File::deleteDirectory(storage_path("app/coach-parts/{$id}"));
+            File::deleteDirectory(BuildCoachPages::partsDir($id));
         }
         parent::tearDown();
     }
@@ -107,7 +107,7 @@ class CoachTest extends TestCase
 
         $send($one, 1)->assertOk()->assertJson(['status' => 'part']);
         $send($two, 2)->assertOk()->assertJson(['status' => 'stored']);
-        $this->assertDirectoryDoesNotExist(storage_path("app/coach-parts/{$user->id}/".str_repeat('a', 32)));
+        $this->assertDirectoryDoesNotExist(BuildCoachPages::partsDir($user->id).'/'.str_repeat('a', 32));
     }
 
     public function test_a_busy_server_asks_for_the_last_part_again_and_the_round_still_arrives_whole(): void

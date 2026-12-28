@@ -428,7 +428,10 @@ public sealed class ForeverRecorder : IDisposable
     private void MakeLonger(FightFinder.Fight fight, string saved, DateTime clipStart, DateTime clipEnd, TimeSpan full, string what)
     {
         var target = fight.SavedAs!;
-        var raw = target + ".raw";   // beside the clip, so a start after a crash clears it away (Start)
+        // Beside the clip, so a start after a crash clears it away (Start). A name of its own each time (0.7.0): a
+        // fight that went on twice used the same one, so the second save replaced the file the first was still being
+        // cut from ("the handle with which this oplock..."), and the first then deleted it ("cannot find the file").
+        var raw = $"{target}.{DateTime.Now:HHmmssfff}.raw";
         try { File.Move(saved, raw, overwrite: true); }
         catch (Exception e) { _log($"Could not move OBS's clip beside the one it makes longer: {e.Message}"); raw = saved; }
         var shot = fight.Snapshot();

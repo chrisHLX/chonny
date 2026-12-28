@@ -66,7 +66,10 @@
     .pl-s.off img, .pl-s.off > i { filter: grayscale(1) brightness(1.5); opacity: .55; }
     .pl-s.lit b { margin-top: 3px; }
     .pl-hp { min-width: 0; }
-    .pl-hp .l { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #B3B3B3; }
+    /* A long name gives way, never the figure. */
+    .pl-hp .l { display: flex; gap: 5px; white-space: nowrap; color: #B3B3B3; }
+    .pl-hp .l .w { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .pl-hp .l .v { flex: none; }
     .pl-hp .ico { width: 14px; height: 14px; color: #C8952C; }
     .pl-hp .h { display: block; position: relative; height: 6px; margin-top: 5px; border-radius: 3px; background: #3E3E3E; overflow: hidden; }
     .pl-hp .h i { position: absolute; top: 0; bottom: 0; }

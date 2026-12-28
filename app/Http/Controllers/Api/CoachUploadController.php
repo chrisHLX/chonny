@@ -74,7 +74,7 @@ class CoachUploadController extends Controller
 
         $body = $request->getContent();
         if ($parts > 1) {
-            $dir = storage_path("app/coach-parts/{$user->id}/{$match}");
+            $dir = BuildCoachPages::partsDir($user->id)."/{$match}";
             File::ensureDirectoryExists($dir);
             File::put("{$dir}/{$part}", $body);
             if (count(File::files($dir)) < $parts) {
@@ -91,7 +91,7 @@ class CoachUploadController extends Controller
         }
         if ($slot === null) {
             if ($parts > 1) {
-                File::delete(storage_path("app/coach-parts/{$user->id}/{$match}/{$part}"));
+                File::delete(BuildCoachPages::partsDir($user->id)."/{$match}/{$part}");
             }
 
             return response()->json(['status' => 'busy', 'retryAfter' => self::RETRY_SECONDS], 429);

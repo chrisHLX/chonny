@@ -417,7 +417,7 @@ class GameCardTest extends TestCase
         $this->assertStringContainsString('https://youtu.be/dQw4w9WgXcQ', $built['games']['m1']['html']);
         $this->assertTrue($built['games']['m1']['youtube']);
         $this->assertNotSame($before['games']['m1']['sig'], $built['games']['m1']['sig'], 'the upload redraws its card');
-        $this->assertStringContainsString('Timeline', $this->text($built, 'm2'));
+        $this->assertStringContainsString('Replay', $this->text($built, 'm2'));
         $this->assertFalse($built['games']['m2']['youtube']);
         $this->assertSame($before['games']['m2']['sig'], $built['games']['m2']['sig']);
     }

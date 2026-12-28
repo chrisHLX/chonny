@@ -90,7 +90,14 @@ class BuildCoachPages implements ShouldBeUniqueUntilProcessing, ShouldQueue
 
     public static function dir(int $userId): string
     {
-        return storage_path("app/coach/{$userId}");
+        // Tests keep their own: a test's user 2 has your account's number, and its clean-up deleted the real cards.
+        return storage_path((app()->runningUnitTests() ? 'framework/testing/coach' : 'app/coach')."/{$userId}");
+    }
+
+    /** Where a round's parts wait until all have arrived. */
+    public static function partsDir(int $userId): string
+    {
+        return storage_path((app()->runningUnitTests() ? 'framework/testing/coach-parts' : 'app/coach-parts')."/{$userId}");
     }
 
     public function handle(): void

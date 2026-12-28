@@ -122,7 +122,7 @@
             @if ($hasButtons)
                 <div class="actions">
                     @if (! empty($g['watch']))
-                        <a class="primary" href="{{ $g['watch'] }}" onclick="seen('timeline')">@include('desktop.partials.icon', ['n' => 'play']) {{ ! empty($g['youtube']) ? 'Watch the video' : 'Timeline' }}</a>
+                        <a class="primary" href="{{ $g['watch'] }}" onclick="seen('timeline')">@include('desktop.partials.icon', ['n' => 'play']) {{ ! empty($g['youtube']) ? 'Watch the video' : 'Replay' }}</a>
                     @endif
                     @if (! empty($g['youtube']))
                         {{-- Uploaded from the app (2026-10-28): the Watch button plays it with the timeline under it,

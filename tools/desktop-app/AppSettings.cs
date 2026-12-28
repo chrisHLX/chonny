@@ -107,6 +107,9 @@ public sealed class AppSettings
     /// <summary>When the last check-in reached the website (Reporter): one a day.</summary>
     public DateTime? LastCheckinUtc { get; set; }
 
+    /// <summary>The newest version whose What's new page has been shown (WhatsNew).</summary>
+    public string? WhatsNewSeen { get; set; }
+
     /// <summary>When a sync pass last read a round from a log (Syncer), for the check-in.</summary>
     public DateTime? LastFoundUtc { get; set; }
 

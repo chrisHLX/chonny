@@ -228,7 +228,7 @@
     .head-teams .card:hover { background: rgba(0,0,0,.5); }
     .actions { margin-top: 10px; }
     .actions a { display: inline-block; margin: 0 6px 6px 0; border-radius: 9999px; padding: 6px 14px; font-weight: 700; font-size: 12.5px; text-decoration: none; }
-    .actions a.primary { background: #C8952C; color: #000000; }
+    .actions a.primary { background: #C8952C; color: #000000; padding: 11px 22px; font-size: 15px; }
     .actions a.primary:hover { background: #E8B84B; }
     .actions a.plain { background: #2A2A2A; color: #FFFFFF; }
     .actions a.plain:hover { background: #3E3E3E; }

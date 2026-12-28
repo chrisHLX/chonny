@@ -38,7 +38,7 @@
                 @foreach ($single as $f)
                     @php
                         // The missed chances that cost most stay in view; the rest fold away.
-                        $keep = collect($f['rows'])->sortBy([['done', 'asc'], ['cost', 'desc']])->take(count($f['rows']) > 6 ? 5 : 6)->map(fn ($x) => $x['r'].'|'.$x['t'])->all();
+                        $keep = collect($f['rows'])->sortBy([['done', 'asc'], ['cost', 'desc']])->take(count($f['rows']) > 4 ? 3 : 4)->map(fn ($x) => $x['r'].'|'.$x['t'])->all();
                         [$show, $rest] = collect($f['rows'])->partition(fn ($x) => in_array($x['r'].'|'.$x['t'], $keep, true));
                     @endphp
                     <div class="card">

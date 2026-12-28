@@ -645,10 +645,50 @@ internal static class Diagnostics
     }
 
     /// <summary>--settings-shot PATH [WIDTH]: the settings window as a PNG, at WIDTH to check long lines wrap.</summary>
-    public static int SettingsShot(string path, int? width = null)
+    /// <summary>
+    /// `--settings-test` (with MINDCOLLECTOR_DATA set): flips every switch and moves every slider in Settings but
+    /// Account's (Start with Windows is the PC's own), and checks each reached settings.json. settings-test.txt.
+    /// </summary>
+    public static int SettingsTest()
+    {
+        if (Environment.GetEnvironmentVariable("MINDCOLLECTOR_DATA") == null) { Write("settings-test.txt", "Set MINDCOLLECTOR_DATA first: this changes settings."); return 2; }
+        ApplicationConfiguration.Initialize();
+        static IEnumerable<Control> All(Control c) => c.Controls.Cast<Control>().SelectMany(x => All(x).Prepend(x));
+        static string Kept() => File.ReadAllText(Path.Combine(AppSettings.Dir, "settings.json"));
+        static void Wait(int ms) { var until = DateTime.Now.AddMilliseconds(ms); while (DateTime.Now < until) { Application.DoEvents(); Thread.Sleep(15); } }
+        var said = new List<string>();
+        var bad = 0;
+        foreach (var section in new[] { "Arena games", "Recording", "WoW Forever" })
+        {
+            using var form = new SettingsForm(AppSettings.Load(), section) { ShowInTaskbar = false };
+            form.StartPosition = FormStartPosition.Manual;
+            form.Location = new Point(-10000, -10000);
+            form.Show();
+            Wait(50);
+            var names = All(form).Where(c => c is ToggleSwitch or GoldSlider && c.Enabled).Select(c => c.AccessibleName ?? "").ToList();
+            foreach (var name in names)
+            {
+                for (var turn = 0; turn < 2; turn++)   // there and back, found again each time as a section redraws
+                {
+                    var before = Kept();
+                    var c = All(form).First(x => x is ToggleSwitch or GoldSlider && x.AccessibleName == name);
+                    if (c is ToggleSwitch t) t.Checked = !t.Checked;
+                    else if (c is GoldSlider s) s.Set(turn == 0 ? s.Value + 10 : s.Value - 10);
+                    Wait(700);
+                    var ok = Kept() != before;
+                    if (!ok) bad++;
+                    said.Add($"{(ok ? "kept" : "NOT KEPT")}  {section} > {name} ({(turn == 0 ? "changed" : "back")})");
+                }
+            }
+        }
+        Write("settings-test.txt", string.Join(Environment.NewLine, said));
+        return bad == 0 ? 0 : 1;
+    }
+
+    public static int SettingsShot(string path, int? width = null, string section = "Account")
     {
         ApplicationConfiguration.Initialize();
-        using var form = new SettingsForm(AppSettings.Load());
+        using var form = new SettingsForm(AppSettings.Load(), section);
         form.StartPosition = FormStartPosition.Manual;
         form.Location = new Point(-10000, -10000);
         form.ShowInTaskbar = false;

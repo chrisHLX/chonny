@@ -109,7 +109,7 @@ internal sealed class MainForm : Form
         Text = $"MindCollector {Application.ProductVersion.Split('+')[0]}";
         Icon = Theme.AppIcon();
         Size = new Size(1400, 880);
-        MinimumSize = new Size(1040, 560);   // 1040 (0.6.14): room for the Update button beside Settings
+        MinimumSize = new Size(900, 560);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = Theme.Frame;
         ForeColor = Theme.Ink;
@@ -281,11 +281,11 @@ internal sealed class MainForm : Form
 
         // Bottom: the status on the left, Sync in the middle, the rest on the right (Spotify's player bar).
         var bar = new TableLayoutPanel { Dock = DockStyle.Bottom, Height = 72, BackColor = Theme.Frame, ColumnCount = 3, RowCount = 1, Padding = new Padding(16, 0, 16, 0) };
-        // The right takes more since the Recording light joined Activity (2026-11-03): all four fit at
-        // the window's 900px minimum, and the status on the left shortens with an ellipsis instead.
-        bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22));
+        // Three things only (0.7.0): Sync, the Recording light and Settings. Update, Website and Activity
+        // are in Settings > About, and the status on the left has the room they took.
+        bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
         bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
-        bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58));
+        bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
         bar.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         _status.AutoSize = false;
         _status.Dock = DockStyle.Fill;
@@ -296,15 +296,9 @@ internal sealed class MainForm : Form
         sync.Click += async (_, _) => await SyncAsync(manual: true);
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, WrapContents = false, BackColor = Theme.Frame, Padding = new Padding(0, 18, 0, 0) };
         var settings = Theme.Button("Settings");
-        var site = Theme.Button("Website");
-        var activity = Theme.Button("Activity");
-        var update = Theme.Button("Update");
         settings.Click += (_, _) => OpenSettings();
-        update.Click += async (_, _) => await UpdateNowAsync();
-        site.Click += (_, _) => OpenUrl($"{_settings.ServerUrl}/wow/coach");
-        activity.Click += (_, _) => ShowActivity();
         _recLight.Click += (_, _) => OnRecordLightClick();
-        buttons.Controls.AddRange([settings, update, site, activity, _recLight]);
+        buttons.Controls.AddRange([settings, _recLight]);
         UpdateRecordLight();
         bar.Controls.Add(_status, 0, 0);
         bar.Controls.Add(sync, 1, 0);
@@ -363,6 +357,10 @@ internal sealed class MainForm : Form
         _liveTimer.Tick += async (_, _) => await LiveTickAsync();
         _liveTimer.Start();
 
+        // Once after an update that has something to say, in place of the newest game; it stays until one is picked.
+        var news = WhatsNew.Due(_settings, _firstRun || string.IsNullOrEmpty(_settings.Key));
+        if (news) _pageShown = true;
+
         if (InForever)
         {
             // Opened on the Forever side: its fights, and retail's games load behind it for the switch.
@@ -385,6 +383,8 @@ internal sealed class MainForm : Form
             await RefreshIndexAsync();
         }
 
+        if (news) Show(WhatsNew.Page(_settings.ServerUrl));
+
         _timer.Start();
         _recorder.Start();
         _forever.Start();
@@ -404,8 +404,36 @@ internal sealed class MainForm : Form
         catch { }
     }
 
+    private bool _offline;
+
+    /// <summary>No connection, rather than the website answering with an error.</summary>
+    private static bool NoConnection(Exception e) =>
+        e is HttpRequestException { StatusCode: null } or TaskCanceledException { InnerException: TimeoutException };
+
+    /// <summary>
+    /// A request that failed: with no connection, one line when it goes and one when it is back (0.7.0), not an
+    /// error every try. One player's dropped connection sent 29 problem reports in a day.
+    /// </summary>
+    private void WebFailed(string what, Exception e)
+    {
+        if (!NoConnection(e)) { Log($"{what}: {e.Message}"); return; }
+        if (_offline) return;
+        _offline = true;
+        Log($"Offline: the website can't be reached ({e.Message}). Your games are kept and will be sent when it's back.");
+        SetStatus(WatchingText());
+    }
+
+    private void WebWorked()
+    {
+        if (!_offline) return;
+        _offline = false;
+        Log("Back online.");
+        SetStatus(WatchingText());
+    }
+
     private string WatchingText() =>
-        (_pendingUpdate is { } u ? $"MindCollector {u.Version} is downloaded and installs when WoW closes. " : "")
+        (_offline ? "Offline. Your games will be sent when the connection is back. " : "")
+        + (_pendingUpdate is { } u ? $"MindCollector {u.Version} is downloaded and installs when WoW closes. " : "")
         + (InForever ? ForeverText()
         : _settings.WowLogsDir == null
         ? "Couldn't find World of Warcraft. Set its folder in Settings."
@@ -563,7 +591,7 @@ internal sealed class MainForm : Form
             }
             InstallDownloaded(path, newer);
         }
-        catch (Exception e) { Log($"Could not check for an update: {e.Message}"); }
+        catch (Exception e) { WebFailed("Could not check for an update", e); }
     }
 
     /// <summary>Every tick: the version downloaded while WoW was open goes in once WoW has closed.</summary>
@@ -600,7 +628,7 @@ internal sealed class MainForm : Form
         try { newer = await Updater.NewerAsync(_settings.ServerUrl, CancellationToken.None); }
         catch (Exception e)
         {
-            Log($"Could not check for an update: {e.Message}");
+            WebFailed("Could not check for an update", e);
             SetStatus($"Could not reach the website to check for an update: {e.Message}");
             return;
         }
@@ -695,6 +723,7 @@ internal sealed class MainForm : Form
             _refreshesLeft--;
             await RefreshIndexAsync();
         }
+        else if (_offline && _ticks % 6 == 0) await RefreshIndexAsync();   // each minute, until it is back
         await SyncAsync(manual: false);
         await FlushNotesAsync();
         try { await _reporter.TickAsync(CancellationToken.None); } catch { }
@@ -732,8 +761,8 @@ internal sealed class MainForm : Form
         }
         catch (Exception e)
         {
-            SetStatus("Could not reach the website; will try again.");
-            Log($"Error: {e.Message}");
+            WebFailed("Error", e);
+            if (!_offline) SetStatus("Something went wrong sending your games. It will try again.");
         }
         finally
         {
@@ -752,6 +781,7 @@ internal sealed class MainForm : Form
         {
             using var api = new ApiClient(_settings.ServerUrl, _settings.Key);
             var fresh = await api.IndexAsync(CancellationToken.None);
+            WebWorked();
             // Unchanged (most of the minute of checks after a game): leave the list and the page be.
             // Rebuilding them every ten seconds made the open page flash and jump to the top.
             var raw = fresh.RootElement.GetRawText();
@@ -768,7 +798,7 @@ internal sealed class MainForm : Form
             else if (hasGames && !_pageShown && _tab == "Games") _list.SelectedIndex = 0;
         }
         catch (ApiClient.KeyRejectedException e) { SetStatus(e.Message); }
-        catch (Exception e) { Log($"Could not load your games: {e.Message}"); }
+        catch (Exception e) { WebFailed("Could not load your games", e); }
         finally { _refreshing = false; }
     }
 
@@ -1987,23 +2017,23 @@ internal sealed class MainForm : Form
 
     // ------------------------------------------------------------------ bits
 
-    private void OpenSettings()
+    private void OpenSettings(string section = "Account")
     {
-        using var f = new SettingsForm(_settings);
+        using var f = new SettingsForm(_settings, section, new SettingsForm.Doors(UpdateNowAsync, ShowActivity, () => OpenUrl($"{_settings.ServerUrl}/wow/coach")));
         var result = f.ShowDialog(this);
+        if (_exiting) return;   // an update from About is going in
         if (result == DialogResult.Retry)   // Settings' Connect button
         {
             _ = ConnectAsync();
             return;
         }
-        if (result == DialogResult.OK)
-        {
-            SetStatus(WatchingText());
-            CheckAddon();
-            MapVideos();
-            if (_tab == "Videos") FillList();
-            _ = RefreshIndexAsync();
-        }
+        // Changes are kept as they are made, so closing it is when the rest of the app takes them up.
+        SetStatus(WatchingText());
+        UpdateRecordLight();
+        CheckAddon();
+        MapVideos();
+        if (_tab == "Videos") FillList();
+        _ = RefreshIndexAsync();
     }
 
     /// <summary>Installs or updates the arena-log addon, and says so when anything changed or is wrong.</summary>
@@ -2104,7 +2134,7 @@ internal sealed class MainForm : Form
     {
         switch (_recLight.Current)
         {
-            case RecordLight.State.Off: OpenSettings(); break;
+            case RecordLight.State.Off: OpenSettings("Recording"); break;
             case RecordLight.State.Problem:
                 MessageBox.Show(this, _recLight.Why, "Games are not being recorded", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 break;

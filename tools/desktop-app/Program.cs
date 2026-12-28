@@ -24,7 +24,8 @@ internal static class Program
         // --send-forever-fights: the saved games' log lines not sent yet, to the website in settings (ForeverFightShare; send-forever-fights.txt)
         if (args.Length >= 1 && args[0] == "--send-forever-fights") return Diagnostics.SendForeverFights();
         if (args.Length >= 1 && args[0] == "--replay-stop") return Diagnostics.ReplayStop();
-        if (args.Length >= 2 && args[0] == "--settings-shot") return Diagnostics.SettingsShot(args[1], args.Length > 2 && int.TryParse(args[2], out var sw) ? sw : null);
+        if (args.Length >= 1 && args[0] == "--settings-test") return Diagnostics.SettingsTest();
+        if (args.Length >= 2 && args[0] == "--settings-shot") return Diagnostics.SettingsShot(args[1], args.Length > 2 && int.TryParse(args[2], out var sw) ? sw : null, args.Length > 3 ? args[3] : "Account");
         if (args.Length >= 1 && args[0] == "--obs-scene-test") return Diagnostics.ObsSceneTest(args);
         if (args.Length >= 5 && args[0] == "--cut") return Diagnostics.Cut(args);
         // --clip-test DIR NAME FROM TO [delete]: rename, star and trim a clip in a test copy of a videos folder, then delete it (ClipTools; clip-test.txt)

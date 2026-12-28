@@ -37,7 +37,7 @@
                 <details class="pl-o">
                     <summary>
                         @if ($o['icon']['img'])<img src="{{ $o['icon']['img'] }}" alt="">@else<span></span>@endif
-                        <span>{{ $o['title'] }}@if ($o['status'] === 'next') <span class="chip warn">Next</span>@elseif ($o['status'] === 'few') <span class="chip neutral">Too few</span>@endif</span>
+                        <span>{{ $o['title'] }}@if ($o['status'] === 'next') <span class="chip warn" title="Well under stronger players">Behind</span>@elseif ($o['status'] === 'few') <span class="chip neutral">Too few</span>@endif</span>
                         <span class="pl-tr"><i style="width: {{ round(100 * $o['you'] / $w, 1) }}%"></i><em style="left: {{ round(100 * $o['strong'] / $w, 1) }}%"></em></span>
                         <span class="pl-n">{{ P::show($o['you'], $o['unit']) }} <small>/ {{ P::show($o['strong'], $o['unit']) }}</small></span>
                     </summary>

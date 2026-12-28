@@ -1,32 +1,32 @@
 namespace MindCollector.Desktop;
 
-/// <summary>The key from mindcollector.com/wow/coach, the folders, and whether to start with Windows.</summary>
+/// <summary>
+/// Settings in five sections (0.7.0, 2026-12-28; before, eighteen in one long form with arena and Forever
+/// mixed). Every change is kept as it is made, so there is no Save button. A slider is kept once the mouse
+/// lets go, and a video limit below what is already on disk asks first, as it will delete videos.
+/// </summary>
 internal sealed class SettingsForm : Form
 {
-    private readonly AppSettings _settings;
-    private readonly TextBox _server = Box();
-    private readonly TextBox _key = Box();
-    private readonly TextBox _wow = Box();
-    private readonly TextBox _move = Box();
-    private readonly CheckBox _moveLogs = Check("Move each combat log out of WoW's folder once all of it is sent (after WoW closes)");
-    private readonly CheckBox _startup = Check("Start MindCollector when Windows starts (minimised to the taskbar)");
-    private readonly CheckBox _record = Check("Record each arena game with OBS: it starts as you zone in and stops when the game ends");
-    private readonly CheckBox _forever = Check("Save each PvP fight in WoW Forever, cut to the fight (how much is set below)");
-    private readonly CheckBox _wowSound = Check("Record WoW's sound only, not voice chat or music");
-    private readonly CheckBox _gameCapture = Check("Record only the game (an OBS Game Capture) when your OBS scene is a screen capture");
-    private readonly CheckBox _observer = Check("Install the Auction House addon in Forever: prices, professions, and what you look at");
-    private readonly CheckBox _shareScans = Check("Share my auction house scans and get everyone's prices back (prices only)");
-    private readonly CheckBox _shareFights = Check("Send my saved Forever fights' combat log lines to MindCollector, to improve fight detection (no video)");
-    private readonly CheckBox _reportProblems = Check("Send the app's problems to MindCollector, so they can be fixed (errors, crashes and a daily check-in; nothing from your games or files)");
-    private readonly TrackBar _lead = Slider(0, 120, 5);
-    private readonly TrackBar _tail = Slider(0, 60, 1);
-    private readonly TextBox _videos = Box();
-    private readonly TextBox _limit = Box();
-    private readonly Label _status = new() { AutoSize = true, ForeColor = Theme.Muted, Margin = new Padding(0, 10, 0, 0) };
+    /// <summary>What About's buttons do in the main window. Null in --settings-shot.</summary>
+    public sealed record Doors(Func<Task> Update, Action Activity, Action Website);
 
-    public SettingsForm(AppSettings settings)
+    private static readonly (string Name, string Glyph)[] Sections =
+        [("Account", "\uE77B"), ("Arena games", "\uE7FC"), ("Recording", "\uE714"), ("WoW Forever", "\uE909"), ("About", "\uE946")];
+
+    private readonly AppSettings _settings;
+    private readonly Doors? _doors;
+    private readonly Dictionary<string, NavItem> _nav = [];
+    private readonly Label _title = new() { AutoSize = true, Font = new Font("Segoe UI", 17f, FontStyle.Bold), ForeColor = Theme.Ink, Margin = new Padding(0, 0, 0, 4) };
+    private readonly Label _status = new() { AutoSize = true, ForeColor = Theme.Muted, Margin = new Padding(0, 0, 0, 8) };
+    private readonly ScrollPanel _pane = new() { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(24, 4, 24, 16) };
+    private readonly System.Windows.Forms.Timer _later = new() { Interval = 400 };
+    private readonly Dictionary<string, Action> _waiting = [];
+    private string _section = "Account";
+
+    public SettingsForm(AppSettings settings, string section = "Account", Doors? doors = null)
     {
         _settings = settings;
+        _doors = doors;
         Text = "MindCollector settings";
         Icon = Theme.AppIcon();
         Theme.DarkTitleBar(this);
@@ -34,108 +34,310 @@ internal sealed class SettingsForm : Form
         ForeColor = Theme.Ink;
         Font = Theme.Ui;
         StartPosition = FormStartPosition.CenterParent;
-        // Sizeable, and the settings scroll above buttons that stay put (0.6.42, 2026-11-27): at 1022
-        // high a fixed dialog ran off a laptop screen at 125% scaling, Save and Cancel with it.
         FormBorderStyle = FormBorderStyle.Sizable;
         MaximizeBox = MinimizeBox = false;
-        ClientSize = new Size(760, 1022);
-        MinimumSize = new Size(560, 360);
-        Padding = new Padding(16);
+        ClientSize = new Size(840, 620);
+        MinimumSize = new Size(720, 400);
+        KeyPreview = true;
+        KeyDown += (_, e) => { if (e.KeyCode == Keys.Escape) Close(); };
 
-        _server.Text = settings.ServerUrl;
-        _key.Text = settings.Key ?? "";
-        _key.UseSystemPasswordChar = true;
-        _wow.Text = settings.WowLogsDir ?? "";
-        _move.Text = settings.MoveTo ?? "";
-        _moveLogs.Checked = settings.MoveLogs;
-        _startup.Checked = Installer.StartsWithWindows();
-        _record.Checked = settings.RecordGames;
-        _forever.Checked = settings.RecordForever;
-        _gameCapture.Checked = settings.ObsGameCapture;
-        _wowSound.Checked = settings.RecordSound != "everything";
-        _observer.Checked = settings.ForeverObserver;
-        _shareScans.Checked = settings.ShareScans;
-        _shareFights.Checked = settings.ShareForeverFights;
-        _reportProblems.Checked = settings.ReportProblems;
-        _lead.Value = Math.Clamp(settings.ForeverLeadSeconds, _lead.Minimum, _lead.Maximum);
-        _tail.Value = Math.Clamp(settings.ForeverTailSeconds, _tail.Minimum, _tail.Maximum);
-        _videos.Text = Recorder.VideosDir(settings);
-        _limit.Text = settings.VideoLimitGb.ToString();
+        var nav = new Panel { Dock = DockStyle.Left, Width = 200, BackColor = Theme.Panel, Padding = new Padding(10, 18, 10, 10) };
+        foreach (var (name, glyph) in Sections.Reverse())
+        {
+            var item = new NavItem(glyph, name) { Dock = DockStyle.Top, TabStop = true };
+            item.Click += (_, _) => Open(name);
+            _nav[name] = item;
+            nav.Controls.Add(item);
+        }
+        var head = new FlowLayoutPanel { Dock = DockStyle.Top, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Padding = new Padding(24, 20, 24, 0) };
+        head.Controls.AddRange([_title, _status]);
+        head.SizeChanged += (_, _) => _status.MaximumSize = new Size(Math.Max(200, head.Width - 48), 0);
+        var line = new Panel { Dock = DockStyle.Left, Width = 1, BackColor = Theme.Line };
+        Controls.Add(_pane);
+        Controls.Add(head);
+        Controls.Add(line);
+        Controls.Add(nav);
+
+        _later.Tick += (_, _) => { if (MouseButtons == MouseButtons.None) Commit(); };
+        FormClosing += (_, _) => Commit();
+        Open(Sections.Any(s => s.Name == section) ? section : "Account");
+    }
+
+    // ------------------------------------------------------------------ the sections
+
+    private void Open(string section, bool keepStatus = false)
+    {
+        Commit();
+        _section = section;
+        _title.Text = section;
+        if (!keepStatus) Say("", Theme.Muted);
+        foreach (var (name, item) in _nav) { item.Active = name == section; item.Invalidate(); }
+        var rows = section switch
+        {
+            "Account" => Account(),
+            "Arena games" => Arena(),
+            "Recording" => Recording(),
+            "WoW Forever" => Forever(),
+            _ => About(),
+        };
+        _pane.SuspendLayout();
+        while (_pane.Controls.Count > 0) _pane.Controls[0].Dispose();
+        foreach (var row in rows.Reverse()) _pane.Controls.Add(row);   // docked last-added first
+        _pane.ResumeLayout();
+    }
+
+    private Control[] Account()
+    {
+        var connected = !string.IsNullOrEmpty(_settings.Key);
+        var starts = Toggle(Installer.StartsWithWindows(), Installer.StartWithWindows);
+        var startHelp = "It opens minimised to the taskbar.";
 #if STORE
         if (StoreStartup.State() == Windows.ApplicationModel.StartupTaskState.DisabledByUser)
         {
-            _startup.Enabled = false;
-            _startup.Text = "Start MindCollector when Windows starts (turned off in Task Manager > Startup apps; turn it on there)";
+            starts.Enabled = false;
+            startHelp = "It's turned off in Task Manager > Startup apps. Turn it on there.";
         }
 #endif
+        return
+        [
+            Row("Your account", connected ? "This PC is connected to MindCollector." : "Not connected yet. Your browser opens and does the rest.",
+                Press(connected ? "Connect again" : "Connect", () => { DialogResult = DialogResult.Retry; Close(); }, primary: !connected)),
+            Row("Start with Windows", startHelp, starts),
+            Row("Send problem reports", "Errors, crashes and a daily check-in, so they can be fixed. Nothing from your games or files is sent.",
+                Toggle(_settings.ReportProblems, on => _settings.ReportProblems = on)),
+        ];
+    }
 
-        var grid = new TableLayoutPanel { Dock = DockStyle.Top, ColumnCount = 3, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
-        grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
-        grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+    private Control[] Arena() =>
+    [
+        Row("WoW's Logs folder", _settings.WowLogsDir ?? "Not found yet. It's usually World of Warcraft\\_retail_\\Logs.",
+            Pick(_settings.WowLogsDir, dir => _settings.WowLogsDir = dir), warn: _settings.WowLogsDir == null),
+        Row("MindCollector addon", "It turns combat logging on when you enter an arena.", Press("Install again", InstallAddon)),
+        Row("Tidy up combat logs", "Moves a log out of WoW's folder after all of it is sent and WoW has closed.",
+            Toggle(_settings.MoveLogs, on => { _settings.MoveLogs = on; Again(); })),
+        Row("Move them to", _settings.MoveTo is { Length: > 0 } to ? to : "No folder chosen yet.",
+            Pick(_settings.MoveTo, dir => _settings.MoveTo = dir), on: _settings.MoveLogs),
+    ];
 
-        // Connect is the way in (2026-10-11): the browser does the rest, and the key below fills itself.
-        var connect = Theme.Button(string.IsNullOrEmpty(settings.Key) ? "Connect your account" : "Connect again", primary: string.IsNullOrEmpty(settings.Key));
-        connect.Margin = new Padding(0, 4, 0, 10);
-        connect.Click += (_, _) => { DialogResult = DialogResult.Retry; Close(); };
-        grid.Controls.Add(new Label { Text = "Account", AutoSize = true, Margin = new Padding(0, 14, 8, 0) });
-        grid.Controls.Add(connect);
-        grid.Controls.Add(new Label());
-        Row(grid, "Website key", _key, null, "Filled in by Connect. A key from Your games > Upload on the website works too.");
-        Row(grid, "WoW's Logs folder", _wow, Browse(_wow), "Where WoW writes WoWCombatLog-*.txt, usually World of Warcraft\\_retail_\\Logs.");
-        Row(grid, "Move logs to", _move, Browse(_move), "Logs go here once every round in them is sent, so WoW's folder stays small.");
-        CheckRow(grid, null, _moveLogs);
-        CheckRow(grid, null, _startup);
-        CheckRow(grid, null, _reportProblems);
-        CheckRow(grid, "Recording", _record);
-        CheckRow(grid, null, _forever);
-        CheckRow(grid, null, _shareFights);
-        SliderRow(grid, "Before the fight", _lead, "Seconds kept before the first hit, you or them. Lower it if the clips start too early.");
-        SliderRow(grid, "After the fight", _tail, "Seconds kept after the last hit.");
-        CheckRow(grid, null, _gameCapture);
-        CheckRow(grid, null, _wowSound);
-        grid.Controls.Add(new Label());
-        grid.Controls.Add(new Label { Text = "Needs OBS Studio (free). Click Set up OBS below: it installs OBS if it's missing, then does the rest.", AutoSize = true, ForeColor = Theme.Muted, Margin = new Padding(0, 0, 0, 6) });
-        grid.Controls.Add(new Label());
-        Row(grid, "Save videos to", _videos, Browse(_videos), "Each game's video, with a small file beside it that lines the video up with the game.");
-        Row(grid, "Keep up to (GB)", _limit, null, "Past this the oldest videos the app recorded are deleted. 0 keeps them all.");
-        CheckRow(grid, "WoW Forever", _observer);
-        CheckRow(grid, null, _shareScans);
-        Row(grid, "Website", _server, null, "Leave as it is unless told otherwise.");
-
-        var install = Theme.Button("Install the addon");
-        install.Click += (_, _) =>
-        {
-            try
-            {
-                var outcome = AddonInstaller.Ensure(_wow.Text.Trim(), replaceDifferent: true);
-                _status.Text = outcome.Message;
-                _status.ForeColor = outcome.State == AddonInstaller.State.NoWow ? Theme.Lost : Theme.Won;
-            }
-            catch (Exception e)
-            {
-                _status.Text = $"Could not install the addon: {e.Message}";
-                _status.ForeColor = Theme.Lost;
-            }
-        };
-
-        var obs = Theme.Button("Set up OBS");
+    private Control[] Recording()
+    {
+        var installed = ObsSetup.ExePath() != null;
+        var obs = Theme.Button(installed ? "Set up again" : "Set up OBS", primary: !installed);
         obs.Click += async (_, _) => await SetUpObsAsync(obs);
+        return
+        [
+            Row("OBS Studio", installed ? "Installed. Setting it up again checks everything and makes a short test recording."
+                : "The app records with OBS, which is free. This installs it and sets it up for you.", obs),
+            Row("Record arena games", "Starts when you zone in and stops when the game ends.",
+                Toggle(_settings.RecordGames, on => { _settings.RecordGames = on; Again(); })),
+            Row("Only record the game", "Uses an OBS Game Capture if your OBS scene shows the whole screen.",
+                Toggle(_settings.ObsGameCapture, on => _settings.ObsGameCapture = on)),
+            Row("Only record WoW's sound", "Leaves out voice chat and music.",
+                Toggle(_settings.RecordSound != "everything", on => _settings.RecordSound = on ? "wow" : "everything")),
+            Row("Save videos to", Recorder.VideosDir(_settings), Pick(Recorder.VideosDir(_settings), dir => _settings.VideosDir = dir)),
+            Row("Space for videos", "When they take more than this, the oldest ones the app recorded are deleted.", LimitSlider()),
+        ];
+    }
 
-        var save = Theme.Button("Save", primary: true);
-        var cancel = Theme.Button("Cancel");
-        save.Click += async (_, _) => await SaveAsync();
-        cancel.Click += (_, _) => Close();
-        var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true };
-        buttons.Controls.AddRange([cancel, save, install, obs]);
-        grid.Controls.Add(new Label()); grid.Controls.Add(_status); grid.Controls.Add(new Label());
+    private Control[] Forever() =>
+    [
+        Row("Save PvP fights", "Saves a clip of each fight in WoW Forever. It needs OBS, which you can set up under Recording.",
+            Toggle(_settings.RecordForever, on => { _settings.RecordForever = on; Again(); })),
+        Row("Before the fight", "How much to keep before the first hit.",
+            Slide("lead", 0, 120, 5, _settings.ForeverLeadSeconds, v => $"{v} s", v => _settings.ForeverLeadSeconds = v), on: _settings.RecordForever),
+        Row("After the fight", "How much to keep after the last hit.",
+            Slide("tail", 0, 60, 1, _settings.ForeverTailSeconds, v => $"{v} s", v => _settings.ForeverTailSeconds = v), on: _settings.RecordForever),
+        Row("Share fight logs", "Sends the combat log lines of your saved fights, which helps us find fights better. No video is sent.",
+            Toggle(_settings.ShareForeverFights, on => _settings.ShareForeverFights = on), on: _settings.RecordForever),
+        Row("Auction House addon", "Shows prices, professions and what you've looked at.",
+            Toggle(_settings.ForeverObserver, on => { _settings.ForeverObserver = on; Again(); })),
+        Row("Share auction scans", "You share the prices you scan and get everyone else's back.",
+            Toggle(_settings.ShareScans, on => _settings.ShareScans = on), on: _settings.ForeverObserver),
+    ];
 
-        var scroll = new ScrollPanel { Dock = DockStyle.Fill, AutoScroll = true };
-        scroll.Controls.Add(grid);
-        Controls.Add(scroll);
-        Controls.Add(buttons);
-        AcceptButton = save;
-        CancelButton = cancel;
+    private Control[] About() =>
+    [
+        Row($"Version {Application.ProductVersion.Split('+')[0]}", "Updates install themselves when WoW is closed. Checking also puts the addons right.",
+            Press("Check for updates", () => { if (_doors != null) _ = _doors.Update(); })),
+        Row("Activity", "Everything the app has sent, saved or skipped.", Press("Open", () => _doors?.Activity())),
+        Row("Your games on the website", "The same pages, in your browser.", Press("Open", () => _doors?.Website())),
+        Row("Website key", "Connect fills this in for you. You only need it if Connect doesn't work.", Press("Enter a key", async () => await EnterKeyAsync())),
+        Row("Website address", _settings.ServerUrl, Press("Change", async () => await EnterServerAsync())),
+    ];
+
+    // ------------------------------------------------------------------ keeping changes
+
+    /// <summary>Writes the settings, with any slider still waiting for the mouse.</summary>
+    private void Commit()
+    {
+        _later.Stop();
+        var waiting = _waiting.Values.ToList();
+        _waiting.Clear();
+        foreach (var apply in waiting) apply();
+        _settings.Save();
+    }
+
+    private void Kept()
+    {
+        Commit();
+        Say("Saved", Theme.Won);
+    }
+
+    /// <summary>The section drawn again, once the click that asked has finished: a row turned on or off changes others.</summary>
+    private void Again() => BeginInvoke(() => Open(_section, keepStatus: true));
+
+    private void Say(string text, Color color)
+    {
+        _status.Text = text;
+        _status.ForeColor = color;
+    }
+
+    private void InstallAddon()
+    {
+        try
+        {
+            var outcome = AddonInstaller.Ensure(_settings.WowLogsDir, replaceDifferent: true);
+            Say(outcome.Message, outcome.State == AddonInstaller.State.NoWow ? Theme.Lost : Theme.Won);
+        }
+        catch (Exception e) { Say($"Could not install the addon: {e.Message}", Theme.Lost); }
+    }
+
+    private async Task EnterKeyAsync()
+    {
+        if (Ask("Website key", "Paste the key from Your games > Upload on the website.", "", secret: true) is not { Length: > 0 } key) return;
+        if (await WorksAsync(_settings.ServerUrl, key)) { _settings.Key = key; Kept(); }
+    }
+
+    private async Task EnterServerAsync()
+    {
+        if (Ask("Website address", "Leave this as it is unless you've been told to change it.", _settings.ServerUrl) is not { Length: > 0 } url) return;
+        url = url.TrimEnd('/');
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https")) { Say("That isn't a website address.", Theme.Lost); return; }
+        if (!string.IsNullOrEmpty(_settings.Key) && !await WorksAsync(url, _settings.Key)) return;
+        _settings.ServerUrl = url;
+        Kept();
+        Again();
+    }
+
+    /// <summary>The key is checked with the website before it is kept, so a typo shows here and not later.</summary>
+    private async Task<bool> WorksAsync(string server, string key)
+    {
+        Say("Checking with the website\u2026", Theme.Muted);
+        try
+        {
+            using var api = new ApiClient(server, key);
+            await api.VersionAsync(CancellationToken.None);
+            return true;
+        }
+        catch (ApiClient.KeyRejectedException e) { Say(e.Message, Theme.Lost); }
+        catch (Exception e) { Say($"Could not reach the website: {e.Message}", Theme.Lost); }
+        return false;
+    }
+
+    // ------------------------------------------------------------------ the pieces
+
+    /// <summary>A setting: its name, what it does under it, and its control on the right.</summary>
+    private static Control Row(string title, string help, Control control, bool on = true, bool warn = false)
+    {
+        var row = new TableLayoutPanel { Dock = DockStyle.Top, ColumnCount = 2, RowCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(0, 13, 0, 13) };
+        row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        row.Controls.Add(new Label { Text = title, AutoSize = true, Font = Theme.Bold, ForeColor = on ? Theme.Ink : Theme.Subtle, Margin = new Padding(0, 0, 16, 2) }, 0, 0);
+        row.Controls.Add(new Label { Text = help, AutoSize = true, UseMnemonic = false, ForeColor = warn ? Theme.Gold : on ? Theme.Muted : Theme.Subtle, Margin = new Padding(0, 0, 16, 0) }, 0, 1);
+        control.Anchor = AnchorStyles.Right;
+        control.AccessibleName = title;
+        if (!on) control.Enabled = false;
+        row.Controls.Add(control, 1, 0);
+        row.SetRowSpan(control, 2);
+        row.Paint += (_, e) => { using var pen = new Pen(Theme.Line); e.Graphics.DrawLine(pen, 0, row.Height - 1, row.Width, row.Height - 1); };
+        return row;
+    }
+
+    private ToggleSwitch Toggle(bool on, Action<bool> set)
+    {
+        var t = new ToggleSwitch { Checked = on };
+        t.CheckedChanged += (_, _) => { set(t.Checked); Kept(); };
+        return t;
+    }
+
+    private static Button Press(string text, Action click, bool primary = false)
+    {
+        var b = Theme.Button(text, primary);
+        b.Click += (_, _) => click();
+        return b;
+    }
+
+    private Button Pick(string? now, Action<string> set) => Press("Change", () =>
+    {
+        using var d = new FolderBrowserDialog();
+        if (Directory.Exists(now)) d.SelectedPath = now;
+        if (d.ShowDialog(this) != DialogResult.OK) return;
+        set(d.SelectedPath);
+        Kept();
+        Again();
+    });
+
+    private Control Slide(string name, int min, int max, int step, int value, Func<int, string> show, Action<int> set)
+    {
+        var text = new Label { AutoSize = false, Width = 64, Height = 30, TextAlign = ContentAlignment.MiddleRight, Font = Theme.Bold, Text = show(value) };
+        var bar = new GoldSlider(min, max, step, value) { AccessibleName = name };
+        bar.ValueChanged += (_, _) =>
+        {
+            text.Text = show(bar.Value);
+            _waiting[name] = () => { set(bar.Value); Say("Saved", Theme.Won); };
+            _later.Stop();
+            _later.Start();
+        };
+        var both = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+        both.Controls.AddRange([bar, text]);
+        return both;
+    }
+
+    /// <summary>In tens of GB, 0 keeping everything. A limit below what is there now deletes videos, so it asks.</summary>
+    private Control LimitSlider()
+    {
+        var now = _settings.VideoLimitGb;
+        return Slide("limit", 0, Math.Max(50, (now + 9) / 10), 1, (now + 9) / 10, v => v == 0 ? "Keep all" : $"{v * 10} GB", v =>
+        {
+            var gb = v * 10;
+            if (gb == _settings.VideoLimitGb) return;
+            var used = gb == 0 ? 0 : UsedGb();
+            if (gb > 0 && used > gb && MessageBox.Show(this,
+                    $"Your videos take {used:N0} GB now. With a limit of {gb} GB, about {used - gb:N0} GB of the oldest ones will be deleted the next time a video is saved.\n\nSet the limit to {gb} GB?",
+                    "Space for videos", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                if (!IsDisposed && IsHandleCreated) Again();
+                return;
+            }
+            _settings.VideoLimitGb = gb;
+        });
+    }
+
+    private double UsedGb()
+    {
+        try
+        {
+            return new DirectoryInfo(Recorder.VideosDir(_settings)).EnumerateFiles("*", SearchOption.AllDirectories)
+                .Where(f => f.Extension.ToLowerInvariant() is ".mp4" or ".mkv" or ".mov").Sum(f => (double)f.Length) / 1073741824.0;
+        }
+        catch { return 0; }
+    }
+
+    private string? Ask(string title, string help, string value, bool secret = false)
+    {
+        using var f = new Form { Text = title, Icon = Theme.AppIcon(), BackColor = Theme.Panel, ForeColor = Theme.Ink, Font = Theme.Ui, ClientSize = new Size(460, 160), FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, StartPosition = FormStartPosition.CenterParent };
+        Theme.DarkTitleBar(f);
+        var box = new TextBox { Location = new Point(20, 58), Width = 420, Text = value, UseSystemPasswordChar = secret, BackColor = Theme.Raised, ForeColor = Theme.Ink, BorderStyle = BorderStyle.FixedSingle, AccessibleName = title };
+        var ok = Theme.Button("Save", primary: true);
+        var no = Theme.Button("Cancel");
+        ok.DialogResult = DialogResult.OK;
+        no.DialogResult = DialogResult.Cancel;
+        ok.Location = new Point(440 - ok.Width, 106);
+        no.Location = new Point(ok.Left - 10 - no.Width, 106);
+        f.Controls.AddRange([new Label { Text = help, AutoSize = true, MaximumSize = new Size(420, 0), Location = new Point(20, 18), ForeColor = Theme.Muted }, box, no, ok]);
+        f.AcceptButton = ok;
+        f.CancelButton = no;
+        return f.ShowDialog(this) == DialogResult.OK ? box.Text.Trim() : null;
     }
 
     /// <summary>No taller than the screen it opens on, and wholly on it, centred over the app.</summary>
@@ -163,64 +365,6 @@ internal sealed class SettingsForm : Form
             base.OnHandleCreated(e);
             try { SetWindowTheme(Handle, "DarkMode_Explorer", null); } catch { }
         }
-    }
-
-    private async Task SaveAsync()
-    {
-        if (!string.IsNullOrWhiteSpace(_wow.Text) && !Directory.Exists(_wow.Text))
-        {
-            _status.Text = "That WoW Logs folder does not exist.";
-            _status.ForeColor = Theme.Lost;
-            return;
-        }
-
-        // Check the key against the website before keeping it, so a typo shows here and not later.
-        if (!string.IsNullOrWhiteSpace(_key.Text))
-        {
-            _status.Text = "Checking the key with the website…";
-            _status.ForeColor = Theme.Muted;
-            try
-            {
-                using var api = new ApiClient(_server.Text.Trim(), _key.Text.Trim());
-                await api.VersionAsync(CancellationToken.None);
-            }
-            catch (ApiClient.KeyRejectedException e)
-            {
-                _status.Text = e.Message;
-                _status.ForeColor = Theme.Lost;
-                return;
-            }
-            catch (Exception e)
-            {
-                _status.Text = $"Could not reach the website: {e.Message}";
-                _status.ForeColor = Theme.Lost;
-                return;
-            }
-        }
-
-        _settings.ServerUrl = _server.Text.Trim().TrimEnd('/');
-        _settings.Key = _key.Text;
-        _settings.WowLogsDir = string.IsNullOrWhiteSpace(_wow.Text) ? null : _wow.Text.Trim();
-        _settings.MoveTo = _move.Text.Trim();
-        _settings.MoveLogs = _moveLogs.Checked;
-        _settings.RecordGames = _record.Checked;
-        _settings.RecordForever = _forever.Checked;
-        _settings.ObsGameCapture = _gameCapture.Checked;
-        _settings.RecordSound = _wowSound.Checked ? "wow" : "everything";
-        _settings.ForeverObserver = _observer.Checked;
-        _settings.ShareScans = _shareScans.Checked;
-        _settings.ShareForeverFights = _shareFights.Checked;
-        _settings.ReportProblems = _reportProblems.Checked;
-        _settings.ForeverLeadSeconds = _lead.Value;
-        _settings.ForeverTailSeconds = _tail.Value;
-        _settings.VideosDir = string.IsNullOrWhiteSpace(_videos.Text) ? null : _videos.Text.Trim();
-        _settings.VideoLimitGb = int.TryParse(_limit.Text.Trim(), out var gb) && gb >= 0 ? gb : _settings.VideoLimitGb;
-        _settings.Save();
-
-        Installer.StartWithWindows(_startup.Checked);
-
-        DialogResult = DialogResult.OK;
-        Close();
     }
 
     /// <summary>
@@ -266,12 +410,13 @@ internal sealed class SettingsForm : Form
             bool Ask(string question) => (bool)Invoke(() => MessageBox.Show(this, question, "MindCollector: OBS",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes);
             void Progress(string line) => BeginInvoke(() => { _status.Text = line; _status.ForeColor = Theme.Muted; });
-            var forever = _forever.Checked;
+            var forever = _settings.RecordForever;
             var outcome = await Task.Run(() => ObsCheck.SetUpAndTestAsync(_settings, forever, Ask, Progress, CancellationToken.None));
             if (outcome.Ready)
             {
-                _record.Checked = true;
-                _status.Text = "Ready: " + string.Join(" ", outcome.Lines.Where(l => l.StartsWith("Arena") || l.StartsWith("Forever") || l.StartsWith("WoW isn't"))) + " Click Save.";
+                _settings.RecordGames = true;
+                Commit();
+                _status.Text = "Ready: " + string.Join(" ", outcome.Lines.Where(l => l.StartsWith("Arena") || l.StartsWith("Forever") || l.StartsWith("WoW isn't")));
                 _status.ForeColor = Theme.Won;
             }
             else
@@ -288,98 +433,108 @@ internal sealed class SettingsForm : Form
         finally
         {
             button.Enabled = true;
+            if (_section == "Recording") Open("Recording", keepStatus: true);
         }
     }
 
-    private static void Row(TableLayoutPanel grid, string label, TextBox box, Button? browse, string hint)
+    protected override void Dispose(bool disposing)
     {
-        grid.Controls.Add(new Label { Text = label, AutoSize = true, Margin = new Padding(0, 10, 8, 0) });
-        grid.Controls.Add(box);
-        grid.Controls.Add(browse ?? (Control)new Label());
-        grid.Controls.Add(new Label());
-        grid.Controls.Add(new Label { Text = hint, AutoSize = true, ForeColor = Theme.Muted, Margin = new Padding(0, 0, 0, 6) });
-        grid.Controls.Add(new Label());
+        if (disposing) _later.Dispose();
+        base.Dispose(disposing);
+    }
+}
+
+/// <summary>A slider in the app's colours: drag it, click along it, or use the arrow keys.</summary>
+internal sealed class GoldSlider : Control
+{
+    private const int Edge = 9;
+    private readonly int _min, _max, _step;
+
+    public int Value { get; private set; }
+    public event EventHandler? ValueChanged;
+
+    public GoldSlider(int min, int max, int step, int value)
+    {
+        (_min, _max, _step) = (min, max, step);
+        Value = Math.Clamp(value, min, max);
+        Size = new Size(160, 30);
+        Cursor = Cursors.Hand;
+        TabStop = true;
+        AccessibleRole = AccessibleRole.Slider;
+        SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.Selectable, true);
+        MouseDown += (_, e) => { Focus(); if (e.Button == MouseButtons.Left) At(e.X); };
+        MouseMove += (_, e) => { if (e.Button == MouseButtons.Left) At(e.X); };
+        GotFocus += (_, _) => Invalidate();
+        LostFocus += (_, _) => Invalidate();
+        EnabledChanged += (_, _) => Invalidate();
     }
 
-    /// <summary>A tick box across the box and button columns, so a long line is not cut off.</summary>
-    private static void CheckRow(TableLayoutPanel grid, string? label, CheckBox box)
+    private void At(int x) => Set(_min + (int)Math.Round((x - Edge) * (double)(_max - _min) / (Width - Edge * 2) / _step) * _step);
+
+    public void Set(int value)
     {
-        grid.Controls.Add(label == null ? new Label() : new Label { Text = label, AutoSize = true, Margin = new Padding(0, 10, 8, 0) });
-        grid.Controls.Add(box);
-        grid.SetColumnSpan(box, 2);
+        value = Math.Clamp(value, _min, _max);
+        if (value == Value) return;
+        Value = value;
+        Invalidate();
+        ValueChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>A slider with its value in seconds beside it, and a hint under it, as Row lays out a box.</summary>
-    private static void SliderRow(TableLayoutPanel grid, string label, TrackBar slider, string hint)
+    protected override bool IsInputKey(Keys key) => key is Keys.Left or Keys.Right or Keys.Up or Keys.Down || base.IsInputKey(key);
+
+    protected override void OnKeyDown(KeyEventArgs e)
     {
-        var value = new Label { AutoSize = true, Margin = new Padding(0, 12, 0, 0), Text = $"{slider.Value} s" };
-        slider.ValueChanged += (_, _) => value.Text = $"{slider.Value} s";
-        grid.Controls.Add(new Label { Text = label, AutoSize = true, Margin = new Padding(0, 12, 8, 0) });
-        grid.Controls.Add(slider);
-        grid.Controls.Add(value);
-        grid.Controls.Add(new Label());
-        grid.Controls.Add(new Label { Text = hint, AutoSize = true, ForeColor = Theme.Muted, Margin = new Padding(0, 0, 0, 6) });
-        grid.Controls.Add(new Label());
+        base.OnKeyDown(e);
+        if (e.KeyCode is Keys.Left or Keys.Down) Set(Value - _step);
+        else if (e.KeyCode is Keys.Right or Keys.Up) Set(Value + _step);
     }
 
-    private static TrackBar Slider(int min, int max, int step) => new()
+    protected override void OnPaint(PaintEventArgs e)
     {
-        Minimum = min,
-        Maximum = max,
-        SmallChange = step,
-        LargeChange = step * 2,
-        TickFrequency = max / 12,
-        TickStyle = TickStyle.BottomRight,
-        Dock = DockStyle.Fill,
-        BackColor = Theme.Panel,
-        Margin = new Padding(0, 4, 8, 0),
-        AutoSize = false,
-        Height = 34,
-    };
+        var g = e.Graphics;
+        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        g.Clear(Parent?.BackColor ?? Theme.Panel);
+        var x = Edge + (int)((Width - Edge * 2) * (Value - _min) / (double)Math.Max(1, _max - _min));
+        var y = Height / 2;
+        using var rest = new Pen(Enabled ? Theme.Subtle : Theme.Raised, 4f);
+        using var done = new Pen(Enabled ? Theme.Gold : Theme.Subtle, 4f);
+        g.DrawLine(rest, Edge, y, Width - Edge, y);
+        g.DrawLine(done, Edge, y, x, y);
+        using var knob = new SolidBrush(Enabled ? Color.White : Theme.Subtle);
+        g.FillEllipse(knob, x - 7, y - 7, 14, 14);
+        if (Focused) { using var ring = new Pen(Theme.GoldLight, 2f); g.DrawEllipse(ring, x - 8, y - 8, 16, 16); }
+    }
+}
 
-    private static Button Browse(TextBox target)
+/// <summary>An on/off switch: gold when on. Still a CheckBox, so the keyboard and screen readers work as before.</summary>
+internal sealed class ToggleSwitch : CheckBox
+{
+    public ToggleSwitch()
     {
-        var b = Theme.Button("Browse…");
-        b.Click += (_, _) =>
+        AutoSize = false;
+        Size = new Size(50, 28);
+        Cursor = Cursors.Hand;
+        Margin = new Padding(8, 0, 0, 0);
+        SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
+        EnabledChanged += (_, _) => Invalidate();
+    }
+
+    protected override bool ShowFocusCues => true;
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        g.Clear(Parent?.BackColor ?? Theme.Panel);
+        var r = new Rectangle(1, 1, Width - 3, Height - 3);
+        using (var path = Theme.Rounded(r, r.Height / 2))
         {
-            using var d = new FolderBrowserDialog();
-            if (Directory.Exists(target.Text)) d.SelectedPath = target.Text;
-            if (d.ShowDialog() == DialogResult.OK) target.Text = d.SelectedPath;
-        };
-        return b;
-    }
-
-    private static TextBox Box() => new()
-    {
-        Dock = DockStyle.Fill,
-        BackColor = Theme.Raised,
-        ForeColor = Theme.Ink,
-        BorderStyle = BorderStyle.FixedSingle,
-        Margin = new Padding(0, 6, 8, 0),
-    };
-
-    private static CheckBox Check(string text) => new WrapCheck { Text = text, AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
-
-    /// <summary>
-    /// A tick box whose text wraps to the width it is given (0.6.42). A CheckBox asks for its text on one
-    /// line whatever the column, so a long one ran past the window's edge and was cut off.
-    /// </summary>
-    private sealed class WrapCheck : CheckBox
-    {
-        public WrapCheck()
-        {
-            CheckAlign = ContentAlignment.TopLeft;
-            TextAlign = ContentAlignment.TopLeft;
+            using var fill = new SolidBrush(!Enabled ? Theme.Raised : Checked ? Theme.Gold : Theme.Subtle);
+            g.FillPath(fill, path);
+            if (Focused) { using var pen = new Pen(Theme.Ink, 1.5f); g.DrawPath(pen, path); }
         }
-
-        public override Size GetPreferredSize(Size proposedSize)
-        {
-            var one = base.GetPreferredSize(Size.Empty);
-            if (proposedSize.Width <= 0 || proposedSize.Width >= one.Width) return one;
-            var line = TextRenderer.MeasureText(Text, Font);
-            var glyph = one.Width - line.Width;   // the box, the gap and the padding
-            var text = TextRenderer.MeasureText(Text, Font, new Size(Math.Max(1, proposedSize.Width - glyph), 0), TextFormatFlags.WordBreak);
-            return new Size(proposedSize.Width, one.Height - line.Height + text.Height);
-        }
+        var d = r.Height - 6;
+        using var knob = new SolidBrush(Enabled ? Color.White : Theme.Subtle);
+        g.FillEllipse(knob, Checked ? r.Right - d - 3 : r.X + 3, r.Y + 3, d, d);
     }
 }
