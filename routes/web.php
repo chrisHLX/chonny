@@ -283,6 +283,8 @@ Route::prefix('wow')->group(function () {
     // it is connected to an account), and connecting it from the browser. See AppDownloadController.
     Route::get('/coach/app', [\App\Http\Controllers\DesktopAppController::class, 'download'])->middleware('throttle:20,1,app-download')->name('coach.app');
     Route::get('/app', [\App\Http\Controllers\AppDownloadController::class, 'page'])->name('app');
+    // What the newest version of the app does (0.7, 2026-12-28); the app links here after it updates.
+    Route::get('/whats-new', [\App\Http\Controllers\AppDownloadController::class, 'whatsNew'])->name('wow.whats-new');
     // The app in WoW Forever (2026-11-12): the Auction House addon (was Observer), shared auction prices, PvP clips.
     Route::get('/forever', [\App\Http\Controllers\AppDownloadController::class, 'forever'])->name('wow.forever');
     // Forever's PvP Guides (2026-11-23): each class's abilities by retail's categories. ForeverPvpController.

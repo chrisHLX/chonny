@@ -8,7 +8,8 @@
         ['death', 'Games', 'How each death happened', 'The killing blow, which abilities did the damage in the last 10 seconds, whether the healer was locked out, and every defensive pressed before it.'],
         ['basics', 'Games', 'Your goes and theirs', 'See if your damage landed while their healer was locked down, and if their goes caught you with your defensives already used. Compared with what actually kills across every game we\'ve recorded.'],
         ['damage', 'Games', 'Damage and healing', 'Everyone\'s damage, healing, absorbs and time spent pressing nothing. Open anyone for their abilities.'],
-        ['improve', 'Improve', 'Where you stand', 'Your damage, defensives and CC compared with other players of your spec, session by session. Find out what you need to improve.'],
+        ['improve', 'Improve', 'What to practise next', 'One play to work on, how often you make it compared with stronger players of your spec, and the times you missed it. Press play on a row to watch it.'],
+        ['plays', 'Games', 'Your plays in each game', 'Every chance you had to make a play in that game, and which ones you took.'],
         ['comp', 'Comps', 'Know the comp you\'re facing', 'From your own games against them: when they go, what they go with, the crowd control they chain and who they kill.'],
         ['shuffle', 'Games', 'Solo Shuffle, round by round', 'All six rounds in one place, with every death broken down and what each team still had.'],
     ];

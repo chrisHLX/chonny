@@ -9,6 +9,7 @@ CROPS = {
     'basics': ('basics', 280),
     'damage': ('damage', 0),
     'improve': ('improve', 0),
+    'plays': ('plays', 780),   # the tabs, then the game's plays
     'comp': ('comp', 0),
     'shuffle': ('shuffle', 0),
 }

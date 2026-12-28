@@ -43,6 +43,16 @@
 
     <x-app-showcase class="mt-8"/>
 
+    <a href="{{ route('wow.whats-new') }}" class="linear-card p-5 mt-6 flex items-center gap-4 group">
+        <span class="w-11 h-11 rounded-full bg-gold text-black flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </span>
+        <span class="flex-1">
+            <span class="block text-[16px] font-bold text-ink group-hover:text-gold">New in 0.7: something to practise</span>
+            <span class="block text-[14px] text-ink-muted">Improve now compares you with stronger players of your spec and shows you the times you missed a play. See what your spec gets measured on.</span>
+        </span>
+    </a>
+
     <a href="{{ route('wow.forever') }}" class="linear-card p-5 mt-6 flex items-center gap-4 group">
         <span class="w-11 h-11 rounded-full bg-gold text-black flex items-center justify-center shrink-0 group-hover:scale-105 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>

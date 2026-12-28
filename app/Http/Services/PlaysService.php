@@ -64,6 +64,30 @@ class PlaysService
         return self::$definitions[$spec] ??= (is_file($f = base_path('data/plays/'.Str::slug($spec).'.json')) ? json_decode(file_get_contents($f), true) : null);
     }
 
+    /**
+     * Every spec's plays with their published rates and icons, for the website's own page (/wow/whats-new).
+     *
+     * @return array<int, array{name: string, icon: ?string, plays: array<int, array<string, mixed>>}>
+     */
+    public function catalogue(): array
+    {
+        $files = array_filter(array_map(fn ($f) => json_decode((string) file_get_contents($f), true), glob(base_path('data/plays/*.json')) ?: []));
+        $icons = $this->icons->for(array_values(array_unique(array_merge(...array_map(fn ($d) => array_column($d['plays'], 'icon'), array_values($files))))));
+        $specs = Specialization::query()->with('gameClass')->get()->keyBy(fn ($s) => $s->name.' '.$s->gameClass?->name);
+
+        return array_values(array_map(fn ($d) => [
+            'name' => $d['spec'],
+            'icon' => ($specs[$d['spec']] ?? null)?->icon_name ? '/storage/spec-icons/'.$specs[$d['spec']]->icon_name : null,
+            'plays' => array_map(fn ($p) => [
+                'title' => $p['title'],
+                // the app shows the cooldowns beside this line; the website has no room for them
+                'how' => $p['how'] === 'Keep it for these.' ? 'Keep it for their big cooldowns.' : $p['how'],
+                'unit' => $p['unit'], 'strong' => $p['strong'], 'weaker' => $p['weaker'],
+                'icon' => ($icons[$p['icon']] ?? null)?->icon_name ? '/storage/spell-icons/'.$icons[$p['icon']]->icon_name : null,
+            ], $d['plays']),
+        ], $files));
+    }
+
     /** The files a page of plays is drawn from, for the pages' signatures. */
     public static function files(): array
     {

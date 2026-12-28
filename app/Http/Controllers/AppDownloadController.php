@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Services\PlaysService;
 use App\Models\PageViewEvent;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -42,6 +43,14 @@ class AppDownloadController extends Controller
         PageViewEvent::log('forever_page');
 
         return view('app.forever', ['available' => is_file(DesktopAppController::path())]);
+    }
+
+    /** /wow/whats-new: the newest version's main change, which the app links to after it updates (0.7, 2026-12-28). */
+    public function whatsNew(PlaysService $plays)
+    {
+        PageViewEvent::log('whats_new');
+
+        return view('app.whats-new', ['available' => is_file(DesktopAppController::path()), 'specs' => $plays->catalogue()]);
     }
 
     public function connect(Request $request)

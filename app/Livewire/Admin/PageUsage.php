@@ -58,6 +58,7 @@ class PageUsage extends Component
         'wow_video' => 'One game on video (/wow/videos/{id})',
         'desktop_app' => 'Desktop app download',
         'app_page' => 'Desktop app page (/wow/app)',
+        'whats_new' => 'What\'s new in the app (/wow/whats-new)',
         'forever_page' => 'WoW Forever page (/wow/forever)',
         'forever_pvp' => 'WoW Forever PvP Guides (/wow/forever/pvp/{class}; slot is the class)',
         'forever_crafts' => 'WoW Forever Crafting Profits (/wow/forever/crafts; slot is the auction house)',

@@ -34,6 +34,7 @@ python tools/app-pictures/anon.py storage/app/app-pictures/pages storage/app/app
 tools/app-pictures/snap.ps1 -File <card>.html -Name card
 tools/app-pictures/snap.ps1 -File <card>.html -Name basics -Tab basics
 tools/app-pictures/snap.ps1 -File <card>.html -Name damage -Tab damage
+tools/app-pictures/snap.ps1 -File <card>.html -Name plays -Tab moments   # the Improve tab; pick a game with many chances
 tools/app-pictures/snap.ps1 -File improve-<id>.html -Name improve
 tools/app-pictures/snap.ps1 -File comp-<id>.html -Name comp
 tools/app-pictures/snap.ps1 -File <shuffle>.html -Name shuffle
@@ -49,6 +50,8 @@ Remove-Item -Recurse storage/app/app-pictures
    lobby through; this check found it).
 2. Look at every picture. A word in `names.txt` can be a real word (Beast, Freedom, a pet called Boar):
    add it to `STOP` in `anon.py` rather than let it become "Player Mastery Hunter".
+
+The 0.7 Improve pictures (2026-12-28): `improve-2140eee348` and the 3v3 `39fb62554c2f7ef6fe6880ea416d7adb`.
 
 On 2026-10-12 the pictures came from the 3v3 win `670ab495f9a3b601a5e0c13e8757e17f`, `improve-2140eee348`, `comp-1990193cc4` and the Solo Shuffle
 `8cbf035fbbfd1008106dcc135273dca1`. The sample was taken again from the same four on 2026-11-03,
