@@ -70,13 +70,17 @@ return [
             'icon' => 'badge-lol',
             'color' => '#0AC8B9',
             'tagline' => 'Ranked game analysis. Find out why you lost and what you need to improve.',
+            // Riot's art from Data Dragon, made by tools/lol-art.php.
+            'cover' => '/images/lol/card.webp',
+            'hero' => '/images/lol/hero.webp',
             'now_title' => 'How You Play Ranked',
             'now' => [
-                ['title' => 'How do you play?', 'body' => 'Drake in 90 seconds, a lane you are winning, a split push nobody answers. Say what you would do and get a read on your style. No right answers.', 'route' => 'lol-diagnostic', 'cta' => 'Start'],
+                ['title' => 'How do you play?', 'body' => 'Pick your role, then say what you would do: Drake in 90 seconds, a lane you are winning, a split push nobody answers. You get a read on your style. No right answers.', 'route' => 'lol-diagnostic', 'cta' => 'Start',
+                    'pictures' => ['Top' => '/images/lol/top.webp', 'Jungle' => '/images/lol/jungle.webp', 'Mid' => '/images/lol/mid.webp', 'ADC' => '/images/lol/bot.webp', 'Support' => '/images/lol/support.webp']],
             ],
             'coming' => [
-                ['title' => 'Game reviews', 'body' => 'Every ranked game broken down: what won or lost it, compared with the players in your match.'],
-                ['title' => 'See what to improve', 'body' => 'Your play compared with the players in your matches, session by session.'],
+                ['title' => 'Game reviews', 'body' => 'Every ranked game broken down: what won or lost it, compared with the players in your match.', 'image' => '/images/lol/reviews.webp'],
+                ['title' => 'See what to improve', 'body' => 'Your play compared with the players in your matches, session by session.', 'image' => '/images/lol/improve.webp'],
             ],
             // Riot's own wording, which it wants where players can see it (developer.riotgames.com/policies/general).
             'notice' => 'MindCollector isn\'t endorsed by Riot Games and doesn\'t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.',

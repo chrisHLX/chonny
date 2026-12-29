@@ -17,6 +17,7 @@ riotgames.com/en/legal. Read them again before building: they change.
 - **The notice** on `/lol` is Riot's own wording and has to stay where players can see it (`notice` in
   `config/platform.php`).
 - **Pictures:** champion and item art from Data Dragon only, and no Riot logos. Our badge is our own drawing.
+  The page's art is `public/images/lol/`, made by `tools/lol-art.php`; the notice is on the home too, beside the card.
 
 **What it must never do**, by Riot's rules:
 

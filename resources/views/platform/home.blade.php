@@ -68,6 +68,8 @@
                         @if (! empty($g['image']))
                             <img src="{{ $g['image'] }}" alt="{{ $g['name'] }} in MindCollector" loading="lazy"
                                  class="absolute inset-x-4 top-4 w-[calc(100%-2rem)] h-auto rounded-md ring-1 ring-white/10 shadow-xl shadow-black/60 group-hover:scale-[1.02] origin-top transition-transform duration-300">
+                        @elseif (! empty($g['cover']))
+                            <img src="{{ $g['cover'] }}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
                         @else
                             <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6">
                                 <x-mc-icon :name="$g['icon']" class="w-14 h-14" style="color: {{ $g['color'] }}" />
@@ -134,6 +136,10 @@
         <a href="{{ route('privacy') }}" class="hover:text-ink">Privacy policy</a>
         <a href="{{ route('terms') }}" class="hover:text-ink">Terms</a>
         <a href="https://discord.gg/Bk7wEvPRt" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Discord</a>
+        {{-- A game's owner's notice, where its art is on this page (Riot asks for it in sight). --}}
+        @foreach (array_filter(array_column($games, 'notice')) as $notice)
+            <p class="basis-full mt-2 text-[11px] leading-relaxed">{{ $notice }}</p>
+        @endforeach
     </footer>
 </div>
 </x-app-layout>
