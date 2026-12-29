@@ -122,7 +122,7 @@ class GameBasicsService
                     'value' => "{$locked} of {$n}",
                     'tone' => $locked * 2 >= $n ? 'good' : 'warn',
                     'text' => ($mistimed
-                        ? 'Your control reached the enemy healer, but your damage peaked while they were free in most goes.'
+                        ? 'Your control reached the enemy healer, but your damage peaked while they were free in most goes. '
                         : '')
                         .$this->evidence('healerLockedInPeak', 'Across the archive, goes like that killed {with}% of the time, against {without}% with the enemy healer free.'),
                 ],

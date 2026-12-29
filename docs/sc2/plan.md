@@ -33,6 +33,17 @@ beside WoW, with its own tab, pages and menu.
 | Your games compared, session by session | Website | Enough replays from different players |
 | Replays picked up when a game ends | Desktop app | Reviews right on the website first, and Chriso's yes |
 
+## The card's picture (2026-12-29)
+
+`public/images/sc2/card.webp` is a screenshot from Blizzard's own press centre (blizzard.gamespress.com,
+StarCraft II BlizzCon press kits, `STC_BlizzCon_MengskCoop_GameplayWithTroops_TF_000v2`), resized from
+2560x1600 to 1200x750 and nothing else: no crop, no fade over it (`cover_whole` in `config/platform.php`).
+
+Blizzard's Legal FAQ allows its screenshots on a fan page within limits: non-commercial, unaltered, with its
+copyright and trademark notice, and it can take the permission back. Its general website terms are stricter,
+so this is not fully clear-cut. **If the site ever charges money, look at this again first.** No logos: no
+policy allowing them was found.
+
 ## Is there a planner like WoW's?
 
 No. Nothing SC2 exists yet. Everything WoW has stands on the spell data: the spec kits, the comp

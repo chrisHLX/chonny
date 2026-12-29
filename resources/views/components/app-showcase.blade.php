@@ -1,5 +1,5 @@
 {{-- The desktop app, shown slide by slide (the front page and /wow/app). Each picture is a real page
-     the app drew from real games, with every player's name swapped for a label ("Their Rogue",
+     the app drew from real games, with every player's name swapped for a label ("Enemy Rogue",
      "You") before it was taken: a real game's page names real players. Pictures in
      public/images/app/; how to take them again: tools/app-pictures/README.md. --}}
 @php
@@ -70,7 +70,7 @@
                 @foreach ($slides as $k => [$key, $nav, $title])
                     <img src="/images/app/{{ $key }}.webp" alt="{{ $title }}: a page from the MindCollector app" width="1600" height="1045"
                         @if ($k > 0) loading="lazy" @endif decoding="async"
-                        class="absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 {{ $k > 0 ? 'opacity-0' : '' }}"
+                        class="absolute inset-0 w-full h-full object-cover object-left-top transition-opacity duration-500 {{ $k > 0 ? 'opacity-0' : '' }}"
                         :class="i === {{ $k }} ? '!opacity-100' : 'opacity-0'" :aria-hidden="i !== {{ $k }}">
                 @endforeach
                 <button type="button" @click="pick(i - 1)" aria-label="Previous"

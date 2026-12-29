@@ -40,7 +40,8 @@ for f in os.listdir(src):
 
 # The independent list: every name in the database's payloads (allnames.php), minus real words that
 # turned up in it (Chi-Ji, a pet called Boar, Beast Mastery). Without a class from a roster: "Player".
-STOP = {'Chi', 'Shadow', 'Soul', 'Beast', 'Efflorescence', 'Freedom', 'Boar'}
+STOP = {'Chi', 'Shadow', 'Soul', 'Beast', 'Efflorescence', 'Freedom', 'Boar', 'one',
+        'Star', 'Darkglare', 'Elemental', 'Chimaeral', 'Rend', 'Turtle', 'Combustion', 'Ice Wall', 'Ice', 'Wall'}
 ALL = {n for n in open(os.path.join(os.path.dirname(os.path.abspath(src)), 'names.txt'), encoding='utf-8').read().splitlines() if n and n not in STOP}
 for n in ALL:
     known.setdefault(n, 'Player')
@@ -85,16 +86,20 @@ def anonymise(text, own_as_spec=False):
 # name it showed stays, coloured as before.
 PLAYER_LINK = re.compile(r'<a\b[^>]*href="[^"]*/wow/player/[^"]*"[^>]*?(style="[^"]*")?[^>]*>(.*?)</a>', re.S)
 
-# A card's "Timeline" button opens its own game's Watch page, which a public copy does not have.
-WATCH_LINK = re.compile(r'<a\b[^>]*href="watch-[0-9a-f]{32}\.html"[^>]*>.*?</a>', re.S)
+# The Map tab's positions are JSON in a script, where an accented letter is written \\u00e8 (2026-12-29: a
+# real name reached the map that way, past the labels and past the check). Read them as letters first.
+# Not the ones below a space, nor quotes, slashes or angle brackets, whose escapes the script needs.
+ESCAPE = re.compile(r'\\u([0-9a-fA-F]{4})')
+
+def letters(text):
+    return ESCAPE.sub(lambda m: c if (c := chr(int(m.group(1), 16))).isalpha() else m.group(0), text)
 
 def unlink(text):
-    text = WATCH_LINK.sub('', text)
     return PLAYER_LINK.sub(lambda m: '<span class="name"' + (' ' + m.group(1) if m.group(1) else '') + '>' + m.group(2) + '</span>', text)
 
 report = {}
 for f in files:
-    text = anonymise(unlink(open(os.path.join(src, f), encoding='utf-8').read()), f.startswith('comp-')).replace('<span class="you">YOU</span>', '')
+    text = anonymise(unlink(letters(open(os.path.join(src, f), encoding='utf-8').read())), f.startswith('comp-')).replace('<span class="you">YOU</span>', '')
     open(os.path.join(out, f), 'w', encoding='utf-8').write(text)
     plain = re.sub(r'<[^>]+>', ' ', re.sub(r'<(style|script)[^>]*>.*?</\1>', ' ', text, flags=re.S))
     left = sorted({n for n in (ALL | set(known)) - {'Player'} if re.search(r'(?<![\w])' + re.escape(n) + r'(?![\w])', plain)})
@@ -103,5 +108,8 @@ for f in files:
     attrs = ' '.join(re.findall(r'\b(?:href|src|title|alt|data-[\w-]+)="([^"]*)"', text))
     left += sorted({f'{n} (in an attribute)' for n in (ALL | set(known)) - {'Player'} if len(n) >= 4
                     and re.search(r'(?<![a-z])' + re.escape(n.lower()) + r'(?![a-z])', attrs.lower())})
+    # And inside the scripts, whose data the page draws from (the Map's names).
+    scripts = letters(' '.join(re.findall(r'<script[^>]*>(.*?)</script>', text, flags=re.S)))
+    left += sorted({f'{n} (in a script)' for n in (ALL | set(known)) - {'Player'} if re.search(r'(?<![\w])' + re.escape(n) + r'(?![\w])', scripts)})
     report[f] = left
 print(json.dumps({'known': len(known), 'mine': sorted(mine), 'left': report}, ensure_ascii=False, indent=1))

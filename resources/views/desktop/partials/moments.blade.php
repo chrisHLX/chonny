@@ -30,7 +30,7 @@
                     <table class="look">
                         @foreach ($rows as $x)
                             <tr>
-                                <td class="ic" style="width: 70px; vertical-align: top">
+                                <td class="ic" style="width: 92px; vertical-align: top; white-space: nowrap">
                                     <span class="chip {{ $chip[$x['tone']][0] }}">{{ $chip[$x['tone']][1] }}</span>
                                 </td>
                                 <td>

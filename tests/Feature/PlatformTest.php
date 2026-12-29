@@ -40,6 +40,9 @@ class PlatformTest extends TestCase
         $this->assertStringContainsString('SC2 home', $html);
         $this->assertStringNotContainsString('Matchup Lab', $html);
         $this->assertSame(1, PageViewEvent::where('page', 'sc2_home')->count());
+        // Its picture on the home page is Blizzard's, so Blizzard's notice is on the page with it.
+        $this->assertFileExists(public_path('images/sc2/card.webp'));
+        $this->get('/')->assertOk()->assertSee('/images/sc2/card.webp')->assertSee('trademarks of Blizzard Entertainment');
 
         // League has its own page and menu too, with the notice Riot asks for.
         config(['app.screener_lol_module_id' => 'ranked-playstyle-assessment']);

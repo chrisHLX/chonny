@@ -25,7 +25,7 @@
     .small { font-size: 12px; }
 
     /* The page's title, on a wash of colour that fades into the page: gold by default, green for a
-       won game, red for a lost Player. */
+       won game, red for a lost one. */
     .head { margin: 0 -24px 20px; padding: 32px 24px 22px;
         background: #2a2214; background: linear-gradient(to bottom, #3a2d12 0%, #1e1a12 60%, #121212 100%); }
     .head.head-won { background: #17301f; background: linear-gradient(to bottom, #1d4a2c 0%, #16261b 60%, #121212 100%); }
@@ -81,7 +81,7 @@
     .kt-go .hp i { position: absolute; top: 0; bottom: 0; }
     .kt-more { margin-top: 8px; }
 
-    /* One death on Player clock (partials/death). Every .dt-in is the same width, so zooming moves all lanes as Player. */
+    /* One death on one clock (partials/death). Every .dt-in is the same width, so zooming moves all lanes as one. */
     .dt-who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
     .dt-who .spec-ic { margin-right: 0; }
     .dt-blow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 400; }
@@ -191,6 +191,9 @@
 
     @media (max-width: 560px) {
         .kt-head { flex-wrap: wrap; }
+        /* The website's card names each team by its comp, which can be longer than "Enemy team". */
+        .seg { flex-shrink: 1; max-width: 100%; }
+        .seg a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .kt-target { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
         .kt-target .bar { grid-column: 1 / -1; grid-row: 2; }
         .kt-target .fate { grid-column: 1 / -1; }
@@ -223,13 +226,13 @@
     .head-teams .card:hover { background: rgba(0,0,0,.5); }
     .actions { margin-top: 10px; }
     .actions a { display: inline-block; margin: 0 6px 6px 0; border-radius: 9999px; padding: 6px 14px; font-weight: 700; font-size: 12.5px; text-decoration: none; }
-    .actions a.primary { background: #C8952C; color: #000000; }
+    .actions a.primary { background: #C8952C; color: #000000; padding: 11px 22px; font-size: 15px; }
     .actions a.primary:hover { background: #E8B84B; }
     .actions a.plain { background: #2A2A2A; color: #FFFFFF; }
     .actions a.plain:hover { background: #3E3E3E; }
 
     .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-    .grid2 + .grid2, .grid2 + .section, .section + .grid2 { margin-top: 14px; }
+    .grid2 + .grid2, .grid2 + .section, .section + .grid2, .kt-card + .grid2 { margin-top: 14px; }
     .grid2.lead { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
     .grid2.top { align-items: start; }
     .card { background: #181818; border-radius: 10px; padding: 14px 16px; min-width: 0; }
@@ -247,9 +250,11 @@
     .tile .v { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .tile .s { font-size: 11.5px; color: #6A6A6A; }
 
-    /* Key events: Player line of time down the left. */
-    .events { position: relative; }
+    /* Key events: one line of time down the left. Evenly spaced, so two lit rows never run together;
+       margin 0 because a death row also matches the death cards' .death rule (2026-11-18). */
+    .events { position: relative; display: flex; flex-direction: column; gap: 4px; }
     .ev { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 8px; }
+    .events .ev { margin: 0; }
     .ev .t { width: 38px; flex-shrink: 0; color: #B3B3B3; font-variant-numeric: tabular-nums; font-size: 12.5px; }
     .ev .dot { width: 26px; height: 26px; flex-shrink: 0; border-radius: 13px; background: #232323; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .ev .dot img { width: 26px; height: 26px; }
@@ -315,7 +320,7 @@
     .round .rh b { font-size: 15px; margin-right: 8px; }
     .foot { margin-top: 28px; color: #6A6A6A; font-size: 12px; }
 
-    /* Tabs: pills, the open Player white (Spotify's chips). */
+    /* Tabs: pills, the open one white (Spotify's chips). */
     .tabs { margin: 0 0 18px; }
     .tabs a { display: inline-block; padding: 6px 14px; margin: 0 8px 6px 0; border-radius: 16px; background: #2A2A2A;
         color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 13px; cursor: pointer; }
@@ -344,9 +349,9 @@
     .ab .n { width: 64px; text-align: right; padding-left: 8px; white-space: nowrap; }
 
     /* Phones (2026-10-20). These pages are read on a phone through /wow/coach's frame as well
-       as in the app, and every Player was laid out for a desktop window: 24px gutters, two 50%
+       as in the app, and every one was laid out for a desktop window: 24px gutters, two 50%
        columns side by side, a 30px title with the MMR floated beside it. Below 560px that
-       leaves each team about 150px. Narrow gets Player column, smaller gutters and no float.
+       leaves each team about 150px. Narrow gets one column, smaller gutters and no float.
 
        A media query is IE11-safe (IE9+), and the desktop app's window never gets this narrow,
        so the app keeps the wide layout it was drawn for. */
@@ -362,7 +367,7 @@
         .tile .v, .headline .t { font-size: 19px; }
         .head .mmr { float: none; display: block; margin-top: 6px; }
 
-        /* Two columns side by side become Player on top of the other. Both names are in use:
+        /* Two columns side by side become one on top of the other. Both names are in use:
            .teams on the game card, .two on Comps and the player page. */
         /* The outer table's own rows only (the parser adds the tbody): a bare `.two tr` also
            matched the tables inside each column, and their values lost their column. */
@@ -387,6 +392,129 @@
            column is a fifth of a phone's width, so the chip goes above the line it labels. */
         .look tr, .look td { display: block; }
         .look .ic { padding-bottom: 0; }
+    }
+</style>
+<style>
+    .pl .card { padding: 16px 18px; }
+    .pl .card + .card, .pl .grid2 + .card { margin-top: 14px; }
+    .pl .side-stack .card + .card, .pl .grid2 > .card + .card { margin-top: 0; }
+    .pl .grid2 { align-items: start; }
+    /* A game's plays, packed into two columns whatever their heights. */
+    .pl-flow { columns: 2; column-gap: 14px; }
+    .pl-flow > .card { break-inside: avoid; margin: 0 0 14px !important; }
+    .pl-flow > .card:last-child { margin-bottom: 0 !important; }
+    .pl .pl-flow + .card, .pl .card + .pl-flow { margin-top: 14px; }
+    @media (max-width: 860px) { .pl-flow { columns: 1; } }
+    .pl-name { display: flex; align-items: center; gap: 14px; }
+    .pl-name img { width: 52px; height: 52px; border-radius: 10px; flex-shrink: 0; }
+    .pl-name h2 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+    .pl-how { font-size: 14px; color: #B3B3B3; margin: 4px 0 0; }
+
+    /* When to press it: a bar of seconds, the right part gold, with the buttons standing on it. */
+    .pl-pic { position: relative; height: 66px; margin: 20px 16px 4px; }
+    .pl-pic .b { position: absolute; left: 0; right: 0; top: 30px; height: 10px; border-radius: 5px; background: #333333; }
+    .pl-pic .z { position: absolute; top: 30px; height: 10px; border-radius: 5px; background: #E8B84B; }
+    .pl-pic img { position: absolute; top: 20px; width: 30px; height: 30px; margin-left: -15px; border-radius: 6px; box-shadow: 0 0 0 3px #181818; }
+    .pl-pic span { position: absolute; top: 50px; font-size: 12px; color: #B3B3B3; white-space: nowrap; }
+    .pl-pic span.g { color: #E8B84B; transform: translateX(-50%); }
+    .pl-pic.up img { top: 0; }
+    .pl-pic.up { height: 58px; }
+    .pl-pic.up .b, .pl-pic.up .z { top: 36px; height: 6px; }
+    .pl-pic.up span { top: 44px; }
+    .pl-keep { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .pl-keep img { width: 30px; height: 30px; border-radius: 6px; }
+
+    .pl-bar { display: grid; grid-template-columns: 66px minmax(0, 1fr) 52px; gap: 12px; align-items: center; margin-top: 9px; font-size: 13.5px; }
+    .pl-bar i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: #FFFFFF; min-width: 3px; }
+    .pl-bar.mine i { background: #E8B84B; }
+    .pl-bar.weak i { background: #6F6F6F; }
+    .pl-bar b { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pl-bars { margin-top: 18px; }
+
+    .pl-dots { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pl-dots i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #6F6F6F; }
+    .pl-dots i.on { background: #E8B84B; border-color: #E8B84B; }
+    .pl-dots.s i { width: 9px; height: 9px; }
+    .pl-big { font-size: 26px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .pl-ses { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 28px; }
+    .pl-ses > div:first-child { flex: 1 1 220px; min-width: 0; }
+    /* The last five sessions: a column each, the stronger players' level across them. */
+    .pl-cols { position: relative; display: flex; align-items: flex-end; gap: 10px; }
+    .pl-cols div { width: 34px; text-align: center; font-size: 11px; color: #B3B3B3; white-space: nowrap; }
+    .pl-cols div u { display: flex; align-items: flex-end; height: 56px; background: #232323; border-radius: 4px; overflow: hidden; margin-bottom: 4px; }
+    .pl-cols div u i { display: block; width: 100%; background: #E8B84B; }
+    .pl-cols em { position: absolute; left: -4px; right: -4px; height: 2px; background: #FFFFFF; }
+
+    /* One chance: when, who and what, your answer, whose health paid, watch it. */
+    .pl-r { display: grid; grid-template-columns: 40px minmax(104px, 128px) minmax(44px, 84px) minmax(0, 1fr) 36px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid #2A2A2A; font-size: 13px; }
+    .pl-r.heads { padding: 0 0 6px; border-top: 0; font-size: 11.5px; color: #B3B3B3; }
+    .pl-r time { color: #B3B3B3; font-variant-numeric: tabular-nums; }
+    .pl-r time small { display: block; font-size: 11px; }
+    .pl-ic { display: flex; flex-wrap: wrap; gap: 9px; }
+    .pl-s { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+    .pl-s img, .pl-s > i { display: block; width: 28px; height: 28px; border-radius: 5px; }
+    .pl-s > i { background: #2a2214; color: #E8B84B; font-size: 11px; font-style: normal; line-height: 28px; text-align: center; }
+    .pl-s b { font-size: 10.5px; font-weight: 600; color: #B3B3B3; font-variant-numeric: tabular-nums; }
+    .pl-s.lit img, .pl-s.lit > i { box-shadow: 0 0 0 2px #181818, 0 0 0 4px #E8B84B; }
+    .pl-s.off img, .pl-s.off > i { filter: grayscale(1) brightness(1.5); opacity: .55; }
+    .pl-s.lit b { margin-top: 3px; }
+    .pl-hp { min-width: 0; }
+    /* A long name gives way, never the figure. */
+    .pl-hp .l { display: flex; gap: 5px; white-space: nowrap; color: #B3B3B3; }
+    .pl-hp .l .w { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .pl-hp .l .v { flex: none; }
+    .pl-hp .ico { width: 14px; height: 14px; color: #C8952C; }
+    .pl-hp .h { display: block; position: relative; height: 6px; margin-top: 5px; border-radius: 3px; background: #3E3E3E; overflow: hidden; }
+    .pl-hp .h i { position: absolute; top: 0; bottom: 0; }
+    .pl-go { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #2A2A2A; color: #FFFFFF; }
+    .pl-go:hover { background: #C8952C; color: #000000; }
+    .pl-go .ico { width: 15px; height: 15px; }
+    .pl a:focus-visible, .pl summary:focus-visible, .pl-more summary:focus-visible { outline: 2px solid #E8B84B; outline-offset: 2px; }
+    .pl-game { display: flex; align-items: center; gap: 6px; margin: 16px 0 8px; font-size: 12.5px; color: #B3B3B3; }
+    .kicker + .pl-game { margin-top: 0; }
+    .pl-game img { width: 24px; height: 24px; border-radius: 4px; }
+    .pl-game span { margin-left: 4px; }
+
+    .pl-o { border-top: 1px solid #2A2A2A; }
+    .pl-o > summary { display: grid; grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1.4fr) 84px 12px; gap: 14px; align-items: center; padding: 11px 0; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; }
+    .pl-o > summary::-webkit-details-marker { display: none; }
+    .pl-o > summary img { width: 32px; height: 32px; border-radius: 6px; }
+    .pl-o > summary:after { content: ''; width: 7px; height: 7px; border: solid #B3B3B3; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .pl-o[open] > summary:after { transform: rotate(-135deg); }
+    .pl-o > div { padding: 4px 0 18px; }
+    .pl-tr { position: relative; height: 10px; background: #2A2A2A; border-radius: 5px; }
+    .pl-tr i { position: absolute; left: 0; top: 0; bottom: 0; background: #E8B84B; border-radius: 5px; }
+    .pl-tr em { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; background: #FFFFFF; box-shadow: 0 0 0 2px #181818; }
+    .pl-n { text-align: right; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pl-n small { font-size: 13px; font-weight: 400; color: #B3B3B3; }
+    .pl-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 14px 0 0; font-size: 12px; color: #B3B3B3; }
+    .pl-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+    /* A game card: a play's score beside its name. */
+    .pl-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 16px; font-weight: 700; }
+    .pl-h img { width: 28px; height: 28px; border-radius: 5px; }
+    .pl-h .pl-dots { margin-left: auto; justify-content: flex-end; }
+    .pl-h b { font-variant-numeric: tabular-nums; }
+    .pl-m { display: grid; grid-template-columns: 40px repeat(var(--n), minmax(0, 1fr)) minmax(0, 1.8fr) 36px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid #2A2A2A; font-size: 13px; }
+    .pl-m.heads { padding: 0 0 8px; border-top: 0; color: #B3B3B3; font-size: 12px; align-items: end; }
+    .pl-m.heads b { display: block; font-size: 17px; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .pl-m time { color: #B3B3B3; font-variant-numeric: tabular-nums; }
+    .pl .tile .k img { width: 20px; height: 20px; border-radius: 4px; vertical-align: -5px; margin-right: 6px; }
+    .pl-all > summary, .pl-more > summary { cursor: pointer; color: #B3B3B3; padding: 10px 0 0; font-size: 13px; }
+    .pl-more { margin-top: 28px; }
+    .pl-more[open] > summary { margin-bottom: 14px; }
+    @media (max-width: 560px) {
+        .pl .card { padding: 14px; }
+        .pl-name h2 { font-size: 25px; }
+        .pl-r { grid-template-columns: 34px auto auto minmax(0, 1fr) 40px; gap: 9px; }
+        .pl-r.heads { display: none; }
+        .pl-go { width: 40px; height: 40px; border-radius: 20px; }
+        .pl-o > summary { grid-template-columns: 32px minmax(0, 1fr) auto 12px; gap: 8px 12px; }
+        .pl-o > summary .pl-tr { grid-column: 1 / -1; grid-row: 2; margin: 3px 0; }
+        .pl-m { grid-template-columns: 34px repeat(var(--n), minmax(0, 1fr)) 40px; gap: 8px; }
+        .pl-m .pl-hp { grid-column: 2 / -1; grid-row: 2; }
+        .pl-m.heads .pl-hp { display: none; }
+        .pl-m.heads { font-size: 11px; }
     }
 </style>
 <style>
@@ -418,28 +546,323 @@
 </head>
 <body>
 
-
 <div class="head">
     <span class="title" style="color: #FFFFFF">You</span>
-    <span class="when muted">Discipline Priest &nbsp;&middot;&nbsp; 427 games measured (229-198; a Solo Shuffle round counts as Player) &nbsp;&middot;&nbsp; 2026-09-25 to 2026-11-02</span>
-</div>
+    <span class="when muted">Discipline Priest, 482 games, 25 Sep to 25 Dec</span></div>
 
-    <div class="small" style="margin: -4px 0 14px">
+    <div class="pl">
+    <div class="grid2">
+        <div class="side-stack">
+            <div class="card">
+                <div class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Practise next</div>
+                <div class="pl-name"><img src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt=""><div><h2>Fade the cast</h2><p class="pl-how">Press Fade in the last second of the cast.</p></div></div>
+                <div class="pl-pic up" aria-hidden="true">
+        <i class="b"></i><i class="z" style="left: 66.7%; width: 33.3%"></i>
+        <img src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="" style="left: 81.7%"> <img src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="" style="left: 100%">         <span style="left: 0">Too early</span>        <span class="g" style="left: 83.3%">In time</span>
+    </div>
+                <div class="pl-bars">
+                    
+                                            <div class="pl-bar mine"><span>You</span><span><i style="width: 70.4%"></i></span><b>17%</b></div>
+                                            <div class="pl-bar strong"><span>Stronger</span><span><i style="width: 95.2%"></i></span><b>23%</b></div>
+                                            <div class="pl-bar weak"><span>Weaker</span><span><i style="width: 49.7%"></i></span><b>12%</b></div>
+                                    </div>
+            </div>
+            <div class="card">
+                <div class="kicker"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>Last session</div>
+                <div class="pl-ses">
+    <div>
+        <div class="pl-big">3 of 16</div>
+        <div class="pl-dots" style="margin-top: 8px" aria-hidden="true"><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i></div>    </div>
+            <div class="pl-cols">
+            <div title="3 of 30"><u><i style="height: 18%"></i></u>2 Nov</div><div title="1 of 9"><u><i style="height: 20%"></i></u>3 Nov</div><div title="0 of 3"><u><i style="height: 0%"></i></u>21 Nov</div><div title="4 of 8"><u><i style="height: 91%"></i></u>16 Dec</div><div title="3 of 16"><u><i style="height: 34%"></i></u>25 Dec</div>            <em style="bottom: 44px"></em>
+        </div>
+    </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="kicker"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch these</div>
+            <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior" title="Fury Warrior"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:51, round 6</span></div>
+    <div class="pl-r heads"><span></span><span>They cast</span><span>You</span><span>Lowest</span><span></span></div>        <div class="pl-r">
+    <time>1:13</time>
+    <span class="pl-ic"><span class="pl-s" title="Destruction Warlock"><img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock"></span><span class="pl-s " title="Fear"><img loading="lazy" src="/storage/spell-icons/136183.jpg" alt="Fear"> <b>1.1s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Fade, not used"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">26%</span></span><span class="h"><i style="left: 26%; width: 4%; background: #C79C6E"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+    <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_demonhunter_specdps.jpg" alt="Havoc Demon Hunter" title="Havoc Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid" title="Balance Druid"> <span>25 Dec, 08:44</span></div>
+            <div class="pl-r">
+    <time>3:40</time>
+    <span class="pl-ic"><span class="pl-s" title="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " title="Cyclone"><img loading="lazy" src="/storage/spell-icons/spell_nature_earthbind.jpg" alt="Cyclone"> <b>5s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Fade, not used"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Evoker"><span class="w" style="color: #33937F">Evoker</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 54%; background: #33937F"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+<div class="pl-r">
+    <time>3:47</time>
+    <span class="pl-ic"><span class="pl-s" title="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " title="Cyclone"><img loading="lazy" src="/storage/spell-icons/spell_nature_earthbind.jpg" alt="Cyclone"> <b>2.5s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Fade, not used"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 73%; background: #C41F3B"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+    <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/classicon_demonhunter_void.jpg" alt="Devourer Demon Hunter" title="Devourer Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage" title="Frost Mage"> <span>25 Dec, 08:52</span></div>
+            <div class="pl-r">
+    <time>1:53</time>
+    <span class="pl-ic"><span class="pl-s" title="Frost Mage"><img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage"></span><span class="pl-s " title="Polymorph"><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>6s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Fade, not used"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 98%; background: #C41F3B"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+<div class="pl-r">
+    <time>2:00</time>
+    <span class="pl-ic"><span class="pl-s" title="Frost Mage"><img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage"></span><span class="pl-s " title="Polymorph"><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> </span>
+</span>
+    <span class="pl-ic"><span class="pl-s lit" title="Fade"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Evoker"><span class="w" style="color: #33937F">Evoker</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 71%; background: #33937F"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+        </div>
+    </div>
+
+            <div class="card">
+            <div class="kicker"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10 10M14 18l4-4M16 16l4 4M20 4L10 14M6 14l4 4M8 16l-4 4"/></svg>Other plays</div>
+                                            <details class="pl-o">
+                    <summary>
+                        <img src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="">                        <span>Mind Blast <span class="chip warn" title="Well under stronger players">Rogue</span></span>
+                        <span class="pl-tr"><i style="width: 58.2%"></i><em style="left: 83.3%"></em></span>
+                        <span class="pl-n">1.0 <small>/ 1.4</small></span>
+                    </summary>
+                    <div class="grid2">
+                        <div><p class="pl-how" style="margin-bottom: 14px">Press it when it&#039;s ready.</p><div style="margin-top: 18px"><div class="pl-ses">
+    <div>
+        <div class="pl-big">1.5</div>
+            </div>
+            <div class="pl-cols">
+            <div title="1.6"><u><i style="height: 91%"></i></u>2 Nov</div><div title="1.1"><u><i style="height: 61%"></i></u>3 Nov</div><div title="0.3"><u><i style="height: 16%"></i></u>21 Nov</div><div title="1.0"><u><i style="height: 54%"></i></u>16 Dec</div><div title="1.5"><u><i style="height: 85%"></i></u>25 Dec</div>            <em style="bottom: 65px"></em>
+        </div>
+    </div>
+</div></div>
+                        <div><div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_savageblow.jpg" alt="Arms Warrior" title="Arms Warrior"> <span>25 Dec, 07:45, round 4</span></div>
+                <div class="pl-r" style="grid-template-columns: 44px minmax(0, 1fr) 36px"><b>0.6</b><span class="pl-tr"><i style="width: 34%"></i><em style="left: 80%"></em></span><span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+            <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior" title="Fury Warrior"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:51, round 6</span></div>
+                <div class="pl-r" style="grid-template-columns: 44px minmax(0, 1fr) 36px"><b>1.1</b><span class="pl-tr"><i style="width: 63%"></i><em style="left: 80%"></em></span><span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+            <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_auraoflight.jpg" alt="Retribution Paladin" title="Retribution Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior" title="Fury Warrior"> <img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <span>25 Dec, 07:41, round 3</span></div>
+                <div class="pl-r" style="grid-template-columns: 44px minmax(0, 1fr) 36px"><b>1.1</b><span class="pl-tr"><i style="width: 65%"></i><em style="left: 80%"></em></span><span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+        </div>
+                    </div>
+                </details>
+                                            <details class="pl-o">
+                    <summary>
+                        <img src="/storage/spell-icons/135894.jpg" alt="">                        <span>Dispel your partner</span>
+                        <span class="pl-tr"><i style="width: 74.8%"></i><em style="left: 83.3%"></em></span>
+                        <span class="pl-n">61% <small>/ 68%</small></span>
+                    </summary>
+                    <div class="grid2">
+                        <div><p class="pl-how" style="margin-bottom: 14px">Take the control off them with Purify.</p><div style="margin-top: 18px"><div class="pl-ses">
+    <div>
+        <div class="pl-big">7 of 9</div>
+        <div class="pl-dots" style="margin-top: 8px" aria-hidden="true"><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i ></i><i ></i></div>    </div>
+            <div class="pl-cols">
+            <div title="6 of 13"><u><i style="height: 54%"></i></u>2 Nov</div><div title="5 of 9"><u><i style="height: 65%"></i></u>3 Nov</div><div title="5 of 9"><u><i style="height: 65%"></i></u>21 Nov</div><div title="0 of 3"><u><i style="height: 0%"></i></u>16 Dec</div><div title="7 of 9"><u><i style="height: 91%"></i></u>25 Dec</div>            <em style="bottom: 65px"></em>
+        </div>
+    </div>
+</div></div>
+                        <div><div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/spell_holy_auraoflight.jpg" alt="Retribution Paladin" title="Retribution Paladin"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:38, round 2</span></div>
+    <div class="pl-r heads"><span></span><span>Partner held</span><span>You</span><span>Lowest</span><span></span></div>        <div class="pl-r">
+    <time>1:18</time>
+    <span class="pl-ic"><span class="pl-s" title="Arms Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_savageblow.jpg" alt="Arms Warrior"></span><span class="pl-s " title="Hammer of Justice"><img loading="lazy" src="/storage/spell-icons/spell_holy_sealofmight.jpg" alt="Hammer of Justice"> <b>5s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Purify, not used"><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Warrior 2"><span class="w" style="color: #C79C6E">Warrior 2</span><span class="v">44%</span></span><span class="h"><i style="left: 44%; width: 1%; background: #C79C6E"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+    <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/classicon_demonhunter_void.jpg" alt="Devourer Demon Hunter" title="Devourer Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage" title="Frost Mage"> <span>25 Dec, 08:52</span></div>
+            <div class="pl-r">
+    <time>0:08</time>
+    <span class="pl-ic"><span class="pl-s" title="Devastation Evoker"><img loading="lazy" src="/storage/spec-icons/classicon_evoker_devastation.jpg" alt="Devastation Evoker"></span><span class="pl-s " title="Polymorph"><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>6s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Purify, not used"><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v">73%</span></span><span class="h"><i style="left: 73%; width: 21%; background: #C41F3B"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+<div class="pl-r">
+    <time>0:47</time>
+    <span class="pl-ic"><span class="pl-s" title="Unholy Death Knight"><img loading="lazy" src="/storage/spec-icons/spell_deathknight_unholypresence.jpg" alt="Unholy Death Knight"></span><span class="pl-s " title="Polymorph"><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>0.9s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s lit" title="Purify"><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v">77%</span></span><span class="h"><i style="left: 77%; width: 15%; background: #C41F3B"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+</div>
+                    </div>
+                </details>
+                                            <details class="pl-o">
+                    <summary>
+                        <img src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="">                        <span>Control their healer</span>
+                        <span class="pl-tr"><i style="width: 83.3%"></i><em style="left: 77.2%"></em></span>
+                        <span class="pl-n">48% <small>/ 44%</small></span>
+                    </summary>
+                    <div class="grid2">
+                        <div><p class="pl-how" style="margin-bottom: 14px">Scream them as your team goes in.</p><div style="margin-top: 18px"><div class="pl-ses">
+    <div>
+        <div class="pl-big">20 of 41</div>
+        <div class="pl-dots" style="margin-top: 8px" aria-hidden="true"><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i></div>    </div>
+            <div class="pl-cols">
+            <div title="26 of 52"><u><i style="height: 88%"></i></u>2 Nov</div><div title="24 of 55"><u><i style="height: 77%"></i></u>3 Nov</div><div title="14 of 27"><u><i style="height: 91%"></i></u>21 Nov</div><div title="9 of 18"><u><i style="height: 88%"></i></u>16 Dec</div><div title="20 of 41"><u><i style="height: 86%"></i></u>25 Dec</div>            <em style="bottom: 64px"></em>
+        </div>
+    </div>
+</div></div>
+                        <div><div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/spell_holy_auraoflight.jpg" alt="Retribution Paladin" title="Retribution Paladin"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:38, round 2</span></div>
+    <div class="pl-r heads"><span></span><span>Their healer</span><span>You</span><span>Lowest</span><span></span></div>        <div class="pl-r">
+    <time>0:11</time>
+    <span class="pl-ic"><span class="pl-s" title="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span></span>
+    <span class="pl-ic"><span class="pl-s off" title="Psychic Scream, not used"><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Paladin"><span class="w" style="color: #F58CBA">Paladin</span><span class="v">41%</span></span><span class="h"><i style="left: 41%; width: 59%; background: #F58CBA"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+<div class="pl-r">
+    <time>0:51</time>
+    <span class="pl-ic"><span class="pl-s" title="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span></span>
+    <span class="pl-ic"><span class="pl-s off" title="Psychic Scream, not used"><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Paladin 2"><span class="w" style="color: #F58CBA">Paladin 2</span><span class="v">65%</span></span><span class="h"><i style="left: 65%; width: 33%; background: #F58CBA"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+    <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_savageblow.jpg" alt="Arms Warrior" title="Arms Warrior"> <span>25 Dec, 07:45, round 4</span></div>
+            <div class="pl-r">
+    <time>0:08</time>
+    <span class="pl-ic"><span class="pl-s" title="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span><span class="pl-s " title="Intimidating Shout"><img loading="lazy" src="/storage/spell-icons/ability_golemthunderclap.jpg" alt="Intimidating Shout"> <b>3.4s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Psychic Scream, not used"><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">52%</span></span><span class="h"><i style="left: 52%; width: 47%; background: #C79C6E"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+<div class="pl-r">
+    <time>1:40</time>
+    <span class="pl-ic"><span class="pl-s" title="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span><span class="pl-s " title="Blinding Light"><img loading="lazy" src="/storage/spell-icons/ability_paladin_blindinglight.jpg" alt="Blinding Light"> <b>4s</b></span>
+<span class="pl-s " title="Hammer of Justice"><img loading="lazy" src="/storage/spell-icons/spell_holy_sealofmight.jpg" alt="Hammer of Justice"> <b>4.5s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Psychic Scream, not used"><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">84%</span></span><span class="h"><i style="left: 84%; width: 5%; background: #C79C6E"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+    <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_demonhunter_specdps.jpg" alt="Havoc Demon Hunter" title="Havoc Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid" title="Balance Druid"> <span>25 Dec, 08:44</span></div>
+            <div class="pl-r">
+    <time>3:01</time>
+    <span class="pl-ic"><span class="pl-s" title="Discipline Priest"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest"></span><span class="pl-s " title="Terror of the Skies"><img loading="lazy" src="/storage/spell-icons/ability_evoker_terroroftheskies.jpg" alt="Terror of the Skies"> <b>4.5s</b></span>
+<span class="pl-s " title="Sleep Walk"><img loading="lazy" src="/storage/spell-icons/ability_xavius_dreamsimulacrum.jpg" alt="Sleep Walk"> <b>5.1s</b></span>
+</span>
+    <span class="pl-ic"><span class="pl-s lit" title="Mind Control"><img loading="lazy" src="/storage/spell-icons/spell_shadow_shadowworddominate.jpg" alt="Mind Control"> <b>3s</b></span>
+</span>
+    <span class="pl-hp"><span class="l" title="Druid"><span class="w" style="color: #FF7D0A">Druid</span><span class="v">7%</span></span><span class="h"><i style="left: 7%; width: 93%; background: #FF7D0A"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+</div>
+                    </div>
+                </details>
+                                            <details class="pl-o">
+                    <summary>
+                        <img src="/storage/spell-icons/135924.jpg" alt="">                        <span>Damage casts</span>
+                        <span class="pl-tr"><i style="width: 74.6%"></i><em style="left: 83.3%"></em></span>
+                        <span class="pl-n">9.3 <small>/ 10.4</small></span>
+                    </summary>
+                    <div class="grid2">
+                        <div><p class="pl-how" style="margin-bottom: 14px">Keep casting at enemies between heals.</p><div style="margin-top: 18px"><div class="pl-ses">
+    <div>
+        <div class="pl-big">10.3</div>
+            </div>
+            <div class="pl-cols">
+            <div title="11.0"><u><i style="height: 91%"></i></u>2 Nov</div><div title="9.7"><u><i style="height: 80%"></i></u>3 Nov</div><div title="8.8"><u><i style="height: 73%"></i></u>21 Nov</div><div title="6.7"><u><i style="height: 55%"></i></u>16 Dec</div><div title="10.3"><u><i style="height: 85%"></i></u>25 Dec</div>            <em style="bottom: 69px"></em>
+        </div>
+    </div>
+</div></div>
+                        <div><div class="pl-game"><img loading="lazy" src="/storage/spec-icons/classicon_demonhunter_void.jpg" alt="Devourer Demon Hunter" title="Devourer Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage" title="Frost Mage"> <span>25 Dec, 08:52</span></div>
+                <div class="pl-r" style="grid-template-columns: 44px minmax(0, 1fr) 36px"><b>7.7</b><span class="pl-tr"><i style="width: 59%"></i><em style="left: 80%"></em></span><span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+            <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_demonhunter_specdps.jpg" alt="Havoc Demon Hunter" title="Havoc Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid" title="Balance Druid"> <span>25 Dec, 08:44</span></div>
+                <div class="pl-r" style="grid-template-columns: 44px minmax(0, 1fr) 36px"><b>8.0</b><span class="pl-tr"><i style="width: 61%"></i><em style="left: 80%"></em></span><span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+            <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_auraoflight.jpg" alt="Retribution Paladin" title="Retribution Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior" title="Fury Warrior"> <img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <span>25 Dec, 07:41, round 3</span></div>
+                <div class="pl-r" style="grid-template-columns: 44px minmax(0, 1fr) 36px"><b>8.7</b><span class="pl-tr"><i style="width: 67%"></i><em style="left: 80%"></em></span><span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+        </div>
+                    </div>
+                </details>
+                                            <details class="pl-o">
+                    <summary>
+                        <img src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="">                        <span>Save Pain Suppression</span>
+                        <span class="pl-tr"><i style="width: 83.3%"></i><em style="left: 82.1%"></em></span>
+                        <span class="pl-n">33% <small>/ 32%</small></span>
+                    </summary>
+                    <div class="grid2">
+                        <div><p class="pl-how" style="margin-bottom: 14px">Keep it for these.</p><div class="pl-keep"><img loading="lazy" src="/storage/spell-icons/inv_beholderwarlock.jpg" alt="Summon Darkglare" title="Summon Darkglare"> <img loading="lazy" src="/storage/spell-icons/ability_rogue_deathmark.jpg" alt="Deathmark" title="Deathmark"> <img loading="lazy" src="/storage/spell-icons/571586.jpg" alt="Incarnation: Chosen of Elune" title="Incarnation: Chosen of Elune"> <img loading="lazy" src="/storage/spell-icons/8026697.jpg" alt="Ascendance" title="Ascendance"> <img loading="lazy" src="/storage/spell-icons/1035054.jpg" alt="Doom Winds" title="Doom Winds"> <img loading="lazy" src="/storage/spell-icons/spell_fire_sealoffire.jpg" alt="Combustion" title="Combustion"> <img loading="lazy" src="/storage/spell-icons/warrior_talent_icon_innerrage.jpg" alt="Recklessness" title="Recklessness"> <img loading="lazy" src="/storage/spell-icons/7439201.jpg" alt="Takedown" title="Takedown"> <img loading="lazy" src="/storage/spell-icons/inv_ability_monk_weaponsoforder.jpg" alt="Zenith" title="Zenith"> </div><div style="margin-top: 18px"><div class="pl-ses">
+    <div>
+        <div class="pl-big">5 of 19</div>
+        <div class="pl-dots" style="margin-top: 8px" aria-hidden="true"><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i  class="on" ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i><i ></i></div>    </div>
+            <div class="pl-cols">
+            <div title="6 of 18"><u><i style="height: 76%"></i></u>2 Nov</div><div title="6 of 15"><u><i style="height: 91%"></i></u>3 Nov</div><div title="2 of 10"><u><i style="height: 45%"></i></u>21 Nov</div><div title="2 of 5"><u><i style="height: 91%"></i></u>16 Dec</div><div title="5 of 19"><u><i style="height: 60%"></i></u>25 Dec</div>            <em style="bottom: 61px"></em>
+        </div>
+    </div>
+</div></div>
+                        <div><div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior" title="Fury Warrior"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:51, round 6</span></div>
+    <div class="pl-r heads"><span></span><span>They press</span><span>You</span><span>Lowest</span><span></span></div>        <div class="pl-r">
+    <time>1:01</time>
+    <span class="pl-ic"><span class="pl-s" title="Fury Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior"></span><span class="pl-s " title="Recklessness"><img loading="lazy" src="/storage/spell-icons/warrior_talent_icon_innerrage.jpg" alt="Recklessness"> </span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Pain Suppression, not used"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">6%</span></span><span class="h"><i style="left: 6%; width: 94%; background: #C79C6E"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+<div class="pl-r">
+    <time>1:52</time>
+    <span class="pl-ic"><span class="pl-s" title="Fury Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior"></span><span class="pl-s " title="Recklessness"><img loading="lazy" src="/storage/spell-icons/warrior_talent_icon_innerrage.jpg" alt="Recklessness"> </span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Pain Suppression, not used"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">20%</span></span><span class="h"><i style="left: 20%; width: 43%; background: #C79C6E"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+    <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_nature_lightning.jpg" alt="Elemental Shaman" title="Elemental Shaman"> <img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_rogue_deadlybrew.jpg" alt="Assassination Rogue" title="Assassination Rogue"> <span>25 Dec, 08:16</span></div>
+            <div class="pl-r">
+    <time>2:47</time>
+    <span class="pl-ic"><span class="pl-s" title="Elemental Shaman"><img loading="lazy" src="/storage/spec-icons/spell_nature_lightning.jpg" alt="Elemental Shaman"></span><span class="pl-s " title="Ascendance"><img loading="lazy" src="/storage/spell-icons/8026697.jpg" alt="Ascendance"> </span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Pain Suppression, not used"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 39%; background: #C41F3B"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+    <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_demonhunter_specdps.jpg" alt="Havoc Demon Hunter" title="Havoc Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid" title="Balance Druid"> <span>25 Dec, 08:44</span></div>
+            <div class="pl-r">
+    <time>0:51</time>
+    <span class="pl-ic"><span class="pl-s" title="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " title="Incarnation: Chosen of Elune"><img loading="lazy" src="/storage/spell-icons/571586.jpg" alt="Incarnation: Chosen of Elune"> </span>
+</span>
+    <span class="pl-ic"><span class="pl-s lit" title="Pain Suppression"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="Evoker"><span class="w" style="color: #33937F">Evoker</span><span class="v">37%</span></span><span class="h"><i style="left: 37%; width: 32%; background: #33937F"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+<div class="pl-r">
+    <time>4:03</time>
+    <span class="pl-ic"><span class="pl-s" title="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " title="Incarnation: Chosen of Elune"><img loading="lazy" src="/storage/spell-icons/571586.jpg" alt="Incarnation: Chosen of Elune"> </span>
+</span>
+    <span class="pl-ic"><span class="pl-s off" title="Pain Suppression, not used"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
+</span>
+    <span class="pl-hp"><span class="l" title="You"><span class="w" style="color: #FFFFFF">You</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 49%; background: #FFFFFF"></i></span></span>
+    <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
+</div>
+                    </div>
+                </details>
+                    </div>
+        <div class="pl-key"><span><i style="background: #E8B84B"></i>You</span><span><i style="background: #FFFFFF"></i>Stronger: Gladiator or 2400+</span><span><i style="box-shadow: inset 0 0 0 2px #E8B84B"></i>You did it</span><span><i style="background: #4A4A4A"></i>You didn't</span></div>
+</div>
+    <details class="pl-more">
+        <summary>All your measures</summary>
+        <div class="small" style="margin: -4px 0 14px">
         <span class="muted">Your record against teams that were</span>
-                    &nbsp;<span class="chip bad">harder</span> <b>15-12</b>
-                    &nbsp;<span class="chip neutral">even</span> <b>199-181</b>
-                    &nbsp;<span class="chip good">easier</span> <b>15-5</b>
+                    &nbsp;<span class="chip bad">harder</span> <b>57-76</b>
+                    &nbsp;<span class="chip neutral">even</span> <b>152-136</b>
+                    &nbsp;<span class="chip good">easier</span> <b>43-18</b>
                 <span class="subtle">&nbsp;Harder: enemy MMR 50+ above yours or 3+ more Gladiator seasons.</span>
     </div>
 
 
-<div class="box" style="border-color: #6B4E1A; background: #1E150A; margin-bottom: 16px">
-    <div class="label" style="color: #E8B84B">Your focus</div>
-                        <div class="small">On what decides games most (defensives, crowd control and healing), you are level with or ahead of other Discipline Priests on 10 or more games.
-                Smaller gaps, lower down: Time not pressing anything, Dispels.</div>
-            </div>
-
-<div class="label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Where you stand <span class="aside">your games against 135 other Discipline Priests in them (424 games, both teams). What decides games first: defensives, crowd control, then healing.</span></div>
+<div class="label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Where you stand <span class="aside">your games against 149 other Discipline Priests in them (454 games, both teams). What decides games first: defensives, crowd control, then healing.</span></div>
 
 
     <div class="box habit">
@@ -448,34 +871,34 @@
             
                         <span class="chip good">Ahead of other Discipline Priests</span>
         </div>
-        <div class="what muted">Your team&#039;s first death in a round, with Player of your defensives ready and never pressed that could have saved them: it reached them and covers the damage that killed. Counted only when you had time free to press it.</div>
+        <div class="what muted">Your team&#039;s first death in a round, with one of your defensives ready and never pressed that could have saved them: it reached them and covers the damage that killed. Counted only when you had time free to press it.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">40%</div><div class="small subtle">198 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">51%</div><div class="small subtle">82 games</div></td>
+            <td><div class="k">You</div><div class="v">39%</div><div class="small subtle">230 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">52%</div><div class="small subtle">86 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">33%</div><div class="small subtle">40% before that</div>
+                                    <div class="k">Your last 20</div><div class="v">23%</div><div class="small subtle">40% before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="19.7" x2="180" y2="19.7" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,12.6 11.5,11.8 19,20.8 26.4,16.9 33.9,21.4 41.4,20 48.9,20 56.3,32.3 63.8,32.3 71.3,32.3 78.8,26.6 86.3,7.7 93.7,15.9 101.2,21.4 108.7,17.5 116.2,32.3 123.7,24.1 131.1,25.8 138.6,26.2 146.1,24.1 153.6,27.4 161,21.1 168.5,26.2 176,24.9"/>
-    <circle cx="176" cy="24.9" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="19.4" x2="180" y2="19.4" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,12.6 10.4,11.8 16.7,20.8 23.1,16.9 29.5,21.4 35.9,20 42.2,20 48.6,32.3 55,32.3 61.3,32.3 67.7,26.6 74.1,7.7 80.4,15.9 86.8,21.4 93.2,17.5 99.6,32.3 105.9,24.1 112.3,25.8 118.7,26.2 125,24.1 131.4,27.4 137.8,21.1 144.1,26.2 150.5,24.9 156.9,24.1 163.3,22.5 169.6,24.1 176,28.8"/>
+    <circle cx="176" cy="28.8" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                    <div class="line">In 5 of your last 15.</div>
-                            <div class="line small muted">Last session (Mon 2 Nov): 30%; your sessions before it ran 0% to 100%.
+                    <div class="line">In 3 of your last 15.</div>
+                            <div class="line small muted">Last session (Fri 25 Dec): 14%; your sessions before it ran 0% to 100%.
                             </div>
                                     <div class="list">
                 <span class="small muted">Ready most often:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/1060982.jpg" alt="">Ultimate Penitence<span>72 of 198</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="">Pain Suppression<span>19 of 198</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_divineillumination.jpg" alt="">Evangelism<span>2 of 198</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_testoffaith.jpg" alt="">Desperate Prayer<span>1 of 198</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/1060982.jpg" alt="">Ultimate Penitence<span>79 of 230</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="">Pain Suppression<span>24 of 230</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_divineillumination.jpg" alt="">Evangelism<span>3 of 230</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_testoffaith.jpg" alt="">Desperate Prayer<span>1 of 230</span></span>
                             </div>
-                <div class="caveat">It lists what was there, which isn&#039;t always what would have won: Player kept for the go after can be the right hold. Each game card shows the go beside it.</div>
+                <div class="caveat">It lists what was there, which isn&#039;t always what would have won: one kept for the go after can be the right hold. Each game card shows the go beside it.</div>
     </div>
     <div class="box habit">
         <div>
@@ -486,25 +909,25 @@
         <div class="what muted">Enemy goes that started with two or more of your team&#039;s big defensives (90s+) still on cooldown.</div>
                     <div class="small subtle" style="margin-top: 2px">Across the archive: Goes into a team with a big defensive already spent killed 29% of the time, into a full set 19%.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">40%</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">40%</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">40%</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">40%</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">40%</div><div class="small subtle">40% before that</div>
+                                    <div class="k">Your last 20</div><div class="v">45%</div><div class="small subtle">40% before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="16.6" x2="180" y2="16.6" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,15.9 11.2,16.3 18.3,20.3 25.5,13.1 32.7,8.4 39.8,22.5 47,16.1 54.2,17 61.3,11.9 68.5,15.6 75.7,14.5 82.8,32.3 90,7.7 97.2,24.2 104.3,20.8 111.5,13.9 118.7,14.4 125.8,16.2 133,16.5 140.2,20.3 147.3,20 154.5,14.5 161.7,15.4 168.8,17.2 176,16"/>
-    <circle cx="176" cy="16" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="16.4" x2="180" y2="16.4" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,15.9 10.1,16.3 16.3,20.4 22.4,13.1 28.6,8.4 34.7,22.5 40.9,16.1 47,17 53.1,11.9 59.3,15.6 65.4,14.1 71.6,32.3 77.7,7.7 83.9,24.2 90,21.6 96.1,13.9 102.3,14.4 108.4,16.2 114.6,16.5 120.7,20.3 126.9,20 133,14.5 139.1,15.4 145.3,17.2 151.4,16 157.6,15.6 163.7,18.3 169.9,23 176,11.2"/>
+    <circle cx="176" cy="11.2" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                    <div class="line">The enemy go killed Player of you: none down 16% (80 of 506), Player down 20% (35 of 178), two or more 35% (162 of 462).</div>
-                            <div class="line small muted">Last session (Mon 2 Nov): 42%; your sessions before it ran 21% to 63%.
+                    <div class="line">The enemy go killed one of you: none down 16% (89 of 571), one down 20% (41 of 201), two or more 36% (190 of 524).</div>
+                            <div class="line small muted">Last session (Fri 25 Dec): 53%; your sessions before it ran 21% to 63%.
                             </div>
-                                <div class="caveat">With two big defensives down, play for time until they come back instead of starting a fight. This counts the whole team&#039;s defensives, and the log doesn&#039;t say who each Player was used on.</div>
+                                <div class="caveat">With two big defensives down, play for time until they come back instead of starting a fight. This counts the whole team&#039;s defensives, and the log doesn&#039;t say who each one was used on.</div>
     </div>
     <div class="box habit">
         <div>
@@ -514,58 +937,59 @@
         </div>
         <div class="what muted">Your defensives pressed while the other team was not in a go, before the first death.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">11%</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">10%</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">11%</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">10%</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">13%</div><div class="small subtle">10% before that</div>
+                                    <div class="k">Your last 20</div><div class="v">19%</div><div class="small subtle">10% before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="22.2" x2="180" y2="22.2" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,24 11.2,18 18.3,25.2 25.5,22.3 32.7,15.5 39.8,24.7 47,24.1 54.2,26.3 61.3,21.6 68.5,20.2 75.7,22.8 82.8,7.7 90,14.9 97.2,21.9 104.3,17 111.5,23.5 118.7,32.3 125.8,24.1 133,20.8 140.2,24.6 147.3,22.8 154.5,25.6 161.7,19.7 168.8,19.8 176,20.2"/>
-    <circle cx="176" cy="20.2" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="22.1" x2="180" y2="22.1" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,24 10.1,18 16.3,25.2 22.4,22.3 28.6,15.5 34.7,24.7 40.9,24.1 47,26.3 53.1,21.6 59.3,20.2 65.4,22.8 71.6,7.7 77.7,14.9 83.9,23.7 90,18.1 96.1,23.5 102.3,32.3 108.4,24.1 114.6,20.8 120.7,24.6 126.9,22.8 133,25.6 139.1,20.2 145.3,19.8 151.4,20.2 157.6,22.1 163.7,21.9 169.9,23.1 176,9.8"/>
+    <circle cx="176" cy="9.8" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
                     <div class="line">Pressed with the target in danger or to break crowd control: 40% of yours, 43% of the enemy. The log can&#039;t tell us why the rest were pressed.</div>
-                    <div class="line">A teammate died while you were locked out with your Medallion ready: 12 times in 427 games.</div>
-                            <div class="line small muted">Last session (Mon 2 Nov): 12%; your sessions before it ran 0% to 18%.
+                    <div class="line">A teammate died while you were locked out with your Medallion ready: 14 times in 482 games.</div>
+                            <div class="line small muted">Last session (Fri 25 Dec): 23%; your sessions before it ran 0% to 18%.
+                                    <span class="chip bad">your worst session yet</span>
                             </div>
-                                <div class="caveat">A defensive used to break crowd control outside a go may still have stopped Player starting; the log cannot show that.</div>
+                                <div class="caveat">A defensive used to break crowd control outside a go may still have stopped one starting; the log cannot show that.</div>
     </div>
     <div class="box habit">
         <div>
             <span class="ht">Crowd control on the enemy healer</span>
             
-                        <span class="chip neutral">About the same as other Discipline Priests</span>
+                        <span class="chip good">Ahead of other Discipline Priests</span>
         </div>
         <div class="what muted">Your team&#039;s goes with your crowd control on the enemy healer.</div>
                     <div class="small subtle" style="margin-top: 2px">Across the archive: Goes with the enemy healer locked out or kicked killed 32% of the time, without 24%.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">44%</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">38%</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">45%</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">37%</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">50%</div><div class="small subtle">44% before that</div>
+                                    <div class="k">Your last 20</div><div class="v">49%</div><div class="small subtle">45% before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="22.5" x2="180" y2="22.5" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,26.2 11.2,10.4 18.3,22.9 25.5,13.5 32.7,15.6 39.8,32.3 47,17 54.2,25.1 61.3,17.6 68.5,16.1 75.7,11.8 82.8,14.9 90,13.3 97.2,18.6 104.3,21.3 111.5,15.6 118.7,7.7 125.8,10.3 133,28.4 140.2,22.2 147.3,23.9 154.5,19.8 161.7,14.1 168.8,18.3 176,14.9"/>
-    <circle cx="176" cy="14.9" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="22.8" x2="180" y2="22.8" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,25.7 10.1,10.4 16.3,22.1 22.4,14.2 28.6,15.6 34.7,32.3 40.9,17 47,25.1 53.1,17.6 59.3,16.1 65.4,12.3 71.6,14.9 77.7,13.3 83.9,18.6 90,21.3 96.1,15.6 102.3,7.7 108.4,10.3 114.6,28.1 120.7,22.2 126.9,23.9 133,19.8 139.1,13.9 145.3,17.7 151.4,14.9 157.6,18.8 163.7,13.8 169.9,14.9 176,15.7"/>
+    <circle cx="176" cy="15.7" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                    <div class="line">Your goes with it led to a kill 33% (172 of 528), without it 24% (163 of 667).</div>
-                            <div class="line small muted">Last session (Mon 2 Nov): 50%; your sessions before it ran 21% to 62%.
+                    <div class="line">Your goes with it led to a kill 32% (189 of 593), without it 25% (181 of 728).</div>
+                            <div class="line small muted">Last session (Fri 25 Dec): 49%; your sessions before it ran 21% to 62%.
                             </div>
                                     <div class="list">
                 <span class="small muted">What you put on the enemy healer:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="">Psychic Scream<span>551×</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_shadowworddominate.jpg" alt="">Mind Control<span>50×</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="">Psychic Scream<span>624×</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_shadowworddominate.jpg" alt="">Mind Control<span>57×</span></span>
                             </div>
                 <div class="caveat">A go converts when the burst lands while the enemy healer is locked out, not merely when they are CC&#039;d at some point in it.</div>
     </div>
@@ -576,25 +1000,25 @@
                         <span class="chip neutral">About the same as other Discipline Priests</span>
         </div>
         <div class="what muted">Seconds a minute you spent stunned, silenced, disoriented or incapacitated.</div>
-                    <div class="small subtle" style="margin-top: 2px">Across the archive: Healers locked out less than their spec&#039;s middle won 61% of rounds, more 40%.</div>
+                    <div class="small subtle" style="margin-top: 2px">Across the archive: Healers locked out less than their spec&#039;s middle won 59% of rounds, more 41%.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">10.0s</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">9.6s</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">10.2s</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">9.9s</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">9.6s</div><div class="small subtle">10.0s before that</div>
+                                    <div class="k">Your last 20</div><div class="v">9.8s</div><div class="small subtle">10.2s before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="19.2" x2="180" y2="19.2" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,28.8 11.2,15.6 18.3,14 25.5,7.7 32.7,17.6 39.8,27 47,17.1 54.2,30.1 61.3,17.8 68.5,18.1 75.7,21.9 82.8,31.1 90,9.9 97.2,20.8 104.3,20.2 111.5,14.2 118.7,19.9 125.8,32.3 133,17.8 140.2,9.6 147.3,23.6 154.5,17 161.7,16.9 168.8,11 176,20"/>
-    <circle cx="176" cy="20" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="18.6" x2="180" y2="18.6" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,28.5 10.1,13.4 16.3,13.4 22.4,8.6 28.6,14.8 34.7,27.2 40.9,17.7 47,30.2 53.1,18.4 59.3,18.7 65.4,22.2 71.6,31.1 77.7,10.8 83.9,17.1 90,18.2 96.1,14.8 102.3,20.4 108.4,32.3 114.6,17.5 120.7,10.5 126.9,23.9 133,17.6 139.1,15.8 145.3,11.7 151.4,20.5 157.6,7.7 163.7,25.1 169.9,15.3 176,20.1"/>
+    <circle cx="176" cy="20.1" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                    <div class="line">In your wins 8.7s, in your losses 11.3s.</div>
-                            <div class="line small muted">Last session (Mon 2 Nov): 9.4s; your sessions before it ran 6.7s to 12.2s.
+                    <div class="line">In your wins 9.0s, in your losses 11.5s.</div>
+                            <div class="line small muted">Last session (Fri 25 Dec): 9.5s; your sessions before it ran 6.7s to 12.4s.
                             </div>
                                 <div class="caveat">Stronger teams lock you out more, so part of this is who you played. Where you stand is the part the log cannot see.</div>
     </div>
@@ -605,31 +1029,31 @@
                         <span class="chip neutral">About the same as other Discipline Priests</span>
         </div>
         <div class="what muted">Your healing and absorbs onto your team, as a share of the damage your team took.</div>
-                    <div class="small subtle" style="margin-top: 2px">Across the archive: Healers above their spec&#039;s middle on healing won 47% of rounds, below it 54%: more healing comes with more damage to heal, so this says as much about the pressure as the healer.</div>
+                    <div class="small subtle" style="margin-top: 2px">Across the archive: Healers above their spec&#039;s middle on healing won 46% of rounds, below it 54%: more healing comes with more damage to heal, so this says as much about the pressure as the healer.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">109%</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">117%</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">109%</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">117%</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">115%</div><div class="small subtle">109% before that</div>
+                                    <div class="k">Your last 20</div><div class="v">110%</div><div class="small subtle">109% before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
             <line x1="0" y1="11.2" x2="180" y2="11.2" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,19.9 11.2,14.7 18.3,20.1 25.5,17.7 32.7,27.3 39.8,32.3 47,24.3 54.2,19.6 61.3,23.5 68.5,12.7 75.7,15 82.8,19.2 90,11.3 97.2,13.2 104.3,15.7 111.5,21 118.7,23 125.8,25.4 133,20.7 140.2,25.6 147.3,21.8 154.5,15.6 161.7,7.7 168.8,16.1 176,13.2"/>
-    <circle cx="176" cy="13.2" r="3" fill="#E8B84B"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,19.9 10.1,14.7 16.3,20.1 22.4,17.7 28.6,27.3 34.7,32.3 40.9,24.3 47,19.6 53.1,23.5 59.3,12.7 65.4,15 71.6,19.2 77.7,11.3 83.9,13.2 90,15.7 96.1,21 102.3,23 108.4,25.4 114.6,20.7 120.7,25.6 126.9,21.8 133,15.6 139.1,7.7 145.3,16.1 151.4,13.2 157.6,8.5 163.7,20.3 169.9,27.6 176,12.9"/>
+    <circle cx="176" cy="12.9" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                    <div class="line">4,464k a minute alive (4,543k for the others). Overhealing is not counted.</div>
-                            <div class="line small muted">Last session (Mon 2 Nov): 115%; your sessions before it ran 91% to 122%.
+                    <div class="line">4,820k a minute alive (4,993k for the others). Overhealing is not counted.</div>
+                            <div class="line small muted">Last session (Fri 25 Dec): 115%; your sessions before it ran 91% to 122%.
                             </div>
                                     <div class="list">
                 <span class="small muted">What it is made of, against other Discipline Priests:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/458720.jpg" alt="">Atonement<span>31% · others 25%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="">Void Shield<span>20% · others 20%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Penance<span>15% · others 18%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/458720.jpg" alt="">Atonement<span>31% · others 26%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="">Void Shield<span>19% · others 20%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Penance<span>16% · others 18%</span></span>
                                     <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/135940.jpg" alt="">Power Word: Shield<span>12% · others 12%</span></span>
                                     <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_priest_powerword.jpg" alt="">Power Word: Radiance<span>6% · others 6%</span></span>
                                     <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/5927641.jpg" alt="">Piety<span>4% · others 3%</span></span>
@@ -643,24 +1067,24 @@
                         <span class="chip good">Ahead of other Discipline Priests</span>
         </div>
         <div class="what muted">Your casts that were interrupted, per minute you were alive and free to act.</div>
-                    <div class="small subtle" style="margin-top: 2px">Across the archive: Rounds where the logging player was kicked often were won 48%, otherwise 54%.</div>
+                    <div class="small subtle" style="margin-top: 2px">Across the archive: Rounds where the logging player was kicked often were won 46%, otherwise 55%.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">0.16</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">0.26</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">0.18</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">0.28</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">0.25</div><div class="small subtle">0.16 before that</div>
+                                    <div class="k">Your last 20</div><div class="v">0.19</div><div class="small subtle">0.18 before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="29.7" x2="180" y2="29.7" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,32.3 11.2,30.8 18.3,31 25.5,30.1 32.7,29.3 39.8,32.3 47,31.5 54.2,31.7 61.3,29.8 68.5,31.8 75.7,30.1 82.8,7.7 90,30.4 97.2,32.3 104.3,30.2 111.5,29.5 118.7,29.9 125.8,31.3 133,31 140.2,30.3 147.3,29.4 154.5,31.5 161.7,30.6 168.8,31 176,30.1"/>
-    <circle cx="176" cy="30.1" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="29.5" x2="180" y2="29.5" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,32.3 10.1,30.8 16.3,30.9 22.4,30.1 28.6,28.9 34.7,32.3 40.9,31.2 47,31.5 53.1,29.4 59.3,31.8 65.4,29.6 71.6,7.7 77.7,30.4 83.9,32.3 90,30 96.1,28.9 102.3,29.5 108.4,31.1 114.6,30.9 120.7,29.9 126.9,28.6 133,31.4 139.1,30.6 145.3,31 151.4,29.9 157.6,30.7 163.7,30.3 169.9,31.4 176,29.9"/>
+    <circle cx="176" cy="29.9" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                            <div class="line small muted">Last session (Mon 2 Nov): 0.21; your sessions before it ran 0.00 to 0.30.
+                            <div class="line small muted">Last session (Fri 25 Dec): 0.23; your sessions before it ran 0.00 to 0.37.
                             </div>
                                 <div class="caveat">Casting into a ready kick is the common cause; a cast started to draw the kick out and stopped is the answer. Fewer casts also means fewer kicks, so read it beside your damage.</div>
     </div>
@@ -668,34 +1092,29 @@
         <div>
             <span class="ht">Time not pressing anything</span>
             
-                        <span class="chip bad">Rogue other Discipline Priests</span>
+                        <span class="chip neutral">About the same as other Discipline Priests</span>
         </div>
         <div class="what muted">Your time alive in gaps of more than 2.5s between casts, not counting time locked out.</div>
-                    <div class="small subtle" style="margin-top: 2px">Across the archive: Healers idle more than their spec&#039;s middle won 54% of rounds, less 47%: a healer idles when there is less to heal, so this says more about the pressure than the healer.</div>
+                    <div class="small subtle" style="margin-top: 2px">Across the archive: Healers idle more than their spec&#039;s middle won 46% of rounds, less 55%: a healer idles when there is less to heal, so this says more about the pressure than the healer.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">21%</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">16%</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">13%</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">12%</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">18%</div><div class="small subtle">21% before that</div>
+                                    <div class="k">Your last 20</div><div class="v">14%</div><div class="small subtle">13% before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="32.1" x2="180" y2="32.1" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,20.9 11.2,30.7 18.3,23.2 25.5,24.4 32.7,26.1 39.8,13.9 47,21.7 54.2,7.7 61.3,25.5 68.5,21 75.7,19.1 82.8,9.2 90,32.3 97.2,21.5 104.3,24.5 111.5,24.9 118.7,18.8 125.8,20.6 133,28.4 140.2,28.7 147.3,20.3 154.5,25 161.7,26.5 168.8,30.1 176,29.6"/>
-    <circle cx="176" cy="29.6" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="22.1" x2="180" y2="22.1" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,16.9 10.1,20.8 16.3,14.8 22.4,11.1 28.6,20.8 34.7,7.7 40.9,32.3 47,19.2 53.1,31.7 59.3,18.4 65.4,24.6 71.6,8.6 77.7,18.8 83.9,24.9 90,23.6 96.1,21.9 102.3,16.6 108.4,18.2 114.6,22.8 120.7,28.7 126.9,22.1 133,21.1 139.1,16.9 145.3,16 151.4,18.6 157.6,21.1 163.7,19.2 169.9,17.1 176,16.9"/>
+    <circle cx="176" cy="16.9" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                            <div class="line small muted">Last session (Mon 2 Nov): 18%; your sessions before it ran 16% to 31%.
+                            <div class="line small muted">Last session (Fri 25 Dec): 15%; your sessions before it ran 7% to 19%.
                             </div>
-                            <div class="why">
-                <div class="small" style="color: #E8B84B; font-weight: 600">Why yours is lower</div>
-                                    <div class="line">Seconds a minute pressing nothing: 13.9s in enemy goes, 15.3s in your team&#039;s goes, 4.3s outside any go. Enemy: 13.1s, 13.7s, 4.7s.</div>
-                                    <div class="line">Most of the difference is in your team&#039;s goes.</div>
-                            </div>
-                        <div class="caveat">A cast longer than 2.5s counts as a gap, and so does waiting out of sight.</div>
+                                <div class="caveat">A cast longer than 2.5s counts as a gap, and so does waiting out of sight.</div>
     </div>
     <div class="box habit">
         <div>
@@ -703,41 +1122,40 @@
             
                         <span class="chip bad">Rogue other Discipline Priests</span>
         </div>
-        <div class="what muted">Debuffs you dispelled off your team, per minute your team carried Player that Discipline Priests were seen dispelling.</div>
+        <div class="what muted">Debuffs you dispelled off your team, per minute your team carried one that Discipline Priests were seen dispelling.</div>
                     <div class="small subtle" style="margin-top: 2px">Across the archive: Not yet set against wins across the archive.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">0.62</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">1.02</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">0.62</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">1.01</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">0.29</div><div class="small subtle">0.63 before that</div>
+                                    <div class="k">Your last 20</div><div class="v">0.56</div><div class="small subtle">0.62 before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="18.1" x2="180" y2="18.1" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,26.4 11.2,28.6 18.3,28.2 25.5,28.1 32.7,24.6 39.8,11.8 47,20.5 54.2,27 61.3,7.7 68.5,28.5 75.7,23.1 82.8,32.3 90,22.3 97.2,25.5 104.3,23.4 111.5,27.1 118.7,23.7 125.8,21.7 133,16.4 140.2,26.1 147.3,22.7 154.5,20.9 161.7,23.8 168.8,24.9 176,28.7"/>
-    <circle cx="176" cy="28.7" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="18.2" x2="180" y2="18.2" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,26.4 10.1,28.6 16.3,28.2 22.4,28.1 28.6,24.6 34.7,11.8 40.9,20.5 47,27 53.1,7.7 59.3,28.5 65.4,23.1 71.6,32.3 77.7,22.3 83.9,25.5 90,23.4 96.1,27.1 102.3,23.7 108.4,21.7 114.6,16.4 120.7,26.1 126.9,22.7 133,20.9 139.1,23.8 145.3,24.9 151.4,28.7 157.6,22.4 163.7,25.8 169.9,17.9 176,26.5"/>
+    <circle cx="176" cy="26.5" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                    <div class="line">Your team carried Player for 102s a minute (106s for the others).</div>
-                            <div class="line small muted">Last session (Mon 2 Nov): 0.26; your sessions before it ran 0.27 to 1.76.
-                                    <span class="chip bad">your worst session yet</span>
+                    <div class="line">Your team carried one for 100s a minute (107s for the others).</div>
+                            <div class="line small muted">Last session (Fri 25 Dec): 0.41; your sessions before it ran 0.26 to 1.76.
                             </div>
                             <div class="why">
                 <div class="small" style="color: #E8B84B; font-weight: 600">Why yours is lower</div>
-                                    <div class="line">While a debuff you could dispel was on your team, you were locked out 19% of the time, they 19%.</div>
-                                    <div class="line">In that time your casts were mostly Penance (24%), Power Word: Shield (12%), Shadow Word: Pain (12%). Dispels were 2% of your casts then, 5% of the enemy.</div>
+                                    <div class="line">While a debuff you could dispel was on your team, you were locked out 20% of the time, they 19%.</div>
+                                    <div class="line">In that time your casts were mostly Penance (23%), Power Word: Shield (12%), Shadow Word: Pain (12%). Dispels were 2% of your casts then, 5% of the enemy.</div>
                             </div>
                             <div class="list">
                 <span class="small muted">Left on your team most:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136207.jpg" alt="">Shadow Word: Pain<span>46s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/ability_creature_disease_02.jpg" alt="">Virulent Plague<span>29s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136096.jpg" alt="">Moonfire<span>25s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv_ability_hellcallerwarlock_wither.jpg" alt="">Wither<span>24s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136207.jpg" alt="">Shadow Word: Pain<span>45s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/ability_creature_disease_02.jpg" alt="">Virulent Plague<span>28s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136096.jpg" alt="">Moonfire<span>24s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv_ability_hellcallerwarlock_wither.jpg" alt="">Wither<span>22s a game</span></span>
                                     <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Searing Light<span>22s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/1394971.jpg" alt="">Expurgation<span>21s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/236255.jpg" alt="">Judgment of Justice<span>22s a game</span></span>
                             </div>
                 <div class="caveat">Only a dispel counts, not a shapeshift or Phantasm breaking a slow. Whether a dispel is worth a global is your call: it costs a heal, and some debuffs punish the dispeller (Unstable Affliction).</div>
     </div>
@@ -749,30 +1167,30 @@
         </div>
         <div class="what muted">Your damage onto the other team&#039;s players, per minute you were alive.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">1,144k</div><div class="small subtle">427 games</div></td>
-            <td><div class="k">Other Discipline Priests</div><div class="v muted">881k</div><div class="small subtle">424 games</div></td>
+            <td><div class="k">You</div><div class="v">1,214k</div><div class="small subtle">482 games</div></td>
+            <td><div class="k">Other Discipline Priests</div><div class="v muted">966k</div><div class="small subtle">454 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">1,177k</div><div class="small subtle">1,142k before that</div>
+                                    <div class="k">Your last 20</div><div class="v">1,083k</div><div class="small subtle">1,221k before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-            <line x1="0" y1="32.3" x2="180" y2="32.3" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,27.1 11.2,25.7 18.3,25.2 25.5,31.1 32.7,26 39.8,31.4 47,27.8 54.2,17.9 61.3,26.3 68.5,28.4 75.7,26.9 82.8,7.7 90,26.8 97.2,24.5 104.3,25.9 111.5,30.8 118.7,31.4 125.8,30 133,24.2 140.2,28.7 147.3,30.7 154.5,28.8 161.7,28.4 168.8,28.7 176,26.7"/>
-    <circle cx="176" cy="26.7" r="3" fill="#E8B84B"/>
+            <line x1="0" y1="27.7" x2="180" y2="27.7" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,22.3 10.1,23.4 16.3,22.6 22.4,28.2 28.6,22 34.7,24.2 40.9,20.3 47,11 53.1,21 59.3,23.3 65.4,20.1 71.6,7.7 77.7,24.3 83.9,19 90,21.9 96.1,25.2 102.3,26.1 108.4,24.5 114.6,20.4 120.7,22.9 126.9,23.9 133,24.2 139.1,25.3 145.3,26 151.4,22.8 157.6,27.7 163.7,23.5 169.9,32.3 176,23"/>
+    <circle cx="176" cy="23" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                            <div class="line small muted">Last session (Mon 2 Nov): 1,162k; your sessions before it ran 924k to 1,597k.
+                            <div class="line small muted">Last session (Fri 25 Dec): 1,231k; your sessions before it ran 703k to 1,916k.
                             </div>
                                     <div class="list">
                 <span class="small muted">What it is made of, against other Discipline Priests:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Penance<span>35% · others 39%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Penance<span>35% · others 38%</span></span>
                                     <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136207.jpg" alt="">Shadow Word: Pain<span>27% · others 19%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/1060982.jpg" alt="">Ultimate Penitence<span>19% · others 18%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/1060982.jpg" alt="">Ultimate Penitence<span>19% · others 17%</span></span>
                                     <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Searing Light<span>9% · others 7%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="">Void Shield<span>7% · others 10%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="">Void Shield<span>8% · others 10%</span></span>
                                     <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="">Mind Blast<span>2% · others 2%</span></span>
                             </div>
                 <div class="caveat">Damage depends on your comp and on whom you play: per minute alive takes game length out, not those. A finishing blow counts in full.</div>
@@ -786,25 +1204,25 @@
         <div class="what muted">Your casts that failed because the target was out of sight, per minute free to act. Only yours: WoW logs no other player&#039;s failed casts.</div>
                     <div class="small subtle" style="margin-top: 2px">Across the archive: Rounds with many casts blocked by line of sight were won 48%, otherwise 54%.</div>
                 <table class="nums"><tr>
-            <td><div class="k">You</div><div class="v">2.21</div><div class="small subtle">427 games</div></td>
+            <td><div class="k">You</div><div class="v">2.46</div><div class="small subtle">482 games</div></td>
             <td><div class="k">Other Discipline Priests</div><div class="v muted">-</div><div class="small subtle">0 games</div></td>
             <td>
-                                    <div class="k">Your last 20</div><div class="v">2.39</div><div class="small subtle">2.21 before that</div>
+                                    <div class="k">Your last 20</div><div class="v">2.43</div><div class="small subtle">2.46 before that</div>
                             </td>
             <td class="chart">
                                     <div class="k">By session</div>
                     <svg width="180" height="40" xmlns="http://www.w3.org/2000/svg" style="display: block">
-        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,21.7 11.2,24 18.3,13.4 25.5,9.5 32.7,19 39.8,20.2 47,16.5 54.2,18.6 61.3,25.9 68.5,23.2 75.7,23.2 82.8,32.3 90,7.7 97.2,13.7 104.3,20.5 111.5,19 118.7,7.7 125.8,18.5 133,15.2 140.2,15.6 147.3,22 154.5,13.3 161.7,12.9 168.8,14.9 176,15.3"/>
-    <circle cx="176" cy="15.3" r="3" fill="#E8B84B"/>
+        <polyline fill="none" stroke="#C8952C" stroke-width="1.5" points="4,22 10.1,25.2 16.3,15.7 22.4,12.9 28.6,19.7 34.7,18.8 40.9,14.6 47,17.9 53.1,25.9 59.3,23.3 65.4,22.5 71.6,32.3 77.7,11.4 83.9,13.2 90,21.1 96.1,18.8 102.3,7.7 108.4,18.6 114.6,16.3 120.7,14.9 126.9,21.1 133,14 139.1,15.2 145.3,17.5 151.4,16.6 157.6,16.7 163.7,14.3 169.9,10.4 176,20.2"/>
+    <circle cx="176" cy="20.2" r="3" fill="#E8B84B"/>
 </svg>
-                    <div class="small subtle">25 Sep to 2 Nov &middot; dashed: others</div>
+                    <div class="small subtle">25 Sep to 25 Dec &middot; dashed: others</div>
                             </td>
         </tr></table>
-                            <div class="line small muted">Last session (Mon 2 Nov): 2.39; your sessions before it ran 0.89 to 3.45.
+                            <div class="line small muted">Last session (Fri 25 Dec): 2.00; your sessions before it ran 1.05 to 4.05.
                             </div>
                                 <div class="caveat">Across the archive, rounds with many of these were won less often. A pillar between you and the target blocks heals and control alike: move before you press.</div>
     </div>
-<div class="small subtle" style="margin: 4px 0 12px">"Across the archive" lines are every player in 1,341 recorded games, each set against the middle of their own spec. They show what goes with winning, not what causes it: a team that is winning also has more room to deal damage.</div>
+<div class="small subtle" style="margin: 4px 0 12px">"Across the archive" lines are every player in 1,420 recorded games, each set against the middle of their own spec. They show what goes with winning, not what causes it: a team that is winning also has more room to deal damage.</div>
 
     <div class="label" style="margin-top: 18px">Your rotation <span class="aside">presses per minute you were free to act, against the other Discipline Priests in your games and the middle Discipline Priest of every game measured</span></div>
     <div class="box">
@@ -812,97 +1230,97 @@
             <tr><td></td><td class="small muted">You</td><td class="small muted">In your games</td><td class="small muted">Every Discipline Priest</td><td></td></tr>
                             <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="" style="margin-right: 5px">Penance</td>
-                    <td><b>8.1</b></td>
-                    <td class="muted">7.6</td>
-                    <td class="muted">7.9</td>
+                    <td><b>8.8</b></td>
+                    <td class="muted">8.5</td>
+                    <td class="muted">8.7</td>
                     <td></td>
                 </tr>
                             <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/135940.jpg" alt="" style="margin-right: 5px">Power Word: Shield</td>
-                    <td><b>4.1</b></td>
-                    <td class="muted">4.1</td>
-                    <td class="muted">4.1</td>
+                    <td><b>4.6</b></td>
+                    <td class="muted">4.6</td>
+                    <td class="muted">4.6</td>
                     <td></td>
                 </tr>
                             <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136207.jpg" alt="" style="margin-right: 5px">Shadow Word: Pain</td>
-                    <td><b>4.0</b></td>
-                    <td class="muted">3.2</td>
+                    <td><b>4.4</b></td>
                     <td class="muted">3.5</td>
+                    <td class="muted">3.9</td>
                     <td></td>
                 </tr>
                             <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="" style="margin-right: 5px">Void Shield</td>
-                    <td><b>2.9</b></td>
-                    <td class="muted">2.9</td>
-                    <td class="muted">2.8</td>
+                    <td><b>3.2</b></td>
+                    <td class="muted">3.3</td>
+                    <td class="muted">3.2</td>
                     <td></td>
                 </tr>
                             <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_priest_powerword.jpg" alt="" style="margin-right: 5px">Power Word: Radiance</td>
-                    <td><b>2.9</b></td>
-                    <td class="muted">2.6</td>
-                    <td class="muted">2.8</td>
+                    <td><b>3.3</b></td>
+                    <td class="muted">3.0</td>
+                    <td class="muted">3.2</td>
                     <td></td>
                 </tr>
                             <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="" style="margin-right: 5px">Mind Blast</td>
-                    <td><b>1.0</b></td>
-                    <td class="muted">1.2</td>
-                    <td class="muted">1.2</td>
-                    <td></td>
-                </tr>
-                            <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_powerinfusion.jpg" alt="" style="margin-right: 5px">Power Infusion</td>
-                    <td><b>1.3</b></td>
-                    <td class="muted">1.1</td>
+                    <td><b>1.1</b></td>
+                    <td class="muted">1.4</td>
                     <td class="muted">1.3</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_divineillumination.jpg" alt="" style="margin-right: 5px">Evangelism</td>
-                    <td><b>1.2</b></td>
-                    <td class="muted">1.1</td>
+                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_powerinfusion.jpg" alt="" style="margin-right: 5px">Power Infusion</td>
+                    <td><b>1.5</b></td>
                     <td class="muted">1.2</td>
+                    <td class="muted">1.4</td>
+                    <td></td>
+                </tr>
+                            <tr>
+                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_divineillumination.jpg" alt="" style="margin-right: 5px">Evangelism</td>
+                    <td><b>1.3</b></td>
+                    <td class="muted">1.2</td>
+                    <td class="muted">1.3</td>
                     <td></td>
                 </tr>
                             <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="" style="margin-right: 5px">Psychic Scream</td>
-                    <td><b>0.9</b></td>
-                    <td class="muted">0.9</td>
+                    <td><b>1.0</b></td>
                     <td class="muted">1.0</td>
+                    <td class="muted">1.1</td>
+                    <td></td>
+                </tr>
+                            <tr>
+                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136202.jpg" alt="" style="margin-right: 5px">Shadow Mend</td>
+                    <td><b>1.2</b></td>
+                    <td class="muted">1.0</td>
+                    <td class="muted">1.9</td>
                     <td></td>
                 </tr>
                             <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136066.jpg" alt="" style="margin-right: 5px">Dispel Magic</td>
                     <td><b>0.2</b></td>
-                    <td class="muted">0.9</td>
-                    <td class="muted">0.9</td>
+                    <td class="muted">1.0</td>
+                    <td class="muted">1.1</td>
                     <td><span class="chip warn">you press it less</span></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136202.jpg" alt="" style="margin-right: 5px">Shadow Mend</td>
-                    <td><b>1.2</b></td>
-                    <td class="muted">0.9</td>
-                    <td class="muted">1.6</td>
-                    <td><span class="chip neutral">you press it more</span></td>
-                </tr>
-                            <tr>
                     <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="" style="margin-right: 5px">Pain Suppression</td>
-                    <td><b>1.0</b></td>
-                    <td class="muted">0.9</td>
+                    <td><b>1.1</b></td>
                     <td class="muted">1.0</td>
+                    <td class="muted">1.1</td>
                     <td></td>
                 </tr>
                     </table>
             </div>
-            <div class="label" style="margin-top: 14px">The start of enemy goes <span class="aside">what you pressed in the first 4 seconds of enemy goes, per go: 1146 of yours, 1183 for the others</span></div>
+            <div class="label" style="margin-top: 14px">The start of enemy goes <span class="aside">what you pressed in the first 4 seconds of enemy goes, per go: 1296 of yours, 1260 for the others</span></div>
         <div class="box">
             <table class="stats rot">
                 <tr><td></td><td class="small muted">You</td><td class="small muted">Other Discipline Priests</td></tr>
                                     <tr>
                         <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="" style="margin-right: 5px">Penance</td>
-                        <td><b>34%</b></td>
+                        <td><b>32%</b></td>
                         <td class="muted">33%</td>
                     </tr>
                                     <tr>
@@ -913,7 +1331,7 @@
                                     <tr>
                         <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/135940.jpg" alt="" style="margin-right: 5px">Power Word: Shield</td>
                         <td><b>15%</b></td>
-                        <td class="muted">18%</td>
+                        <td class="muted">17%</td>
                     </tr>
                                     <tr>
                         <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="" style="margin-right: 5px">Void Shield</td>
@@ -937,17 +1355,14 @@
                     </tr>
                                     <tr>
                         <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_powerinfusion.jpg" alt="" style="margin-right: 5px">Power Infusion</td>
-                        <td><b>8%</b></td>
+                        <td><b>7%</b></td>
                         <td class="muted">5%</td>
                     </tr>
                             </table>
-            <div class="small subtle" style="margin-top: 6px">A press counts once per go. Over 100% means more than Player press of it per go. Each game's Moments tab shows these goes Player by Player.</div>
+            <div class="small subtle" style="margin-top: 6px">A press counts once per go. Over 100% means more than one press of it per go. Each game's Improve tab shows these goes one by one.</div>
         </div>
-    
-<div class="foot">
-    Every number is from your own games and the players in them. "Other Discipline Priests" are everyone of your spec you played with or against, so they share your rating range.
-    With under 10 games on either side, treat a difference as an early sign. The log can't see positioning, line of sight or calls.
-</div>
+        </details>
+
 
 </body>
 </html>

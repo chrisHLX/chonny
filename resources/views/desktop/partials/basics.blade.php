@@ -14,7 +14,7 @@
                 <table class="look">
                     @foreach ($section['rows'] as $row)
                         <tr>
-                            <td class="ic" style="width: 70px">
+                            <td class="ic" style="width: 92px; white-space: nowrap">
                                 <span class="chip {{ $row['tone'] === 'good' ? 'good' : ($row['tone'] === 'warn' ? 'warn' : 'neutral') }}">{{ $row['tone'] === 'good' ? 'GOOD' : ($row['tone'] === 'warn' ? 'WORK ON' : 'NOTE') }}</span>
                             </td>
                             <td>

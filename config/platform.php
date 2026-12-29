@@ -48,6 +48,11 @@ return [
             'icon' => 'badge-sc2',
             'color' => '#3FA7F5',
             'tagline' => 'Ladder replay analysis. Find out why you lost, check your build against the clock, and look up every unit, building and upgrade.',
+            // Blizzard's own press screenshot, shown whole and unchanged beside its notice, as its
+            // fan-site rules ask (docs/sc2/plan.md, "The card's picture").
+            'cover' => '/images/sc2/card.webp',
+            'cover_whole' => true,
+            'notice' => 'StarCraft II screenshot © Blizzard Entertainment, Inc. All rights reserved. StarCraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries. MindCollector is a free fan site and is not affiliated with or endorsed by Blizzard Entertainment.',
             'now_title' => 'Units and Quizzes',
             // Open already, before the rest (2026-10-18), each at a route of the game's own.
             'now' => [

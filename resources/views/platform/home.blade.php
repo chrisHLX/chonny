@@ -69,7 +69,7 @@
                             <img src="{{ $g['image'] }}" alt="{{ $g['name'] }} in MindCollector" loading="lazy"
                                  class="absolute inset-x-4 top-4 w-[calc(100%-2rem)] h-auto rounded-md ring-1 ring-white/10 shadow-xl shadow-black/60 group-hover:scale-[1.02] origin-top transition-transform duration-300">
                         @elseif (! empty($g['cover']))
-                            <img src="{{ $g['cover'] }}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                            <img src="{{ $g['cover'] }}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover {{ empty($g['cover_whole']) ? 'group-hover:scale-[1.02] transition-transform duration-300' : '' }}">
                         @else
                             <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6">
                                 <x-mc-icon :name="$g['icon']" class="w-14 h-14" style="color: {{ $g['color'] }}" />
@@ -81,7 +81,9 @@
                                 @endforeach
                             </div>
                         @endif
-                        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-1 to-transparent"></div>
+                        @if (empty($g['cover_whole']))
+                            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-1 to-transparent"></div>
+                        @endif
                     </div>
 
                     <div class="flex-1 flex flex-col p-5 pt-3">
