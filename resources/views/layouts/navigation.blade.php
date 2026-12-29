@@ -80,7 +80,8 @@
              The open tab is lit on every page, the home too, so the menu below always has its tab.
              Not on a phone (2026-11-24, Chriso: too small to tap): the bottom bar's game tabs switch
              there, and the menu below is headed with the game's name. --}}
-        <div class="hidden sm:grid {{ count($navSwitch) === 2 ? 'grid-cols-2' : 'grid-cols-3' }} gap-0.5 p-1 mt-2 mx-1 rounded-full bg-surface-1">
+        {{-- Four games sit two by two (2026-12-29): four across cut the names off. --}}
+        <div class="hidden sm:grid {{ count($navSwitch) === 3 ? 'grid-cols-3 rounded-full' : 'grid-cols-2' }} {{ count($navSwitch) > 3 ? 'rounded-2xl' : 'rounded-full' }} gap-0.5 p-1 mt-2 mx-1 bg-surface-1">
             @foreach ($navSwitch as $gSlug => $g)
                 @php $gOn = $navGame === $gSlug; @endphp
                 <a href="{{ route($g['route']) }}" wire:navigate title="{{ $g['name'] }}{{ $g['status'] === 'soon' ? ' (coming soon)' : '' }}"

@@ -50,7 +50,8 @@ row is relabelled in place"), that is the old 790KB CLAUDE.md: search
 | `docs/achievements.md` | proposal | Achievements for improving, not grinding. Not built. |
 | `docs/ai/ask-about-this-game.md` | proposal | A model answering from stored measurements. Not built. |
 | `docs/plan-overlay.md` | proposal | A player's plan held against a played game, each teammate seeing their own part, the cooldown feedback loop, and where AI fits: the research, the design and the build order. Prototypes only (`tools/match-review/planread.php`, `cdaudit.php`). |
-| `docs/sc2/plan.md` | research | StarCraft II: where its knowledge comes from, WoW's pieces mapped across. Built so far: `data/sc2/` and its quizzes. |
+| `docs/sc2/plan.md` | research | StarCraft II: where its knowledge comes from, WoW's pieces mapped across. Built so far: `data/sc2/` and its quizzes and unit pages; website only for now. |
+| `docs/lol/plan.md` | current | League of Legends: what is on `/lol`, what Riot asks for before its data can be used, and the steps. |
 | `docs/reviews/` | history | One-off session reviews. |
 | `addon-upgrades.md` | history | The capture-side wants of Sep 2026; all shipped. |
 

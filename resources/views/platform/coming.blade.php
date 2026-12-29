@@ -1,6 +1,6 @@
 {{-- A game that is coming to MindCollector (PlatformController::game): what is open already, what
      it will have, and "tell me when it's ready". --}}
-<x-app-layout :title="$game['name'].' on MindCollector: '.($now ? 'Units and Quizzes' : 'Coming Soon')"
+<x-app-layout :title="$game['name'].' on MindCollector: '.($now ? ($game['now_title'] ?? 'Open Now') : 'Coming Soon')"
               :description="$game['name'].' on MindCollector: '.$game['tagline'].' Ask to be told when it opens.'">
 <div class="max-w-4xl mx-auto px-4 py-6 sm:py-10 space-y-5">
 
@@ -79,5 +79,9 @@
         </div>
         <a href="{{ route('wow.home') }}" wire:navigate class="btn-secondary !px-5 shrink-0">Open WoW</a>
     </section>
+
+    @if (! empty($game['notice']))
+        <p class="text-[11.5px] leading-relaxed text-ink-subtle px-1">{{ $game['notice'] }}</p>
+    @endif
 </div>
 </x-app-layout>

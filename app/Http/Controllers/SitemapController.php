@@ -26,6 +26,7 @@ class SitemapController extends Controller
         '/wow' => ['daily', '1.0'],
         '/wow/app' => ['weekly', '0.9'],
         '/wow/whats-new' => ['monthly', '0.7'],
+        '/lol' => ['monthly', '0.4'],
         '/sc2' => ['monthly', '0.5'],
         '/sc2/units/terran' => ['monthly', '0.5'],
         '/sc2/units/protoss' => ['monthly', '0.5'],

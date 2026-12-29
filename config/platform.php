@@ -48,6 +48,7 @@ return [
             'icon' => 'badge-sc2',
             'color' => '#3FA7F5',
             'tagline' => 'Ladder replay analysis. Find out why you lost, check your build against the clock, and look up every unit, building and upgrade.',
+            'now_title' => 'Units and Quizzes',
             // Open already, before the rest (2026-10-18), each at a route of the game's own.
             'now' => [
                 ['title' => 'Units and buildings', 'body' => 'What everything costs, how long it takes, and the quickest way to get to it from your first base.', 'route' => 'sc2-units', 'cta' => 'Look one up'],
@@ -64,16 +65,21 @@ return [
             'short' => 'LoL',
             'status' => 'soon',
             'route' => 'lol',
-            // Off the home and the switcher until it has something to open (2026-10-18): a card with
-            // nothing behind it made the platform look thin. /lol still answers, for links already out.
-            'listed' => false,
+            // On the home and the switcher since 2026-12-29 (Chriso), with its playstyle questions
+            // to open. What comes next, and what Riot asks for first: docs/lol/plan.md.
             'icon' => 'badge-lol',
             'color' => '#0AC8B9',
             'tagline' => 'Ranked game analysis. Find out why you lost and what you need to improve.',
+            'now_title' => 'How You Play Ranked',
+            'now' => [
+                ['title' => 'How do you play?', 'body' => 'Drake in 90 seconds, a lane you are winning, a split push nobody answers. Say what you would do and get a read on your style. No right answers.', 'route' => 'lol-diagnostic', 'cta' => 'Start'],
+            ],
             'coming' => [
                 ['title' => 'Game reviews', 'body' => 'Every ranked game broken down: what won or lost it, compared with the players in your match.'],
                 ['title' => 'See what to improve', 'body' => 'Your play compared with the players in your matches, session by session.'],
             ],
+            // Riot's own wording, which it wants where players can see it (developer.riotgames.com/policies/general).
+            'notice' => 'MindCollector isn\'t endorsed by Riot Games and doesn\'t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.',
         ],
     ],
 ];

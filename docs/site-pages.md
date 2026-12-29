@@ -330,8 +330,9 @@
     names the spell itself, or repeats one already listed (one per internal copy, rule 3), is shown
     once. A signed-in player with Battle.net characters opens on their own spec. The "(varies)" text
     is a resolver gap, counted in `knowledge-gaps.md`.
-  - League of Legends is unlisted (`config/platform.php` `listed => false`): off the home, the switcher
-    and the sitemap; `/lol` still answers. `/diagnostic`, the old cross-game picker with its own header,
+  - League of Legends was unlisted until 2026-12-29, when it went on the home, the switcher and the sitemap
+    with its playstyle questions open at `/lol/diagnostic` (tracked as `lol_diagnostic`) and Riot's notice
+    on `/lol` (`docs/lol/plan.md`). Four games sit two by two in the sidebar's switcher. `/diagnostic`, the old cross-game picker with its own header,
     redirects to `/`.
 - `/sc2/quiz`, `/sc2/quiz/{race}`, `/sc2/quiz/{race}/level/{level}`, `/sc2/diagnostic` (2026-10-18,
   Chriso: "do the diagnostic and game quizzes for sc2 so there is some content"). SC2's first

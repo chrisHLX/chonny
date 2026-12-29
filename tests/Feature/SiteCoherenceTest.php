@@ -47,8 +47,8 @@ it('groups the menu and keeps the lab for admins', function () {
         ->toContain('>Lab<')->toContain("Claude's Comp Guides");
 });
 
-it('lists League of Legends only on its own page and retires the old diagnostic picker', function () {
-    expect($this->get('/')->getContent())->not->toContain('League of Legends');
+it('lists League of Legends with the other games and retires the old diagnostic picker', function () {
+    expect($this->get('/')->getContent())->toContain('League of Legends')->toContain('href="'.route('lol').'"');
     $this->get('/lol')->assertOk()->assertSee('League of Legends');
     $this->get('/diagnostic')->assertRedirect('/');
 });

@@ -57,7 +57,7 @@
                 <p class="text-[13.5px] text-ink-muted mt-1">Each one is a tab in the menu, so you can move between them any time.</p>
             </div>
         </div>
-        <div class="grid {{ count($games) >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2' }} gap-4">
+        <div class="grid {{ count($games) === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2' }} gap-4">
             @foreach ($games as $slug => $g)
                 @php $isLive = $g['status'] === 'live'; $open = $isLive ? [] : \App\Http\Controllers\PlatformController::openNow($slug); @endphp
                 <a href="{{ route($g['route']) }}" wire:navigate
@@ -93,14 +93,14 @@
                             @elseif ($isLive)
                                 <span class="badge-green">Live</span>
                             @elseif ($open)
-                                <span class="badge-blue">Quizzes open</span>
+                                <span class="badge-blue">{{ count($open) > 1 ? 'Quizzes open' : 'Quiz open' }}</span>
                             @else
                                 <span class="badge-gray">Coming soon</span>
                             @endif
                         </div>
                         <p class="text-[13.5px] text-ink-muted mt-2.5 flex-1 leading-relaxed">{{ $g['tagline'] }}</p>
                         <span class="mt-4 text-[13px] font-semibold inline-flex items-center gap-1" style="color: {{ $g['color'] }}">
-                            {{ $isLive ? ($g['cta'] ?? 'Open '.$g['short']) : ($open ? 'Try the quizzes' : 'See what\'s coming') }}
+                            {{ $isLive ? ($g['cta'] ?? 'Open '.$g['short']) : ($open ? (count($open) > 1 ? 'Try the quizzes' : 'Take the quiz') : 'See what\'s coming') }}
                             <span class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                         </span>
                     </div>

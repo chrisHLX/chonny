@@ -5,8 +5,7 @@ sc2-techtree's extraction at 5.0.14, checked against all ten cost, supply and ti
 Blizzard's 5.0.14 notes (all matched), and `data/sc2/roster.json` brings the fields the quizzes use
 up to 5.0.17 from Blizzard's 5.0.15 to 5.0.17 notes (Spire, Viking, Ghost; 5.0.16 changed much
 more and 5.0.17 put it back). `Sc2TechTree` reads both. The first thing built on it is the quizzes
-(`/sc2/quiz`, `App\Quiz\Sc2`); the unit reference pages are next on the same reader. What else
-it starts with is Chriso's call (`VISION.md`, "The platform").
+(`/sc2/quiz`, `App\Quiz\Sc2`), then the unit pages below.
 
 **Units and buildings page (2026-12-28):** `/sc2/units/{race}` (`Sc2UnitsController`, `Sc2TechTree::stepsTo`): cost,
 time, supply, and the quickest way to each unit, building time only. Every later patch was read for it (5.0.15 to
@@ -20,6 +19,19 @@ them off); several units have no weapon in it (Battlecruiser, Void Ray, Sentry, 
 Baneling), so "what can it hit" is not asked of them; the Baneling's morph from a Zergling is
 missing (added in `roster.json`); the Ravager's requirement reads as a Hatchery. High Templar and
 Dark Templar build times are not asked until a new extraction settles them.
+
+## Release plan (2026-12-29, Chriso)
+
+**The website first; nothing about SC2 in the desktop app until this says so.** `/sc2` is a part of MindCollector
+beside WoW, with its own tab, pages and menu.
+
+| Stage | Where | Needs |
+|---|---|---|
+| Units and buildings, quizzes, how do you play | Website, live | Nothing |
+| Health, damage, range and speed on the unit page | Website | A new extraction from an installed game |
+| Replay reviews | Website: drop in a `.SC2Replay` | A few real replays to build and check against |
+| Your games compared, session by session | Website | Enough replays from different players |
+| Replays picked up when a game ends | Desktop app | Reviews right on the website first, and Chriso's yes |
 
 ## Is there a planner like WoW's?
 

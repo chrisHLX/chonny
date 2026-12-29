@@ -18,11 +18,9 @@ class PlatformTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertStringContainsString('Understand Your Games', $html);
-        foreach (['World of Warcraft', 'StarCraft II'] as $game) {
+        foreach (['World of Warcraft', 'StarCraft II', 'League of Legends'] as $game) {
             $this->assertStringContainsString($game, $html);
         }
-        // League of Legends is unlisted until it has something to open (config/platform.php).
-        $this->assertStringNotContainsString('League of Legends', $html);
         $this->assertStringContainsString('href="'.route('wow.home').'"', $html);
         $this->assertStringContainsString('href="'.route('sc2').'"', $html);
         $this->assertSame(1, PageViewEvent::where('page', 'platform_home')->count());
@@ -43,7 +41,13 @@ class PlatformTest extends TestCase
         $this->assertStringNotContainsString('Matchup Lab', $html);
         $this->assertSame(1, PageViewEvent::where('page', 'sc2_home')->count());
 
-        $this->get('/lol')->assertOk()->assertSee('League of Legends');
+        // League has its own page and menu too, with the notice Riot asks for.
+        config(['app.screener_lol_module_id' => 'ranked-playstyle-assessment']);
+        $this->get('/lol')->assertOk()->assertSee('LoL home')->assertSee('How do you play?')
+            ->assertSee(route('lol-diagnostic'))->assertSee('endorsed by Riot Games')->assertDontSee('Matchup Lab');
+        config(['app.screener_lol_module_id' => null]);   // not set up: nothing is offered that would 404
+        $this->get('/lol')->assertOk()->assertDontSee('How do you play?');
+        $this->get('/lol/diagnostic')->assertNotFound();
         // And WoW's pages keep WoW's menu.
         $this->get('/wow/app')->assertOk()->assertSee('Matchup Lab');
     }

@@ -87,7 +87,7 @@ class PlatformController extends Controller
     }
 
     /**
-     * The game's playstyle diagnostic at the game's own address (/sc2/diagnostic), so the sidebar
+     * The game's playstyle diagnostic at the game's own address (/sc2/diagnostic, /lol/diagnostic), so the sidebar
      * stays on that game. It is the learning platform's diagnostic module named by
      * app.screener_{game}_module_id, shown exactly as /modules/{slug}/quiz shows it.
      */
@@ -112,7 +112,8 @@ class PlatformController extends Controller
     {
         return collect(config("platform.games.{$game}.now", []))
             ->map(fn (array $n) => $n + ['url' => isset($n['route']) && Route::has($n['route']) ? route($n['route']) : null])
-            ->filter(fn (array $n) => $n['url'] !== null)
+            // A diagnostic opens only where its module is set up (app.screener_{game}_module_id).
+            ->filter(fn (array $n) => $n['url'] !== null && (! str_ends_with($n['route'], '-diagnostic') || config("app.screener_{$game}_module_id")))
             ->values()->all();
     }
 

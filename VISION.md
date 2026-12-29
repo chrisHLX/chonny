@@ -56,7 +56,8 @@ goes with winning but not with better players, the page says so. First test, and
 the players they meet, name one thing to work on, measure it next session) applies to any competitive
 game with a record of what happened. World of Warcraft arena is the first and the only one open.
 StarCraft II is next: its replays hold the whole game, and its unit and upgrade data is public.
-League of Legends is shown as coming.
+League of Legends is shown as coming (`docs/lol/plan.md`). Both are on the website only: neither goes in the
+desktop app until its reviews are right there (Chriso, 2026-12-29).
 
 The site says so: `/` is MindCollector's home with a card per game, each game has its own home (`/wow`,
 `/sc2`, `/lol`) and its own menu, and a game that is not open yet has a page that says what is

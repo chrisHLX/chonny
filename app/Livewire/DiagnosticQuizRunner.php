@@ -776,12 +776,26 @@ class DiagnosticQuizRunner extends Component
 
     public function render()
     {
-        // After StarCraft II's diagnostic the next thing to do is SC2's own quizzes (2026-10-18),
-        // not the learning platform's module list.
-        $sc2 = config('app.screener_sc2_module_id');
+        // After a game's own diagnostic the next thing to do is on that game's pages (2026-10-18),
+        // not the learning platform's module list: SC2's quizzes, or League's page (2026-12-29).
+        $slug = Module::whereKey($this->moduleId)->value('slug');
+        $next = match (true) {
+            $slug === null => null,
+            $slug === config('app.screener_sc2_module_id') => [
+                'url' => route('sc2-quiz'),
+                'label' => 'Try the StarCraft II quizzes',
+                'line' => 'The quizzes are a good place to start: costs, timings and the tech tree, from the game\'s own data.',
+            ],
+            $slug === config('app.screener_lol_module_id') => [
+                'url' => route('lol').'#notify',
+                'label' => 'Hear when League opens',
+                'line' => 'Game reviews for League are on the way.',
+            ],
+            default => null,
+        };
 
         return view('livewire.diagnostic-quiz-runner', [
-            'nextUrl' => $sc2 && Module::whereKey($this->moduleId)->value('slug') === $sc2 ? route('sc2-quiz') : null,
+            'next' => $next,
         ]);
     }
 }

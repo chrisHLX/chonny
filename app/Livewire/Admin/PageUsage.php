@@ -44,6 +44,7 @@ class PageUsage extends Component
         'sc2_quiz' => 'StarCraft II quizzes (/sc2/quiz)',
         'sc2_quiz_play' => 'StarCraft II quiz (playing)',
         'sc2_diagnostic' => 'StarCraft II diagnostic (/sc2/diagnostic)',
+        'lol_diagnostic' => 'League of Legends diagnostic (/lol/diagnostic)',
         'lol_home' => 'League of Legends, coming soon (/lol)',
         'home' => 'Home (signed-in landing)',
         'friends' => 'Friends',
