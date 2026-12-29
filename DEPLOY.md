@@ -15,7 +15,7 @@ concurrent `/wow-comps` is about 1.45s each). No PHP tuning changes that; a seco
 is `pm.max_children = 12`, `pm.max_requests = 500`. Size workers from **PSS** in
 `/proc/<pid>/smaps_rollup`, never `ps` RSS: OPcache's 192 MB is shared, so RSS overstates badly.
 
-**PHP 8.5 since 2026-12-28** (8.5.13; 8.2 gets no security fixes after 31 Dec 2026). All three sites
+**PHP 8.5 since 2026-12-28** (8.5.14; 8.2 gets no security fixes after 31 Dec 2026). All three sites
 (mindcollector, zmstrophies, hydraulic-id) share `php8.5-fpm`; the `php` command, cron and both queue
 workers use it too. OPcache is built into 8.5, so its settings are in
 `/etc/php/8.5/fpm/conf.d/99-mindcollector.ini`. 8.2 is installed but stopped and disabled.
@@ -25,9 +25,9 @@ workers use it too. OPcache is built into 8.5, so its settings are in
 `/root/php85-probe.sh`, which prints every checked page's status and size.
 PHP 8.4 fixed how `round()` treats a number on the edge, so a new game's times can differ by 0.1s from
 one analysed on 8.2; no re-send is needed. `composer.json` still has its 8.2 platform pin: it can go.
-**The package source is frozen:** the `ondrej/php` PPA gets no more updates (its label now says
-deprecated, which makes `apt-get update` report an error for it). PHP fixes now come from
-packages.sury.org; the move is the PPA page's own steps, not done yet.
+**PHP's package source** is packages.sury.org since 2026-12-29 (the `ondrej/php` PPA is frozen); its
+`debsuryorg-repository-php` package keeps the address. PHP updates are by hand, never automatic:
+`apt-get install --only-upgrade` the `php8.5-*` packages, restart `php8.5-fpm`, `queue:restart`, then the probe.
 
 **Queue workers:** 2 Supervisor-managed (`laravel-worker_00`, `mindcollector-worker`), each
 `queue:work --queue=cards,default`, 90s timeout. `cards` is a game's card alone (`BuildCoachPages` with
