@@ -16,10 +16,15 @@ $out = Join-Path $here 'out'
 
 if (-not $Tools) {
     $candidates = @(Get-ChildItem "$env:USERPROFILE\.nuget\packages\microsoft.windows.sdk.buildtools\*\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue) +
-                  @(Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue)
+                  @(Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue) +
+                  @(Get-ChildItem "$env:LOCALAPPDATA\Microsoft\winsdk-buildtools\pkg\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue)
     if ($candidates.Count -eq 0) { throw 'makeappx.exe not found: pass -Tools <folder holding makeappx.exe and makepri.exe>' }
     $Tools = ($candidates | Sort-Object FullName | Select-Object -Last 1).DirectoryName
 }
+# The .NET 8 SDK is not on the PATH on Chriso's PC (README, Building).
+$dn = "$env:LOCALAPPDATA\Microsoft\dotnet8"
+if (-not (Get-Command dotnet -ErrorAction SilentlyContinue) -and (Test-Path "$dn\dotnet.exe")) { $env:Path = "$dn;$env:Path"; $env:DOTNET_ROOT = $dn }
+
 $makeappx = Join-Path $Tools 'makeappx.exe'
 $makepri = Join-Path $Tools 'makepri.exe'
 

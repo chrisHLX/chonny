@@ -24,16 +24,20 @@ python tools/app-pictures/sample.py <card>.html <shuffle>.html improve-<id>.html
 php -d memory_limit=3G tools/app-pictures/watchsample.php "<played at, to the minute>"
 # 3. Take the pictures (serve.php in the background), look at them, crop them
 php -S 127.0.0.1:8377 tools/app-pictures/serve.php
-tools/app-pictures/snap.ps1 -File <card>.html -Name card -H 6000
+tools/app-pictures/snap.ps1 -File <card>.html -Name card -Tab summary -H 6000   # a card opens on Improve
 tools/app-pictures/snap.ps1 -File <card>.html -Name basics -Tab basics
 tools/app-pictures/snap.ps1 -File <card>.html -Name damage -Tab damage -Open "Your Hunter"
 tools/app-pictures/snap.ps1 -File <card>.html -Name plays -Tab moments   # the Improve tab; pick a game with many chances
 tools/app-pictures/snap.ps1 -File improve-<id>.html -Name improve
 tools/app-pictures/snap.ps1 -File comp-<id>.html -Name comp
-tools/app-pictures/snap.ps1 -File <shuffle>.html -Name shuffle
+tools/app-pictures/snap.ps1 -File <shuffle>.html -Name shuffle -Tab summary
 php tools/app-pictures/crop.php       # the crops' top edges follow the layout: check them
 Remove-Item -Recurse storage/app/app-pictures
 ```
+
+A change to a card's layout alone (its tab order, 2026-12-29) needs no new games: make the same change in
+`resources/sample/wow/game.html` and `shuffle.html`, copy those two into `storage/app/app-pictures/anon`, and
+take and crop only their pictures (`crop.php card death basics damage plays shuffle`).
 
 **Before committing, two checks, both needed:**
 

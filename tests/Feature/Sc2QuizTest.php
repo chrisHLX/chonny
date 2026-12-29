@@ -126,17 +126,16 @@ it('serves the quiz pages, counts them, and links them from /sc2', function () {
 });
 
 it('serves the SC2 diagnostic at its own address, under the SC2 menu', function () {
+    $html = $this->get('/sc2/diagnostic')->assertOk()->getContent();
+    expect($html)->toContain('Which race do you play?')->toContain('SC2 home')->not->toContain('Matchup Lab');
+    expect(PageViewEvent::where('page', 'sc2_diagnostic')->count())->toBe(1);
+
+    // The learning platform's module of the same quiz sends its old address here.
     $category = \App\Models\Category::create(['name' => 'Games']);
     $subject = \App\Models\Subject::create(['name' => 'StarCraft 2', 'category_id' => $category->id]);
     $module = \App\Models\Module::create(['subject_id' => $subject->id, 'name' => 'Commander Profile Assessment', 'type' => 'diagnostic', 'published' => true]);
     config(['app.screener_sc2_module_id' => $module->slug]);
-
-    $html = $this->get('/sc2/diagnostic')->assertOk()->getContent();
-    expect($html)->toContain('Commander Profile Assessment')->toContain('SC2 home')->not->toContain('Matchup Lab');
-    expect(PageViewEvent::where('page', 'sc2_diagnostic')->count())->toBe(1);
-
-    config(['app.screener_sc2_module_id' => null]);
-    $this->get('/sc2/diagnostic')->assertNotFound();
+    $this->get("/modules/{$module->slug}/quiz")->assertRedirect(route('sc2-diagnostic'));
 });
 
 it('saves an attempt on the first answer and scores it', function () {

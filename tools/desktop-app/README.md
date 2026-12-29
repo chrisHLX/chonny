@@ -861,7 +861,10 @@ identity), and `store/AppxManifest.xml` carries its three identity values, which
 - **Build:** `powershell -ExecutionPolicy Bypass -File tools\desktop-app\store\build-store.ps1`
   gives `store\out\MindCollector-<version>.msix` to upload. Needs the .NET 8 SDK and makeappx /
   makepri (the Windows SDK, or the Microsoft.Windows.SDK.BuildTools NuGet package, passed as
-  `-Tools`). Each upload needs a higher `<Version>` in the csproj.
+  `-Tools`). On Chriso's PC that package is unpacked in `%LOCALAPPDATA%\Microsoft\winsdk-buildtools\pkg`
+  (2026-12-29), where the script looks by itself. Each upload needs a higher `<Version>` in the csproj.
+- **What the Store holds now:** `https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9PJ5BQLJBGJ5&market=US&languages=en-us`
+  names the live package's version. It was still 0.5.5 on 2026-12-29, with 0.6.2 and 0.6.4 built and never live.
 - **What differs (`-p:Store=true`, the `STORE` constant):** no self-install (`Installer`) and no
   self-update (`Updater`): the Store installs and updates it. Starting with Windows is the package's
   StartupTask (`StoreStartup`), on from the first launch; one the player turns off in Task Manager

@@ -64,9 +64,10 @@
     });
 </script>
 </head>
-{{-- The teams open first (2026-10-29): who was in the game, their titles and ratings, is what players
-     come for. Improve (this game's plays and moments) sits right beside it, ahead of the rest. --}}
-<body onload="showTab('summary'); seen('open')">
+{{-- Improve opens first (2026-12-29, Chriso): few players pressed a tab, so the one worth reading is the one
+     already open. A game with nothing in it for Improve, and a pooled card, open on the Summary. --}}
+@php $opens = empty($g['pool']) && (! empty($g['plays']) || ! empty($g['moments'])) ? 'moments' : 'summary'; @endphp
+<body onload="showTab('{{ $opens }}'); seen('open')">
 
 {{-- ============================== header. A game (2026-10-30, Chriso: "the first thing you see is actually
      the layout of the red box"): one line with the result, both MMRs, how hard it was and the buttons, then
@@ -153,9 +154,9 @@
 
     @php $noteCount = count($g['notes']) + count($g['gameNotes']); @endphp
     <div class="tabs">
-        <a id="b-summary" onclick="clickTab('summary')">Summary</a>
         {{-- Basics, Improve and Notes are about the uploader's own play: not on a pooled card. --}}
         @if (empty($g['pool']))<a id="b-moments" onclick="clickTab('moments')">Improve</a>@endif
+        <a id="b-summary" onclick="clickTab('summary')">Summary</a>
         @if (empty($g['pool']))<a id="b-basics" onclick="clickTab('basics')">Basics</a>@endif
         <a id="b-damage" onclick="clickTab('damage')">Damage &amp; healing</a>
         <a id="b-numbers" onclick="clickTab('numbers')">Numbers</a>
@@ -310,8 +311,8 @@
     {{-- ============================== a shuffle lobby --}}
     @php $noteCount = count($g['gameNotes']) + collect($g['rounds'])->sum(fn ($r) => count($r['notes'])); @endphp
     <div class="tabs">
-        <a id="b-summary" onclick="clickTab('summary')">Rounds</a>
         <a id="b-moments" onclick="clickTab('moments')">Improve</a>
+        <a id="b-summary" onclick="clickTab('summary')">Rounds</a>
         <a id="b-basics" onclick="clickTab('basics')">Basics</a>
         <a id="b-damage" onclick="clickTab('damage')">Damage &amp; healing</a>
         @if (collect($g['rounds'])->contains(fn ($r) => ! empty($r['map'])))<a id="b-map" onclick="clickTab('map')">Map</a>@endif

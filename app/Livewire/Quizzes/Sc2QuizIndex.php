@@ -47,7 +47,7 @@ class Sc2QuizIndex extends Component
             'gameVersion' => $tree->gameVersion(),
             'extractedVersion' => $tree->extractedVersion(),
             'corrections' => $tree->corrections(),
-            'diagnosticUrl' => config('app.screener_sc2_module_id') ? route('sc2-diagnostic') : null,
+            'diagnosticUrl' => route('sc2-diagnostic'),
             'color' => config('platform.games.sc2.color'),
         ])->layout('layouts.app', [
             'title' => ($raceName ? "{$raceName} quiz" : 'StarCraft II quizzes').': units, costs and tech | MindCollector',

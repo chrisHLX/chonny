@@ -15,7 +15,7 @@
                 <span>
                     <span class="block text-[11px] uppercase tracking-widest font-semibold" style="color: {{ $color }}">Start here</span>
                     <span class="block text-[15px] text-ink font-medium mt-0.5">How do you play?</span>
-                    <span class="block text-[12.5px] text-ink-muted mt-0.5">Thirteen questions about the calls you make on the ladder. There are no right answers; you get a read on your style.</span>
+                    <span class="block text-[12.5px] text-ink-muted mt-0.5">Ten questions about the choices you make on the ladder, and what they say about your style. There are no right answers.</span>
                 </span>
                 <span class="text-gold text-[13px] shrink-0">Start &rarr;</span>
             </a>

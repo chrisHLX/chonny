@@ -23,7 +23,7 @@ $ext = pathinfo($file, PATHINFO_EXTENSION);
 header('Content-Type: '.(['html' => 'text/html; charset=utf-8', 'css' => 'text/css', 'js' => 'text/javascript', 'svg' => 'image/svg+xml', 'jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'][$ext] ?? 'application/octet-stream'));
 $body = file_get_contents($file);
 if ($ext === 'html' && ! empty($_GET['tab'])) {
-    $body = str_replace("showTab('summary')", "showTab('".preg_replace('/\W/', '', $_GET['tab'])."')", $body);
+    $body = preg_replace('/onload="showTab\(\'\w+\'\)/', 'onload="showTab(\''.preg_replace('/\W/', '', $_GET['tab']).'\')', $body);
 }
 if ($ext === 'html' && ! empty($_GET['open'])) {
     $body .= '<script>document.querySelectorAll("tr.pl").forEach((r, i) => { const wanted = r.innerText.includes('.json_encode($_GET['open']).'); const shown = r.nextElementSibling.style.display !== "none"; if (wanted !== shown) r.click(); });</script>';

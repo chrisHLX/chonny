@@ -479,7 +479,14 @@ class GameCardTest extends TestCase
         $html = app(GameCardService::class)->build($user)['games']['m1']['html'];
         $this->assertStringContainsString('var CARD_GAME = "m1"', $html, 'the card names its game');
         $this->assertStringContainsString("onclick=\"clickTab('basics')\"", $html, 'a tab press is counted');
-        $this->assertStringContainsString("onload=\"showTab('summary'); seen('open')\"", $html);
+        // Improve is the first tab and the one that opens, unless the game has nothing in it for that tab.
+        $this->assertLessThan(strpos($html, 'id="b-summary"'), strpos($html, 'id="b-moments"'));
+        $this->assertMatchesRegularExpression('/onload="showTab\\(\'(moments|summary)\'\\); seen\\(\'open\'\\)"/', $html);
+        $card = fn (array $g) => preg_match('/\\$opens = (.*?);\\s*@endphp/', file_get_contents(resource_path('views/desktop/game-card.blade.php')), $m) ? eval("return {$m[1]};") : null;
+        $this->assertSame('moments', $card(['plays' => [['id' => 'x']]]));
+        $this->assertSame('moments', $card(['plays' => [], 'moments' => [['kind' => 'best']]]));
+        $this->assertSame('summary', $card(['plays' => [], 'moments' => []]));
+        $this->assertSame('summary', $card(['plays' => [['id' => 'x']], 'pool' => ['a']]));
         $this->assertStringNotContainsString('onclick="showTab(', $html, 'every tab goes through clickTab');
     }
 }

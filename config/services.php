@@ -79,6 +79,8 @@ return [
 
     'gemini' => [
         'key' => env('GEMINI_API_KEY'),
+        // Writes the note on a "How do you play?" result (PlaystyleNoteService).
+        'note_model' => env('GEMINI_NOTE_MODEL', 'gemini-3.5-flash'),
     ],
 
     // "Continue with Google" (Socialite). Create an OAuth client at console.cloud.google.com →

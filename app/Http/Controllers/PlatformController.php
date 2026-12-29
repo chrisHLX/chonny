@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\GameInterest;
-use App\Models\Module;
 use App\Models\PageViewEvent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -87,22 +86,6 @@ class PlatformController extends Controller
     }
 
     /**
-     * The game's playstyle diagnostic at the game's own address (/sc2/diagnostic, /lol/diagnostic), so the sidebar
-     * stays on that game. It is the learning platform's diagnostic module named by
-     * app.screener_{game}_module_id, shown exactly as /modules/{slug}/quiz shows it.
-     */
-    public function diagnostic(string $game)
-    {
-        $slug = config("app.screener_{$game}_module_id");
-        $module = $slug ? Module::where('slug', $slug)->first() : null;
-        abort_if($module === null, 404);
-
-        PageViewEvent::log("{$game}_diagnostic");
-
-        return app(ModuleQuizController::class)->show($module);
-    }
-
-    /**
      * What a coming game already has open (config platform.games.*.now), each with its address:
      * the game's page and the sidebar both list them.
      *
@@ -112,8 +95,7 @@ class PlatformController extends Controller
     {
         return collect(config("platform.games.{$game}.now", []))
             ->map(fn (array $n) => $n + ['url' => isset($n['route']) && Route::has($n['route']) ? route($n['route']) : null])
-            // A diagnostic opens only where its module is set up (app.screener_{game}_module_id).
-            ->filter(fn (array $n) => $n['url'] !== null && (! str_ends_with($n['route'], '-diagnostic') || config("app.screener_{$game}_module_id")))
+            ->filter(fn (array $n) => $n['url'] !== null)
             ->values()->all();
     }
 

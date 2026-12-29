@@ -1,0 +1,88 @@
+{
+  "_about": "StarCraft II's 'How do you play?' (/sc2/diagnostic, App\\Quiz\\Playstyle). Eight questions for everyone and two for the race picked. Each answer moves you on up to four scales, -2 to 2: tempo (wait to force), plan (your plan to reading them), risk (safe to gamble), split (one army to many places). Nothing here is right or wrong, so a question asks for a choice and never tests a fact. After an edit run PlaystyleTest: it checks that no style is easier to land on than another.",
+  "pick": "Which race do you play?",
+  "roles": {
+    "terran": {"name": "Terran"},
+    "protoss": {"name": "Protoss"},
+    "zerg": {"name": "Zerg"}
+  },
+  "ends": {"tempo": ["Wait", "Force"], "plan": ["Your plan", "Their game"], "risk": ["Play it safe", "Take the gamble"], "split": ["One army", "Many places"]},
+  "styles": {
+    "force_plan": {"name": "Timing Attacker", "line": "You pick your moment to attack and build toward it.", "try": "Before your next attack leaves, scout once and decide what would make you turn it round."},
+    "force_read": {"name": "Opportunist", "line": "You attack when you see an opening, whether you planned to or not.", "try": "Pick the time of your first attack before the game loads, and go then for three games. See if it feels easier or harder than waiting for a chance."},
+    "wait_plan": {"name": "Macro Player", "line": "You build toward a stronger army and fight once you have it.", "try": "For three games, make one small attack before you feel ready. Watch what they stop doing to deal with it."},
+    "wait_read": {"name": "Counter-Puncher", "line": "You let them show what they're doing, then answer it.", "try": "For three games, be the first to move out once, before they have shown you anything."}
+  },
+  "questions": [
+    {"id": "opening", "q": "The first minutes of a game. What is on your mind most?", "options": [
+      ["Hitting every worker and building on time.", {"plan": -2, "tempo": -1}],
+      ["What my first scout shows me. I start changing things early.", {"plan": 2}],
+      ["Getting an attack in before they're set up.", {"tempo": 2, "risk": 1}],
+      ["My own build. I'll look at theirs later.", {"plan": -2, "risk": 1}]]},
+    {"id": "larvae", "for": ["zerg"], "q": "You have a full round of larvae and no idea what they're up to. What do you make?", "options": [
+      ["All Drones.", {"tempo": -2, "risk": 2}],
+      ["Whatever my build says is next.", {"plan": -2}],
+      ["Zerglings, and I go and attack.", {"tempo": 2, "risk": 1}],
+      ["Nothing until I've had a look at them.", {"plan": 2, "risk": -1}]]},
+    {"id": "chrono", "for": ["protoss"], "q": "Your Nexus has the energy for a Chrono Boost and nobody is attacking you. Where does it go?", "options": [
+      ["Probes. The economy comes first.", {"tempo": -2}],
+      ["Units, for an attack I have in mind.", {"tempo": 2, "risk": 1}],
+      ["The tech or upgrade my build needs next.", {"plan": -2}],
+      ["I hold on to it until I've seen what they're doing.", {"plan": 2, "risk": -1}]]},
+    {"id": "orbital", "for": ["terran"], "q": "Your Orbital Command has the energy for one ability, and you haven't seen their base in a while. What do you do?", "options": [
+      ["Drop a MULE. My build needs the money.", {"plan": -2}],
+      ["Scan their base and decide what to make next.", {"plan": 2}],
+      ["Save it, in case I need a scan for something cloaked.", {"risk": -2, "tempo": -1}],
+      ["Drop a MULE and send some Marines over to find out.", {"tempo": 2, "risk": 1}]]},
+    {"id": "ramp", "q": "Your big early attack reaches their ramp and it's better defended than you expected. What now?", "options": [
+      ["Commit everything. I've already paid for these units.", {"tempo": 2, "risk": 2}],
+      ["Poke at it for a gap before I decide.", {"plan": 2, "risk": -1}],
+      ["Pull back and build up my economy instead.", {"tempo": -2, "risk": -1}],
+      ["Find another way in, away from the ramp.", {"split": 2, "plan": 1}]]},
+    {"id": "lost_army", "q": "You lose your first army in a bad attack, but your economy is fine. What is your first instinct?", "options": [
+      ["Scout what they do next and get ready for it.", {"plan": 2, "risk": -1}],
+      ["Build some static defence and stay home until I've rebuilt.", {"tempo": -2, "risk": -2}],
+      ["Harass their workers so they can't follow it up.", {"tempo": 1, "split": 2, "risk": 1}],
+      ["Get back on my build. The army I planned is still coming.", {"plan": -2}]]},
+    {"id": "tech", "q": "You scout tech you've never practised against. What do you do?", "options": [
+      ["Change what I'm building right away.", {"plan": 2}],
+      ["Attack before it finishes.", {"tempo": 2, "risk": 1}],
+      ["Keep scouting until I know what it's for.", {"plan": 1, "risk": -2, "tempo": -1}],
+      ["Carry on. My build can handle most things.", {"plan": -2, "risk": 1}]]},
+    {"id": "even", "q": "Mid-game, and your armies are about even. What are you waiting for?", "options": [
+      ["Their army to be in a bad spot. Then I go straight in.", {"plan": 2, "tempo": 1}],
+      ["The upgrade or units I've been building toward.", {"tempo": -2, "plan": -1, "risk": -1}],
+      ["A chance to hit a second place, so they have to split up.", {"split": 2, "tempo": 1}],
+      ["Nothing. I'm attacking before they get stronger.", {"tempo": 2, "risk": 1, "split": -1}]]},
+    {"id": "drop", "q": "Your drop lands in an empty mineral line and their army is far away. What is the rest of your army doing?", "options": [
+      ["Attacking at the front, so they have to choose.", {"tempo": 2, "risk": 1}],
+      ["Moving once I see which way they go.", {"plan": 2, "split": 1}],
+      ["Staying home in case they hit back.", {"risk": -2, "split": -1, "tempo": -1}],
+      ["Covering another base I'm taking while they're busy.", {"tempo": -2, "plan": -1}]]},
+    {"id": "loaded", "for": ["terran"], "q": "Your Medivacs are on the way to their base when their army moves out toward your third. What do you do?", "options": [
+      ["Carry on. They'll have to go back for it.", {"risk": 2, "split": 2}],
+      ["Turn round and defend with everything.", {"risk": -2, "split": -2}],
+      ["Send one in and bring the others home.", {"split": 1, "plan": 1}],
+      ["Land behind their army and fight it from both sides.", {"tempo": 2, "split": -1}]]},
+    {"id": "oracle", "for": ["protoss"], "q": "Your first Oracle gets to their mineral line and there's already some defence. What do you do?", "options": [
+      ["Go in anyway and take what I can.", {"risk": 2, "tempo": 1}],
+      ["Look at what they have and fly home with it alive.", {"risk": -2, "plan": 1}],
+      ["Leave it nearby, so they have to keep something there.", {"split": 1, "tempo": -1}],
+      ["Try one of their other bases.", {"split": 2, "tempo": 1}]]},
+    {"id": "mutas", "for": ["zerg"], "q": "Your Mutalisks reach their base and most of their mineral lines have some anti-air. What do you do?", "options": [
+      ["Dive in and take workers anyway.", {"risk": 2, "tempo": 1}],
+      ["Pick off whatever isn't covered and keep moving.", {"split": 2, "plan": 1}],
+      ["Bring them home to fight with the rest of my army.", {"split": -2, "risk": -1}],
+      ["Keep them close by, so their army can't leave.", {"tempo": -2, "split": 1}]]},
+    {"id": "behind", "q": "They have the better economy, but your army is stronger right now. What do you do?", "options": [
+      ["Attack, and keep attacking until it's over.", {"tempo": 2, "risk": 2}],
+      ["Wait for one good fight I'm sure of.", {"plan": 1, "tempo": -1, "risk": -1}],
+      ["Hit their workers in a few places to bring them back down.", {"split": 2, "tempo": 1}],
+      ["Keep my army safe and catch up on bases.", {"tempo": -2, "risk": -1, "plan": -1}]]},
+    {"id": "maxed", "q": "Late game. They're maxed out and walking across the map at you. What do you do?", "options": [
+      ["Hold at home with everything I have.", {"risk": -2, "split": -2, "tempo": -1}],
+      ["Go out and meet them where I want the fight.", {"tempo": 2, "plan": -1}],
+      ["Hit their main base while the rest of my army holds.", {"split": 2, "risk": 2}],
+      ["Let them come, and go in when they make a mistake.", {"plan": 2, "tempo": -1}]]}
+  ]
+}

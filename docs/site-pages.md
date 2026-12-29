@@ -331,7 +331,7 @@
     once. A signed-in player with Battle.net characters opens on their own spec. The "(varies)" text
     is a resolver gap, counted in `knowledge-gaps.md`.
   - League of Legends was unlisted until 2026-12-29, when it went on the home, the switcher and the sitemap
-    with its playstyle questions open at `/lol/diagnostic` (tracked as `lol_diagnostic`) and Riot's notice
+    with its playstyle questions open at `/lol/diagnostic` and Riot's notice
     on `/lol` (`docs/lol/plan.md`). Four games sit two by two in the sidebar's switcher. `/diagnostic`, the old cross-game picker with its own header,
     redirects to `/`.
 - `/sc2/quiz`, `/sc2/quiz/{race}`, `/sc2/quiz/{race}/level/{level}`, `/sc2/diagnostic` (2026-10-18,
@@ -341,10 +341,20 @@
   `App\Quiz\Sc2`): four levels per race (costs, supply and time, the tech tree, Light/Armored and
   what an attack hits), every question built from `data/sc2/techtree.json` (the game's own data
   at 5.0.14, sc2-techtree, MIT) brought up to 5.0.17 by `data/sc2/roster.json`'s corrections, each
-  from Blizzard's notes. `/sc2/diagnostic` is the learning platform's Commander Profile Assessment
-  (`app.screener_sc2_module_id`) at SC2's own address, so the sidebar stays on SC2; its result now
-  points at the SC2 quizzes. Tracked as `sc2_quiz`, `sc2_quiz_play` (slot `race:level`),
-  `sc2_diagnostic`.
+  from Blizzard's notes. Tracked as `sc2_quiz`, `sc2_quiz_play` (slot `race:level`).
+- `/sc2/diagnostic`, `/lol/diagnostic` (**How do you play?**, rebuilt 2026-12-29; `Quizzes\PlaystylePlay`,
+  `App\Quiz\Playstyle`, `data/playstyle/`). Pick a race or role, then ten questions with no right answer,
+  some of them only for that race or role. The site works the style out itself: four scales, the first two
+  making one of four styles. `PlaystyleTest` holds that random answers land on each about equally, so run it
+  after editing a question. An AI writes one thing, a paragraph comparing the player's answers
+  (`PlaystyleNoteService`, Gemini, `services.gemini.note_model`), asked for after the result shows and left off
+  when it fails. A finished quiz is a `playstyle_results` row, with the player's own yes, partly or no to
+  "Does this sound like you?" in `fits`: read those before trusting the styles. Tracked as `sc2_diagnostic` and
+  `lol_diagnostic`, with slots `start:{role}` and `done:{style}` for presses.
+  **Why it was rebuilt:** the learning platform's diagnostic added up twelve traits offered unevenly (random
+  answers came out patient or reactive 56% of the time in SC2, 50% in League), sent the AI the totals but not
+  the answers, and asked for a race or role it never used. Its two modules redirect here
+  (`ModuleQuizController`); WoW's still runs the old way at `/modules`, dormant.
 - `/training` and everything under it (`Training\*` controllers, 2026-10-23, Chriso: "our steersman
   will be part of mindcollector under training") — **Training**: reasoning lessons (cybernetics,
   causal reasoning, statistics, systems, decisions, epistemology, experiments, incentives, AI,

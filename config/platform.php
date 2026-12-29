@@ -58,7 +58,7 @@ return [
             'now' => [
                 ['title' => 'Units and buildings', 'body' => 'What everything costs, how long it takes, and the quickest way to get to it from your first base.', 'route' => 'sc2-units', 'cta' => 'Look one up'],
                 ['title' => 'Unit and tech quizzes', 'body' => 'Terran, Protoss and Zerg: costs, supply, build times, the tech tree and what each unit can hit, from the game\'s own data.', 'route' => 'sc2-quiz', 'cta' => 'Take a quiz'],
-                ['title' => 'How do you play?', 'body' => 'Thirteen questions about the calls you make on the ladder, and a read on your style. No right answers.', 'route' => 'sc2-diagnostic', 'cta' => 'Start'],
+                ['title' => 'How do you play?', 'body' => 'Pick your race, then ten questions about the choices you make on the ladder. There are no right answers, and you find out what kind of player you are.', 'route' => 'sc2-diagnostic', 'cta' => 'Start'],
             ],
             'coming' => [
                 ['title' => 'Replay reviews', 'body' => 'Drop in your replays and get each game broken down: your build against the clock, workers and army over time, supply blocks, and where the game was won or lost.'],
@@ -80,7 +80,7 @@ return [
             'hero' => '/images/lol/hero.webp',
             'now_title' => 'How You Play Ranked',
             'now' => [
-                ['title' => 'How do you play?', 'body' => 'Pick your role, then say what you would do: Drake in 90 seconds, a lane you are winning, a split push nobody answers. You get a read on your style. No right answers.', 'route' => 'lol-diagnostic', 'cta' => 'Start',
+                ['title' => 'How do you play?', 'body' => 'Pick your role, then ten questions about what you\'d do in a game. There are no right answers, and you find out what kind of player you are.', 'route' => 'lol-diagnostic', 'cta' => 'Start',
                     'pictures' => ['Top' => '/images/lol/top.webp', 'Jungle' => '/images/lol/jungle.webp', 'Mid' => '/images/lol/mid.webp', 'ADC' => '/images/lol/bot.webp', 'Support' => '/images/lol/support.webp']],
             ],
             'coming' => [

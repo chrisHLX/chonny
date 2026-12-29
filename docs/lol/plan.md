@@ -1,7 +1,7 @@
 # League of Legends on MindCollector: the plan
 
 Status: **coming soon, website only (2026-12-29, Chriso).** `/lol` is on the home and in the game tabs, with
-its playstyle questions open at `/lol/diagnostic` (the Ranked Playstyle Assessment, `app.screener_lol_module_id`)
+its playstyle questions open at `/lol/diagnostic` (`data/playstyle/lol.json`; `docs/site-pages.md`)
 and "tell me when it's ready". Nothing reads a League game yet and nothing about League is in the desktop app.
 
 ## What Riot asks for

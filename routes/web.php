@@ -63,8 +63,8 @@ Route::get('/sc2/quiz/{race?}', \App\Livewire\Quizzes\Sc2QuizIndex::class)
 // Every unit and building: cost, time, supply, and the quickest way to it (Sc2TechTree::stepsTo, 2026-12-28).
 Route::get('/sc2/units/{race?}', [\App\Http\Controllers\Sc2UnitsController::class, 'show'])
     ->whereIn('race', ['terran', 'protoss', 'zerg'])->name('sc2-units');
-Route::get('/sc2/diagnostic', [\App\Http\Controllers\PlatformController::class, 'diagnostic'])->defaults('game', 'sc2')->name('sc2-diagnostic');
-Route::get('/lol/diagnostic', [\App\Http\Controllers\PlatformController::class, 'diagnostic'])->defaults('game', 'lol')->name('lol-diagnostic');
+Route::get('/sc2/diagnostic', \App\Livewire\Quizzes\PlaystylePlay::class)->defaults('game', 'sc2')->name('sc2-diagnostic');
+Route::get('/lol/diagnostic', \App\Livewire\Quizzes\PlaystylePlay::class)->defaults('game', 'lol')->name('lol-diagnostic');
 Route::post('/games/{game}/notify', [\App\Http\Controllers\PlatformController::class, 'notify'])
     ->whereIn('game', ['sc2', 'lol'])->middleware('throttle:10,1,game-notify')->name('game.notify');
 

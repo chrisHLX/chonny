@@ -45,15 +45,12 @@ class PlatformTest extends TestCase
         $this->get('/')->assertOk()->assertSee('/images/sc2/card.webp')->assertSee('trademarks of Blizzard Entertainment');
 
         // League has its own page and menu too, with the notice Riot asks for.
-        config(['app.screener_lol_module_id' => 'ranked-playstyle-assessment']);
         $this->get('/lol')->assertOk()->assertSee('LoL home')->assertSee('How do you play?')
             ->assertSee(route('lol-diagnostic'))->assertSee('endorsed by Riot Games')->assertSee('/images/lol/support.webp')->assertDontSee('Matchup Lab');
         foreach (['card', 'hero', 'reviews', 'improve', 'top', 'jungle', 'mid', 'bot', 'support'] as $picture) {
             $this->assertFileExists(public_path("images/lol/{$picture}.webp"));
         }
-        config(['app.screener_lol_module_id' => null]);   // not set up: nothing is offered that would 404
-        $this->get('/lol')->assertOk()->assertDontSee('How do you play?');
-        $this->get('/lol/diagnostic')->assertNotFound();
+        $this->get('/lol/diagnostic')->assertOk()->assertSee('Which role do you play?')->assertSee('endorsed by Riot Games');
         // And WoW's pages keep WoW's menu.
         $this->get('/wow/app')->assertOk()->assertSee('Matchup Lab');
     }
