@@ -108,9 +108,9 @@
 # before adding, same discipline as baseline-spec-overrides.txt.
 
 99 | Incapacitate | | | | 3  | ||| |||  Incapacitating Roar
-100 | Root | | | |  | | | | 1 |||  Charge (Warrior) — is_peel removed 2026-10-05 (Chriso): a gap closer that roots on arrival, not a peel; it moves YOU to THEM. MERGED 2026-09-07. This spell_id previously had TWO lines in this file: this one (dr_category=Root, is_peel=1, from the original DR curation) and a later one added for the 2026-09-01 Mobility tab carrying only is_mobility=1. Because every field is written on every run, the second line silently blanked the Root and the peel flag — Charge had been rendering with NO dr_category in the DB despite being curated here, and was therefore missing from WoW Comps Crowd Control entirely. importCcSynergyOverrides() now warns on a duplicate spell_id so this cannot recur.
+100 | Root | | | | 1.0  | | | | 1 |||  Charge (Warrior) — 1.0s added 2026-12-30: the root is its own aura, 105771, 1s in the spell data and in the raw logs (2,550 seen; it shares diminishing returns with nothing, so 105771 itself has no line). is_peel removed 2026-10-05 (Chriso): a gap closer that roots on arrival, not a peel; it moves YOU to THEM. MERGED 2026-09-07. This spell_id previously had TWO lines in this file: this one (dr_category=Root, is_peel=1, from the original DR curation) and a later one added for the 2026-09-01 Mobility tab carrying only is_mobility=1. Because every field is written on every run, the second line silently blanked the Root and the peel flag — Charge had been rendering with NO dr_category in the DB despite being curated here, and was therefore missing from WoW Comps Crowd Control entirely. importCcSynergyOverrides() now warns on a duplicate spell_id so this cannot recur.
 118 | Incapacitate | healer | | | 6.0  | ||| |||  Polymorph
-122 | Root | | 1 | | 8  | ||| |||  Frost Nova
+122 | Root | | 1 | | 6  | ||| |||  Frost Nova (was 8, 2026-12-30: 6s in the spell data, and none of 1,745 in the raw logs ran longer)
 339 | Root | | 1 | | 6  | ||| |||  Entangling Roots
 408 | Stun | both | | | 5  | ||| |||  Kidney Shot
 605 | Disorient | | | | 6  | ||| |||  Mind Control
@@ -169,7 +169,7 @@
 96231 | | | | 1 |  | ||| |||  Rebuke
 97547 | | | | 1 |  | ||| |||  Solar Beam
 102359 | Root | | 1 | | 6  | ||| |||  Mass Entanglement
-102401 | Root | | | | 0.5  | | | | 1 |||  Wild Charge — is_peel removed 2026-10-05 (Chriso): a gap closer that roots on arrival, not a peel; it moves YOU to THEM. is_mobility=1 added 2026-10-08 (the Classes page listed it as crowd control): like Charge (100), mobility first.
+102401 | Root | | | | 2.0  | | | | 1 |||  Wild Charge — 0.5 was the leap itself; the root it leaves is its own aura, 45334 Immobilized, 2.0s on a player (2026-12-30, 102 of 118 in the raw logs; it shares diminishing returns with nothing, so 45334 has no line). is_peel removed 2026-10-05 (Chriso): a gap closer that roots on arrival, not a peel; it moves YOU to THEM. is_mobility=1 added 2026-10-08 (the Classes page listed it as crowd control): like Charge (100), mobility first.
 102793 | Knockback | | 1 | |  | ||| |||  Ursol's Vortex
 107570 | Stun | | | | 3  | ||| |||  Storm Bolt
 132169 | Stun | | | | 3 | ||| |||  Storm Bolt (the REAL aura spell_id — 643 real instances confirmed; value copied from the already-curated 3.0s — recovered 2026-08-23 after an accidental git checkout wiped this line from the file; the DB value survived untouched.)
@@ -250,10 +250,10 @@
 215652 | Silence | | | | 1.9  | ||| |||  Shield of Virtue
 217383 | Root | | 1 | |  | ||| |||  Thunderstruck
 217832 | Incapacitate | | | | 3  | ||| |||  Imprison
-221562 | Stun | | | | 4  | ||| |||  Asphyxiate
+221562 | Stun | | | | 3  | ||| |||  Asphyxiate (was 4, 2026-12-30: 3.0s is the longest of 161 in the raw logs)
 232559 | Slow | | | |  | ||| |||  Thorns (desc=PvP Talent)
 233759 | Disarm | | | | 5.0  | ||| |||  Grapple Weapon
-236027 | Root | | | |  | ||| |||  Charge — is_peel removed 2026-10-05 (Chriso): a gap closer that roots on arrival, not a peel; it moves YOU to THEM.
+236027 | Slow | | | |  | ||| |||  Charge — Slow, not Root, since 2026-12-30: this id is the 50% slow Charge leaves (Mechanic: Snare); the root is 105771. is_peel removed 2026-10-05 (Chriso): a gap closer that roots on arrival, not a peel; it moves YOU to THEM.
 236077 | Disarm | | | | 5  | ||| |||  Disarm
 236776 | Knockback | | | |  | ||| |||  High Explosive Trap
 255937 | | | | |  | ||| |||  Wake of Ashes (removed from DR group 2026-08-17, direct user request — see note below)
@@ -496,3 +496,20 @@
 1246167 | Root | | | | 1.5  | ||| |||  The Hunt (Devourer) — a genuinely separate pressable copy for the third DH spec (90s cooldown, own talent-tree entry); its description references the SAME root aura id (370970), so it is the same root, not a differently-tuned one.
 116095 | Slow | | | |  | ||| |||  Disable (Monk) — the pressable copy, visible on all 3 Monk specs. Base behaviour is a Slow ("Reduces the target's movement speed by X% for Y"); the Root only applies with Disable Rank 2 AND only against an already-snared target, which a flat dr_category cannot express — that stays the documented open gap (see the conditional-dr note earlier in this file). pvp_duration_seconds deliberately left blank rather than copied from 116706's line, which is the ROOT's duration, not the slow's.
 2484 | Slow | | | |  | ||| |||  Earthbind Totem (Shaman) — the pressable 30s totem. Its two tagged copies (3600, 116947) are the pool's slow aura and carry no cooldown. NOTE: 2484 itself is in the ambiguous spec_id=NULL baseline bucket with no verified_override line, so this makes it correct in the counters index but still does NOT make it appear in WoW Comps — that needs a baseline-spec-overrides.txt entry, which is a separate per-spec verification.
+
+# Added 2026-12-30, from a check of every control effect against the raw logs (1,440 games) and DRList
+# (the addon library of diminishing returns groups). Each is an aura id whose row already existed with no
+# dr_category. "0 of n full" means: of n controls of that kind landing within 18s after another of its
+# group, none ran its full length.
+#   91797, 91800 - the Unholy ghoul's stuns. Monstrous Blow after a Stun: 0 of 19 full; Gnaw: 2 of 15.
+#   118345 - the Primal Earth Elemental's stun. The next Stun after it: 0 of 13 full (59% usually).
+#   386770 - the root Freezing Cold puts on Cone of Cold. After a Root: 0 of 6 full.
+# Controls with NO spell row (Snowdrift, War Stomp and others), and those that share diminishing returns
+# with nothing, are in data/arena-logs/spell-classification/control-auras.json instead.
+91797 | Stun | | | | 2.0  | ||| |||  Monstrous Blow
+91800 | Stun | | | | 1.0  | ||| |||  Gnaw
+118345 | Stun | | | | 4.0  | ||| |||  Pulverize (Primal Earth Elemental)
+386770 | Root | | | | 5.0  | ||| |||  Freezing Cold
+
+# Vengeful Retreat's badge read Offensive for its small damage; it is a leap away, like Disengage (781).
+198793 | | | | |  | | | | 1 |||  Vengeful Retreat

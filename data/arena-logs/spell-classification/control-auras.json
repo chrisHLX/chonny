@@ -1,5 +1,5 @@
 {
-    "_about": "Auras the combat log writes for crowd control under a name of their own, so no spell row carries them. crowdControl() adds each one by id, as `dr`, and the timeline credits the span to `as`, the button that was pressed. A list here and not a spell row, because a row would put the aura in the spec's kit and the Comps pages as a second, pressable spell. Found by tools/match-review/cdaudit.php, list 4 (docs/plan-overlay.md, \"Keeping cooldowns right\"). Hand-curated from the log: each entry names the aura's own measurement. Since 2026-12-28 it also holds other versions of a control the spell data tags under one id only: cosmetic Polymorphs and Hexes, and versions a talent swaps in. tools/match-review/ccvariants.py finds them in the raw logs: an aura that shares a control's name and that its target almost never casts through (0.42 casts a second or less; free players cast 0.87). An aura that shares the name and is cast through (Rake's bleed, Charge, Ring of Frost 321329) is not control and does not belong here.",
+    "_about": "Auras the combat log writes for crowd control under a name of their own, so no spell row carries them. crowdControl() adds each one by id, as `dr`, and the timeline credits the span to `as`, the button that was pressed. A list here and not a spell row, because a row would put the aura in the spec's kit and the Comps pages as a second, pressable spell. Found by tools/match-review/cdaudit.php, list 4 (docs/plan-overlay.md, \"Keeping cooldowns right\"). Hand-curated from the log: each entry names the aura's own measurement. Since 2026-12-28 it also holds other versions of a control the spell data tags under one id only: cosmetic Polymorphs and Hexes, and versions a talent swaps in. tools/match-review/ccvariants.py finds them in the raw logs: an aura that shares a control's name and that its target almost never casts through (0.42 casts a second or less; free players cast 0.87). An aura that shares the name and is cast through (Rake's bleed, Charge, Ring of Frost 321329) is not control and does not belong here. Since 2026-12-30 an entry may carry \"diminishes\": false: control that locks its target out but shares diminishing returns with nothing. It counts as control of its kind (`dr`) everywhere, and anything counting diminishing returns skips it by name (ArenaMomentService::undiminished()). The entries of that day were checked in 1,440 raw logs against DRList, the addon library of diminishing returns groups.",
     "auras": [
         {
             "auraId": 356727,
@@ -126,6 +126,107 @@
             "dr": "Incapacitate",
             "as": "Paralysis",
             "note": "Another version of Paralysis; the spell data tags 115078. In the raw logs to 2026-12-25: 6 times, a median 1.1s, 0 casts a second by its target."
+        },
+        {
+            "auraId": 460614,
+            "name": "Entangling Roots",
+            "dr": "Root",
+            "as": "Entangling Roots",
+            "note": "Another version of Entangling Roots; the spell data tags 339. 186 times, 3s; after another Root 1 of 14 ran in full, and the next Root 0 of 20."
+        },
+        {
+            "auraId": 20549,
+            "name": "War Stomp",
+            "dr": "Stun",
+            "as": "War Stomp",
+            "note": "The Tauren racial. 137 times, 2s; after another Stun 0 of 20 ran in full."
+        },
+        {
+            "auraId": 255723,
+            "name": "Bull Rush",
+            "dr": "Stun",
+            "as": "Bull Rush",
+            "note": "The Highmountain Tauren racial. 102 times, 1.5s; after another Stun 1 of 16 ran in full."
+        },
+        {
+            "auraId": 287712,
+            "name": "Haymaker",
+            "dr": "Stun",
+            "as": "Haymaker",
+            "note": "The Kul Tiran racial. 13 times, 3s, its target casting 0.03 times a second. Group from DRList; too few to test."
+        },
+        {
+            "auraId": 107079,
+            "name": "Quaking Palm",
+            "dr": "Incapacitate",
+            "as": "Quaking Palm",
+            "note": "The Pandaren racial. 29 times, 4s. Incapacitate, as in DRList: the next Incapacitate ran in full 0 of 5 times, the next Stun 8 of 12."
+        },
+        {
+            "auraId": 389831,
+            "name": "Snowdrift",
+            "dr": "Stun",
+            "as": "Snowdrift",
+            "note": "The stun Snowdrift (389794) puts on whoever stands in it for 2s. 86 times, 4s; the next Stun ran in full 0 of 8 times."
+        },
+        {
+            "auraId": 210141,
+            "name": "Reanimation",
+            "dr": "Stun",
+            "as": "Reanimation",
+            "note": "The stun of the Reanimation zombie. 56 times, 3s. Group from DRList (Zombie Explosion); after another Stun 0 of 4 ran in full."
+        },
+        {
+            "auraId": 233395,
+            "name": "Deathchill",
+            "dr": "Root",
+            "as": "Deathchill",
+            "note": "The root of the Deathchill talent (204080), from Remorseless Winter. 40 times, 4s. Kind from its tooltip and DRList; too few to test."
+        },
+        {
+            "auraId": 204085,
+            "name": "Deathchill",
+            "dr": "Root",
+            "as": "Deathchill",
+            "note": "The root of the Deathchill talent (204080), from Chains of Ice. 8 times. Kind from its tooltip and DRList; too few to test."
+        },
+        {
+            "auraId": 407032,
+            "name": "Sticky Tar Bomb",
+            "dr": "Disarm",
+            "as": "Sticky Tar Bomb",
+            "note": "The disarm of Sticky Tar Bomb (407028). 38 times, 4s. Kind from its tooltip and DRList; too few to test."
+        },
+        {
+            "auraId": 407031,
+            "name": "Sticky Tar Bomb",
+            "dr": "Disarm",
+            "as": "Sticky Tar Bomb",
+            "note": "The disarm Sticky Tar Bomb (407028) spreads to others when it explodes. 22 times. Kind from its tooltip and DRList; too few to test."
+        },
+        {
+            "auraId": 196364,
+            "name": "Unstable Affliction",
+            "dr": "Silence",
+            "as": "Unstable Affliction",
+            "diminishes": false,
+            "note": "The silence on whoever dispels Unstable Affliction. 266 times, 4s, its target casting 0.07 times a second. After another of itself 43 of 44 ran in full, and the next Silence 17 of 19. DRList files it under Silence; the logs do not."
+        },
+        {
+            "auraId": 87204,
+            "name": "Sin and Punishment",
+            "dr": "Disorient",
+            "as": "Sin and Punishment",
+            "diminishes": false,
+            "note": "The fear on whoever dispels Vampiric Touch. 267 times, 3s, its target never casting. The next Disorient ran in full 29% of the time (99) against 34% usually."
+        },
+        {
+            "auraId": 22703,
+            "name": "Infernal Awakening",
+            "dr": "Stun",
+            "as": "Infernal Awakening",
+            "diminishes": false,
+            "note": "The stun of Summon Infernal landing. 193 times, 2s. After another Stun 18 of 22 ran in full."
         }
     ]
 }

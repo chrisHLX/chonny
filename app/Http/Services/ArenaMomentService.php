@@ -95,7 +95,7 @@ class ArenaMomentService
      *
      * The curated line is correct and stays (rule 6); only the aura reading skips it.
      */
-    private const AURA_IS_NOT_THE_CONTROL = [703];
+    public const AURA_IS_NOT_THE_CONTROL = [703];
 
     /**
      * A cast of an aliased id (cast-aliases.json) this soon after the same player's commitment of
@@ -612,6 +612,29 @@ class ArenaMomentService
     {
         return $this->controlAuras ??= collect(json_decode((string) @file_get_contents(base_path(self::CONTROL_AURAS)), true)['auras'] ?? [])
             ->keyBy('auraId')->all();
+    }
+
+    /**
+     * Crowd control by the button's own spell id, for anything matching control to a spell by NAME.
+     * Without control-auras.json: Unstable Affliction's silence on a dispeller has the name of the
+     * Warlock's main damage button, which is not control.
+     *
+     * @return array<int, string>
+     */
+    public function pressedControl(): array
+    {
+        return array_diff_key($this->crowdControl(), $this->controlAuras());
+    }
+
+    /**
+     * Control that shares diminishing returns with nothing, by the name the timeline gives it.
+     *
+     * @return array<string, true>
+     */
+    public function undiminished(): array
+    {
+        return collect($this->controlAuras())->filter(fn ($a) => ($a['diminishes'] ?? true) === false)
+            ->mapWithKeys(fn ($a) => [$a['as'] => true])->all();
     }
 
     /** WoW stamps `M/D/YYYY HH:MM:SS.ssss` with no zone; only the difference matters here. */

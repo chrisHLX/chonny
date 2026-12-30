@@ -1,7 +1,7 @@
 {
-    "generatedAt": "2026-09-06T19:08:41+00:00",
-    "matches": 689,
-    "landings": 110772,
+    "generatedAt": "2026-12-30T09:19:14+00:00",
+    "matches": 1440,
+    "landings": 152315,
     "minSample": 20,
     "spells": [
         {
@@ -12,10 +12,23 @@
                 290497,
                 420378
             ],
-            "observations": 14645,
-            "healerShare": 0.174,
-            "expectedShare": 0.333,
-            "ratio": 0.52,
+            "observations": 18716,
+            "healerShare": 0.194,
+            "expectedShare": 0.339,
+            "ratio": 0.57,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Blaze of Light",
+            "drCategory": "Slow",
+            "spellIds": [
+                356084
+            ],
+            "observations": 11223,
+            "healerShare": 0.164,
+            "expectedShare": 0.34,
+            "ratio": 0.48,
             "source": "aura",
             "usable": true
         },
@@ -26,10 +39,10 @@
                 3409,
                 115196
             ],
-            "observations": 6436,
-            "healerShare": 0.185,
-            "expectedShare": 0.334,
-            "ratio": 0.56,
+            "observations": 6960,
+            "healerShare": 0.186,
+            "expectedShare": 0.337,
+            "ratio": 0.55,
             "source": "aura",
             "usable": true
         },
@@ -39,36 +52,10 @@
             "spellIds": [
                 408383
             ],
-            "observations": 4514,
-            "healerShare": 0.153,
+            "observations": 6573,
+            "healerShare": 0.165,
             "expectedShare": 0.333,
-            "ratio": 0.46,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Garrote",
-            "drCategory": "Silence",
-            "spellIds": [
-                703
-            ],
-            "observations": 2980,
-            "healerShare": 0.227,
-            "expectedShare": 0.333,
-            "ratio": 0.68,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Blaze of Light",
-            "drCategory": "Slow",
-            "spellIds": [
-                356084
-            ],
-            "observations": 2781,
-            "healerShare": 0.171,
-            "expectedShare": 0.333,
-            "ratio": 0.51,
+            "ratio": 0.49,
             "source": "aura",
             "usable": true
         },
@@ -78,23 +65,10 @@
             "spellIds": [
                 8122
             ],
-            "observations": 2565,
-            "healerShare": 0.502,
-            "expectedShare": 0.333,
-            "ratio": 1.51,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Cyclone",
-            "drCategory": "Disorient",
-            "spellIds": [
-                33786
-            ],
-            "observations": 2108,
-            "healerShare": 0.499,
-            "expectedShare": 0.334,
-            "ratio": 1.49,
+            "observations": 4164,
+            "healerShare": 0.494,
+            "expectedShare": 0.342,
+            "ratio": 1.45,
             "source": "aura",
             "usable": true
         },
@@ -104,62 +78,10 @@
             "spellIds": [
                 205708
             ],
-            "observations": 1998,
-            "healerShare": 0.147,
-            "expectedShare": 0.333,
-            "ratio": 0.44,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Curse of Exhaustion",
-            "drCategory": "Slow",
-            "spellIds": [
-                334275
-            ],
-            "observations": 1878,
-            "healerShare": 0.243,
-            "expectedShare": 0.333,
-            "ratio": 0.73,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Garrote - Silence",
-            "drCategory": "Silence",
-            "spellIds": [
-                1330
-            ],
-            "observations": 1771,
-            "healerShare": 0.272,
-            "expectedShare": 0.333,
-            "ratio": 0.82,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Hammer of Justice",
-            "drCategory": "Stun",
-            "spellIds": [
-                853
-            ],
-            "observations": 1676,
-            "healerShare": 0.641,
-            "expectedShare": 0.333,
-            "ratio": 1.92,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Cheap Shot",
-            "drCategory": "Stun",
-            "spellIds": [
-                1833
-            ],
-            "observations": 1617,
-            "healerShare": 0.265,
-            "expectedShare": 0.334,
-            "ratio": 0.79,
+            "observations": 3248,
+            "healerShare": 0.178,
+            "expectedShare": 0.336,
+            "ratio": 0.53,
             "source": "aura",
             "usable": true
         },
@@ -169,10 +91,157 @@
             "spellIds": [
                 213405
             ],
-            "observations": 1523,
-            "healerShare": 0.183,
-            "expectedShare": 0.333,
-            "ratio": 0.55,
+            "observations": 2918,
+            "healerShare": 0.206,
+            "expectedShare": 0.339,
+            "ratio": 0.61,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Charge",
+            "drCategory": "Root",
+            "spellIds": [
+                100,
+                236027
+            ],
+            "observations": 2855,
+            "healerShare": 0.127,
+            "expectedShare": 0.341,
+            "ratio": 0.37,
+            "source": "cast",
+            "usable": true
+        },
+        {
+            "name": "Cyclone",
+            "drCategory": "Disorient",
+            "spellIds": [
+                33786
+            ],
+            "observations": 2511,
+            "healerShare": 0.549,
+            "expectedShare": 0.345,
+            "ratio": 1.59,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Hammer of Justice",
+            "drCategory": "Stun",
+            "spellIds": [
+                853
+            ],
+            "observations": 2491,
+            "healerShare": 0.69,
+            "expectedShare": 0.338,
+            "ratio": 2.04,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Permeating Chill",
+            "drCategory": "Slow",
+            "spellIds": [
+                370898
+            ],
+            "observations": 2357,
+            "healerShare": 0.221,
+            "expectedShare": 0.341,
+            "ratio": 0.65,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Chains of Ice",
+            "drCategory": "Slow",
+            "spellIds": [
+                45524
+            ],
+            "observations": 2001,
+            "healerShare": 0.209,
+            "expectedShare": 0.337,
+            "ratio": 0.62,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Frost Nova",
+            "drCategory": "Root",
+            "spellIds": [
+                122
+            ],
+            "observations": 1751,
+            "healerShare": 0.205,
+            "expectedShare": 0.334,
+            "ratio": 0.61,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Curse of Exhaustion",
+            "drCategory": "Slow",
+            "spellIds": [
+                334275
+            ],
+            "observations": 1749,
+            "healerShare": 0.232,
+            "expectedShare": 0.34,
+            "ratio": 0.68,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Cheap Shot",
+            "drCategory": "Stun",
+            "spellIds": [
+                1833
+            ],
+            "observations": 1731,
+            "healerShare": 0.22,
+            "expectedShare": 0.34,
+            "ratio": 0.65,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Freezing Trap",
+            "drCategory": "Incapacitate",
+            "spellIds": [
+                3355,
+                187650
+            ],
+            "observations": 1729,
+            "healerShare": 0.875,
+            "expectedShare": 0.339,
+            "ratio": 2.58,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Garrote - Silence",
+            "drCategory": "Silence",
+            "spellIds": [
+                1330,
+                703
+            ],
+            "observations": 1703,
+            "healerShare": 0.258,
+            "expectedShare": 0.336,
+            "ratio": 0.77,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Binding Shot",
+            "drCategory": "Stun",
+            "spellIds": [
+                109248,
+                117526
+            ],
+            "observations": 1636,
+            "healerShare": 0.358,
+            "expectedShare": 0.338,
+            "ratio": 1.06,
             "source": "aura",
             "usable": true
         },
@@ -183,23 +252,10 @@
                 107570,
                 132169
             ],
-            "observations": 1508,
-            "healerShare": 0.255,
-            "expectedShare": 0.333,
-            "ratio": 0.76,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Frost Nova",
-            "drCategory": "Root",
-            "spellIds": [
-                122
-            ],
-            "observations": 1432,
-            "healerShare": 0.193,
-            "expectedShare": 0.333,
-            "ratio": 0.58,
+            "observations": 1450,
+            "healerShare": 0.303,
+            "expectedShare": 0.341,
+            "ratio": 0.89,
             "source": "aura",
             "usable": true
         },
@@ -209,23 +265,344 @@
             "spellIds": [
                 118
             ],
-            "observations": 1374,
-            "healerShare": 0.477,
+            "observations": 1406,
+            "healerShare": 0.54,
             "expectedShare": 0.334,
-            "ratio": 1.43,
+            "ratio": 1.61,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Permeating Chill",
+            "name": "Kidney Shot",
+            "drCategory": "Stun",
+            "spellIds": [
+                408
+            ],
+            "observations": 1395,
+            "healerShare": 0.324,
+            "expectedShare": 0.337,
+            "ratio": 0.96,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Howl of Terror",
+            "drCategory": "Disorient",
+            "spellIds": [
+                5484
+            ],
+            "observations": 1348,
+            "healerShare": 0.221,
+            "expectedShare": 0.338,
+            "ratio": 0.65,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Fear",
+            "drCategory": "Disorient",
+            "spellIds": [
+                5782,
+                118699
+            ],
+            "observations": 1303,
+            "healerShare": 0.474,
+            "expectedShare": 0.337,
+            "ratio": 1.41,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Disable",
+            "drCategory": "Root",
+            "spellIds": [
+                116095,
+                116706
+            ],
+            "observations": 1255,
+            "healerShare": 0.19,
+            "expectedShare": 0.344,
+            "ratio": 0.55,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Mortal Coil",
+            "drCategory": "Incapacitate",
+            "spellIds": [
+                6789
+            ],
+            "observations": 1246,
+            "healerShare": 0.19,
+            "expectedShare": 0.339,
+            "ratio": 0.56,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Maim",
+            "drCategory": "Stun",
+            "spellIds": [
+                22570,
+                203123
+            ],
+            "observations": 1182,
+            "healerShare": 0.382,
+            "expectedShare": 0.352,
+            "ratio": 1.09,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Leg Sweep",
+            "drCategory": "Stun",
+            "spellIds": [
+                119381
+            ],
+            "observations": 1179,
+            "healerShare": 0.288,
+            "expectedShare": 0.344,
+            "ratio": 0.84,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Intimidating Shout",
+            "drCategory": "Disorient",
+            "spellIds": [
+                5246
+            ],
+            "observations": 1089,
+            "healerShare": 0.381,
+            "expectedShare": 0.342,
+            "ratio": 1.11,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Shockwave",
+            "drCategory": "Stun",
+            "spellIds": [
+                46968,
+                132168
+            ],
+            "observations": 1066,
+            "healerShare": 0.159,
+            "expectedShare": 0.339,
+            "ratio": 0.47,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Blinding Light",
+            "drCategory": "Disorient",
+            "spellIds": [
+                105421,
+                115750
+            ],
+            "observations": 1065,
+            "healerShare": 0.411,
+            "expectedShare": 0.339,
+            "ratio": 1.21,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Incapacitating Roar",
+            "drCategory": "Incapacitate",
+            "spellIds": [
+                99
+            ],
+            "observations": 1057,
+            "healerShare": 0.345,
+            "expectedShare": 0.347,
+            "ratio": 1,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Dragon's Breath",
+            "drCategory": "Disorient",
+            "spellIds": [
+                31661
+            ],
+            "observations": 993,
+            "healerShare": 0.259,
+            "expectedShare": 0.334,
+            "ratio": 0.77,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Rake",
+            "drCategory": "Stun",
+            "spellIds": [
+                163505
+            ],
+            "observations": 985,
+            "healerShare": 0.162,
+            "expectedShare": 0.345,
+            "ratio": 0.47,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Grip of the Dead",
             "drCategory": "Slow",
             "spellIds": [
-                370898
+                273977
             ],
-            "observations": 1370,
-            "healerShare": 0.19,
-            "expectedShare": 0.333,
-            "ratio": 0.57,
+            "observations": 969,
+            "healerShare": 0.219,
+            "expectedShare": 0.335,
+            "ratio": 0.65,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Concussive Shot",
+            "drCategory": "Slow",
+            "spellIds": [
+                5116
+            ],
+            "observations": 963,
+            "healerShare": 0.204,
+            "expectedShare": 0.337,
+            "ratio": 0.6,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Sleep Walk",
+            "drCategory": "Disorient",
+            "spellIds": [
+                360806
+            ],
+            "observations": 955,
+            "healerShare": 0.737,
+            "expectedShare": 0.34,
+            "ratio": 2.17,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Blinding Sleet",
+            "drCategory": "Disorient",
+            "spellIds": [
+                207167,
+                317898
+            ],
+            "observations": 929,
+            "healerShare": 0.362,
+            "expectedShare": 0.337,
+            "ratio": 1.07,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "The Hunt",
+            "drCategory": "Root",
+            "spellIds": [
+                370965,
+                370970,
+                1246167
+            ],
+            "observations": 925,
+            "healerShare": 0.12,
+            "expectedShare": 0.359,
+            "ratio": 0.33,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Scatter Shot",
+            "drCategory": "Incapacitate",
+            "spellIds": [
+                213691
+            ],
+            "observations": 814,
+            "healerShare": 0.246,
+            "expectedShare": 0.336,
+            "ratio": 0.73,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Ice Nova",
+            "drCategory": "Root",
+            "spellIds": [
+                157997
+            ],
+            "observations": 813,
+            "healerShare": 0.125,
+            "expectedShare": 0.335,
+            "ratio": 0.37,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Chimaeral Sting",
+            "drCategory": "Silence",
+            "spellIds": [
+                356719
+            ],
+            "observations": 788,
+            "healerShare": 0.726,
+            "expectedShare": 0.34,
+            "ratio": 2.13,
+            "source": "cast",
+            "usable": true
+        },
+        {
+            "name": "Paralysis",
+            "drCategory": "Incapacitate",
+            "spellIds": [
+                115078
+            ],
+            "observations": 778,
+            "healerShare": 0.684,
+            "expectedShare": 0.347,
+            "ratio": 1.97,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Chaos Nova",
+            "drCategory": "Stun",
+            "spellIds": [
+                179057,
+                344867
+            ],
+            "observations": 753,
+            "healerShare": 0.252,
+            "expectedShare": 0.338,
+            "ratio": 0.75,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Terror of the Skies",
+            "drCategory": "Stun",
+            "spellIds": [
+                372245
+            ],
+            "observations": 739,
+            "healerShare": 0.311,
+            "expectedShare": 0.34,
+            "ratio": 0.92,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Mind Control",
+            "drCategory": "Disorient",
+            "spellIds": [
+                605
+            ],
+            "observations": 729,
+            "healerShare": 0.428,
+            "expectedShare": 0.339,
+            "ratio": 1.26,
             "source": "aura",
             "usable": true
         },
@@ -237,289 +614,23 @@
                 200196,
                 200200
             ],
-            "observations": 1310,
-            "healerShare": 0.531,
-            "expectedShare": 0.333,
-            "ratio": 1.59,
+            "observations": 723,
+            "healerShare": 0.591,
+            "expectedShare": 0.337,
+            "ratio": 1.75,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Kidney Shot",
-            "drCategory": "Stun",
+            "name": "Strangulate",
+            "drCategory": "Silence",
             "spellIds": [
-                408
+                47476
             ],
-            "observations": 1236,
-            "healerShare": 0.297,
-            "expectedShare": 0.334,
-            "ratio": 0.89,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Fear",
-            "drCategory": "Disorient",
-            "spellIds": [
-                5782,
-                118699
-            ],
-            "observations": 1220,
-            "healerShare": 0.461,
-            "expectedShare": 0.333,
-            "ratio": 1.38,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Mortal Coil",
-            "drCategory": "Incapacitate",
-            "spellIds": [
-                6789
-            ],
-            "observations": 1192,
-            "healerShare": 0.141,
-            "expectedShare": 0.333,
-            "ratio": 0.42,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Howl of Terror",
-            "drCategory": "Disorient",
-            "spellIds": [
-                5484
-            ],
-            "observations": 1148,
-            "healerShare": 0.266,
-            "expectedShare": 0.333,
-            "ratio": 0.8,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Intimidating Shout",
-            "drCategory": "Disorient",
-            "spellIds": [
-                5246
-            ],
-            "observations": 1070,
-            "healerShare": 0.347,
-            "expectedShare": 0.333,
-            "ratio": 1.04,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Shockwave",
-            "drCategory": "Stun",
-            "spellIds": [
-                46968,
-                132168
-            ],
-            "observations": 1041,
-            "healerShare": 0.15,
-            "expectedShare": 0.333,
-            "ratio": 0.45,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Freezing Trap",
-            "drCategory": "Incapacitate",
-            "spellIds": [
-                3355,
-                187650
-            ],
-            "observations": 1023,
-            "healerShare": 0.896,
-            "expectedShare": 0.333,
-            "ratio": 2.69,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Chains of Ice",
-            "drCategory": "Slow",
-            "spellIds": [
-                45524
-            ],
-            "observations": 930,
-            "healerShare": 0.215,
-            "expectedShare": 0.333,
-            "ratio": 0.65,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Leg Sweep",
-            "drCategory": "Stun",
-            "spellIds": [
-                119381
-            ],
-            "observations": 874,
-            "healerShare": 0.296,
-            "expectedShare": 0.333,
-            "ratio": 0.89,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Binding Shot",
-            "drCategory": "Stun",
-            "spellIds": [
-                109248,
-                117526
-            ],
-            "observations": 867,
-            "healerShare": 0.333,
-            "expectedShare": 0.333,
-            "ratio": 1,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Dragon's Breath",
-            "drCategory": "Disorient",
-            "spellIds": [
-                31661
-            ],
-            "observations": 805,
-            "healerShare": 0.22,
-            "expectedShare": 0.334,
-            "ratio": 0.66,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Ice Nova",
-            "drCategory": "Root",
-            "spellIds": [
-                157997
-            ],
-            "observations": 763,
-            "healerShare": 0.164,
-            "expectedShare": 0.333,
-            "ratio": 0.49,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Incapacitating Roar",
-            "drCategory": "Incapacitate",
-            "spellIds": [
-                99
-            ],
-            "observations": 728,
-            "healerShare": 0.372,
-            "expectedShare": 0.333,
-            "ratio": 1.12,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Blinding Light",
-            "drCategory": "Disorient",
-            "spellIds": [
-                105421,
-                115750
-            ],
-            "observations": 679,
-            "healerShare": 0.445,
-            "expectedShare": 0.333,
-            "ratio": 1.33,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Concussive Shot",
-            "drCategory": "Slow",
-            "spellIds": [
-                5116
-            ],
-            "observations": 665,
-            "healerShare": 0.298,
-            "expectedShare": 0.333,
-            "ratio": 0.89,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Scatter Shot",
-            "drCategory": "Incapacitate",
-            "spellIds": [
-                213691
-            ],
-            "observations": 632,
-            "healerShare": 0.168,
-            "expectedShare": 0.333,
-            "ratio": 0.5,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Paralysis",
-            "drCategory": "Incapacitate",
-            "spellIds": [
-                115078
-            ],
-            "observations": 568,
-            "healerShare": 0.711,
-            "expectedShare": 0.333,
-            "ratio": 2.13,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Maim",
-            "drCategory": "Stun",
-            "spellIds": [
-                22570,
-                203123
-            ],
-            "observations": 541,
-            "healerShare": 0.375,
-            "expectedShare": 0.333,
-            "ratio": 1.13,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Disarm",
-            "drCategory": "Disarm",
-            "spellIds": [
-                236077
-            ],
-            "observations": 527,
-            "healerShare": 0.004,
-            "expectedShare": 0.333,
-            "ratio": 0.01,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Mind Control",
-            "drCategory": "Disorient",
-            "spellIds": [
-                605
-            ],
-            "observations": 524,
-            "healerShare": 0.42,
-            "expectedShare": 0.333,
-            "ratio": 1.26,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Dismantle",
-            "drCategory": "Disarm",
-            "spellIds": [
-                207777
-            ],
-            "observations": 500,
-            "healerShare": 0,
-            "expectedShare": 0.333,
-            "ratio": 0,
+            "observations": 661,
+            "healerShare": 0.884,
+            "expectedShare": 0.338,
+            "ratio": 2.61,
             "source": "aura",
             "usable": true
         },
@@ -529,155 +640,49 @@
             "spellIds": [
                 15487
             ],
-            "observations": 481,
-            "healerShare": 0.906,
-            "expectedShare": 0.333,
-            "ratio": 2.72,
+            "observations": 655,
+            "healerShare": 0.852,
+            "expectedShare": 0.336,
+            "ratio": 2.54,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Gouge",
-            "drCategory": "Incapacitate",
+            "name": "Dismantle",
+            "drCategory": "Disarm",
             "spellIds": [
-                1776
+                207777
             ],
-            "observations": 477,
-            "healerShare": 0.35,
-            "expectedShare": 0.333,
-            "ratio": 1.05,
+            "observations": 608,
+            "healerShare": 0.002,
+            "expectedShare": 0.335,
+            "ratio": 0,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Grip of the Dead",
+            "name": "Glacial Spike",
             "drCategory": "Slow",
             "spellIds": [
-                273977
+                199786
             ],
-            "observations": 477,
-            "healerShare": 0.168,
-            "expectedShare": 0.333,
-            "ratio": 0.5,
-            "source": "aura",
+            "observations": 601,
+            "healerShare": 0.048,
+            "expectedShare": 0.336,
+            "ratio": 0.14,
+            "source": "cast",
             "usable": true
         },
         {
-            "name": "Blinding Sleet",
-            "drCategory": "Slow",
-            "spellIds": [
-                207167,
-                317898
-            ],
-            "observations": 460,
-            "healerShare": 0.411,
-            "expectedShare": 0.333,
-            "ratio": 1.23,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Sleep Walk",
-            "drCategory": "Disorient",
-            "spellIds": [
-                360806
-            ],
-            "observations": 457,
-            "healerShare": 0.667,
-            "expectedShare": 0.333,
-            "ratio": 2,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Mighty Bash",
+            "name": "Void Nova",
             "drCategory": "Stun",
             "spellIds": [
-                5211
+                1234195
             ],
-            "observations": 450,
-            "healerShare": 0.393,
-            "expectedShare": 0.334,
-            "ratio": 1.18,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Rake",
-            "drCategory": "Stun",
-            "spellIds": [
-                163505
-            ],
-            "observations": 436,
-            "healerShare": 0.197,
-            "expectedShare": 0.334,
-            "ratio": 0.59,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Mass Entanglement",
-            "drCategory": "Root",
-            "spellIds": [
-                102359
-            ],
-            "observations": 419,
-            "healerShare": 0.372,
-            "expectedShare": 0.333,
-            "ratio": 1.12,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Terror of the Skies",
-            "drCategory": "Stun",
-            "spellIds": [
-                372245
-            ],
-            "observations": 419,
-            "healerShare": 0.279,
-            "expectedShare": 0.333,
+            "observations": 584,
+            "healerShare": 0.3,
+            "expectedShare": 0.359,
             "ratio": 0.84,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Hex",
-            "drCategory": "Incapacitate",
-            "spellIds": [
-                51514
-            ],
-            "observations": 397,
-            "healerShare": 0.71,
-            "expectedShare": 0.333,
-            "ratio": 2.13,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Chaos Nova",
-            "drCategory": "Stun",
-            "spellIds": [
-                179057,
-                344867
-            ],
-            "observations": 397,
-            "healerShare": 0.257,
-            "expectedShare": 0.333,
-            "ratio": 0.77,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Disable",
-            "drCategory": "Root",
-            "spellIds": [
-                116706
-            ],
-            "observations": 384,
-            "healerShare": 0.161,
-            "expectedShare": 0.333,
-            "ratio": 0.48,
             "source": "aura",
             "usable": true
         },
@@ -687,157 +692,10 @@
             "spellIds": [
                 339
             ],
-            "observations": 380,
-            "healerShare": 0.334,
-            "expectedShare": 0.334,
-            "ratio": 1,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Blind",
-            "drCategory": "Disorient",
-            "spellIds": [
-                2094
-            ],
-            "observations": 373,
-            "healerShare": 0.855,
-            "expectedShare": 0.334,
-            "ratio": 2.56,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Chimaeral Sting",
-            "drCategory": "Silence",
-            "spellIds": [
-                356719
-            ],
-            "observations": 340,
-            "healerShare": 0.729,
-            "expectedShare": 0.333,
-            "ratio": 2.19,
-            "source": "cast",
-            "usable": true
-        },
-        {
-            "name": "Glacial Spike",
-            "drCategory": "Slow",
-            "spellIds": [
-                199786
-            ],
-            "observations": 339,
-            "healerShare": 0.027,
-            "expectedShare": 0.333,
-            "ratio": 0.08,
-            "source": "cast",
-            "usable": true
-        },
-        {
-            "name": "Lightning Lasso",
-            "drCategory": "Stun",
-            "spellIds": [
-                305483,
-                305485
-            ],
-            "observations": 314,
-            "healerShare": 0.338,
-            "expectedShare": 0.333,
-            "ratio": 1.01,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Solar Beam",
-            "drCategory": "Silence",
-            "spellIds": [
-                78675
-            ],
-            "observations": 298,
-            "healerShare": 0.601,
-            "expectedShare": 0.333,
-            "ratio": 1.8,
-            "source": "cast",
-            "usable": true
-        },
-        {
-            "name": "Strangulate",
-            "drCategory": "Silence",
-            "spellIds": [
-                47476
-            ],
-            "observations": 291,
-            "healerShare": 0.876,
-            "expectedShare": 0.333,
-            "ratio": 2.63,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Ring of Frost",
-            "drCategory": "Incapacitate",
-            "spellIds": [
-                82691,
-                113724
-            ],
-            "observations": 285,
+            "observations": 580,
             "healerShare": 0.274,
-            "expectedShare": 0.335,
-            "ratio": 0.82,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "The Hunt",
-            "drCategory": "Root",
-            "spellIds": [
-                370970
-            ],
-            "observations": 278,
-            "healerShare": 0.09,
-            "expectedShare": 0.333,
-            "ratio": 0.27,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Seduction",
-            "drCategory": "Disorient",
-            "spellIds": [
-                6358,
-                119909
-            ],
-            "observations": 259,
-            "healerShare": 0.849,
-            "expectedShare": 0.333,
-            "ratio": 2.55,
-            "source": "cast",
-            "usable": true
-        },
-        {
-            "name": "Sap",
-            "drCategory": "Incapacitate",
-            "spellIds": [
-                6770
-            ],
-            "observations": 254,
-            "healerShare": 0.685,
-            "expectedShare": 0.334,
-            "ratio": 2.05,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Song of Chi-Ji",
-            "drCategory": "Disorient",
-            "spellIds": [
-                198898,
-                198909
-            ],
-            "observations": 226,
-            "healerShare": 0.611,
-            "expectedShare": 0.333,
-            "ratio": 1.83,
+            "expectedShare": 0.341,
+            "ratio": 0.81,
             "source": "aura",
             "usable": true
         },
@@ -847,102 +705,23 @@
             "spellIds": [
                 217832
             ],
-            "observations": 191,
-            "healerShare": 0.592,
-            "expectedShare": 0.333,
-            "ratio": 1.77,
+            "observations": 571,
+            "healerShare": 0.622,
+            "expectedShare": 0.353,
+            "ratio": 1.76,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Grapple Weapon",
-            "drCategory": "Disarm",
+            "name": "Gouge",
+            "drCategory": "Incapacitate",
             "spellIds": [
-                233759
+                1776
             ],
-            "observations": 172,
-            "healerShare": 0,
-            "expectedShare": 0.333,
-            "ratio": 0,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Void Tendrils",
-            "drCategory": "Root",
-            "spellIds": [
-                114404
-            ],
-            "observations": 169,
-            "healerShare": 0.58,
-            "expectedShare": 0.333,
-            "ratio": 1.74,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Thunderstorm",
-            "drCategory": "Knockback",
-            "spellIds": [
-                51490
-            ],
-            "observations": 142,
-            "healerShare": 0.148,
-            "expectedShare": 0.333,
-            "ratio": 0.44,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Absolute Zero",
-            "drCategory": "Stun",
-            "spellIds": [
-                377048
-            ],
-            "observations": 139,
-            "healerShare": 0.345,
-            "expectedShare": 0.333,
-            "ratio": 1.04,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Tar Trap",
-            "drCategory": "Slow",
-            "spellIds": [
-                135299,
-                187699
-            ],
-            "observations": 121,
-            "healerShare": 0.207,
-            "expectedShare": 0.333,
-            "ratio": 0.62,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Wave of Debilitation",
-            "drCategory": "Slow",
-            "spellIds": [
-                453263
-            ],
-            "observations": 121,
-            "healerShare": 0.264,
-            "expectedShare": 0.333,
-            "ratio": 0.79,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Harpoon",
-            "drCategory": "Root",
-            "spellIds": [
-                190925
-            ],
-            "observations": 120,
-            "healerShare": 0.817,
-            "expectedShare": 0.333,
-            "ratio": 2.45,
+            "observations": 537,
+            "healerShare": 0.387,
+            "expectedShare": 0.341,
+            "ratio": 1.14,
             "source": "aura",
             "usable": true
         },
@@ -954,23 +733,103 @@
                 24394,
                 474421
             ],
-            "observations": 118,
-            "healerShare": 0.797,
-            "expectedShare": 0.333,
-            "ratio": 2.39,
+            "observations": 530,
+            "healerShare": 0.76,
+            "expectedShare": 0.337,
+            "ratio": 2.25,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Landslide",
+            "name": "Seduction",
+            "drCategory": "Disorient",
+            "spellIds": [
+                6358,
+                119909
+            ],
+            "observations": 528,
+            "healerShare": 0.659,
+            "expectedShare": 0.342,
+            "ratio": 1.92,
+            "source": "cast",
+            "usable": true
+        },
+        {
+            "name": "Blind",
+            "drCategory": "Disorient",
+            "spellIds": [
+                2094
+            ],
+            "observations": 504,
+            "healerShare": 0.895,
+            "expectedShare": 0.339,
+            "ratio": 2.64,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Disarm",
+            "drCategory": "Disarm",
+            "spellIds": [
+                236077
+            ],
+            "observations": 490,
+            "healerShare": 0.01,
+            "expectedShare": 0.338,
+            "ratio": 0.03,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Wave of Debilitation",
+            "drCategory": "Slow",
+            "spellIds": [
+                453263
+            ],
+            "observations": 482,
+            "healerShare": 0.311,
+            "expectedShare": 0.363,
+            "ratio": 0.86,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Mass Entanglement",
             "drCategory": "Root",
             "spellIds": [
-                355689
+                102359
             ],
-            "observations": 117,
-            "healerShare": 0.282,
-            "expectedShare": 0.333,
-            "ratio": 0.85,
+            "observations": 473,
+            "healerShare": 0.484,
+            "expectedShare": 0.337,
+            "ratio": 1.44,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Hex",
+            "drCategory": "Incapacitate",
+            "spellIds": [
+                51514
+            ],
+            "observations": 426,
+            "healerShare": 0.73,
+            "expectedShare": 0.336,
+            "ratio": 2.17,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Tar Trap",
+            "drCategory": "Slow",
+            "spellIds": [
+                135299,
+                187699
+            ],
+            "observations": 385,
+            "healerShare": 0.21,
+            "expectedShare": 0.339,
+            "ratio": 0.62,
             "source": "aura",
             "usable": true
         },
@@ -981,88 +840,129 @@
                 207684,
                 207685
             ],
-            "observations": 113,
-            "healerShare": 0.345,
-            "expectedShare": 0.333,
-            "ratio": 1.04,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Faerie Swarm",
-            "drCategory": "Disarm",
-            "spellIds": [
-                209749
-            ],
-            "observations": 101,
-            "healerShare": 0.01,
-            "expectedShare": 0.333,
-            "ratio": 0.03,
-            "source": "aura",
-            "usable": true
-        },
-        {
-            "name": "Void Nova",
-            "drCategory": "Stun",
-            "spellIds": [
-                1234195
-            ],
-            "observations": 97,
-            "healerShare": 0.351,
-            "expectedShare": 0.333,
+            "observations": 350,
+            "healerShare": 0.366,
+            "expectedShare": 0.348,
             "ratio": 1.05,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Shadowfury",
+            "name": "Sap",
+            "drCategory": "Incapacitate",
+            "spellIds": [
+                6770
+            ],
+            "observations": 337,
+            "healerShare": 0.653,
+            "expectedShare": 0.339,
+            "ratio": 1.92,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Mighty Bash",
             "drCategory": "Stun",
             "spellIds": [
-                30283
+                5211
             ],
-            "observations": 79,
-            "healerShare": 0.215,
-            "expectedShare": 0.333,
+            "observations": 331,
+            "healerShare": 0.372,
+            "expectedShare": 0.334,
+            "ratio": 1.11,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Ring of Frost",
+            "drCategory": "Incapacitate",
+            "spellIds": [
+                82691,
+                113724
+            ],
+            "observations": 304,
+            "healerShare": 0.22,
+            "expectedShare": 0.334,
+            "ratio": 0.66,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Thunderstorm",
+            "drCategory": "Knockback",
+            "spellIds": [
+                51490
+            ],
+            "observations": 278,
+            "healerShare": 0.151,
+            "expectedShare": 0.335,
+            "ratio": 0.45,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Landslide",
+            "drCategory": "Root",
+            "spellIds": [
+                355689
+            ],
+            "observations": 275,
+            "healerShare": 0.222,
+            "expectedShare": 0.34,
             "ratio": 0.65,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Asphyxiate",
-            "drCategory": "Stun",
+            "name": "Grapple Weapon",
+            "drCategory": "Disarm",
             "spellIds": [
-                221562
+                233759
             ],
-            "observations": 70,
-            "healerShare": 0.486,
-            "expectedShare": 0.333,
-            "ratio": 1.46,
+            "observations": 269,
+            "healerShare": 0.004,
+            "expectedShare": 0.339,
+            "ratio": 0.01,
             "source": "aura",
             "usable": true
         },
         {
-            "name": "Avenger's Shield",
+            "name": "Solar Beam",
             "drCategory": "Silence",
             "spellIds": [
-                31935
+                78675
             ],
-            "observations": 34,
-            "healerShare": 0.441,
+            "observations": 259,
+            "healerShare": 0.815,
             "expectedShare": 0.333,
-            "ratio": 1.32,
+            "ratio": 2.44,
             "source": "cast",
             "usable": true
         },
         {
-            "name": "Cold Feet",
-            "drCategory": "Slow",
+            "name": "Absolute Zero",
+            "drCategory": "Stun",
             "spellIds": [
-                1268673
+                377048
             ],
-            "observations": 28,
-            "healerShare": 1,
-            "expectedShare": 0.333,
-            "ratio": 3,
+            "observations": 251,
+            "healerShare": 0.339,
+            "expectedShare": 0.338,
+            "ratio": 1,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Song of Chi-Ji",
+            "drCategory": "Disorient",
+            "spellIds": [
+                198898,
+                198909
+            ],
+            "observations": 178,
+            "healerShare": 0.607,
+            "expectedShare": 0.35,
+            "ratio": 1.73,
             "source": "aura",
             "usable": true
         },
@@ -1073,11 +973,181 @@
                 89766,
                 119914
             ],
-            "observations": 28,
-            "healerShare": 0.107,
-            "expectedShare": 0.333,
-            "ratio": 0.32,
+            "observations": 170,
+            "healerShare": 0.171,
+            "expectedShare": 0.353,
+            "ratio": 0.48,
             "source": "cast",
+            "usable": true
+        },
+        {
+            "name": "Asphyxiate",
+            "drCategory": "Stun",
+            "spellIds": [
+                221562
+            ],
+            "observations": 164,
+            "healerShare": 0.585,
+            "expectedShare": 0.338,
+            "ratio": 1.73,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Faerie Swarm",
+            "drCategory": "Disarm",
+            "spellIds": [
+                209749
+            ],
+            "observations": 123,
+            "healerShare": 0,
+            "expectedShare": 0.333,
+            "ratio": 0,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Harpoon",
+            "drCategory": "Root",
+            "spellIds": [
+                190925
+            ],
+            "observations": 118,
+            "healerShare": 0.39,
+            "expectedShare": 0.338,
+            "ratio": 1.15,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Lightning Lasso",
+            "drCategory": "Stun",
+            "spellIds": [
+                305483,
+                305485
+            ],
+            "observations": 111,
+            "healerShare": 0.387,
+            "expectedShare": 0.344,
+            "ratio": 1.13,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Dark Chains",
+            "drCategory": "Slow",
+            "spellIds": [
+                442396
+            ],
+            "observations": 85,
+            "healerShare": 0.059,
+            "expectedShare": 0.339,
+            "ratio": 0.17,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Void Tendrils",
+            "drCategory": "Root",
+            "spellIds": [
+                114404
+            ],
+            "observations": 62,
+            "healerShare": 0.419,
+            "expectedShare": 0.336,
+            "ratio": 1.25,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Thorns",
+            "drCategory": "Slow",
+            "spellIds": [
+                232559
+            ],
+            "observations": 59,
+            "healerShare": 0.051,
+            "expectedShare": 0.342,
+            "ratio": 0.15,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Freezing Cold",
+            "drCategory": "Root",
+            "spellIds": [
+                386770
+            ],
+            "observations": 49,
+            "healerShare": 0.265,
+            "expectedShare": 0.333,
+            "ratio": 0.8,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Ice Prison",
+            "drCategory": "Root",
+            "spellIds": [
+                454787
+            ],
+            "observations": 48,
+            "healerShare": 0.146,
+            "expectedShare": 0.333,
+            "ratio": 0.44,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Shadowfury",
+            "drCategory": "Stun",
+            "spellIds": [
+                30283
+            ],
+            "observations": 45,
+            "healerShare": 0.4,
+            "expectedShare": 0.341,
+            "ratio": 1.17,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Crashing Momentum",
+            "drCategory": "Slow",
+            "spellIds": [
+                450342
+            ],
+            "observations": 44,
+            "healerShare": 0.25,
+            "expectedShare": 0.352,
+            "ratio": 0.71,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Encasing Cold",
+            "drCategory": "Root",
+            "spellIds": [
+                1258862
+            ],
+            "observations": 37,
+            "healerShare": 0.162,
+            "expectedShare": 0.333,
+            "ratio": 0.49,
+            "source": "aura",
+            "usable": true
+        },
+        {
+            "name": "Cold Feet",
+            "drCategory": "Slow",
+            "spellIds": [
+                1268673
+            ],
+            "observations": 35,
+            "healerShare": 0.714,
+            "expectedShare": 0.333,
+            "ratio": 2.14,
+            "source": "aura",
             "usable": true
         }
     ]

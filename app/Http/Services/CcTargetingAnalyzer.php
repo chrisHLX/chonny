@@ -63,6 +63,11 @@ class CcTargetingAnalyzer
     /** Below this many observations an ability's rate is noise; it is reported but marked unusable. */
     public const MIN_SAMPLE = 20;
 
+    /** The button and its bleed; the silence it applies from stealth is GARROTE_SILENCE. */
+    private const GARROTE = 703;
+
+    private const GARROTE_SILENCE = 1330;
+
     public function __construct(private ArenaLogService $arenaLog) {}
 
     public function outputPath(): string
@@ -199,10 +204,24 @@ class CcTargetingAnalyzer
         $spellIdsByName = [];
         $drByName = [];
         foreach ($spells as $spell) {
+            // Garrote (703) lands as its bleed, so its landings are not control. The button takes the
+            // figures of the silence it applies, 1330.
+            if ((int) $spell->spell_id === self::GARROTE) {
+                continue;
+            }
+
             $name = $spell->display_name;
             $nameBySpellId[(int) $spell->spell_id] = $name;
             $spellIdsByName[$name][] = (int) $spell->spell_id;
-            $drByName[$name] = $spell->dr_category;
+
+            if ((int) $spell->spell_id === self::GARROTE_SILENCE) {
+                $spellIdsByName[$name][] = self::GARROTE;
+            }
+
+            // A control and the slow it leaves can share a name (Charge, Disable): the control names it.
+            if ($spell->dr_category !== 'Slow' || ! isset($drByName[$name])) {
+                $drByName[$name] = $spell->dr_category;
+            }
         }
 
         return [$nameBySpellId, $spellIdsByName, $drByName];

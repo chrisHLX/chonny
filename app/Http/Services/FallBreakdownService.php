@@ -115,16 +115,23 @@ class FallBreakdownService
 
     /**
      * Each control's diminishing-returns step on its player: 1 full, 2 half, 3 immune, counted per
-     * player and kind and reset after DR_RESET seconds with none of that kind on them.
+     * player and kind and reset after DR_RESET seconds with none of that kind on them. Control that
+     * shares diminishing returns with nothing (ArenaMomentService::undiminished()) is always full.
      *
      * @return array<string, int> "guid|from" => step
      */
     private function diminishing(array $control): array
     {
         usort($control, fn ($a, $b) => $a[4] <=> $b[4]);
+        $undiminished = app(ArenaMomentService::class)->undiminished();
         $state = [];
         $out = [];
-        foreach ($control as [$on, , , $kind, $from, $to]) {
+        foreach ($control as [$on, , $spell, $kind, $from, $to]) {
+            if (isset($undiminished[$spell])) {
+                $out[$on.'|'.round((float) $from, 1)] = 1;
+
+                continue;
+            }
             $key = $on.'|'.$kind;
             $s = $state[$key] ?? ['count' => 0, 'end' => -INF];
             if ($from - $s['end'] >= self::DR_RESET) {

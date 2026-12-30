@@ -2215,7 +2215,10 @@ class ArenaLogService
 
         $patch = \App\Models\Patch::where('is_current', true)->first();
         $ccByCategory = $patch
-            ? Spell::where('patch_id', $patch->id)->whereNotNull('dr_category')->pluck('dr_category', 'spell_id')->all()
+            ? Spell::where('patch_id', $patch->id)->whereNotNull('dr_category')
+                // Garrote's aura is its bleed; the silence is 1330, read on its own line.
+                ->whereNotIn('spell_id', ArenaMomentService::AURA_IS_NOT_THE_CONTROL)
+                ->pluck('dr_category', 'spell_id')->all()
             : [];
         $timeline = [];
 

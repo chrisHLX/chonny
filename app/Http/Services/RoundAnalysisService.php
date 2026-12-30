@@ -804,7 +804,7 @@ class RoundAnalysisService
     private function controlByName(): array
     {
         if ($this->controlByName === null) {
-            $byId = $this->moments->crowdControl();
+            $byId = $this->moments->pressedControl();
             $this->controlByName = \App\Models\Spell::where('patch_id', \App\Models\Patch::where('is_current', true)->value('id'))
                 ->whereIn('spell_id', array_keys($byId))->get(['spell_id', 'name'])
                 ->mapWithKeys(fn ($s) => [$s->display_name => $byId[$s->spell_id]])->all();

@@ -1,6 +1,6 @@
 {
     "shapeVersion": 1,
-    "generatedAt": "2026-12-27T00:35:44+00:00",
+    "generatedAt": "2026-12-30T09:17:19+00:00",
     "class": "demonhunter",
     "className": "Demon Hunter",
     "spec": "havoc",
@@ -178,7 +178,15 @@
             "chainTarget": null
         }
     ],
-    "mobility": [],
+    "mobility": [
+        {
+            "spellId": 198793,
+            "name": "Vengeful Retreat",
+            "icon": "inv_12_voiddh_ability_vengefulretreat.jpg",
+            "cooldown": 20,
+            "charges": 1
+        }
+    ],
     "interrupts": [
         {
             "spellId": 183752,

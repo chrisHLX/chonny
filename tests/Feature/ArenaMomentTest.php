@@ -403,4 +403,22 @@ class ArenaMomentTest extends TestCase
         $this->assertSame(30.0, $pressure['low']);
         $this->assertSame(700000, $pressure['damageTaken']);
     }
+
+    public function test_a_dispelled_unstable_affliction_locks_out_without_making_the_dot_control(): void
+    {
+        // The silence on whoever dispels it (196364) has the name of the Warlock's damage button.
+        $this->spell(1259790, 'Unstable Affliction');
+        $this->spell(196364, 'Unstable Affliction');
+        $moments = app(ArenaMomentService::class);
+
+        $timeline = $moments->readTimeline([
+            $this->aura('SPELL_AURA_APPLIED', 'Player-A', 'Player-F', 196364, 'Unstable Affliction', '10:00:10.0000'),
+            $this->aura('SPELL_AURA_REMOVED', 'Player-A', 'Player-F', 196364, 'Unstable Affliction', '10:00:14.0000'),
+        ], $moments->roster($this->metadata()));
+
+        $this->assertSame('Silence', $timeline['control'][0]['dr']);
+        $this->assertArrayNotHasKey(196364, $moments->pressedControl());
+        $this->assertArrayHasKey('Unstable Affliction', $moments->undiminished());
+        $this->assertArrayNotHasKey('Snowdrift', $moments->undiminished());
+    }
 }

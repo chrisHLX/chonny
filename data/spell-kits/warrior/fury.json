@@ -1,6 +1,6 @@
 {
-    "generatedAt": "2026-12-27T00:34:14+00:00",
-    "spellCacheVersion": 39,
+    "generatedAt": "2026-12-30T09:00:12+00:00",
+    "spellCacheVersion": 40,
     "codeFingerprint": "dev",
     "entries": [
         {
@@ -127,7 +127,7 @@
                         "modifier_value": null,
                         "modifier_unit": null,
                         "description": {
-                            "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.7% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
+                            "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.6% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
                             "uncertain": true
                         },
                         "category": "Other",
@@ -2739,7 +2739,7 @@
                             "text": "Charge to an enemy, dealing 200 Physical damage, rooting it for 1, and stunning it for (varies). Generates $/10;s2 Rage.",
                             "uncertain": true
                         },
-                        "category": "Crowd Control",
+                        "category": "Utility",
                         "cooldown": {
                             "seconds": 20,
                             "base_seconds": 20,
@@ -3747,7 +3747,7 @@
         },
         {
             "spellId": 12372,
-            "category": "Offensive",
+            "category": "Defensive",
             "description": {
                 "text": "A defensive combat state that reduces all damage you take by 15% and all damage you deal by 10%. When an attack deals 20% or more of your maximum health in damage, that damage is reduced by 15%. Lasts until canceled.",
                 "uncertain": false
@@ -4342,7 +4342,7 @@
                         "modifier_value": null,
                         "modifier_unit": null,
                         "description": {
-                            "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.7% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
+                            "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.6% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
                             "uncertain": true
                         },
                         "category": "Other",
@@ -6125,7 +6125,7 @@
         },
         {
             "spellId": 12337,
-            "category": "Other",
+            "category": "Defensive",
             "description": {
                 "text": "Run at high speed toward an ally, intercepting all melee and ranged attacks against them for 6 while they remain within 10 yds.",
                 "uncertain": false
@@ -6609,7 +6609,7 @@
             "spellId": 12439,
             "category": "Other",
             "description": {
-                "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.7% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
+                "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.6% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
                 "uncertain": true
             },
             "formulaModifierSpellIds": [],
@@ -7759,7 +7759,7 @@
                         "modifier_value": null,
                         "modifier_unit": null,
                         "description": {
-                            "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.7% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
+                            "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.6% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
                             "uncertain": true
                         },
                         "category": "Other",
@@ -8016,7 +8016,7 @@
         },
         {
             "spellId": 12346,
-            "category": "Other",
+            "category": "Defensive",
             "description": {
                 "text": "Lets loose a rallying cry, granting all party or raid members within 40 yards 10% temporary and maximum health for 10. Health granted increased by 50% when not in a raid.",
                 "uncertain": false
@@ -11586,7 +11586,7 @@
                         "modifier_value": null,
                         "modifier_unit": null,
                         "description": {
-                            "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.7% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
+                            "text": "Damaging enemies with Thunder Clap, Raging Blow, or Execute has a 25% chance to also strike one with a lightning bolt, dealing ≈232.6% of Attack Power Nature damage and generating 0 Rage. Lightning Strikes occur 30% more often during Avatar.",
                             "uncertain": true
                         },
                         "category": "Other",

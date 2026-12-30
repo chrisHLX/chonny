@@ -80,4 +80,19 @@ class FallBreakdownTest extends TestCase
         $this->assertSame([], $bd['spent']);
         $this->assertSame(['Survival of the Fittest (Doubletapz)'], $bd['answered']);
     }
+
+    public function test_control_that_shares_no_diminishing_returns_is_always_full(): void
+    {
+        $control = fn (float $t, string $spell) => ['t' => $t, 'spell' => $spell, 'cat' => 'control', 'by' => 'E-1', 'on' => 'P-1', 'role' => 'healer', 'dr' => 'Silence'];
+        $analysis = ['players' => [], 'timeline' => ['control' => [
+            ['P-1', 'E-1', 'Unstable Affliction', 'Silence', 60.0, 64.0],
+            ['P-1', 'E-1', 'Unstable Affliction', 'Silence', 66.0, 70.0],
+            ['P-1', 'E-1', 'Silence', 'Silence', 71.0, 75.0],
+        ]]];
+        $fall = ['on' => 'P-1', 'from' => 60.0, 'answers' => [], 'links' => [$control(60.0, 'Unstable Affliction'), $control(66.0, 'Unstable Affliction'), $control(71.0, 'Silence')]];
+
+        $bd = app(FallBreakdownService::class)->for($fall, $analysis, [], []);
+
+        $this->assertSame(['Silence, full', 'Silence, full', 'Silence, full'], array_column($bd['steps'], 'dr'));
+    }
 }

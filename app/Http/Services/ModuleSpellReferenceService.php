@@ -923,12 +923,22 @@ class ModuleSpellReferenceService
      * @var array<string, string>
      */
     /**
-     * A category for a spell with no effect data to infer one from, keyed by EXTERNAL spell_id.
-     * Only for hand-written spells in data/spelldata/manual-spells.txt, which carry no effects.
-     * Gladiator's Medallion (the PvP trinket) would otherwise read as Other.
+     * A category for a spell whose own effects do not say it, keyed by EXTERNAL spell_id.
+     * Gladiator's Medallion (the PvP trinket) is hand-written in data/spelldata/manual-spells.txt and
+     * carries no effects. The rest (2026-12-30) are defensives the effects mislabel: they read as Other
+     * because the effect is a dummy or one categorizeFromEffects() does not know (Nether Ward's Spell
+     * Reflection), or as Offensive because they also change damage done.
      */
     private const CURATED_CATEGORY_BY_SPELL_ID = [
-        336126 => 'Defensive',
+        336126 => 'Defensive', // Gladiator's Medallion
+        3411 => 'Defensive',   // Intervene
+        1160 => 'Defensive',   // Demoralizing Shout
+        31821 => 'Defensive',  // Aura Mastery
+        97462 => 'Defensive',  // Rallying Cry
+        203720 => 'Defensive', // Demon Spikes
+        212295 => 'Defensive', // Nether Ward
+        342245 => 'Defensive', // Alter Time
+        386208 => 'Defensive', // Defensive Stance
     ];
 
     private const MECHANIC_CATEGORY_MAP = [

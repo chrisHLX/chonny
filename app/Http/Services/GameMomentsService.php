@@ -504,9 +504,13 @@ class GameMomentsService
     {
         $tl = $a['timeline'];
         // Each control's kind as it landed in this round, else from the spell data.
+        // Not the ones in undiminished(): their names are other buttons' (Unstable Affliction's damage).
         $seen = [];
+        $undiminished = app(ArenaMomentService::class)->undiminished();
         foreach ($tl['control'] as $x) {
-            $seen[$x[2]] = $x[3];
+            if (! isset($undiminished[$x[2]])) {
+                $seen[$x[2]] = $x[3];
+            }
         }
         $out = [];
         foreach ($tl['casts'] as $g => $list) {
@@ -568,7 +572,8 @@ class GameMomentsService
     /** Whether $on was immune to $dr control at $t: two of that kind already in a chain under DR_RESET apart. */
     private function immuneByReturns(array $control, string $on, string $dr, float $t): bool
     {
-        $spans = array_values(array_filter($control, fn ($c) => $c[0] === $on && $c[3] === $dr && $c[4] < $t - 0.1));
+        $undiminished = app(ArenaMomentService::class)->undiminished();
+        $spans = array_values(array_filter($control, fn ($c) => $c[0] === $on && $c[3] === $dr && $c[4] < $t - 0.1 && ! isset($undiminished[$c[2]])));
         usort($spans, fn ($x, $y) => $x[4] <=> $y[4]);
         $count = 0;
         $lastTo = null;
@@ -584,7 +589,7 @@ class GameMomentsService
     private function crowdControlNames(): array
     {
         if ($this->cc === null) {
-            $byId = app(ArenaMomentService::class)->crowdControl();
+            $byId = app(ArenaMomentService::class)->pressedControl();
             $this->cc = Spell::query()->where('patch_id', Patch::where('is_current', true)->value('id'))
                 ->whereIn('spell_id', array_keys($byId))->get(['spell_id', 'name'])
                 ->mapWithKeys(fn ($s) => [$s->display_name => $byId[$s->spell_id]])->all();
