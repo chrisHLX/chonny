@@ -252,6 +252,13 @@ public sealed class Recorder : IDisposable
         try
         {
             var now = DateTime.Now;
+            // Midnight turned off (0.8.0): its log is left alone, and caught up on like at a start if it comes back.
+            if (!_settings.Plays(Games.Wow))
+            {
+                _file = null;
+                if (_trigger.Recording) await FinishAsync("Midnight was turned off in Settings", discard: !_trigger.HasGame);
+                return;
+            }
             var events = ReadLog();
             if (!_settings.RecordGames)
             {

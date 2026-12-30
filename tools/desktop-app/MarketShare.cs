@@ -84,7 +84,7 @@ public sealed class MarketShare : IDisposable
 
     private async Task RunAsync(CancellationToken ct)
     {
-        if (string.IsNullOrEmpty(_settings.Key)) return;
+        if (string.IsNullOrEmpty(_settings.Key) || !_settings.Plays(Games.Forever)) return;
         var logs = _settings.ForeverLogsDir ?? AppSettings.DetectForeverLogs(_settings.WowLogsDir);
         var state = LoadState();
         var sent = false;

@@ -70,7 +70,16 @@ public sealed class AppSettings
     /// <summary>The app turned on game audio on the capture it added to the player's own scene, to turn off afterwards (0.6.30).</summary>
     public bool ObsOwnCaptureAudio { get; set; }
 
-    /// <summary>The side of the app last open: null for retail, "forever" for WoW Forever (the switch at the top of the menu).</summary>
+    /// <summary>
+    /// The games that are on (0.8.0, Games). Empty: a new player who hasn't picked yet. Null only in a file from
+    /// before 0.8.0, which Load fills in with what that player was using. Always replaced whole, never changed
+    /// in place: the recorders read it from their own threads.
+    /// </summary>
+    public List<string>? Games { get; set; }
+
+    public bool Plays(string game) => Games?.Contains(game) == true;
+
+    /// <summary>The game last open, by its id (null before 0.8.0 for Midnight): the switch at the top of the menu.</summary>
     public string? Section { get; set; }
 
     /// <summary>
@@ -208,6 +217,7 @@ public sealed class AppSettings
     public static AppSettings Load()
     {
         AppSettings s;
+        var isNew = !File.Exists(FilePath);
         try
         {
             s = File.Exists(FilePath)
@@ -217,7 +227,11 @@ public sealed class AppSettings
         catch { s = new AppSettings(); }
 
         s.Files = new Dictionary<string, FileProgress>(s.Files, StringComparer.OrdinalIgnoreCase);
-        s.WowLogsDir ??= DetectWowLogs();
+        if (isNew) s.Games = [];
+        else if (s.Games != null) s.Games = MindCollector.Desktop.Games.Known(s.Games);
+        // Someone who doesn't play Midnight has no WoW to look for, and the search goes through every drive.
+        if (s.Games == null || s.Plays(MindCollector.Desktop.Games.Wow)) s.WowLogsDir ??= DetectWowLogs();
+        s.Games ??= MindCollector.Desktop.Games.Before(s);
         s.MoveTo ??= Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "MindCollector", "wow-logs");
         return s;
     }

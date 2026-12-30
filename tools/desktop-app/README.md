@@ -202,8 +202,16 @@ it and gives up on the whole video (headless Edge, muted, played it fine, which 
 gives a fresh AAC profile (the source's rate and channels, 192 kbps) and the audio is encoded again:
 first packet 1024 samples, starting `21 7b`, and the clip plays in the window.
 
-**Retail or Forever (2026-11-06).** A switch under the wordmark picks the side; each has its own pages
-(`RetailPages`, `ForeverTabs` in MainForm), and the side follows the open page, so opening "This game"
+**The games that are on (0.8.0, 2026-12-31; `Games.cs`, `docs/app-games.md`).** Each game is one record: its
+name, badge, pages and start page. `AppSettings.Games` lists the ids that are on; a new player picks them
+on the first page (`Games.PickPage`), a player from before 0.8.0 keeps Midnight, plus Forever if they used it
+or have it (`Games.Before`), and Settings > Games changes them. Off means its pages, folder watching, addons
+and OBS stop; nothing is deleted. Anything that works for one game asks `_settings.Plays(id)` first. The list
+is replaced whole, never changed in place, because the recorders read it from their own threads. A page's
+name belongs to one game. The switch under the wordmark shows the games that are on, and hides with one.
+
+**Retail (now called Midnight) or Forever (2026-11-06).** A switch under the wordmark picks the side; each has its own pages
+(`Games.All`), and the side follows the open page, so opening "This game"
 from the tray brings retail back. Forever has **Fights** (its clips, newest first, "Kill", "Died" or
 "Trade" as the badge; since 0.6.16 one row per battleground game or stretch in one zone, kills-deaths as
 its badge, opening that game's fights in order: `ForeverPages.Groups`, by the zone and when the log said
@@ -700,7 +708,8 @@ tell an app that stopped sending from a player who stopped playing. `Reporter` s
   (`MainForm.GuardedAsync`; a PC briefly out of memory had been reported as a crash).
 - **A check-in, once a day:** the app's and Windows' versions, when a round was last read from a log
   (`LastFoundUtc`) and last answered by the website (`LastSentUtc`), the newest log's time, the rounds
-  the last pass could not send, whether WoW's Logs folder is found.
+  the last pass could not send, whether WoW's Logs folder is found (null without Midnight), and from
+  0.8.0 which games are on.
 
 Scrubbed before sending (`Reporter.Scrub`) and again on the website (`AppReport::scrub`): the Windows
 user's folder becomes `%USERPROFILE%`, any other `C:\Users\name` loses the name, email addresses,

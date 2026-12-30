@@ -103,8 +103,9 @@ internal sealed class MainForm : Form
         _forever.Saved += () => BeginInvoke(() => { if (InForever) FillList(); });
         _forever.LogsFound += () => BeginInvoke(() => { _settings.Save(); CheckForeverAddon(); });
         _market = new MarketShare(_settings, Log);
-        // The side open last time (the switch at the top of the menu).
-        if (_settings.Section == "forever") _tab = "Fights";
+        // The game open last time (the switch at the top of the menu), if it's still on.
+        var on = Games.On(_settings);
+        if (on.Count > 0) _tab = (on.FirstOrDefault(g => g.Id == (_settings.Section ?? Games.Wow)) ?? on[0]).Start;
 
         Text = $"MindCollector {Application.ProductVersion.Split('+')[0]}";
         Icon = Theme.AppIcon();
@@ -133,41 +134,23 @@ internal sealed class MainForm : Form
 
     // ------------------------------------------------------------------ layout
 
-    /// <summary>What each library is called, and the icon (Segoe Fluent / MDL2) beside it.</summary>
-    private static readonly (string Name, string Glyph, string Title)[] RetailPages =
-    [
-        ("This game", "", "The game you're in"),
-        ("Games", "", "Your games"),
-        ("Videos", "\uE714", "Your videos"),
-        ("Improve", "", "What to work on"),
-        ("Comps", "", "Comps you've faced"),
-        ("Teammates", "\uE716", "Who you play with"),
-        ("Classes", "", "Players you've met"),
-    ];
+    /// <summary>The game whose page is open: it follows the open page, so it can never disagree with it.</summary>
+    private Game Current => Games.Of(_tab);
 
-    /// <summary>The WoW Forever side (2026-11-06, ForeverPages): its fight clips, and the players in them.</summary>
-    private static readonly (string Name, string Glyph, string Title)[] ForeverTabs =
-    [
-        ("Fights", "", "Your PvP fights"),
-        ("Opponents", "", "Players you've fought"),
-        ("Looked at", "", "What you looked at"),
-        ("From Blizzard", "\uE789", "What Blizzard changed"),
-    ];
+    private bool InForever => Current.Id == Games.Forever;
 
-    private static readonly (string Name, string Glyph, string Title)[] Pages = [.. RetailPages, .. ForeverTabs];
-
-    /// <summary>The Forever side is open: the side follows the open page, so it can never disagree with it.</summary>
-    private bool InForever => ForeverTabs.Any(p => p.Name == _tab);
+    /// <summary>A new player hasn't picked their games yet (0.8.0): the first page asks, and nothing runs until then.</summary>
+    private bool Picking => _settings.Games is not { Count: > 0 };
 
     private readonly SectionSwitch _section = new() { Dock = DockStyle.Top };
     private RoundPanel? _nav;
+    private RoundPanel? _library;
     private Button? _syncButton;
-    private string _lastRetailTab = "Games";
-    private string _lastForeverTab = "Fights";
+    private readonly Dictionary<string, string> _lastTab = [];   // the page last open in each game
 
     private void BuildLayout()
     {
-        // Left: the brand, the Retail / Forever switch and the navigation, then the library, each in a rounded panel.
+        // Left: the brand, the switch between games and the navigation, then the library, each in a rounded panel.
         var nav = _nav = new RoundPanel { Dock = DockStyle.Top, Padding = new Padding(8, 0, 8, 8) };
         // The wordmark as on the site: "Mind" white, "Collector" gold, drawn as one word.
         var brand = new Panel { Dock = DockStyle.Top, Height = 60, BackColor = Theme.Panel };
@@ -178,7 +161,7 @@ internal sealed class MainForm : Form
             TextRenderer.DrawText(e.Graphics, "Mind", Theme.Title, new Rectangle(14, 6, mind.Width, 54), Theme.Ink, flags);
             TextRenderer.DrawText(e.Graphics, "Collector", Theme.Title, new Rectangle(14 + mind.Width, 6, 200, 54), Theme.Gold, flags);
         };
-        foreach (var (name, glyph, _) in Pages.Reverse())
+        foreach (var (name, glyph, _) in Games.All.SelectMany(g => g.Tabs).Reverse())
         {
             var item = new NavItem(glyph, name) { Dock = DockStyle.Top };
             item.Click += (_, _) =>
@@ -192,15 +175,7 @@ internal sealed class MainForm : Form
             _tabs[name] = item;
             nav.Controls.Add(item);
         }
-        _section.Picked += side =>
-        {
-            _tab = side == 1 ? _lastForeverTab : _lastRetailTab;
-            _filling = true;
-            _list.ClearSelected();
-            _filling = false;
-            FillList();
-            ShowSectionStart();
-        };
+        _section.Picked += OpenGameSide;
         nav.Controls.Add(_section);
         nav.Controls.Add(brand);
 
@@ -226,7 +201,7 @@ internal sealed class MainForm : Form
             else if (file.StartsWith(BlizzardPrefix, StringComparison.Ordinal)) ShowBlizzardPost(file[BlizzardPrefix.Length..]);
             else await ShowPageAsync(file);
         };
-        var library = new RoundPanel { Dock = DockStyle.Fill, Padding = new Padding(8, 6, 8, 8) };
+        var library = _library = new RoundPanel { Dock = DockStyle.Fill, Padding = new Padding(8, 6, 8, 8) };
         library.Controls.Add(_list);
         library.Controls.Add(_filter);
         library.Controls.Add(_character);
@@ -309,6 +284,17 @@ internal sealed class MainForm : Form
         MarkTab();
     }
 
+    /// <summary>A game's side: the page last open there, and its start.</summary>
+    private void OpenGameSide(Game game)
+    {
+        _tab = _lastTab.GetValueOrDefault(game.Id, game.Start);
+        _filling = true;
+        _list.ClearSelected();
+        _filling = false;
+        FillList();
+        ShowSectionStart();
+    }
+
     private void BuildTray()
     {
         _tray.Icon = Theme.AppIcon();
@@ -316,9 +302,13 @@ internal sealed class MainForm : Form
         _tray.Visible = true;
         var menu = new ContextMenuStrip();
         menu.Items.Add("Open", null, (_, _) => ShowWindow());
-        menu.Items.Add("Show this game", null, (_, _) => { ShowWindow(); _tab = "This game"; FillList(); ShowThisGame(); });
-        menu.Items.Add("Mark this moment (Ctrl+Shift+M)", null, (_, _) => AddMark());
-        menu.Items.Add("Sync now", null, async (_, _) => await SyncAsync(manual: true));
+        ToolStripItem[] arena =
+        [
+            menu.Items.Add("Show this game", null, (_, _) => { ShowWindow(); _tab = "This game"; FillList(); ShowThisGame(); }),
+            menu.Items.Add("Mark this moment (Ctrl+Shift+M)", null, (_, _) => AddMark()),
+            menu.Items.Add("Sync now", null, async (_, _) => await SyncAsync(manual: true)),
+        ];
+        menu.Opening += (_, _) => { foreach (var item in arena) item.Visible = _settings.Plays(Games.Wow); };
         menu.Items.Add("Update the app and addons", null, async (_, _) => await UpdateNowAsync());
         menu.Items.Add("-");
         menu.Items.Add("Exit", null, (_, _) => { _exiting = true; _tray.Visible = false; _recorder.Dispose(); _forever.Dispose(); _market.Dispose(); Application.Exit(); });
@@ -358,10 +348,16 @@ internal sealed class MainForm : Form
         _liveTimer.Start();
 
         // Once after an update that has something to say, in place of the newest game; it stays until one is picked.
-        var news = WhatsNew.Due(_settings, _firstRun || string.IsNullOrEmpty(_settings.Key));
+        var news = WhatsNew.Due(_settings, _firstRun || Picking || string.IsNullOrEmpty(_settings.Key));
         if (news) _pageShown = true;
 
-        if (InForever)
+        if (Picking)
+        {
+            FillList();
+            Show(Games.PickPage(_settings));
+            SetStatus(WatchingText());
+        }
+        else if (InForever)
         {
             // Opened on the Forever side: its fights, and retail's games load behind it for the switch.
             FillList();
@@ -383,7 +379,7 @@ internal sealed class MainForm : Form
             await RefreshIndexAsync();
         }
 
-        if (news) Show(WhatsNew.Page(_settings.ServerUrl));
+        if (news) Show(WhatsNew.Page());
 
         _timer.Start();
         _recorder.Start();
@@ -434,13 +430,14 @@ internal sealed class MainForm : Form
     private string WatchingText() =>
         (_offline ? "Offline. Your games will be sent when the connection is back. " : "")
         + (_pendingUpdate is { } u ? $"MindCollector {u.Version} is downloaded and installs when WoW closes. " : "")
-        + (InForever ? ForeverText()
+        + (Picking ? "Pick the games you play to get started."
+        : InForever ? ForeverText()
         : _settings.WowLogsDir == null
         ? "Couldn't find World of Warcraft. Set its folder in Settings."
         : "Watching your WoW logs for arena games");
 
     private string ForeverText() =>
-        !_settings.RecordForever ? "Saving Forever fights is off (Settings > Recording)"
+        !_settings.RecordForever ? "Saving Forever fights is off (Settings > WoW Forever)"
         : !ForeverRecorder.ForeverRunning() ? "Waiting for WoW Forever to open"
         : _forever.Ready ? "Watching WoW Forever: each PvP fight is saved with OBS when it ends"
         : _forever.Problem ?? "Starting OBS for WoW Forever…";
@@ -510,6 +507,8 @@ internal sealed class MainForm : Form
     /// <summary>The page shown before there are games: connect, then what to do next.</summary>
     private void ShowWelcome()
     {
+        // Connected from Settings before picking a game: the first page comes back, or nothing would start.
+        if (Picking && _connecting == null) { Show(Games.PickPage(_settings)); SetStatus(WatchingText()); return; }
         string title, body, button = "";
         if (string.IsNullOrEmpty(_settings.Key) && _connecting != null)
         {
@@ -682,10 +681,14 @@ internal sealed class MainForm : Form
     /// <summary>Every addon this player uses, written again from this build; what changed, in a sentence or two.</summary>
     private string ReinstallAddons()
     {
-        var addons = new List<(AddonInstaller.Addon Addon, string? Dir)> { (AddonInstaller.Arena, _settings.WowLogsDir) };
-        _settings.ForeverLogsDir ??= AppSettings.DetectForeverLogs(_settings.WowLogsDir);
-        if (_settings.RecordForever) addons.Add((AddonInstaller.Forever, _settings.ForeverLogsDir));
-        if (_settings.ForeverObserver) addons.Add((AddonInstaller.Observer, _settings.ForeverLogsDir));
+        var addons = new List<(AddonInstaller.Addon Addon, string? Dir)>();
+        if (_settings.Plays(Games.Wow)) addons.Add((AddonInstaller.Arena, _settings.WowLogsDir));
+        if (_settings.Plays(Games.Forever))
+        {
+            _settings.ForeverLogsDir ??= AppSettings.DetectForeverLogs(_settings.WowLogsDir);
+            if (_settings.RecordForever) addons.Add((AddonInstaller.Forever, _settings.ForeverLogsDir));
+            if (_settings.ForeverObserver) addons.Add((AddonInstaller.Observer, _settings.ForeverLogsDir));
+        }
 
         var said = new List<string>();
         foreach (var (addon, dir) in addons)
@@ -733,7 +736,7 @@ internal sealed class MainForm : Form
         if (_exiting) return;
         // WoW not found yet (0.6.1): look again, so starting the game afterwards fixes it by itself.
         // The running game is checked every tick; the whole search, drives included, every minute.
-        if (_settings.WowLogsDir == null && (WowRegistry.RunningRetail().Any() || _ticks % 6 == 0) && AppSettings.DetectWowLogs() is { } found)
+        if (_settings.Plays(Games.Wow) && _settings.WowLogsDir == null && (WowRegistry.RunningRetail().Any() || _ticks % 6 == 0) && AppSettings.DetectWowLogs() is { } found)
         {
             _settings.WowLogsDir = found;
             _settings.Save();
@@ -755,6 +758,7 @@ internal sealed class MainForm : Form
 
     private async Task SyncAsync(bool manual, bool justEnded = false)
     {
+        if (!_settings.Plays(Games.Wow)) return;
         if (string.IsNullOrEmpty(_settings.Key))
         {
             if (manual) await ConnectAsync();   // "Sync now" before connecting: connect first
@@ -799,7 +803,7 @@ internal sealed class MainForm : Form
 
     private async Task RefreshIndexAsync()
     {
-        if (string.IsNullOrEmpty(_settings.Key) || _refreshing) return;
+        if (string.IsNullOrEmpty(_settings.Key) || _refreshing || !_settings.Plays(Games.Wow)) return;
         _refreshing = true;
         try
         {
@@ -831,6 +835,13 @@ internal sealed class MainForm : Form
     private void FillList()
     {
         MarkTab();
+        if (Picking)
+        {
+            _libTitle.Text = "";
+            _filter.Visible = _character.Visible = false;
+            _list.Items.Clear();
+            return;
+        }
         var selected = _list.SelectedFile;
         var rows = new List<LibraryRow>();
 
@@ -892,7 +903,7 @@ internal sealed class MainForm : Form
                 : new LibraryRow("Not in an arena", "Ctrl+Shift+M marks a moment from inside WoW"));
         }
 
-        var title = Pages.First(p => p.Name == _tab).Title;
+        var title = Current.Tabs.First(p => p.Name == _tab).Title;
         var count = rows.Count(x => x.File != null && !x.File.StartsWith(SamplePrefix, StringComparison.Ordinal));
         _libTitle.Text = count > 0 ? $"{title}   {count}" : title;
 
@@ -947,24 +958,25 @@ internal sealed class MainForm : Form
 
     private void MarkTab()
     {
-        var forever = InForever;
-        if (forever) _lastForeverTab = _tab; else _lastRetailTab = _tab;
-        var side = forever ? ForeverTabs : RetailPages;
+        var game = Current;
+        var on = Games.On(_settings);
+        _lastTab[game.Id] = _tab;
         foreach (var (name, item) in _tabs)
         {
-            item.Visible = side.Any(p => p.Name == name);
+            item.Visible = !Picking && game.Tabs.Any(p => p.Name == name);
             item.Active = name == _tab;
             item.Invalidate();
         }
-        _section.SetSide(forever ? 1 : 0);
-        // The brand, the switch, and the side's own rows.
-        if (_nav != null) _nav.Height = 60 + _section.Height + side.Length * 42 + 10;
-        // Forever sends nothing to the website (yet), so it has nothing to sync.
-        if (_syncButton != null) _syncButton.Visible = !forever;
-        var section = forever ? "forever" : null;
-        if (_settings.Section != section)
+        _section.Set(on, game.Id);
+        if (_library != null) _library.Visible = !Picking;
+        // The brand, the switch when there's more than one game, and the open game's own rows.
+        if (_nav != null) _nav.Height = 60 + (on.Count > 1 ? _section.Height : 0) + (Picking ? 0 : game.Tabs.Length * 42) + 10;
+        // Forever sends its games by itself, so it has nothing to sync.
+        if (_syncButton != null) _syncButton.Visible = !Picking && game.Id == Games.Wow;
+        _recLight.Visible = _settings.Plays(Games.Wow);
+        if (!Picking && _settings.Section != game.Id)
         {
-            _settings.Section = section;
+            _settings.Section = game.Id;
             _settings.Save();
         }
     }
@@ -1008,7 +1020,7 @@ internal sealed class MainForm : Form
         {
             yield return _settings.RecordForever
                 ? new LibraryRow("No fights yet", "Fight a player in Forever: the clip arrives here about half a minute after")
-                : new LibraryRow("Saving fights is off", "Settings > Recording saves each PvP fight in Forever");
+                : new LibraryRow("Saving fights is off", "Settings > WoW Forever saves each PvP fight");
             yield break;
         }
 
@@ -1328,7 +1340,8 @@ internal sealed class MainForm : Form
             {
                 case "connect": await ConnectAsync(); break;
                 case "open": if (_connectUrl != null) OpenUrl(_connectUrl); break;
-                case "settings": OpenSettings(); break;
+                case "settings": OpenSettings(uri.AbsolutePath.Trim('/') == "games" ? "Games" : InForever ? "WoW Forever" : _settings.WowLogsDir == null ? "Arena games" : "Account"); break;
+                case "games": await PickAsync(uri.AbsolutePath.Trim('/').Split(',')); break;
                 case "video": ShowVideo(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
                 case "game": OpenGame(uri.AbsolutePath.Trim('/')); break;
                 case "fightgame":
@@ -1856,7 +1869,7 @@ internal sealed class MainForm : Form
         if (InForever && _tab == "Looked at" && _lightTick % 5 == 0 && ObserverChanged()) { FillList(); RedrawObserverPage(); }
         // Blizzard's posts from the website, at most once an hour while a page that shows them is open (ForeverContext).
         if (InForever && _tab is "From Blizzard" or "Looked at") _ = RefreshContextAsync();
-        var active = _live.Active;
+        var active = _settings.Plays(Games.Wow) && _live.Active;
         if (_tabs.TryGetValue("This game", out var nav) && nav.Dot != active)
         {
             nav.Dot = active;
@@ -1985,6 +1998,7 @@ internal sealed class MainForm : Form
     /// <summary>Ctrl+Shift+M (or the button): the moment, marked, with a sound and nothing else.</summary>
     private void AddMark()
     {
+        if (!_settings.Plays(Games.Wow)) return;
         var note = _notes.Add("mark", "", live: _live.Active || _live.State == "ended" ? _live : null);
         System.Media.SystemSounds.Asterisk.Play();
         Log(_live.Round > 0 && note.RoundStart != null ? $"Marked a moment in round {_live.Round}." : "Marked a moment.");
@@ -2067,8 +2081,11 @@ internal sealed class MainForm : Form
     private void OpenSettings(string section = "Account")
     {
         using var f = new SettingsForm(_settings, section, new SettingsForm.Doors(UpdateNowAsync, ShowActivity, () => OpenUrl($"{_settings.ServerUrl}/wow/coach")));
+        var before = Games.On(_settings);
         var result = f.ShowDialog(this);
         if (_exiting) return;   // an update from About is going in
+        if (Picking) { SetStatus(WatchingText()); if (result == DialogResult.Retry) _ = ConnectAsync(); return; }
+        if (!before.SequenceEqual(Games.On(_settings))) GamesChanged(before);
         if (result == DialogResult.Retry)   // Settings' Connect button
         {
             _ = ConnectAsync();
@@ -2083,8 +2100,45 @@ internal sealed class MainForm : Form
         _ = RefreshIndexAsync();
     }
 
+    // ------------------------------------------------------------------ which games are on (0.8.0, Games)
+
+    /// <summary>The first page's button: the games are kept, and the app starts on them.</summary>
+    private async Task PickAsync(IEnumerable<string> ids)
+    {
+        var picked = Games.Known(ids);
+        if (!Picking || picked.Count == 0) return;
+        _settings.Games = picked;
+        _settings.Save();
+        Log($"Games: {string.Join(", ", Games.On(_settings).Select(g => g.Name))}.");
+        CheckAddon();
+        MapVideos();
+        OpenGameSide(Games.On(_settings)[0]);
+        UpdateRecordLight();
+        // Arena games are read by the website, so they need an account; Forever's fights stay on this PC.
+        if (!_settings.Plays(Games.Wow)) return;
+        if (string.IsNullOrEmpty(_settings.Key)) await ConnectAsync();
+        else await RefreshIndexAsync();
+    }
+
+    /// <summary>Settings turned a game on or off: the open page moves off one that went, and a new one is looked for.</summary>
+    private void GamesChanged(List<Game> before)
+    {
+        var on = Games.On(_settings);
+        Log($"Games: {string.Join(", ", on.Select(g => g.Name))}.");
+        foreach (var g in on.Except(before)) Games.Found(_settings, g.Id);   // where it is, for its addon and its logs
+        _settings.Save();
+        if (!on.Contains(Current)) OpenGameSide(on[0]);
+        else FillList();
+    }
+
     /// <summary>Installs or updates the arena-log addon, and says so when anything changed or is wrong.</summary>
     private void CheckAddon()
+    {
+        if (_settings.Plays(Games.Wow)) CheckArenaAddon();
+        CheckForeverAddon();
+    }
+
+    private void CheckArenaAddon()
     {
         try
         {
@@ -2100,7 +2154,6 @@ internal sealed class MainForm : Form
             Log($"Could not install the addon: {e.Message}");
             SetStatus($"Could not install the addon: {e.Message}");
         }
-        CheckForeverAddon();
     }
 
     /// <summary>
@@ -2109,7 +2162,7 @@ internal sealed class MainForm : Form
     /// </summary>
     private void CheckForeverAddon()
     {
-        if (!_settings.RecordForever && !_settings.ForeverObserver) return;
+        if (!_settings.Plays(Games.Forever) || (!_settings.RecordForever && !_settings.ForeverObserver)) return;
         _settings.ForeverLogsDir ??= AppSettings.DetectForeverLogs(_settings.WowLogsDir);
         if (_settings.ForeverLogsDir == null) return;
         var addons = new List<AddonInstaller.Addon>();

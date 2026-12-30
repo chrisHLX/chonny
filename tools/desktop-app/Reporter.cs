@@ -174,7 +174,9 @@ public sealed class Reporter
                 lastSent = Utc(_settings.LastSentUtc),
                 newestLog = Utc(NewestLog()),
                 failedRounds = _settings.FailedRounds,
-                logsFolder = !string.IsNullOrEmpty(_settings.WowLogsDir) && Directory.Exists(_settings.WowLogsDir),
+                // Only a question for someone who plays Midnight; null otherwise.
+                logsFolder = _settings.Plays(Games.Wow) ? !string.IsNullOrEmpty(_settings.WowLogsDir) && Directory.Exists(_settings.WowLogsDir) : (bool?)null,
+                games = _settings.Games ?? [],
             } : null,
         };
 

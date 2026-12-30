@@ -382,12 +382,18 @@ class DailyReport extends Command
                 $look = true;
                 $shown[] = $name($c).': '.$this->counted((int) $d['failedRounds'], 'round').' could not be sent, checked in '.$c->created_at->diffForHumans().'.';
             }
-            if (array_key_exists('logsFolder', $d) && ! $d['logsFolder']) {
+            if (($d['logsFolder'] ?? null) === false) {
                 $shown[] = $name($c).': the app has not found WoW\'s Logs folder.';
             }
             if ($newest && $c->app_version && version_compare($c->app_version, $newest, '<')) {
                 $shown[] = $name($c).' is on '.$c->app_version.', not '.$newest.' (it updates when WoW is closed).';
             }
+        }
+
+        // Which games people have on in the app, from the check-ins of 0.8.0 and later.
+        $on = $checkins->flatMap(fn ($c) => $c->data['games'] ?? [])->countBy()->sortDesc();
+        if ($on->isNotEmpty()) {
+            $shown[] = 'Games on this week: '.$on->map(fn ($n, $id) => (config("platform.games.{$id}.short") ?? $id).' '.$n)->implode(', ').'.';
         }
 
         $day = $checkins->where('created_at', '>=', $since);

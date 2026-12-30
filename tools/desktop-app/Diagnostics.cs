@@ -658,7 +658,10 @@ internal static class Diagnostics
         static void Wait(int ms) { var until = DateTime.Now.AddMilliseconds(ms); while (DateTime.Now < until) { Application.DoEvents(); Thread.Sleep(15); } }
         var said = new List<string>();
         var bad = 0;
-        foreach (var section in new[] { "Arena games", "Recording", "WoW Forever" })
+        var both = AppSettings.Load();
+        both.Games = Games.All.Select(g => g.Id).ToList();   // every section is there
+        both.Save();
+        foreach (var section in new[] { "Games", "Arena games", "Recording", "WoW Forever" })
         {
             using var form = new SettingsForm(AppSettings.Load(), section) { ShowInTaskbar = false };
             form.StartPosition = FormStartPosition.Manual;

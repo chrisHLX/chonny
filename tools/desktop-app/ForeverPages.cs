@@ -15,7 +15,7 @@ internal static class ForeverPages
     {
         var rows = new List<(string Label, string Value, bool Good)>
         {
-            ("Saving fights", settings.RecordForever ? "On" : "Off: turn it on in Settings > Recording", settings.RecordForever),
+            ("Saving fights", settings.RecordForever ? "On" : "Off: turn it on in Settings > WoW Forever", settings.RecordForever),
             ("WoW Forever", ForeverRecorder.ForeverRunning() ? "Open" : "Not running", ForeverRecorder.ForeverRunning()),
         };
         if (settings.RecordForever && ForeverRecorder.ForeverRunning())

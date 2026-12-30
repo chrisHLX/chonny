@@ -92,7 +92,7 @@ public sealed class ForeverRecorder : IDisposable
     /// <summary>Forever's finished logs off WoW's drive (ForeverLogKeeper), in the background: only while Forever is closed.</summary>
     private void KeepLogs()
     {
-        if (!_settings.MoveForeverLogs || Interlocked.Exchange(ref _keeping, 1) == 1) return;
+        if (!_settings.Plays(Games.Forever) || !_settings.MoveForeverLogs || Interlocked.Exchange(ref _keeping, 1) == 1) return;
         _ = Task.Run(() =>
         {
             try { if (!ForeverRunning()) ForeverLogKeeper.Run(_settings, _log); }
@@ -153,7 +153,7 @@ public sealed class ForeverRecorder : IDisposable
         if (_disposed || Interlocked.Exchange(ref _busy, 1) == 1) return;
         try
         {
-            if (!_settings.RecordForever)
+            if (!_settings.RecordForever || !_settings.Plays(Games.Forever))
             {
                 _file = null;
                 if (_bufferOn) await StopBufferAsync("recording Forever fights was turned off");

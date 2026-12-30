@@ -43,7 +43,8 @@ and named in the subject ("all clear" otherwise):
   sent about themselves (`app_reports`, `Api\CoachReportController`). The last day's problems (error
   lines from the app's Activity) and crashes by player and version, then from each app's newest
   check-in this week: a game read from a log but not answered by the website for over an hour, rounds
-  the last pass could not send, WoW's Logs folder not found, a version behind the one served. Network
+  the last pass could not send, WoW's Logs folder not found (only with Midnight on), a version behind the one served,
+  and from 0.8.0 how many apps have each game on. Network
   failures on the player's side are listed without asking for a look. Removes reports over 90 days old.
 - **In the last 24 hours:** new accounts by name, arena rounds and Forever scans by player, the last deploy.
 - **Game cards** (from 2026-12-02): by player, the cards opened in the last 24 hours, the tabs pressed on

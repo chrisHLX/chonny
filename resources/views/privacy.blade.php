@@ -166,8 +166,8 @@
                     <p>
                         So we can fix the app when it goes wrong on your PC, it sends us the problems it runs into (the
                         error lines from its Activity list, and a crash's error message) and once a day a short check-in:
-                        its version and Windows version, when it last found and last sent a game, and how many games are
-                        waiting to send. Folder paths have your Windows user name taken out, and nothing from your games,
+                        its version and Windows version, which games you have turned on in it, when it last found and last
+                        sent a game, and how many games are waiting to send. Folder paths have your Windows user name taken out, and nothing from your games,
                         your files or your screen is included. We keep these reports for 90 days. You can turn them off
                         in the app's Settings ("Send the app's problems to MindCollector").
                     </p>

@@ -50,6 +50,9 @@ class CoachReportController extends Controller
             'checkin.newestLog' => $date,
             'checkin.failedRounds' => ['nullable', 'integer', 'min:0', 'max:1000000'],
             'checkin.logsFolder' => ['nullable', 'boolean'],
+            // Which games are on in the app (0.8.0), by config/platform.php's ids.
+            'checkin.games' => ['nullable', 'array', 'max:10'],
+            'checkin.games.*' => ['string', 'max:20', 'regex:/^[a-z0-9]+$/'],
         ]);
         if ($v->fails()) {
             return response()->json(['status' => 'rejected', 'reason' => $v->errors()->first()], 422);
@@ -84,7 +87,9 @@ class CoachReportController extends Controller
                     'lastSent' => $c['lastSent'] ?? null,
                     'newestLog' => $c['newestLog'] ?? null,
                     'failedRounds' => (int) ($c['failedRounds'] ?? 0),
-                    'logsFolder' => (bool) ($c['logsFolder'] ?? false),
+                    // Null from an app without Midnight on: it has no WoW logs to find.
+                    'logsFolder' => isset($c['games']) && ! in_array('wow', $c['games'], true) ? null : (bool) ($c['logsFolder'] ?? false),
+                    'games' => isset($c['games']) ? array_values(array_unique($c['games'])) : null,
                 ],
             ]);
             $stored++;

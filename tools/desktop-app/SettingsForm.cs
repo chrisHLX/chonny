@@ -1,7 +1,7 @@
 namespace MindCollector.Desktop;
 
 /// <summary>
-/// Settings in five sections (0.7.0, 2026-12-28; before, eighteen in one long form with arena and Forever
+/// Settings in sections (five in 0.7.0; Games since 0.8.0, and a game's own section only while it's on) (0.7.0, 2026-12-28; before, eighteen in one long form with arena and Forever
 /// mixed). Every change is kept as it is made, so there is no Save button. A slider is kept once the mouse
 /// lets go, and a video limit below what is already on disk asks first, as it will delete videos.
 /// </summary>
@@ -11,7 +11,7 @@ internal sealed class SettingsForm : Form
     public sealed record Doors(Func<Task> Update, Action Activity, Action Website);
 
     private static readonly (string Name, string Glyph)[] Sections =
-        [("Account", "\uE77B"), ("Arena games", "\uE7FC"), ("Recording", "\uE714"), ("WoW Forever", "\uE909"), ("About", "\uE946")];
+        [("Account", "\uE77B"), ("Games", "\uE71D"), ("Arena games", "\uE7FC"), ("Recording", "\uE714"), ("WoW Forever", "\uE909"), ("About", "\uE946")];
 
     private readonly AppSettings _settings;
     private readonly Doors? _doors;
@@ -58,9 +58,24 @@ internal sealed class SettingsForm : Form
         Controls.Add(line);
         Controls.Add(nav);
 
+        ShowSections();
         _later.Tick += (_, _) => { if (MouseButtons == MouseButtons.None) Commit(); };
         FormClosing += (_, _) => Commit();
-        Open(Sections.Any(s => s.Name == section) ? section : "Account");
+        Open(Sections.Any(s => s.Name == section) && Offered(section) ? section : "Account");
+    }
+
+    /// <summary>A game's section goes with the game, and Recording with the last game that is recorded.</summary>
+    private bool Offered(string section) => section switch
+    {
+        "Games" or "Recording" => _settings.Games is { Count: > 0 },   // a new player picks on the first page
+        "Arena games" => _settings.Plays(Games.Wow),
+        "WoW Forever" => _settings.Plays(Games.Forever),
+        _ => true,
+    };
+
+    private void ShowSections()
+    {
+        foreach (var (name, item) in _nav) item.Visible = Offered(name);
     }
 
     // ------------------------------------------------------------------ the sections
@@ -75,6 +90,7 @@ internal sealed class SettingsForm : Form
         var rows = section switch
         {
             "Account" => Account(),
+            "Games" => GameRows(),
             "Arena games" => Arena(),
             "Recording" => Recording(),
             "WoW Forever" => Forever(),
@@ -103,9 +119,28 @@ internal sealed class SettingsForm : Form
             Row("Your account", connected ? "This PC is connected to MindCollector." : "Not connected yet. Your browser opens and does the rest.",
                 Press(connected ? "Connect again" : "Connect", () => { DialogResult = DialogResult.Retry; Close(); }, primary: !connected)),
             Row("Start with Windows", startHelp, starts),
-            Row("Send problem reports", "Errors, crashes and a daily check-in, so they can be fixed. Nothing from your games or files is sent.",
+            Row("Send problem reports", "Errors, crashes and a daily check-in, which also says which games you have on. Nothing from your games or files is sent.",
                 Toggle(_settings.ReportProblems, on => _settings.ReportProblems = on)),
         ];
+    }
+
+    /// <summary>Each game with its switch. The last one on can't be turned off: the app would have nothing to show.</summary>
+    private Control[] GameRows()
+    {
+        var on = Games.On(_settings);
+        var rows = Games.All.Select(g =>
+        {
+            var last = on.Count == 1 && on[0] == g;
+            var toggle = Toggle(on.Contains(g), yes =>
+            {
+                _settings.Games = Games.Known(yes ? [.. _settings.Games ?? [], g.Id] : (_settings.Games ?? []).Where(id => id != g.Id));
+                ShowSections();
+                Again();
+            });
+            if (last) toggle.Enabled = false;
+            return Row(g.Name, last ? g.Covers + " One game has to stay on." : g.Covers, toggle, badge: g);
+        });
+        return [.. rows, Row("Turning a game off", "Its pages go and the app stops working on it. Your games, videos and notes are kept, and so is any addon already in WoW.", new Control { Size = Size.Empty })];
     }
 
     private Control[] Arena() =>
@@ -128,8 +163,8 @@ internal sealed class SettingsForm : Form
         [
             Row("OBS Studio", installed ? "Installed. Setting it up again checks everything and makes a short test recording."
                 : "The app records with OBS, which is free. This installs it and sets it up for you.", obs),
-            Row("Record arena games", "Starts when you zone in and stops when the game ends.",
-                Toggle(_settings.RecordGames, on => { _settings.RecordGames = on; Again(); })),
+            .. _settings.Plays(Games.Wow) ? [Row("Record arena games", "Starts when you zone in and stops when the game ends.",
+                Toggle(_settings.RecordGames, on => { _settings.RecordGames = on; Again(); }))] : Array.Empty<Control>(),
             Row("Only record the game", "Uses an OBS Game Capture if your OBS scene shows the whole screen.",
                 Toggle(_settings.ObsGameCapture, on => _settings.ObsGameCapture = on)),
             Row("Only record WoW's sound", "Leaves out voice chat and music.",
@@ -237,7 +272,7 @@ internal sealed class SettingsForm : Form
     // ------------------------------------------------------------------ the pieces
 
     /// <summary>A setting: its name, what it does under it, and its control on the right.</summary>
-    private static Control Row(string title, string help, Control control, bool on = true, bool warn = false)
+    private static Control Row(string title, string help, Control control, bool on = true, bool warn = false, Game? badge = null)
     {
         var row = new TableLayoutPanel { Dock = DockStyle.Top, ColumnCount = 2, RowCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(0, 13, 0, 13) };
         row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -249,7 +284,13 @@ internal sealed class SettingsForm : Form
         if (!on) control.Enabled = false;
         row.Controls.Add(control, 1, 0);
         row.SetRowSpan(control, 2);
-        row.Paint += (_, e) => { using var pen = new Pen(Theme.Line); e.Graphics.DrawLine(pen, 0, row.Height - 1, row.Width, row.Height - 1); };
+        if (badge != null) row.Padding = new Padding(50, 13, 0, 13);
+        row.Paint += (_, e) =>
+        {
+            using var pen = new Pen(Theme.Line);
+            e.Graphics.DrawLine(pen, 0, row.Height - 1, row.Width, row.Height - 1);
+            if (badge != null) Games.DrawBadge(e.Graphics, badge.Id, new Rectangle(0, (row.Height - 38) / 2, 34, 38), badge.Colour);
+        };
         return row;
     }
 
@@ -410,11 +451,11 @@ internal sealed class SettingsForm : Form
             bool Ask(string question) => (bool)Invoke(() => MessageBox.Show(this, question, "MindCollector: OBS",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes);
             void Progress(string line) => BeginInvoke(() => { _status.Text = line; _status.ForeColor = Theme.Muted; });
-            var forever = _settings.RecordForever;
+            var forever = _settings.RecordForever && _settings.Plays(Games.Forever);
             var outcome = await Task.Run(() => ObsCheck.SetUpAndTestAsync(_settings, forever, Ask, Progress, CancellationToken.None));
             if (outcome.Ready)
             {
-                _settings.RecordGames = true;
+                if (_settings.Plays(Games.Wow)) _settings.RecordGames = true;
                 Commit();
                 _status.Text = "Ready: " + string.Join(" ", outcome.Lines.Where(l => l.StartsWith("Arena") || l.StartsWith("Forever") || l.StartsWith("WoW isn't")));
                 _status.ForeColor = Theme.Won;

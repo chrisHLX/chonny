@@ -59,6 +59,25 @@ class CoachReportTest extends TestCase
         $this->assertSame('2026-12-24 09:00:05', AppReport::where('kind', 'checkin')->sole()->data['lastSent']);
     }
 
+    /** 0.8.0 says which games are on; one without Midnight has no WoW logs to find. */
+    public function test_the_check_in_keeps_which_games_are_on(): void
+    {
+        $key = User::factory()->create()->issueCoachToken();
+        $send = fn (array $checkin) => $this->report($key, ['appVersion' => '0.8.0', 'checkin' => $checkin]);
+
+        $send(['games' => ['wow', 'forever'], 'logsFolder' => false])->assertOk();
+        $data = AppReport::where('kind', 'checkin')->latest('id')->first()->data;
+        $this->assertSame(['wow', 'forever'], $data['games']);
+        $this->assertFalse($data['logsFolder']);
+
+        $send(['games' => ['forever'], 'logsFolder' => null])->assertOk();
+        $data = AppReport::where('kind', 'checkin')->latest('id')->first()->data;
+        $this->assertSame(['forever'], $data['games']);
+        $this->assertNull($data['logsFolder']);
+
+        $send(['games' => ['<script>']])->assertStatus(422);
+    }
+
     /** The body the app itself sent (`--report-once`, 0.6.50, caught on 2026-12-24), as it is. */
     public function test_the_apps_own_report_is_taken_as_sent(): void
     {
@@ -106,6 +125,19 @@ class CoachReportTest extends TestCase
             ->expectsOutputToContain('Crash: Muroto (0.6.50): InvalidOperationException: Collection was modified')
             ->expectsOutputToContain('Muroto (0.6.50): found a game in the log 3 hours ago but last sent one 2 days ago.')
             ->expectsOutputToContain('Muroto (0.6.50): 5 rounds could not be sent')
+            ->assertSuccessful();
+    }
+
+    public function test_the_daily_check_says_which_games_are_on_and_looks_for_wow_logs_only_with_midnight_on(): void
+    {
+        Http::fake(['*' => Http::response('ok')]);
+        Mail::fake();
+        $forever = User::factory()->create(['name' => 'Sean']);
+        AppReport::create(['user_id' => $forever->id, 'kind' => 'checkin', 'app_version' => '0.8.0', 'data' => ['games' => ['forever'], 'logsFolder' => null]]);
+
+        $this->artisan('ops:daily-report', ['--dry-run' => true])
+            ->expectsOutputToContain('Games on this week: ')
+            ->doesntExpectOutputToContain('logs folder')
             ->assertSuccessful();
     }
 
