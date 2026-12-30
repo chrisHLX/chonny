@@ -120,7 +120,7 @@ internal sealed class MainForm : Form
         BuildLayout();
         BuildTray();
 
-        _timer.Tick += async (_, _) => await TickAsync();
+        _timer.Tick += async (_, _) => await GuardedAsync(TickAsync);
         Shown += async (_, _) => await StartAsync();
         FormClosing += (_, e) =>
         {
@@ -354,7 +354,7 @@ internal sealed class MainForm : Form
         _view.CoreWebView2.NavigationCompleted += (_, _) => { if (_tab == "This game") { _sentVersion = -1; SendLiveState(); } };
         CheckAddon();
         _notes.ImportDevNotes();
-        _liveTimer.Tick += async (_, _) => await LiveTickAsync();
+        _liveTimer.Tick += async (_, _) => await GuardedAsync(LiveTickAsync);
         _liveTimer.Start();
 
         // Once after an update that has something to say, in place of the newest game; it stays until one is picked.
@@ -700,6 +700,30 @@ internal sealed class MainForm : Form
             catch (Exception e) { said.Add($"Could not install the {addon.Title}: {e.Message}"); }
         }
         return said.Count == 0 ? "Your addons are up to date." : string.Join(" ", said);
+    }
+
+    /// <summary>What each timer's check last failed on, so it is logged once.</summary>
+    private readonly Dictionary<string, string> _tickProblems = [];
+
+    /// <summary>
+    /// A timer's check, where one that fails is skipped and the next tried as usual. On 31 Dec 2026 a PC with
+    /// no memory left for a moment (Windows could not list its programs) was reported as a crash, with a
+    /// message box over whatever was open. The same problem is logged once until a check works again.
+    /// </summary>
+    private async Task GuardedAsync(Func<Task> tick)
+    {
+        try
+        {
+            await tick();
+            _tickProblems.Remove(tick.Method.Name);
+        }
+        catch (Exception e)
+        {
+            var problem = Reporter.InOurCode(e) is { } where ? $"{e.Message} ({e.GetType().Name} in {where})" : $"{e.Message} ({e.GetType().Name})";
+            if (_tickProblems.GetValueOrDefault(tick.Method.Name) == problem) return;
+            _tickProblems[tick.Method.Name] = problem;
+            Log($"Could not finish a check, trying again: {problem}");
+        }
     }
 
     private async Task TickAsync()

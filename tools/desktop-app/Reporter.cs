@@ -85,9 +85,15 @@ public sealed class Reporter
                 _pending[key] = e = new Entry { Kind = kind, Message = message, First = first };
             }
             e.Count += count;
-            e.Last = last;
+            // a batch that could not be sent comes back after newer ones were counted
+            if (first < e.First) e.First = first;
+            if (last > e.Last) e.Last = last;
         }
     }
+
+    /// <summary>The first of the app's own methods in an exception's trace, to say where in a one-line report; null when there is none.</summary>
+    public static string? InOurCode(Exception e) =>
+        Regex.Match(e.StackTrace ?? "", @"MindCollector\.Desktop\.([\w.]+)") is { Success: true } m ? m.Groups[1].Value : null;
 
     /// <summary>As the app goes down with an exception nothing caught: kept for the next start.</summary>
     public static void WriteCrash(Exception e)

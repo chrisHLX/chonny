@@ -85,7 +85,7 @@ beside WoW, with its own tab, pages and menu.
 |---|---|---|
 | Units and buildings, quizzes, how do you play | Website, live | Nothing |
 | Health, damage, range and speed on the unit page | Website | A new extraction from an installed game |
-| Replay reviews, your games together | Website, built 2026-12-30 | Chriso's yes to go live |
+| Replay reviews, your games together | Website, live 2026-12-31 | Nothing |
 | Against stronger players | Website | Replays from players a league or two up |
 | Replays picked up when a game ends | Desktop app | Reviews right on the website first, and Chriso's yes |
 

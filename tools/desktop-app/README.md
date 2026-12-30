@@ -696,6 +696,8 @@ tell an app that stopped sending from a player who stopped playing. `Reporter` s
 - **Crashes:** an exception nothing caught (the window's thread, another thread, a task nobody waited
   for) goes to `crash.json` as it happens, and is sent on the next tick or the next start. On the
   window's thread the app now says so in a box and carries on, as WinForms' own Continue did.
+  From 0.7.1 the two timers' checks no longer end there: one that fails is logged once and tried again
+  (`MainForm.GuardedAsync`; a PC briefly out of memory had been reported as a crash).
 - **A check-in, once a day:** the app's and Windows' versions, when a round was last read from a log
   (`LastFoundUtc`) and last answered by the website (`LastSentUtc`), the newest log's time, the rounds
   the last pass could not send, whether WoW's Logs folder is found.
