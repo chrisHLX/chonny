@@ -209,7 +209,8 @@
 # real PvP duration, not derived from the raw column, same discipline as every other
 # pvp_duration_seconds entry in this file) — "no CD" per the user, consistent with Rake itself
 # being a spammable combo-point builder with no cooldown of its own.
-163505 | Stun | | | | 3.0 | | 1 |  | |||  Rake (While Stealthed) (requires_stealth added 2026-08-23 — only stuns while the caster is stealthed, no target-combat-state gate like Sap's, so requires_target_out_of_combat is left blank here.)
+# 2026-12-31: now 4.0. The logs show the stun running 4s at full length and the user agreed ("probably 4").
+163505 | Stun | | | | 4.0 | | 1 |  | |||  Rake (While Stealthed) (requires_stealth added 2026-08-23 — only stuns while the caster is stealthed, no target-combat-state gate like Sap's, so requires_target_out_of_combat is left blank here.)
 157981 | Knockback | | | |  | ||| |||  Blast Wave
 157997 | Root | | 1 | | 2  | ||| |||  Ice Nova
 160065 | Slow | | | |  | ||| |||  Tendon Rip (desc=Special Ability)
@@ -270,7 +271,9 @@
 334275 | Slow | | | | 12.0  | ||| |||  Curse of Exhaustion
 344867 | Stun | | | |  | ||| |||  Chaos Nova
 179057 | Stun | | | | 3.0 | ||| |||  Chaos Nova (the REAL displayed copy — resolved via TalentNodeEntry + verified_override for Havoc/Vengeance, source=talent/class tree. 344867 above is a same-named baseline-only duplicate, never actually reachable on any spec's display, so its own tag was never wrong, just inert — this line is the one that fixes the live bug: an AoE stun with no dr_category was falling into Offensive Cooldowns via categorize()'s damage-effect signal instead of showing under Crowd Control. pvp_duration_seconds=3.0 confirmed by the domain expert directly, matches the spell's own stored duration_seconds exactly.)
-1234195 | Stun | | | | 2.0 | ||| |||  Void Nova — Devourer Demon Hunter's AoE stun nuke, 45s CD. Structurally the same shape as Chaos Nova directly above (School Damage + a Stun effect), and it had the same bug: no dr_category, so categorize()'s damage-effect signal won and it showed only under Offensive Cooldowns, never under Crowd Control. Found 2026-09-06 by scanning every selected, non-passive spell with a real hard-CC effect but no dr_category and no CC category — 3 hits, of which this was the only genuine miss (Metamorphosis correctly stays Offensive: its own text says players are DAZED, not stunned; Ice Block's 'Stun' effect is its self-lockout). pvp_duration_seconds=2.0 confirmed by the domain expert, matches its own description text ("stunning your target and all nearby enemies for 2 sec") and stored duration_seconds.
+# Void Nova, 2026-12-31: now 4.0. The logs show 4s at full length and the user agreed ("probably 4"),
+# which replaces the 2.0 described at the end of the line below.
+1234195 | Stun | | | | 4.0 | ||| |||  Void Nova — Devourer Demon Hunter's AoE stun nuke, 45s CD. Structurally the same shape as Chaos Nova directly above (School Damage + a Stun effect), and it had the same bug: no dr_category, so categorize()'s damage-effect signal won and it showed only under Offensive Cooldowns, never under Crowd Control. Found 2026-09-06 by scanning every selected, non-passive spell with a real hard-CC effect but no dr_category and no CC category — 3 hits, of which this was the only genuine miss (Metamorphosis correctly stays Offensive: its own text says players are DAZED, not stunned; Ice Block's 'Stun' effect is its self-lockout). pvp_duration_seconds=2.0 confirmed by the domain expert, matches its own description text ("stunning your target and all nearby enemies for 2 sec") and stored duration_seconds.
 347008 | | | | 1 |  | ||| |||  Axe Toss (desc=Special Ability)
 351338 | | | | 1 |  | ||| |||  Quell
 356084 | Slow | | | | 2  | ||| |||  Blaze of Light

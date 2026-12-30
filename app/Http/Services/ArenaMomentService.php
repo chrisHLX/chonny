@@ -90,8 +90,8 @@ class ArenaMomentService
      * Reading 703 as control put a healer "locked out" for the whole bleed: one 111-second game
      * showed 82 seconds of lockout on a Priest, and 34 with the bleed left out. No other lockout
      * spell's aura is a different effect from its control. The next furthest from their curated
-     * lengths (Void Nova, the Rake stun) run a second or two over, which is a question about the
-     * curated number, not about what the aura is. So this is a list of one, by measurement.
+     * lengths were Void Nova and the Rake stun, whose curated numbers were short (both 4.0 since
+     * 2026-12-31). So this is a list of one, by measurement.
      *
      * The curated line is correct and stays (rule 6); only the aura reading skips it.
      */
