@@ -20,6 +20,62 @@ Baneling), so "what can it hit" is not asked of them; the Baneling's morph from 
 missing (added in `roster.json`); the Ravager's requirement reads as a Hatchery. High Templar and
 Dark Templar build times are not asked until a new extraction settles them.
 
+## Replay reviews (`/sc2/review`, 2026-12-30)
+
+Chriso: "design this one, what you think players should see in order to improve". **Read, measured and kept in the player's
+own browser** (`resources/js/sc2`): nothing is uploaded, the server only serves the page.
+
+| File | What it does |
+|---|---|
+| `bz2.js`, `replay.js` | Open the archive and read `details` and `tracker.events`. Both name their own types, so no per-patch protocol table is needed (checked on 5.0.14 and 5.0.17). Clicks and camera do need one, and are not read. |
+| `review.js` | The measures, the fights, the lead, when it was decided, build orders |
+| `builds.js`, `builds.json` | The popular builds, which one a player is nearest to, where they left it, and what the other side did that needed an answer |
+| `order.js`, `orders.json` | The full order of each popular build, reading a build a player writes or pastes, and holding one against a game step by step |
+| `ui.js` | The page's look: our own drawn icons for units, buildings and upgrades (coloured by the job they do), race emblems, panels, pills, rings and folds |
+| `shelf.js` | Keeps the last 60 replay files in IndexedDB; walks a connected folder (Chrome and Edge) |
+| `page.js` | Draws it. Every name and map goes through `esc()` |
+| `units.json` | Costs, times and names: `node tools/sc2/replay-units.mjs` after the tech tree changes |
+
+**What it shows and why.** One habit to practise, then the times in your own games. A habit is a share of *chances* (docs/plays.md), in the
+order they feed each other: workers (Zerg: larvae), supply, money, fights taken while outnumbered. The first one under its goal, with
+enough chances, is the one to practise. A game is one timeline: who was ahead, each fight, and each stall on the same clock.
+
+**Before and after a fight.** Every army unit of the players who were in it (lost or killed something), a second before the first death and a second
+after the last. The fights habit uses the same figures, so an ally who was elsewhere no longer counts. A replay doesn't say what stood close by, and the page says so.
+
+**Popular builds** (25: 6 Terran, 9 Zerg, 10 Protoss). Every time is from a published guide (Spawning Tool, one from sc2buildorders.com), named and linked on the build's page. Names and descriptions are ours.
+**A step with no published time has `null`, never a guess:** only whether it was built counts. Read them again after a balance patch.
+Seven have no full guide (Mutalisks, Hydralisks, charging Zealots, Immortals and Colossi, four Gateways, cannon rush, one base Stargate): the page says so, and only the opening is timed, from a guide that opens
+the same way (the cannon rush has no times). `by`, `not` and `order` limits are round numbers set by hand. Guides from 5.0.16 can't be used: games began with 8 workers.
+**No vespene.gg data.** The first version used its usual times and orders. Its terms (section 5, in effect 2026-10-30) rule out bulk collecting and automated tools without written permission, so all of it was
+taken out on 2026-12-31 before going live. Spawning Tool has no terms on reuse; it invites people to ask for its data. With permission from either, "usual in ranked games" could come back.
+How the match works, all set by hand on 27 real games: compared at the player's own pace (up to 1.6 times slower), marks count three times, tech that isn't in the build and
+the wrong order count against it. 75 and up is "following", 55 is "close", under that it's their own build. A build none of whose marks were built is never named.
+Patch 5.0.16 started games with 8 workers: those replays are read, but not compared.
+
+**The look** (2026-12-31, Chriso: "still looks like it hasn't been styled"). No native dropdowns: a handful of choices is a pill row, and a build is picked from a panel with icons, a search box and how
+closely each one matches the game. Every icon is our own drawing, with no game art. Charts give their numbers under the pointer or finger.
+
+**The full order, and your own builds** (2026-12-31, Chriso: "the actual builds are optimised at each step and timing"). `orders.json` has every step of each build as text
+("19 1:28 Orbital Command"), and `order.js` reads it. Each is a written guide with its author and patch;
+where a source stops, so does the order, and the page says so. A build a player types, pastes or saves from any player's opening is the same text and is compared the same way.
+Those stay in the browser with the replays, and "Remove all my games" leaves them. Lines we can't read are shown, never dropped quietly. A player can pick what a game is compared with, or practise one build across all their games.
+**Openings are judged to the second, up to 5:00 (`FLUID`); after that a step only counts for being built.** On time is within 6 seconds plus a tenth of the step's time, set by hand. The step pointed out is the first one well behind, because what follows is late because of it.
+The guides are other people's: always credited and linked, and one comes off if its author asks.
+
+**"When you should have changed"** needs damage: a threat (Dark Templar, cloaked Banshees, Lurkers, big air, an early attack) is only called late when it killed 300 or more before
+the answer was ready, from what the replay says killed each unit. A second base 75 seconds after theirs is the one exception. Whether it was scouted isn't in a replay.
+
+**Facts settled on 29 real replays:** `PlayerStats` is written every 160 loops, **7.14 seconds**, not ten; income is a minute's worth at Faster (added up over
+a game it comes within a few percent of what was spent; less close against AI that gets extra). A trained unit names the building that made it, so an idle base is
+exact to the second; a warped-in unit doesn't. Results are 1 win, 2 loss, 0 unknown.
+
+**Not measured, so not claimed:** the goals (`GOALS`) are set by hand; "others in your games" is measured, but those people are matched to you.
+Scouting, control groups and camera need the clicks. Idle warpgates can't be seen. Army is everything the players in a fight owned, not what reached it.
+
+**Next:** real goals by race and league, which needs replays from stronger players (or players agreeing to send their numbers).
+The folder a player connects is the same one the desktop app would watch.
+
 ## Release plan (2026-12-29, Chriso)
 
 **The website first; nothing about SC2 in the desktop app until this says so.** `/sc2` is a part of MindCollector
@@ -29,8 +85,8 @@ beside WoW, with its own tab, pages and menu.
 |---|---|---|
 | Units and buildings, quizzes, how do you play | Website, live | Nothing |
 | Health, damage, range and speed on the unit page | Website | A new extraction from an installed game |
-| Replay reviews | Website: drop in a `.SC2Replay` | A few real replays to build and check against |
-| Your games compared, session by session | Website | Enough replays from different players |
+| Replay reviews, your games together | Website, built 2026-12-30 | Chriso's yes to go live |
+| Against stronger players | Website | Replays from players a league or two up |
 | Replays picked up when a game ends | Desktop app | Reviews right on the website first, and Chriso's yes |
 
 ## The card's picture (2026-12-29)

@@ -39,6 +39,14 @@ class PlatformController extends Controller
         ]);
     }
 
+    /** Replay reviews. The replays are read in the browser (resources/js/sc2), so there is nothing to look up. */
+    public function sc2Review()
+    {
+        PageViewEvent::log('sc2_review');
+
+        return view('sc2.review', ['color' => config('platform.games.sc2.color')]);
+    }
+
     /** The games shown on the home and in the sidebar's switcher (config `listed`, true unless set). */
     public static function listed(): array
     {

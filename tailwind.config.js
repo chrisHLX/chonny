@@ -7,6 +7,7 @@ export default {
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
         './resources/views/**/*.blade.php',
+        './resources/js/**/*.js',
         // config/spell_display.php holds the category / DR-category badge maps. Those class
         // names used to be copy-pasted into the blades and so were picked up by the scan above;
         // consolidating them into a config file put them somewhere Tailwind does not look by

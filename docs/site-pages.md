@@ -342,6 +342,8 @@
   what an attack hits), every question built from `data/sc2/techtree.json` (the game's own data
   at 5.0.14, sc2-techtree, MIT) brought up to 5.0.17 by `data/sc2/roster.json`'s corrections, each
   from Blizzard's notes. Tracked as `sc2_quiz`, `sc2_quiz_play` (slot `race:level`).
+- `/sc2/review` (**Replay reviews**, 2026-12-30): a player's `.SC2Replay` files read, measured and kept in their own browser
+  (`resources/js/sc2`, tests `npm test`). What it shows, why, and its limits: `docs/sc2/plan.md`. Tracked as `sc2_review` (opens only).
 - `/sc2/diagnostic`, `/lol/diagnostic` (**How do you play?**, rebuilt 2026-12-29; `Quizzes\PlaystylePlay`,
   `App\Quiz\Playstyle`, `data/playstyle/`). Pick a race or role, then ten questions with no right answer,
   some of them only for that race or role. The site works the style out itself: four scales, the first two

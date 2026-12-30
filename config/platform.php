@@ -53,16 +53,16 @@ return [
             'cover' => '/images/sc2/card.webp',
             'cover_whole' => true,
             'notice' => 'StarCraft II screenshot © Blizzard Entertainment, Inc. All rights reserved. StarCraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries. MindCollector is a free fan site and is not affiliated with or endorsed by Blizzard Entertainment.',
-            'now_title' => 'Units and Quizzes',
+            'now_title' => 'Open Now',
             // Open already, before the rest (2026-10-18), each at a route of the game's own.
             'now' => [
+                ['title' => 'Replay reviews', 'body' => 'Drop in your replays and see what to practise next, with the times in your own games to go and look at.', 'route' => 'sc2-review', 'cta' => 'Review a game'],
                 ['title' => 'Units and buildings', 'body' => 'What everything costs, how long it takes, and the quickest way to get to it from your first base.', 'route' => 'sc2-units', 'cta' => 'Look one up'],
                 ['title' => 'Unit and tech quizzes', 'body' => 'Terran, Protoss and Zerg: costs, supply, build times, the tech tree and what each unit can hit, from the game\'s own data.', 'route' => 'sc2-quiz', 'cta' => 'Take a quiz'],
                 ['title' => 'How do you play?', 'body' => 'Pick your race, then ten questions about the choices you make on the ladder. There are no right answers, and you find out what kind of player you are.', 'route' => 'sc2-diagnostic', 'cta' => 'Start'],
             ],
             'coming' => [
-                ['title' => 'Replay reviews', 'body' => 'Drop in your replays and get each game broken down: your build against the clock, workers and army over time, supply blocks, and where the game was won or lost.'],
-                ['title' => 'See what to improve', 'body' => 'Your games compared with the players you face, and each session against the ones before.'],
+                ['title' => 'Against stronger players', 'body' => 'Your habits next to players of your race a league or two above you.'],
             ],
         ],
         'lol' => [
