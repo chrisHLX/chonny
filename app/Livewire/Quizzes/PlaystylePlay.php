@@ -24,6 +24,9 @@ class PlaystylePlay extends Component
     #[Locked]
     public ?int $resultId = null;
 
+    /** Just finished, so the result opens with the replay. Not public: it lasts for one answer from the site. */
+    protected bool $fresh = false;
+
     public function mount(string $game): void
     {
         Playstyle::for($game);   // 404 for a game with no questions
@@ -74,6 +77,7 @@ class PlaystylePlay extends Component
         ]);
         session(["playstyle.{$this->game}" => $result->id]);
         $this->resultId = $result->id;
+        $this->fresh = true;
         PageViewEvent::log("{$this->game}_diagnostic", null, null, "done:{$result->style}");
 
         return true;
@@ -138,6 +142,8 @@ class PlaystylePlay extends Component
             'result' => $result,
             'style' => $result ? $data['styles'][$result->style] : null,
             'because' => $result ? Playstyle::because($this->game, $result->role, $result->answers, $result->readings ?? []) : [],
+            'fresh' => $this->fresh,
+            'path' => $result ? Playstyle::path($this->game, $result->role, $result->answers, $result->readings ?? [], $result->scales) : [],
             'own' => $result ? Playstyle::own($this->game, $result->role, $result->answers, $result->readings ?? []) : [],
         ])->layout('layouts.app', [
             'title' => "How Do You Play {$info['name']}? | MindCollector",

@@ -236,3 +236,41 @@ it('forgets what was typed after 30 days and keeps the result', function () {
     expect($old->answers[0])->toBe('')->and($old->answers[1])->toBe(0)->and($old->readings)->toBe([0 => ['tempo' => 2]])->and($new->answers[0])->toBe('my words');
     $this->withSession(['playstyle.sc2' => $old->id])->get('/sc2/diagnostic')->assertOk()->assertSee('How we read your own answers');
 });
+
+it('asks with maps, sliders and clocks that offer the same four options as the list', function () {
+    foreach (everyRole() as [$game, $role]) {
+        $kinds = [];
+        foreach (Playstyle::questions($game, $role) as $q) {
+            $play = $q['play'] ?? ['type' => 'list'];
+            $kinds[] = $play['type'];
+            if ($play['type'] === 'map') {
+                expect($play['spots'])->toHaveCount(4)->and(view()->exists("livewire.quizzes.scenes.{$play['scene']}"))->toBeTrue();
+                foreach ($play['spots'] as $i => [$x, $y, $label]) {
+                    expect(min($x, $y))->toBeGreaterThanOrEqual(10)->and(max($x, $y))->toBeLessThanOrEqual(90)->and(mb_strlen($label))->toBeLessThanOrEqual(16);
+                    foreach (array_slice($play['spots'], $i + 1) as [$x2, $y2]) {
+                        expect(hypot($x - $x2, $y - $y2))->toBeGreaterThan(18, "{$game} {$q['id']}: two spots too close to tap apart");
+                    }
+                }
+            } elseif ($play['type'] === 'slider') {
+                expect(collect($play['order'])->sort()->values()->all())->toBe([0, 1, 2, 3])->and($play['ends'])->toHaveCount(2);
+                // From holding back at one end to going in at the other.
+                $tempo = array_map(fn ($n) => $q['options'][$n][1]['tempo'] ?? 0, $play['order']);
+                expect($tempo[0])->toBeLessThan($tempo[3], "{$game} {$q['id']}");
+            }
+        }
+        $count = array_count_values($kinds);
+        expect($count['map'])->toBe(4, "{$game} {$role}")->and($count['slider'])->toBeGreaterThanOrEqual(1)->and($count['clock'])->toBe(2);
+    }
+});
+
+it('replays the answers from the middle to where the result says', function () {
+    mt_srand(5);
+    foreach (everyRole() as [$game, $role]) {
+        $answers = array_map(fn () => mt_rand(0, 3), range(1, 10));
+        $answers[3] = 'words nobody could read';
+        $scales = Playstyle::scales($game, $role, $answers);
+        $path = Playstyle::path($game, $role, $answers, [], $scales);
+        expect($path)->toHaveCount(11)->and($path[0])->toBe(['x' => 50.0, 'y' => 50.0])->and($path[4])->toBe($path[3])
+            ->and($path[10]['x'])->toEqualWithDelta(Playstyle::spread($scales['tempo']), 0.6)->and($path[10]['y'])->toEqualWithDelta(Playstyle::spread($scales['plan']), 0.6);
+    }
+});

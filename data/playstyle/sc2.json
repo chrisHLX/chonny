@@ -1,5 +1,5 @@
 {
-  "_about": "StarCraft II's 'How do you play?' (/sc2/diagnostic, App\\Quiz\\Playstyle). Eight questions for everyone and two for the race picked. Each answer moves you on up to four scales, -2 to 2: tempo (wait to force), plan (your plan to reading them), risk (safe to gamble), split (one army to many places). Nothing here is right or wrong, so a question asks for a choice and never tests a fact. After an edit run PlaystyleTest: it checks that no style is easier to land on than another.",
+  "_about": "StarCraft II's 'How do you play?' (/sc2/diagnostic, App\\Quiz\\Playstyle). Eight questions for everyone and two for the race picked. Each answer moves you on up to four scales, -2 to 2: tempo (wait to force), plan (your plan to reading them), risk (safe to gamble), split (one army to many places). Nothing here is right or wrong, so a question asks for a choice and never tests a fact. After an edit run PlaystyleTest: it checks that no style is easier to land on than another. `play` is how a question is asked, and never changes what an answer counts for: a map (`spots` are the four options in order, as [x, y, label] out of 100), a slider (`order` runs the options from one end to the other) or a clock. Without one it's a list.",
   "pick": "Which race do you play?",
   "roles": {
     "terran": {"name": "Terran"},
@@ -34,52 +34,52 @@
       ["Scan their base and decide what to make next.", {"plan": 2}],
       ["Save it, in case I need a scan for something cloaked.", {"risk": -2, "tempo": -1}],
       ["Drop a MULE and send some Marines over to find out.", {"tempo": 2, "risk": 1}]]},
-    {"id": "ramp", "q": "Your big early attack reaches their ramp and it's better defended than you expected. What now?", "options": [
+    {"id": "ramp", "q": "Your big early attack reaches their ramp and it's better defended than you expected. What now?", "play": {"type": "map", "scene": "bases", "from": [46, 56], "marks": [["enemy", 72, 28, null], ["enemy", 78, 32, null]], "spots": [[82, 20, "Commit"], [62, 42, "Poke at it"], [20, 80, "Pull back"], [52, 12, "Another way in"]]}, "options": [
       ["Commit everything. I've already paid for these units.", {"tempo": 2, "risk": 2}],
       ["Poke at it for a gap before I decide.", {"plan": 2, "risk": -1}],
       ["Pull back and build up my economy instead.", {"tempo": -2, "risk": -1}],
       ["Find another way in, away from the ramp.", {"split": 2, "plan": 1}]]},
-    {"id": "lost_army", "q": "You lose your first army in a bad attack, but your economy is fine. What is your first instinct?", "options": [
+    {"id": "lost_army", "q": "You lose your first army in a bad attack, but your economy is fine. What is your first instinct?", "play": {"type": "clock"}, "options": [
       ["Scout what they do next and get ready for it.", {"plan": 2, "risk": -1}],
       ["Build some static defence and stay home until I've rebuilt.", {"tempo": -2, "risk": -2}],
       ["Harass their workers so they can't follow it up.", {"tempo": 1, "split": 2, "risk": 1}],
       ["Get back on my build. The army I planned is still coming.", {"plan": -2}]]},
-    {"id": "tech", "q": "You scout tech you've never practised against. What do you do?", "options": [
+    {"id": "tech", "q": "You scout tech you've never practised against. What do you do?", "play": {"type": "clock"}, "options": [
       ["Change what I'm building right away.", {"plan": 2}],
       ["Attack before it finishes.", {"tempo": 2, "risk": 1}],
       ["Keep scouting until I know what it's for.", {"plan": 1, "risk": -2, "tempo": -1}],
       ["Carry on. My build can handle most things.", {"plan": -2, "risk": 1}]]},
-    {"id": "even", "q": "Mid-game, and your armies are about even. What are you waiting for?", "options": [
+    {"id": "even", "q": "Mid-game, and your armies are about even. What are you waiting for?", "play": {"type": "slider", "ends": ["Wait", "Attack"], "order": [1, 0, 2, 3]}, "options": [
       ["Their army to be in a bad spot. Then I go straight in.", {"plan": 2, "tempo": 1}],
       ["The upgrade or units I've been building toward.", {"tempo": -2, "plan": -1, "risk": -1}],
       ["A chance to hit a second place, so they have to split up.", {"split": 2, "tempo": 1}],
       ["Nothing. I'm attacking before they get stronger.", {"tempo": 2, "risk": 1, "split": -1}]]},
-    {"id": "drop", "q": "Your drop lands in an empty mineral line and their army is far away. What is the rest of your army doing?", "options": [
+    {"id": "drop", "q": "Your drop lands in an empty mineral line and their army is far away. What is the rest of your army doing?", "play": {"type": "map", "scene": "bases", "from": [32, 62], "marks": [["ally", 90, 10, "Your drop"], ["enemy", 26, 34, "Their army"]], "spots": [[66, 42, "Hit the front"], [46, 54, "Wait and see"], [18, 80, "Stay home"], [52, 86, "Take a base"]]}, "options": [
       ["Attacking at the front, so they have to choose.", {"tempo": 2, "risk": 1}],
       ["Moving once I see which way they go.", {"plan": 2, "split": 1}],
       ["Staying home in case they hit back.", {"risk": -2, "split": -1, "tempo": -1}],
       ["Covering another base I'm taking while they're busy.", {"tempo": -2, "plan": -1}]]},
-    {"id": "loaded", "for": ["terran"], "q": "Your Medivacs are on the way to their base when their army moves out toward your third. What do you do?", "options": [
+    {"id": "loaded", "for": ["terran"], "q": "Your Medivacs are on the way to their base when their army moves out toward your third. What do you do?", "play": {"type": "map", "scene": "bases", "from": [62, 30], "marks": [["enemy", 56, 68, "Their army"]], "spots": [[84, 16, "Carry on"], [30, 84, "All go home"], [42, 42, "Send one in"], [80, 64, "Land behind"]]}, "options": [
       ["Carry on. They'll have to go back for it.", {"risk": 2, "split": 2}],
       ["Turn round and defend with everything.", {"risk": -2, "split": -2}],
       ["Send one in and bring the others home.", {"split": 1, "plan": 1}],
       ["Land behind their army and fight it from both sides.", {"tempo": 2, "split": -1}]]},
-    {"id": "oracle", "for": ["protoss"], "q": "Your first Oracle gets to their mineral line and there's already some defence. What do you do?", "options": [
+    {"id": "oracle", "for": ["protoss"], "q": "Your first Oracle gets to their mineral line and there's already some defence. What do you do?", "play": {"type": "map", "scene": "bases", "from": [62, 44], "marks": [["enemy", 92, 10, null], ["enemy", 92, 22, null]], "spots": [[80, 18, "Go in"], [18, 80, "Fly home"], [54, 20, "Stay nearby"], [84, 52, "Other base"]]}, "options": [
       ["Go in anyway and take what I can.", {"risk": 2, "tempo": 1}],
       ["Look at what they have and fly home with it alive.", {"risk": -2, "plan": 1}],
       ["Leave it nearby, so they have to keep something there.", {"split": 1, "tempo": -1}],
       ["Try one of their other bases.", {"split": 2, "tempo": 1}]]},
-    {"id": "mutas", "for": ["zerg"], "q": "Your Mutalisks reach their base and most of their mineral lines have some anti-air. What do you do?", "options": [
+    {"id": "mutas", "for": ["zerg"], "q": "Your Mutalisks reach their base and most of their mineral lines have some anti-air. What do you do?", "play": {"type": "map", "scene": "bases", "from": [60, 50], "marks": [["enemy", 92, 10, null], ["enemy", 92, 22, null]], "spots": [[80, 18, "Dive in"], [84, 52, "Keep moving"], [18, 80, "Go home"], [54, 26, "Stay close"]]}, "options": [
       ["Dive in and take workers anyway.", {"risk": 2, "tempo": 1}],
       ["Pick off whatever isn't covered and keep moving.", {"split": 2, "plan": 1}],
       ["Bring them home to fight with the rest of my army.", {"split": -2, "risk": -1}],
       ["Keep them close by, so their army can't leave.", {"tempo": -2, "split": 1}]]},
-    {"id": "behind", "q": "They have the better economy, but your army is stronger right now. What do you do?", "options": [
+    {"id": "behind", "q": "They have the better economy, but your army is stronger right now. What do you do?", "play": {"type": "slider", "ends": ["Hold back", "Go in"], "order": [3, 1, 2, 0]}, "options": [
       ["Attack, and keep attacking until it's over.", {"tempo": 2, "risk": 2}],
       ["Wait for one good fight I'm sure of.", {"plan": 1, "tempo": -1, "risk": -1}],
       ["Hit their workers in a few places to bring them back down.", {"split": 2, "tempo": 1}],
       ["Keep my army safe and catch up on bases.", {"tempo": -2, "risk": -1, "plan": -1}]]},
-    {"id": "maxed", "q": "Late game. They're maxed out and walking across the map at you. What do you do?", "options": [
+    {"id": "maxed", "q": "Late game. They're maxed out and walking across the map at you. What do you do?", "play": {"type": "map", "scene": "bases", "from": [36, 72], "marks": [["enemy", 58, 36, "Their army"]], "spots": [[18, 82, "Hold at home"], [48, 56, "Meet them"], [84, 16, "Hit their main"], [16, 50, "Let them come"]]}, "options": [
       ["Hold at home with everything I have.", {"risk": -2, "split": -2, "tempo": -1}],
       ["Go out and meet them where I want the fight.", {"tempo": 2, "plan": -1}],
       ["Hit their main base while the rest of my army holds.", {"split": 2, "risk": 2}],

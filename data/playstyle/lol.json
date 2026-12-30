@@ -1,5 +1,5 @@
 {
-  "_about": "League of Legends' 'How do you play?' (/lol/diagnostic, App\\Quiz\\Playstyle). Four questions for the role picked (Top, Mid and ADC share the lane's) and six for everyone. The scales are StarCraft II's, with split read as staying with the team (-2) or going your own way (2). Same rules as sc2.json: choices, never facts, and PlaystyleTest after an edit.",
+  "_about": "League of Legends' 'How do you play?' (/lol/diagnostic, App\\Quiz\\Playstyle). Four questions for the role picked (Top, Mid and ADC share the lane's) and six for everyone. The scales are StarCraft II's, with split read as staying with the team (-2) or going your own way (2). Same rules as sc2.json: choices, never facts, and PlaystyleTest after an edit. `play` is how a question is asked, and never changes what an answer counts for: a map (`spots` are the four options in order, as [x, y, label] out of 100), a slider (`order` runs the options from one end to the other) or a clock. Without one it's a list.",
   "pick": "Which role do you play?",
   "roles": {
     "top": {"name": "Top", "image": "/images/lol/top.webp"},
@@ -21,22 +21,22 @@
       ["How they're playing it. I change how I trade as I find out.", {"plan": 2}],
       ["Bullying them off the wave.", {"tempo": 2, "risk": 1}],
       ["Getting to the point where my champion is strong.", {"tempo": -2, "plan": -2}]]},
-    {"id": "lane_kill", "for": ["top", "mid", "adc"], "q": "You just killed your lane opponent. What do you do?", "options": [
+    {"id": "lane_kill", "for": ["top", "mid", "adc"], "q": "You just killed your lane opponent. What do you do?", "play": {"type": "map", "scene": "lane", "from": [48, 54], "spots": [[80, 52, "Push the wave"], [50, 14, "Roam"], [16, 84, "Go back"], [82, 18, "Ward deep"]]}, "options": [
       ["Push the wave into their tower, the same as always.", {"plan": -2, "tempo": 1}],
       ["Check the map and go wherever I'm needed.", {"plan": 2, "split": -2}],
       ["Go back and buy.", {"risk": -2, "tempo": -1}],
       ["Ward deep and get ready to kill them again.", {"tempo": 2, "split": 1, "risk": 1}]]},
-    {"id": "lane_passive", "for": ["top", "mid", "adc"], "q": "You're ahead and they're hiding under their tower. What do you do?", "options": [
+    {"id": "lane_passive", "for": ["top", "mid", "adc"], "q": "You're ahead and they're hiding under their tower. What do you do?", "play": {"type": "slider", "ends": ["Relax", "Hunt them"], "order": [3, 0, 1, 2]}, "options": [
       ["Freeze the wave and keep them off the gold.", {"plan": -2, "split": 1}],
       ["Push the wave and roam to another lane.", {"split": -2, "tempo": 1, "plan": 1}],
       ["Stay close and look for a kill under the tower.", {"tempo": 2, "risk": 2}],
       ["Farm in peace and get stronger.", {"tempo": -2, "risk": -1}]]},
-    {"id": "lane_brawl", "for": ["top", "mid", "adc"], "q": "A 2v2 breaks out in your lane that nobody planned. What do you do?", "options": [
+    {"id": "lane_brawl", "for": ["top", "mid", "adc"], "q": "A 2v2 breaks out in your lane that nobody planned. What do you do?", "play": {"type": "clock"}, "options": [
       ["Look at health and cooldowns, then decide.", {"plan": 2}],
       ["Go in. We'll sort it out as it happens.", {"tempo": 2, "risk": 2}],
       ["Back off. I don't take fights I didn't set up.", {"risk": -2, "plan": -2}],
       ["Trade a little, then go back to farming.", {"tempo": -2, "split": 1}]]},
-    {"id": "jungle_start", "for": ["jungle"], "q": "The first five minutes in the jungle. What are you after?", "options": [
+    {"id": "jungle_start", "for": ["jungle"], "q": "The first five minutes in the jungle. What are you after?", "play": {"type": "slider", "ends": ["Farm", "Fight"], "order": [3, 0, 1, 2]}, "options": [
       ["A full clear, on time, in the order I always do it.", {"plan": -2, "tempo": -1}],
       ["Whichever lane looks open. I change my path for it.", {"plan": 2, "split": -1}],
       ["Their camps, while they're somewhere else.", {"tempo": 2, "risk": 2, "split": 1}],
@@ -46,17 +46,17 @@
       ["Go into their jungle while they're one short.", {"tempo": 2, "risk": 2}],
       ["Look at where everyone is and pick the next thing from that.", {"plan": 2}],
       ["Get back to my camps.", {"split": 2, "tempo": -2}]]},
-    {"id": "jungle_seen", "for": ["jungle"], "q": "Their jungler shows up on the far side of the map. What do you do?", "options": [
+    {"id": "jungle_seen", "for": ["jungle"], "q": "Their jungler shows up on the far side of the map. What do you do?", "play": {"type": "map", "scene": "rift", "from": [56, 58], "marks": [["enemy", 24, 26, "Their jungler"]], "spots": [[68, 68, "Start Drake"], [84, 86, "Gank bot"], [76, 44, "Take camps"], [42, 78, "Keep clearing"]]}, "options": [
       ["Start the objective on my side.", {"plan": 2, "split": -1}],
       ["Gank the lane next to me.", {"tempo": 2}],
       ["Take their camps.", {"split": 2, "risk": 1, "tempo": 1}],
       ["Keep clearing in the order I planned.", {"plan": -2, "tempo": -1}]]},
-    {"id": "jungle_help", "for": ["jungle"], "q": "Two lanes ask for help at the same time. Where do you go?", "options": [
+    {"id": "jungle_help", "for": ["jungle"], "q": "Two lanes ask for help at the same time. Where do you go?", "play": {"type": "clock"}, "options": [
       ["The one that's winning, to finish it off.", {"tempo": 2, "plan": -1}],
       ["The one that's losing, before it gets worse.", {"risk": -2, "split": -2}],
       ["Whichever has the easier kill right now.", {"plan": 2, "tempo": 1}],
       ["Neither. I keep farming until I'm stronger.", {"split": 2, "tempo": -2}]]},
-    {"id": "support_start", "for": ["support"], "q": "The first five minutes in the bot lane. What matters most to you?", "options": [
+    {"id": "support_start", "for": ["support"], "q": "The first five minutes in the bot lane. What matters most to you?", "play": {"type": "slider", "ends": ["Protect", "Fight"], "order": [0, 3, 1, 2]}, "options": [
       ["Keeping my carry safe while they farm.", {"risk": -2, "split": -1, "tempo": -1}],
       ["What the other support does. I answer it.", {"plan": 2}],
       ["Starting a fight as soon as we can.", {"tempo": 2, "risk": 1}],
@@ -66,32 +66,32 @@
       ["Leave lane and go where I can help next.", {"split": 2, "plan": 2}],
       ["Go back and buy together.", {"risk": -2, "split": -1}],
       ["Ward deep and get ready to do it again.", {"tempo": 2, "risk": 1}]]},
-    {"id": "support_free", "for": ["support"], "q": "Your carry is farming and doesn't need you for a minute. What do you do?", "options": [
+    {"id": "support_free", "for": ["support"], "q": "Your carry is farming and doesn't need you for a minute. What do you do?", "play": {"type": "map", "scene": "rift", "from": [66, 88], "marks": [["ally", 90, 68, "Your carry"]], "spots": [[84, 84, "Stay close"], [53, 46, "Gank mid"], [66, 66, "Ward Drake"], [26, 38, "Find the fight"]]}, "options": [
       ["Stay with them anyway, in case something happens.", {"risk": -2, "split": -2}],
       ["Go to mid and try to get a kill.", {"tempo": 2, "split": 1}],
       ["Ward the next objective, like I always do.", {"plan": -2, "tempo": -1}],
       ["Watch the map and go where a fight is about to start.", {"plan": 2, "split": 1}]]},
-    {"id": "support_followup", "for": ["support"], "q": "Your carry goes in on a fight you don't like. What do you do?", "options": [
+    {"id": "support_followup", "for": ["support"], "q": "Your carry goes in on a fight you don't like. What do you do?", "play": {"type": "clock"}, "options": [
       ["Go in with them.", {"split": -2, "risk": 2, "tempo": 1}],
       ["Do enough to get them out and leave.", {"risk": -1, "tempo": -2}],
       ["Stay back. I'm not dying for it too.", {"split": 2, "risk": -2, "plan": -1}],
       ["See who they've used their abilities on, then choose.", {"plan": 2}]]},
-    {"id": "drake", "q": "Drake is up in 90 seconds. What are you doing?", "options": [
+    {"id": "drake", "q": "Drake is up in 90 seconds. What are you doing?", "play": {"type": "map", "scene": "rift", "from": [32, 70], "marks": [["goal", 69, 75, "Drake 1:30"], ["enemy", 88, 30, null], ["enemy", 72, 24, null]], "spots": [[62, 58, "Set up early"], [84, 48, "Find a kill"], [42, 50, "Watch them"], [14, 28, "Push top"]]}, "options": [
       ["Getting wards down and standing in a good spot early.", {"plan": -2, "split": -1, "risk": -1}],
       ["Looking for a kill first, so they can't fight for it.", {"tempo": 2, "risk": 1}],
       ["Watching where they go, and deciding from that.", {"plan": 2, "tempo": -1}],
       ["Pushing a side wave, so I turn up with more gold.", {"split": 2, "tempo": -1}]]},
-    {"id": "won_fight", "q": "Your team wins a clean 5v5 and they're back in 20 seconds. What do you want?", "options": [
+    {"id": "won_fight", "q": "Your team wins a clean 5v5 and they're back in 20 seconds. What do you want?", "play": {"type": "map", "scene": "rift", "from": [56, 62], "marks": [["ally", 64, 56, null], ["ally", 50, 70, null]], "spots": [[72, 30, "Hit the tower"], [32, 32, "Baron or Drake"], [46, 50, "See who's up"], [16, 84, "Go back"]]}, "options": [
       ["The nearest tower, right now.", {"tempo": 2, "risk": 1}],
       ["Baron or Drake, together, whichever is up.", {"split": -2, "plan": -2}],
       ["A look at who's alive and healthy. Then we choose.", {"plan": 2}],
       ["To go back, buy and come out at full health.", {"tempo": -2, "risk": -2}]]},
-    {"id": "splitpush", "q": "One of them has been split pushing for five minutes and nobody has stopped it. What do you do?", "options": [
+    {"id": "splitpush", "q": "One of them has been split pushing for five minutes and nobody has stopped it. What do you do?", "play": {"type": "map", "scene": "rift", "from": [40, 66], "marks": [["enemy", 9, 44, null], ["enemy", 72, 26, null], ["enemy", 78, 32, null]], "spots": [[22, 48, "Stop them"], [58, 42, "Fight 5v4"], [84, 64, "Push bot"], [24, 80, "Clear and wait"]]}, "options": [
       ["Go and stop them myself.", {"split": 2, "plan": 1}],
       ["Get everyone together and fight five against four.", {"split": -2, "tempo": 2}],
       ["Split push the other side.", {"split": 2, "risk": 2}],
       ["Clear the waves and wait for them to go too far.", {"tempo": -2, "risk": -1}]]},
-    {"id": "losing", "q": "You're losing and your team is stuck defending the nexus. What do you try?", "options": [
+    {"id": "losing", "q": "You're losing and your team is stuck defending the nexus. What do you try?", "play": {"type": "clock"}, "options": [
       ["Catch their carry if they step too far forward.", {"plan": 2, "tempo": 1}],
       ["Clear waves and drag the game out.", {"tempo": -2, "risk": -1, "plan": -1}],
       ["Sneak out and go for their base.", {"risk": 2, "split": 2}],

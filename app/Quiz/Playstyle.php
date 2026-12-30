@@ -50,12 +50,12 @@ class Playstyle
     /**
      * Every role's questions as the page needs them: no scores, which would show what each answer counts for.
      *
-     * @return array<string, list<array{id: string, q: string, options: list<string>}>>
+     * @return array<string, list<array{id: string, q: string, play: ?array, options: list<string>}>>
      */
     public static function forPage(string $game): array
     {
         return array_map(
-            fn ($role) => array_map(fn ($q) => ['id' => $q['id'], 'q' => $q['q'], 'options' => array_column($q['options'], 0)], self::questions($game, $role)),
+            fn ($role) => array_map(fn ($q) => ['id' => $q['id'], 'q' => $q['q'], 'play' => $q['play'] ?? null, 'options' => array_column($q['options'], 0)], self::questions($game, $role)),
             array_combine($r = array_keys(self::for($game)['roles']), $r),
         );
     }
@@ -154,6 +154,47 @@ class Playstyle
     public static function style(array $scales): string
     {
         return ($scales['tempo'] >= 0 ? 'force' : 'wait').'_'.($scales['plan'] >= 0 ? 'read' : 'plan');
+    }
+
+    /**
+     * Where the dot stood on the four styles after each answer, from the middle to where it ended, for the
+     * result's replay. The first scale's low end is the left, the second's the top; both out of 100.
+     *
+     * @param  list<int|string>  $answers
+     * @param  array<int, array<string, int>>  $readings
+     * @return list<array{x: float, y: float}>
+     */
+    public static function path(string $game, string $role, array $answers, array $readings, array $final): array
+    {
+        $sum = ['tempo' => 0.0, 'plan' => 0.0];
+        $steps = [$sum];
+        foreach (self::questions($game, $role) as $i => $q) {
+            $points = self::points($q, $answers[$i], $readings[$i] ?? null);
+            if ($points !== null) {
+                foreach ($sum as $scale => $_) {
+                    $sum[$scale] += ($points[$scale] ?? 0) - array_sum(array_map(fn ($o) => $o[1][$scale] ?? 0, $q['options'])) / count($q['options']);
+                }
+            }
+            $steps[] = $sum;
+        }
+        // Each step on the ending's own ruler, so the walk arrives exactly where the result says.
+        $rule = [];
+        foreach ($sum as $scale => $end) {
+            $rule[$scale] = abs($end) > 0.01 && $final[$scale] != 0 ? $final[$scale] / $end : 0.06;
+        }
+
+        return array_map(fn ($s) => [
+            'x' => self::spread($s['tempo'] * $rule['tempo']),
+            'y' => self::spread($s['plan'] * $rule['plan']),
+        ], $steps);
+    }
+
+    /** A scale as a place out of 100. The answers rarely reach an end, so it's spread out to read at a glance. */
+    public static function spread(float $value): float
+    {
+        $value = max(-1, min(1, $value));
+
+        return round(50 + 46 * ($value <=> 0) * sqrt(abs($value)), 1);
     }
 
     /**

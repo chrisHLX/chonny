@@ -28,6 +28,20 @@
 }
 
 @layer components {
+    /* "How do you play?" (livewire/quizzes/playstyle-play): a question arriving, its clock and its slider. */
+    .quiz-in { animation: quiz-in .28s ease-out; }
+    @keyframes quiz-in { from { opacity: 0; transform: translateX(14px); } }
+    .quiz-clock { animation: quiz-clock linear forwards; }
+    @keyframes quiz-clock { to { transform: scaleX(0); } }
+    .quiz-dash { stroke-dasharray: 3 3; animation: quiz-dash 1.6s linear infinite; }
+    @keyframes quiz-dash { to { stroke-dashoffset: -12; } }
+    @media (prefers-reduced-motion: reduce) { .quiz-in, .quiz-dash { animation: none; } }
+    .quiz-slider { -webkit-appearance: none; appearance: none; height: 36px; background: transparent; cursor: pointer; }
+    .quiz-slider::-webkit-slider-runnable-track { height: 8px; border-radius: 9999px; background: linear-gradient(90deg, #333, var(--c)); }
+    .quiz-slider::-moz-range-track { height: 8px; border-radius: 9999px; background: linear-gradient(90deg, #333, var(--c)); }
+    .quiz-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 9999px; background: #fff; border: 4px solid var(--c); }
+    .quiz-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 9999px; background: #fff; border: 4px solid var(--c); }
+
     /* Sidebar: Spotify's library rows. The current page is white, with a gold mark. */
     .sidebar-item {
         @apply relative flex items-center gap-3 px-3 py-1.5 rounded-md

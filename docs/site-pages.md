@@ -345,7 +345,10 @@
 - `/sc2/diagnostic`, `/lol/diagnostic` (**How do you play?**, rebuilt 2026-12-29; `Quizzes\PlaystylePlay`,
   `App\Quiz\Playstyle`, `data/playstyle/`). Pick a race or role, then ten questions with no right answer,
   some of them only for that race or role. The site works the style out itself: four scales, the first two
-  making one of four styles. `PlaystyleTest` holds that random answers land on each about equally, so run it
+  making one of four styles. A question can be asked as a map, a slider or a list with a clock (`play` in the data,
+  drawn from `quizzes/scenes/`, run by `resources/js/playstyle.js`): each is another way to pick the same four
+  options, so scoring never depends on it. The result replays the answers, and "Share as a picture" is drawn on the
+  visitor's device (`playstyle-card.js`, loaded when pressed), so none of it costs the server a request. `PlaystyleTest` holds that random answers land on each about equally, so run it
   after editing a question. An AI writes one thing, a paragraph comparing the player's answers
   (`PlaystyleNoteService`, Gemini, `services.gemini.note_model`), asked for after the result shows and left off
   when it fails. A player can write their own answer to up to five of the ten ("Something else"). `PlaystyleReader`
