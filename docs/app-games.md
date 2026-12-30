@@ -1,6 +1,6 @@
 # The desktop app: pick your games
 
-Status: **steps 1 and 2 built as 0.8.0 on 2026-12-31, not released; step 3 (SC2) is next.** Chriso asked whether SC2 should be an extra install or part of the app. The answer is one
+Status: **steps 1 and 2 released as 0.8.0 on 2026-12-31; step 3 (SC2) is next.** Chriso asked whether SC2 should be an extra install or part of the app. The answer is one
 app, where a player turns on the games they play. This is how, and in what order.
 
 **Why not an extra install.** The app is 79 MB, nearly all of it .NET, and the SC2 reader is 0.15 MB. A separate piece would save nothing and
