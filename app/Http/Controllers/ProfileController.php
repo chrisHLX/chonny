@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Http\Requests\UsernameUpdateRequest;
+use App\Models\PlaystyleResult;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -62,6 +63,7 @@ class ProfileController extends Controller
 
         Auth::logout();
 
+        PlaystyleResult::where('user_id', $user->id)->delete();   // the table only forgets whose they were
         $user->delete();
 
         $request->session()->invalidate();

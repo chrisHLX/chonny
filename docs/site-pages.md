@@ -348,7 +348,10 @@
   making one of four styles. `PlaystyleTest` holds that random answers land on each about equally, so run it
   after editing a question. An AI writes one thing, a paragraph comparing the player's answers
   (`PlaystyleNoteService`, Gemini, `services.gemini.note_model`), asked for after the result shows and left off
-  when it fails. A finished quiz is a `playstyle_results` row, with the player's own yes, partly or no to
+  when it fails. A player can write their own answer to up to five of the ten ("Something else"). `PlaystyleReader`
+  sends those to the AI and takes back only four whole numbers for each; the result shows how each was read and
+  the player can pick the closest option instead. **Typed text is untrusted:** it never reaches a call that writes
+  text (the note gets the numbers' meaning), and it is blanked after 30 days. A finished quiz is a `playstyle_results` row, with the player's own yes, partly or no to
   "Does this sound like you?" in `fits`: read those before trusting the styles. Tracked as `sc2_diagnostic` and
   `lol_diagnostic`, with slots `start:{role}` and `done:{style}` for presses.
   **Why it was rebuilt:** the learning platform's diagnostic added up twelve traits offered unevenly (random

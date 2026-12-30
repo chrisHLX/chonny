@@ -97,6 +97,13 @@
                         practice next.
                     </p>
 
+                    <h3 class="text-[13px] font-semibold text-ink mt-4 mb-1">Answers you write yourself</h3>
+                    <p>
+                        In "How do you play?" you can write your own answer to a question. We send it to Google's Gemini
+                        with the question, without your name, email or account, to work out what it says about your
+                        style. We delete the words after 30 days, signed in or not, and keep the result.
+                    </p>
+
                     <h3 class="text-[13px] font-semibold text-ink mt-4 mb-1">Flagged questions</h3>
                     <p>
                         Questions you personally flag as notable while taking a quiz, and any AI explanation you

@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\RateLimiter;
  * against each other. Everything else on the result is worked out by App\Quiz\Playstyle, so a note that
  * fails, runs late or comes back wrong is left off and nothing is missing.
  *
- * It gets the questions and the answers picked, never a name, an email or an account. (The diagnostic this
+ * It gets the questions and the answers picked, never a name, an email or an account. An answer the player
+ * typed is given only as what it was read to mean (Playstyle::own), never as they wrote it: this call writes
+ * text we print, so nobody's typing may reach it. (The diagnostic this
  * replaced sent only trait totals, so what came back could have been about anyone.) It may not give advice
  * or state facts about the game: those would be the model's own, with nothing behind them.
  */
@@ -79,8 +81,16 @@ class PlaystyleNoteService
         $data = Playstyle::for($result->game);
         $game = config("platform.games.{$result->game}.name");
         $style = $data['styles'][$result->style];
+        $own = Playstyle::own($result->game, $result->role, $result->answers, $result->readings ?? []);
         $picked = collect(Playstyle::questions($result->game, $result->role))
-            ->map(fn ($q, $i) => ($i + 1).". {$q['q']}\n   Picked: {$q['options'][$result->answers[$i]][0]}")->implode("\n");
+            ->map(function ($q, $i) use ($result, $own) {
+                $option = $own[$i]['pick'] ?? (is_int($result->answers[$i]) ? $result->answers[$i] : null);
+                if ($option !== null) {
+                    return "- {$q['q']}\n  Picked: {$q['options'][$option][0]}";
+                }
+
+                return $own[$i]['means'] ? "- {$q['q']}\n  Gave an answer of their own, which leans toward: ".mb_strtolower(implode(', ', $own[$i]['means'])) : null;
+            })->filter()->implode("\n");
 
         return <<<PROMPT
         A {$game} player ({$data['roles'][$result->role]['name']}) answered ten questions about the choices they make. Their answers came out as "{$style['name']}": {$style['line']} They have already read that line.

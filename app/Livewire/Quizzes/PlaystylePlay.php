@@ -3,6 +3,7 @@
 namespace App\Livewire\Quizzes;
 
 use App\Http\Services\PlaystyleNoteService;
+use App\Http\Services\PlaystyleReader;
 use App\Models\PageViewEvent;
 use App\Models\PlaystyleResult;
 use App\Quiz\Playstyle;
@@ -50,17 +51,22 @@ class PlaystylePlay extends Component
         $this->skipRender();
     }
 
-    public function finish(string $role, array $answers): void
+    /** False when nothing was kept, so the page can say so. */
+    public function finish(PlaystyleReader $reader, string $role, array $answers): bool
     {
         $answers = Playstyle::clean($this->game, $role, $answers);
         if ($answers === null || ! RateLimiter::attempt('playstyle:'.request()->ip(), 60, fn () => true, 86400)) {
-            return;
+            return false;
         }
-        $scales = Playstyle::scales($this->game, $role, $answers);
+        // Waited on, unlike the note: the result needs it. No reading, and those answers aren't counted.
+        $own = array_filter($answers, 'is_string') !== [];
+        $readings = $own ? $reader->read($this->game, $role, $answers, $this->visitor()) : [];
+        $scales = Playstyle::scales($this->game, $role, $answers, $readings);
         $result = PlaystyleResult::create([
             'game' => $this->game,
             'role' => $role,
             'answers' => $answers,
+            'readings' => $own ? $readings : null,
             'scales' => $scales,
             'style' => Playstyle::style($scales),
             'user_id' => auth()->id(),
@@ -69,6 +75,21 @@ class PlaystylePlay extends Component
         session(["playstyle.{$this->game}" => $result->id]);
         $this->resultId = $result->id;
         PageViewEvent::log("{$this->game}_diagnostic", null, null, "done:{$result->style}");
+
+        return true;
+    }
+
+    /** "Not what you meant?": the option the player says is closest to what they wrote. */
+    public function closest(int $question, int $option): void
+    {
+        $result = $this->result();
+        $asked = $result ? Playstyle::own($this->game, $result->role, $result->answers)[$question] ?? null : null;
+        if (! $asked || ! isset($asked['options'][$option])) {
+            return;
+        }
+        $readings = [$question => ['pick' => $option]] + ($result->readings ?? []);
+        $scales = Playstyle::scales($this->game, $result->role, $result->answers, $readings);
+        $result->update(['readings' => $readings, 'scales' => $scales, 'style' => Playstyle::style($scales), 'note' => null]);
     }
 
     /** Asked for by the page once the result is showing, so the AI is never waited on. */
@@ -77,7 +98,7 @@ class PlaystylePlay extends Component
         $this->skipRender();
         $result = $this->result();
 
-        return $result ? $notes->for($result, (string) (auth()->id() ?? request()->ip())) : null;
+        return $result ? $notes->for($result, $this->visitor()) : null;
     }
 
     /** "Does this sound like you?" */
@@ -92,6 +113,11 @@ class PlaystylePlay extends Component
     {
         session()->forget("playstyle.{$this->game}");
         $this->resultId = null;
+    }
+
+    private function visitor(): string
+    {
+        return (string) (auth()->id() ?? request()->ip());
     }
 
     private function result(): ?PlaystyleResult
@@ -111,7 +137,8 @@ class PlaystylePlay extends Component
             'questions' => $result ? null : Playstyle::forPage($this->game),
             'result' => $result,
             'style' => $result ? $data['styles'][$result->style] : null,
-            'because' => $result ? Playstyle::because($this->game, $result->role, $result->answers) : [],
+            'because' => $result ? Playstyle::because($this->game, $result->role, $result->answers, $result->readings ?? []) : [],
+            'own' => $result ? Playstyle::own($this->game, $result->role, $result->answers, $result->readings ?? []) : [],
         ])->layout('layouts.app', [
             'title' => "How Do You Play {$info['name']}? | MindCollector",
             'description' => "Ten questions about the choices you make in {$info['name']}, and what they say about your style.",

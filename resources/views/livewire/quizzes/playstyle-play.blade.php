@@ -11,24 +11,32 @@
 
     @if (! $result)
         <div wire:key="ask" x-data="{
-                all: @js($questions), role: null, i: 0, picked: [], order: [], sending: false, failed: false,
+                all: @js($questions), role: null, i: 0, picked: [], order: [], sending: false, failed: false, own: false, text: '', problem: '',
                 get list() { return this.role ? this.all[this.role] : [] },
                 mix() { this.order = [0, 1, 2, 3].map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(p => p[1]) },
-                start(role) { this.role = role; this.i = 0; this.picked = []; this.mix(); $wire.begin(role) },
+                get written() { return this.picked.filter((p, n) => typeof p === 'string' && n !== this.i).length },
+                show(i) { this.i = i; this.mix(); this.problem = ''; this.own = typeof this.picked[i] === 'string'; this.text = this.own ? this.picked[i] : '' },
+                start(role) { this.role = role; this.picked = []; this.show(0); $wire.begin(role) },
+                write() {
+                    const text = this.text.trim();
+                    if (text.length < 3) { this.problem = 'Write a few words first.'; return }
+                    if ({{ \App\Quiz\Playstyle::CONTACT }}.test(text)) { this.problem = 'Leave out links, emails and phone numbers.'; return }
+                    this.pick(text);
+                },
                 pick(n) {
                     if (this.sending) return;
                     this.picked[this.i] = n;
-                    if (this.i + 1 < this.list.length) { setTimeout(() => { this.i++; this.mix() }, 160); return }
+                    if (this.i + 1 < this.list.length) { const next = this.i + 1; setTimeout(() => this.show(next), 160); return }
                     this.send();
                 },
-                send() { this.sending = true; this.failed = false; $wire.finish(this.role, this.picked).catch(() => { this.failed = true }).finally(() => { this.sending = false }) },
-                back() { if (this.i > 0) { this.i--; this.mix() } else { this.role = null } },
+                send() { this.sending = true; this.failed = false; $wire.finish(this.role, this.picked).then(ok => { this.failed = ok === false }).catch(() => { this.failed = true }).finally(() => { this.sending = false }) },
+                back() { if (this.i > 0) { this.show(this.i - 1) } else { this.role = null } },
              }">
 
             {{-- The race or role --}}
             <div x-show="! role">
                 <h1 class="font-display text-3xl text-ink">{{ $data['pick'] }}</h1>
-                <p class="text-[14px] text-ink-muted mt-1.5 mb-5">Ten questions, about two minutes. Pick what you'd really do. There are no right answers.</p>
+                <p class="text-[14px] text-ink-muted mt-1.5 mb-5">Ten questions, about two minutes. Pick what you'd really do, or write your own. There are no right answers.</p>
                 @php $pictures = isset(reset($data['roles'])['image']); @endphp
                 <div class="grid {{ $pictures ? 'grid-cols-2 sm:grid-cols-5' : 'sm:grid-cols-3' }} gap-3">
                     @foreach ($data['roles'] as $key => $role)
@@ -65,7 +73,20 @@
                                     class="w-full text-left px-4 py-3.5 rounded-xl bg-surface-1 border text-[14.5px] text-ink transition-colors hover:bg-surface-2 disabled:opacity-60"
                                     :style="'border-color:' + (picked[i] === n ? 'var(--c)' : '#282828')" x-text="list[i].options[n]"></button>
                         </template>
+                        <button type="button" x-show="! own && written < {{ \App\Quiz\Playstyle::OWN_MOST }}" @click="own = true; $nextTick(() => $refs.words.focus())" :disabled="sending"
+                                class="w-full text-left px-4 py-3.5 rounded-xl border border-dashed border-line-strong text-[14.5px] text-ink-muted hover:text-ink transition-colors disabled:opacity-60">Something else&hellip;</button>
+                        <form x-show="own" x-cloak @submit.prevent="write()" class="rounded-xl bg-surface-1 border p-3" style="border-color: var(--c)">
+                            <label for="own-words" class="sr-only">Your own answer</label>
+                            <textarea id="own-words" x-ref="words" x-model="text" @input="problem = ''" @keydown.enter.prevent="write()" :disabled="sending" rows="2" maxlength="{{ \App\Quiz\Playstyle::OWN_LENGTH }}" placeholder="What would you do?"
+                                      class="w-full resize-none bg-transparent border-0 p-1 text-[16px] text-ink placeholder:text-ink-subtle focus:ring-0 focus:outline-none"></textarea>
+                            <div class="flex items-center gap-3 mt-1">
+                                <p class="flex-1 text-[11.5px] text-ink-subtle" x-text="problem || 'An AI reads this to score it. Leave out personal details.'" :class="problem && '!text-gold'"></p>
+                                <span class="text-[11.5px] text-ink-subtle tabular-nums" x-text="{{ \App\Quiz\Playstyle::OWN_LENGTH }} - text.length"></span>
+                                <button type="submit" :disabled="sending" class="btn-primary text-[13px]" x-text="i + 1 < list.length ? 'Next' : 'Finish'"></button>
+                            </div>
+                        </form>
                     </div>
+                    <p x-show="sending" x-cloak class="text-[13px] text-ink-muted mt-4">Working out your result&hellip;</p>
                     <p x-show="failed" x-cloak class="text-[13px] text-ink-muted mt-4">That didn't send. <button type="button" @click="send()" class="text-gold hover:underline">Try again</button></p>
                 </div>
             </template>
@@ -119,14 +140,41 @@
             </div>
 
             {{-- The AI's paragraph: comes after the page, and takes no room when there isn't one --}}
-            <div x-data="{ note: @js($result->note), waiting: @js($result->note === null) }"
+            <div wire:key="note-{{ md5(json_encode($result->readings)) }}" x-data="{ note: @js($result->note), waiting: @js($result->note === null) }"
                  x-init="if (waiting) $wire.note().then(t => note = t).catch(() => {}).finally(() => waiting = false)"
                  x-show="note || waiting" class="linear-card p-5">
                 <p class="text-[13px] font-semibold text-ink mb-2">Your answers side by side</p>
                 <p x-show="note" x-text="note" class="text-[14.5px] text-ink-muted leading-relaxed"></p>
                 <div x-show="waiting" class="space-y-2 animate-pulse"><div class="h-3 rounded bg-surface-3"></div><div class="h-3 rounded bg-surface-3 w-4/5"></div></div>
-                <p x-show="note" class="text-[11.5px] text-ink-subtle mt-2.5">Written by AI from your ten answers.</p>
+                <p x-show="note" class="text-[11.5px] text-ink-subtle mt-2.5">Written by AI from your answers.</p>
             </div>
+
+            @if ($own)
+                <div class="linear-card p-5">
+                    <p class="text-[13px] font-semibold text-ink mb-3">How we read your own answers</p>
+                    <div class="space-y-5">
+                        @foreach ($own as $i => $o)
+                            <div wire:key="own-{{ $i }}-{{ $o['pick'] }}" x-data="{ open: false }">
+                                <p class="text-[12.5px] text-ink-muted">{{ $o['q'] }}</p>
+                                @if ($o['a'] !== '')<p class="text-[14px] text-ink mt-0.5 break-words">{{ $o['a'] }}</p>@endif
+                                <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                                    @forelse ($o['means'] as $m)
+                                        <span class="px-2.5 py-0.5 rounded-full text-[12px] text-ink" style="background: {{ $info['color'] }}33">{{ $m }}</span>
+                                    @empty
+                                        <span class="px-2.5 py-0.5 rounded-full text-[12px] text-ink-muted bg-surface-3">Not counted</span>
+                                    @endforelse
+                                    <button type="button" @click="open = ! open" class="text-[12px] text-gold hover:underline ml-1 py-1">{{ $o['means'] ? 'Not what you meant?' : 'Pick the closest' }}</button>
+                                </div>
+                                <div x-show="open" x-cloak class="space-y-1.5 mt-2.5">
+                                    @foreach ($o['options'] as $n => $text)
+                                        <button type="button" wire:click="closest({{ $i }}, {{ $n }})" wire:loading.attr="disabled" class="block w-full text-left px-3.5 py-2.5 rounded-lg bg-surface-2 border text-[13.5px] text-ink hover:bg-surface-3" style="border-color: {{ $o['pick'] === $n ? $info['color'] : '#282828' }}">{{ $text }}</button>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
 
             @if ($because)
                 <div class="linear-card p-5">
