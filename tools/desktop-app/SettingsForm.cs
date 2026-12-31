@@ -11,7 +11,7 @@ internal sealed class SettingsForm : Form
     public sealed record Doors(Func<Task> Update, Action Activity, Action Website);
 
     private static readonly (string Name, string Glyph)[] Sections =
-        [("Account", "\uE77B"), ("Games", "\uE71D"), ("Arena games", "\uE7FC"), ("Recording", "\uE714"), ("WoW Forever", "\uE909"), ("About", "\uE946")];
+        [("Account", "\uE77B"), ("Games", "\uE71D"), ("Arena games", "\uE7FC"), ("Recording", "\uE714"), ("WoW Forever", "\uE909"), ("StarCraft II", "\uE945"), ("About", "\uE946")];
 
     private readonly AppSettings _settings;
     private readonly Doors? _doors;
@@ -67,7 +67,9 @@ internal sealed class SettingsForm : Form
     /// <summary>A game's section goes with the game, and Recording with the last game that is recorded.</summary>
     private bool Offered(string section) => section switch
     {
-        "Games" or "Recording" => _settings.Games is { Count: > 0 },   // a new player picks on the first page
+        "Games" => _settings.Games is { Count: > 0 },   // a new player picks on the first page
+        "Recording" => _settings.Plays(Games.Wow) || _settings.Plays(Games.Forever),
+        "StarCraft II" => _settings.Plays(Games.Sc2),
         "Arena games" => _settings.Plays(Games.Wow),
         "WoW Forever" => _settings.Plays(Games.Forever),
         _ => true,
@@ -94,6 +96,7 @@ internal sealed class SettingsForm : Form
             "Arena games" => Arena(),
             "Recording" => Recording(),
             "WoW Forever" => Forever(),
+            "StarCraft II" => Sc2(),
             _ => About(),
         };
         _pane.SuspendLayout();
@@ -190,9 +193,21 @@ internal sealed class SettingsForm : Form
             Toggle(_settings.ShareScans, on => _settings.ShareScans = on), on: _settings.ForeverObserver),
     ];
 
+    private Control[] Sc2()
+    {
+        Games.Found(_settings, Games.Sc2);   // just turned on: it may not have been looked for yet
+        return
+        [
+            Row("Replays folder", _settings.Sc2Dir ?? "Not found yet. It's usually Documents\\StarCraft II\\Accounts.",
+                Pick(_settings.Sc2Dir, dir => _settings.Sc2Dir = dir), warn: _settings.Sc2Dir == null || !Directory.Exists(_settings.Sc2Dir)),
+            Row("Open new reviews", "When a game ends, its review opens in the app. It won't come up over your game.",
+                Toggle(_settings.Sc2OpenNew, on => _settings.Sc2OpenNew = on)),
+        ];
+    }
+
     private Control[] About() =>
     [
-        Row($"Version {Application.ProductVersion.Split('+')[0]}", "Updates install themselves when WoW is closed. Checking also puts the addons right.",
+        Row($"Version {Application.ProductVersion.Split('+')[0]}", "Updates install themselves when your game is closed. Checking also puts the addons right.",
             Press("Check for updates", () => { if (_doors != null) _ = _doors.Update(); })),
         Row("Activity", "Everything the app has sent, saved or skipped.", Press("Open", () => _doors?.Activity())),
         Row("Your games on the website", "The same pages, in your browser.", Press("Open", () => _doors?.Website())),

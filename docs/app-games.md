@@ -1,6 +1,6 @@
 # The desktop app: pick your games
 
-Status: **steps 1 and 2 released as 0.8.0 on 2026-12-31; step 3 (SC2) is next.** Chriso asked whether SC2 should be an extra install or part of the app. The answer is one
+Status: **steps 1 and 2 released as 0.8.0 on 2026-12-31; step 3 (SC2) built as 0.9.0 the same day, not released.** Chriso asked whether SC2 should be an extra install or part of the app. The answer is one
 app, where a player turns on the games they play. This is how, and in what order.
 
 **Why not an extra install.** The app is 79 MB, nearly all of it .NET, and the SC2 reader is 0.15 MB. A separate piece would save nothing and
@@ -42,14 +42,24 @@ What has to change with it, found by reading the code (0.7.1):
 - `Syncer.WowRunning()` decides when an update may install: it has to be "any game that is on is running".
 - The recorder's check of `WowRunning` cannot tell the two WoWs apart; look at that before Midnight can be off with Forever on.
 
-## StarCraft II in the app
+## StarCraft II in the app (0.9.0)
 
-The page is the website's (`/sc2/review`), opened in the app without the site's menu, so a fix reaches everyone with a deploy, as with the arena pages. The
-app hands it the replays from the folder. **They stay on the PC:** nothing is sent, as on the website. When a game ends, its review opens by itself, which
-the website can't do: that is the reason to have it in the app at all.
+The page is the website's (`/sc2/app`: `/sc2/review` without the site's menu), so a fix reaches everyone with a deploy. It is the only page the app
+shows straight from the website. **Replays stay on the PC:** the app hands them to the page inside its own window and nothing is sent.
 
-To check when building: the page keeps replays in the browser's own storage, and the app's is a different one from Chrome's, so own builds don't carry across.
-Offer to copy one over as text, which the page already reads.
+| Piece | What it does |
+|---|---|
+| `Replays.cs` | Finds `StarCraft II\Accounts` (OneDrive too), looks every five seconds, gives the newest 60 each a number, reads one when asked |
+| `MainForm`, "StarCraft II" | Opens the page, passes messages, fills the list on the left, opens a new game's review |
+| `resources/js/sc2/host.js` | The page's side of it. Opened in a browser, `/sc2/app` goes to `/sc2/review` |
+
+Messages: the page says `sc2-ready`, asks for `sc2-file` by number and sends `sc2-list` (games, builds, which tab and row is open); the app sends `sc2-files`,
+`sc2-file` and `sc2-show`. **The page can only ask for a replay it was given a number for, and the app takes nothing else from it**: a note, a mark or a clip's
+delete only from the app's own pages (`OnPageMessage`).
+
+A replay that wasn't there before is a game that just ended. Its review opens (Settings > StarCraft II turns that off), the window doesn't come up over the game,
+one copied in with an old date only joins the list, and nothing is taken off the screen during an arena. An update waits for `SC2_x64` as it does for WoW.
+Builds a player writes stay in the app's own browser storage, so ones made in Chrome have to be pasted across.
 
 ## Order of work
 

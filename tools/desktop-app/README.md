@@ -208,7 +208,8 @@ on the first page (`Games.PickPage`), a player from before 0.8.0 keeps Midnight,
 or have it (`Games.Before`), and Settings > Games changes them. Off means its pages, folder watching, addons
 and OBS stop; nothing is deleted. Anything that works for one game asks `_settings.Plays(id)` first. The list
 is replaced whole, never changed in place, because the recorders read it from their own threads. A page's
-name belongs to one game. The switch under the wordmark shows the games that are on, and hides with one.
+name belongs to one game. StarCraft II (0.9.0, `Replays.cs`) is the website's `/sc2/app` with the replays
+handed to it here; docs/app-games.md has the messages. The switch under the wordmark shows the games that are on, and hides with one.
 
 **Retail (now called Midnight) or Forever (2026-11-06).** A switch under the wordmark picks the side; each has its own pages
 (`Games.All`), and the side follows the open page, so opening "This game"

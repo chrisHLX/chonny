@@ -6,7 +6,7 @@ namespace MindCollector.Desktop;
 /// </summary>
 internal static class WhatsNew
 {
-    private static readonly Version For = new(0, 8, 0);
+    private static readonly Version For = new(0, 9, 0);
 
     /// <summary>Whether to show it now. Remembers this version either way.</summary>
     public static bool Due(AppSettings settings, bool newInstall)
@@ -27,9 +27,8 @@ internal static class WhatsNew
         p{font-size:14.5px;line-height:1.55;color:#b3b3b3;margin:0}
         .btn{display:inline-block;background:#C8952C;color:#000;font-weight:700;font-size:15px;padding:13px 30px;border-radius:999px;text-decoration:none;margin:16px 0 0}
         .btn:hover{background:#E8B84B}
-        </style></head><body><div class="wrap"><div class="in"><h1>What's new in 0.8</h1>
-        <div class="c"><h2>Pick the games you play</h2><p>Settings now has a Games page where you turn each game on or off. When a game is off, its pages go and the app stops working on it. Everything it saved is kept. The games you were using are still on.</p></div>
-        <div class="c"><h2>Retail is now called Midnight</h2><p>It's the same pages under the name the website uses.</p></div>
+        </style></head><body><div class="wrap"><div class="in"><h1>What's new in 0.9</h1>
+        <div class="c"><h2>StarCraft II is in the app</h2><p>Turn it on under Games in Settings. The app finds your replays, and when a game ends its review opens here: what to practise next, every fight, and how close you were to your build. Your replays stay on your PC.</p></div>
         <a class="btn" href="mc-app://settings/games">Choose your games</a>
         </div></div></body></html>
         """;

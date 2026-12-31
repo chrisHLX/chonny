@@ -661,7 +661,7 @@ internal static class Diagnostics
         var both = AppSettings.Load();
         both.Games = Games.All.Select(g => g.Id).ToList();   // every section is there
         both.Save();
-        foreach (var section in new[] { "Games", "Arena games", "Recording", "WoW Forever" })
+        foreach (var section in new[] { "Games", "Arena games", "Recording", "WoW Forever", "StarCraft II" })
         {
             using var form = new SettingsForm(AppSettings.Load(), section) { ShowInTaskbar = false };
             form.StartPosition = FormStartPosition.Manual;

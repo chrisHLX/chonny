@@ -82,6 +82,12 @@ public sealed class AppSettings
     /// <summary>The game last open, by its id (null before 0.8.0 for Midnight): the switch at the top of the menu.</summary>
     public string? Section { get; set; }
 
+    /// <summary>StarCraft II's Accounts folder, where it saves replays (Replays); found by Replays.Detect when empty.</summary>
+    public string? Sc2Dir { get; set; }
+
+    /// <summary>Open a StarCraft II game's review by itself when the game ends. On unless turned off.</summary>
+    public bool Sc2OpenNew { get; set; } = true;
+
     /// <summary>
     /// Install the Observer addon in WoW Forever (2026-11-09): it remembers what you look at (items,
     /// auction prices, talents) for the Looked at pages. On unless turned off. (It carried /ask until

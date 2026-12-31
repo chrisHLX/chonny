@@ -47,6 +47,14 @@ class PlatformController extends Controller
         return view('sc2.review', ['color' => config('platform.games.sc2.color')]);
     }
 
+    /** The same page inside the desktop app (0.9.0, docs/app-games.md): no menu, and the app hands it the replays. */
+    public function sc2App()
+    {
+        PageViewEvent::log('sc2_app');
+
+        return view('sc2.app');
+    }
+
     /** The games shown on the home and in the sidebar's switcher (config `listed`, true unless set). */
     public static function listed(): array
     {

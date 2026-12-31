@@ -34,7 +34,7 @@ row is relabelled in place"), that is the old 790KB CLAUDE.md: search
 | `match-review-analysis.md` (120KB) | current | The findings, dated, with their numbers and corrections. By section. |
 | `match-review-tools.md` | current | Every tool in `tools/match-review/`. Read before writing a new analysis script. |
 | `tools/desktop-app/README.md` | current | The downloadable app, on Chriso's PC since 2026-10-25: what it does, recording, YouTube, updates, publishing a version, the Store build. |
-| `docs/app-games.md` | plan | The app's game picker: which games show, what off means, the order of work. The picker is 0.8.0; StarCraft II in the app is next. |
+| `docs/app-games.md` | plan | The app's game picker: which games show, what off means, the order of work. The picker is 0.8.0; StarCraft II in the app is 0.9.0. |
 | `tools/log-manager/README.md` | dormant | The PowerShell app, retired from the PC on 2026-10-25, kept in the repo. |
 | `tools/wow-addon/MindCollectorArenaLog/README.md` | reference | The addon that turns combat logging on in arena. |
 | `tools/app-pictures/README.md` | current | The pictures of the app on the front page and `/wow/app`, and the two checks before committing new ones. |

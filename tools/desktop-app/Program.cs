@@ -2,8 +2,26 @@ namespace MindCollector.Desktop;
 
 internal static class Program
 {
+    /// <summary>
+    /// Ends the process itself once everything here is done (0.9.0). Left to Windows, unloading the graphics
+    /// libraries sometimes never finished: the window was gone and the app stayed in Task Manager. By then the
+    /// settings are saved and the mutex is let go, so there is nothing left to wait for.
+    /// </summary>
     [STAThread]
     private static int Main(string[] args)
+    {
+        var code = Run(args);
+        TerminateProcess(GetCurrentProcess(), (uint)code);
+        return code;
+    }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+    private static extern IntPtr GetCurrentProcess();
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+    private static extern bool TerminateProcess(IntPtr process, uint code);
+
+    private static int Run(string[] args)
     {
         // Diagnostics, for a tester to run and send back, and for checking a build without the window.
         if (args.Length >= 2 && args[0] == "--check-log") return Diagnostics.CheckLog(args[1]);

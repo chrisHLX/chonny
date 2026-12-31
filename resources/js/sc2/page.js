@@ -1,12 +1,14 @@
 import readReplay from './replay.js';
 import review, { unfit, percent, GOALS } from './review.js';
 import * as shelf from './shelf.js';
+import host from './host.js';
 import { RACES, list as popular, against } from './builds.js';
 import { BLUE, RED, GREEN, GOLD, GREY, esc, clock, PANEL, icon, tile, emblem, tint, heading, link, button, segments, ring, fold, record } from './ui.js';
 import { sources, read as readOrder, write, taken, alongside, choices, raceIn, spare, FLUID } from './order.js';
 
 /**
  * /sc2/review: a player's replays, read and drawn in their own browser. Nothing here talks to the site.
+ * /sc2/app: the same page inside the desktop app, which hands over the replays from the folder (host.js).
  * Everything a replay says (names, maps) goes through esc() before it is put on the page.
  */
 const long = s => (s < 60 ? `${Math.floor(s)}s` : `${Math.floor(s / 60)}m ${String(Math.floor(s % 60)).padStart(2, '0')}s`);
@@ -26,7 +28,9 @@ const ENOUGH = { fights: 4, other: 240 };   // chances before a habit is judged:
 /** A habit's picture, in a colour that says how it's going. */
 const badge = (h, colour, size = 'w-9 h-9') => `<span class="${size} shrink-0 rounded-lg grid place-items-center" style="color:${colour};background:${colour}1f">${icon(h.pic, 'w-[58%] h-[58%]')}</span>`;
 
-export default function mount(root, { sample }) {
+export default function mount(root, { sample, inApp = false }) {
+    const app = inApp ? host(m => fromApp(m)) : null;
+    if (inApp && ! app) { location.replace('/sc2/review'); return; }   // opened in a browser
     const s = { games: [], open: null, mode: 'all', busy: 0, skipped: [], fight: null, chart: 'army', who: null, view: null, library: null, own: [], targets: {}, aims: {}, trail: [], shown: null, source: 0, look: 'steps', group: 'Buildings', draft: null, demo: false, folder: null, watching: false, toons: [], note: '' };
     const race = p => RACE[p.race.slice(0, 4)] ?? p.race;
     let draw;
@@ -73,12 +77,12 @@ export default function mount(root, { sample }) {
     }
     async function files(list) {
         list = list.sort((a, b) => b.file.lastModified - a.file.lastModified).slice(0, shelf.KEEP);
-        s.busy = list.length; s.skipped = []; draw();
+        s.busy = list.length; if (! app) s.skipped = []; draw();
         const fresh = [];
         for (const { file, toon } of list) {
-            try { const g = file.size < 20e6 ? await add(await file.arrayBuffer(), { toon, name: file.name }) : null; if (g) fresh.push(g); }
+            try { const g = file.size < 20e6 ? await add(await file.arrayBuffer(), { toon, name: file.name, save: ! app }) : null; if (g) fresh.push(g); }
             catch (e) { s.skipped.push([file.name, e.message === 'too old' ? 'It\'s from before 2013, when replays held much less.' : 'We couldn\'t read it.']); }
-            if (--s.busy % 5 === 0) draw();
+            if (--s.busy % 5 === 0) { if (app) settle(); draw(); }
         }
         for (const old of s.games.splice(shelf.KEEP)) shelf.drop(old.key);
         settle(); draw();
@@ -105,6 +109,44 @@ export default function mount(root, { sample }) {
         } catch (e) { if (e.name !== 'AbortError') { s.note = 'The browser wouldn\'t open that folder. Drop your replays in instead.'; draw(); } }
     }
     let timer;
+
+    /* ---- in the desktop app: it says which replays there are and what was clicked in its menu and list ---- */
+    let reading = Promise.resolve();
+    function fromApp(m) {
+        if (m.type === 'sc2-files') { s.missing = ! m.found; reading = reading.then(() => incoming(m)).catch(() => {}); }
+        else if (m.type === 'sc2-show') show(m.tab, m.key || null);
+    }
+    async function incoming({ files: all, open }) {
+        const list = all.filter(f => ! seen.has(`${f.name}${f.at}`)).map(f => { seen.add(`${f.name}${f.at}`); return app.replay(f); }), first = ! s.games.length;
+        if (! list.length) return draw();
+        leaveDemo();
+        // The newest is read and shown before the rest are fetched.
+        const [newest] = await files(list.splice(0, 1));
+        if (newest && (first ? s.tab === 'Replays' && ! s.open && ! s.view : open && s.view !== 'edit')) { Object.assign(s, { view: null, trail: [] }); go(newest.key); }
+        if (list.length) await files(list);
+    }
+    function show(tab, key) {
+        s.tab = tab;
+        if (tab === 'Builds') Object.assign(s, { view: key ? 'build' : 'builds', shown: key, source: 0, trail: key ? [['builds', null, 0]] : [] });
+        else Object.assign(s, { view: null, trail: [], open: tab === 'Replays' ? key ?? s.games[0]?.key ?? null : null, fight: null, who: null, source: 0, note: '' });
+        draw(); scrollTo(0, 0);
+    }
+    /** The app's list: every game, or every build. Which tab is open follows the page, so a link in it moves the menu too. */
+    function tell() {
+        if (! app || s.demo) return;
+        const cut = (t, n = 90) => String(t).slice(0, n), when = g => (g.game.at ? new Date(g.game.at * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+        app.list({
+            tab: s.view ? 'Builds' : s.open ? 'Replays' : s.games.length ? 'Practise' : s.tab,
+            open: s.view === 'build' ? s.shown : s.view ? null : s.open,
+            busy: s.busy,
+            games: s.games.map(g => {
+                const m = me(g), ps = g.game.players.filter(p => ! p.observe), them = m ? ps.filter(p => p.team !== m.team) : [], us = m ? ps.filter(p => p.team === m.team) : [];
+                const sizes = m && us.length === 1 && them.length === 1 ? `${race(m)[0]}v${race(them[0])[0]}` : `${us.length || Math.ceil(ps.length / 2)}v${them.length || Math.floor(ps.length / 2)}`;
+                return { key: g.key, title: cut(`${sizes} \u00b7 ${g.game.map}`), sub: cut([when(g), them.length === 1 ? `vs ${them[0].control === 2 ? them[0].name : 'the computer'}` : clock(g.game.seconds)].filter(Boolean).join(' \u00b7 ')), won: m?.result === 1 ? 1 : m?.result === 2 ? -1 : 0 };
+            }),
+            builds: [...s.own.map(b => ({ key: b.id, title: cut(b.name), sub: `${b.race} \u00b7 yours` })), ...RACES.flatMap(r => popular(r).map(b => ({ key: b.id, title: cut(b.name), sub: r })))],
+        });
+    }
     function leaveDemo() { if (s.demo) Object.assign(s, { demo: false, games: [], open: null, toons: [], aims: {} }); }
 
     /* ---- small pieces ---- */
@@ -422,7 +464,7 @@ export default function mount(root, { sample }) {
     const keep = () => { shelf.remember('builds', s.own); shelf.remember('targets', s.targets); };
     function one(g) {
         const ps = g.game.players.filter(p => ! p.observe), m = me(g);
-        const head = back('All games');
+        const head = app ? '' : back('All games');
         const pick = p => `<button data-me="${p.id}" class="inline-flex items-center gap-2.5 rounded-xl bg-surface-1 ring-1 ring-inset ring-white/10 hover:bg-white/[.1] px-4 py-3 text-[14px] font-semibold text-ink">${emblem(race(p), 'w-7 h-7')}${esc(p.name)}</button>`;
         if (! m) return `${head}<h1 class="font-display text-3xl text-ink mt-3">Which one is you?</h1><div class="flex flex-wrap gap-2 mt-5">${ps.filter(p => p.control === 2).map(pick).join('')}</div>`;
         const [w, c] = word(m), rows = HABITS.map(h => ({ h, t: g.r.habits[g.me][h.id] })).filter(({ h, t }) => t && t.chances >= (h.count ? 1 : 120));
@@ -443,24 +485,29 @@ export default function mount(root, { sample }) {
             : `<div data-drop class="rounded-2xl border-2 border-dashed border-white/20 px-6 py-12 text-center" style="background:radial-gradient(circle at 50% 0%, ${BLUE}1f, transparent 60%)"><span class="inline-grid place-items-center w-14 h-14 rounded-2xl mb-4" style="color:${BLUE};background:${BLUE}22">${icon('file', 'w-7 h-7')}</span><p class="text-[19px] font-bold text-ink">Drop your replays here</p><p class="text-[14px] text-ink-muted mt-1.5 mb-6">They're read in your browser and never sent to us.</p>
                 <div class="flex flex-wrap items-center justify-center gap-2.5">${watch}${files}${s.demo ? '' : button('data-sample', 'See an example', 'eye', 'ghost')}</div>
                 <p class="text-[12.5px] text-ink-muted mt-7">On Windows they're in <b class="text-ink font-semibold">Documents, StarCraft II, Accounts</b>. Pick the Accounts folder and we'll find them all.</p></div>`; };
+    /** In the app there is nothing to connect or drop: the folder is already watched. */
+    const nothing = () => `<div class="${PANEL} px-6 py-12 text-center"><span class="inline-grid place-items-center w-14 h-14 rounded-2xl mb-4" style="color:${BLUE};background:${BLUE}22">${icon(s.missing ? 'folder' : 'file', 'w-7 h-7')}</span>
+        <p class="text-[19px] font-bold text-ink">${s.missing ? 'We can\'t find your StarCraft II folder' : 'No games yet'}</p><p class="text-[14px] text-ink-muted mt-1.5 mb-6">${s.missing ? 'It\'s usually Documents, StarCraft II, Accounts.' : 'Play one, and its review opens here when it ends. Your replays stay on this PC.'}</p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">${s.missing ? '<a href="mc-app://settings" class="btn-primary !text-[13px] !py-2 !px-4">Choose the folder</a>' : ''}${button('data-sample', 'See an example', 'eye', 'ghost')}</div></div>`;
     draw = () => {
         if (! root.isConnected) return;
+        tell();
         W = Math.round(Math.min(1000, Math.max(280, root.clientWidth - 40)));
         const known = s.games.filter(g => g.me), shown = known.filter(g => s.mode === 'all' || (s.mode === 'ai') === g.ai), g = s.games.find(q => q.key === s.open);
         const both = known.some(q => q.ai) && known.some(q => ! q.ai);
         root.innerHTML = `${s.busy ? `<p class="flex items-center gap-2.5 text-[13.5px] text-ink-muted mb-4" role="status"><i class="w-3.5 h-3.5 rounded-full border-2 border-white/25 border-t-white animate-spin"></i>Reading your games, ${s.busy} to go</p>` : ''}
             ${s.note ? `<p class="text-[13.5px] text-ink mb-4" role="status">${esc(s.note)}</p>` : ''}
-            ${s.demo ? `<div class="rounded-xl bg-white/[.05] ring-1 ring-inset ring-white/[.08] px-4 py-3 mb-5 flex items-start sm:items-center gap-3 text-[13.5px] text-ink">${icon('eye', 'w-4 h-4', 'text-ink-muted mt-0.5 sm:mt-0')}<div class="flex-1 flex flex-wrap items-center gap-x-3 gap-y-1.5"><span>These are example games, with the names taken out.</span><button data-own class="text-gold-light hover:underline font-semibold sm:ml-auto">Use your own</button></div></div>` : ''}
-            ${s.view ? { builds: library, build: page, edit: editor }[s.view]() : g ? one(g) : ! s.games.length ? `${box(false)}<p class="text-center mt-5">${link('data-view=""', 'See the popular builds')}</p>` : `
-                ${s.demo ? '' : `<div class="mb-6">${box(true)}</div>`}
+            ${s.demo ? `<div class="rounded-xl bg-white/[.05] ring-1 ring-inset ring-white/[.08] px-4 py-3 mb-5 flex items-start sm:items-center gap-3 text-[13.5px] text-ink">${icon('eye', 'w-4 h-4', 'text-ink-muted mt-0.5 sm:mt-0')}<div class="flex-1 flex flex-wrap items-center gap-x-3 gap-y-1.5"><span>These are example games, with the names taken out.</span><button data-own class="text-gold-light hover:underline font-semibold sm:ml-auto">${app ? 'Close the example' : 'Use your own'}</button></div></div>` : ''}
+            ${s.view ? { builds: library, build: page, edit: editor }[s.view]() : g ? one(g) : ! s.games.length ? app ? (s.busy ? '' : nothing()) : `${box(false)}<p class="text-center mt-5">${link('data-view=""', 'See the popular builds')}</p>` : `
+                ${s.demo || app ? '' : `<div class="mb-6">${box(true)}</div>`}
                 ${both ? `<div class="mb-5">${segments('mode', [['all', 'All games'], ['people', 'Against people'], ['ai', 'Against the computer']], s.mode)}</div>` : ''}
                 ${shown.length ? improve(shown) + practising(shown) + yours(shown) : ''}
                 ${heading('Your games', 'The pictures are your habits: green is at the goal, gold is under it.')}<div class="${PANEL} divide-y divide-white/[.06] overflow-hidden">${(s.mode === 'all' ? s.games : shown).map(gameRow).join('')}</div>
-                ${s.demo ? '' : '<button data-forget class="text-[12.5px] text-white/50 hover:text-ink underline mt-4">Remove all my games from this browser</button>'}`}
+                ${s.demo || app ? '' : '<button data-forget class="text-[12.5px] text-white/50 hover:text-ink underline mt-4">Remove all my games from this browser</button>'}`}
             ${s.skipped.length && ! g && ! s.view ? fold(`${s.skipped.length} ${s.skipped.length === 1 ? 'replay' : 'replays'} left out`, `<ul class="space-y-1.5 text-[13px] text-ink-muted">${s.skipped.slice(0, 20).map(([n, w]) => `<li><span class="text-ink break-all">${esc(n)}</span> ${esc(w)}</li>`).join('')}</ul>`, 'mt-5') : ''}
             ${s.games.length && ! s.view ? '<p class="text-[12px] text-white/50 mt-8">The goals are our starting point, not measured from stronger players yet. Supply, money and larvae are read every 7 seconds, so those times can be a few seconds out.</p>' : ''}`;
     };
-    const go = key => { Object.assign(s, { open: key, fight: null, who: null, source: 0, note: '' }); draw(); root.scrollIntoView({ block: 'start' }); };
+    const go = key => { Object.assign(s, { open: key, fight: null, who: null, source: 0, note: '' }); draw(); if (app) scrollTo(0, 0); else root.scrollIntoView({ block: 'start' }); };
 
     const adding = () => ['supply', 'time'].map(k => root.querySelector(`[data-add=${k}]`));
     const rewrite = text => { s.draft.text = text; root.querySelector('[data-text]').value = text; root.querySelector('[data-preview]').innerHTML = preview(); };
@@ -540,6 +587,7 @@ export default function mount(root, { sample }) {
         s.own = [...(own ?? []), ...s.own]; s.targets = { ...(targets ?? {}), ...s.targets };
         if (s.view === 'edit') { /* they started writing before this came back: leave it be */ } else draw();
         if (s.demo) return;   // they opened the example before this came back
+        if (app) { s.toons = toons ?? []; app.ready(); return; }
         s.toons = toons ?? []; s.folder = folder ?? null; s.busy = kept.length;
         for (const k of kept) { try { await add(k.bytes, { save: false }); } catch { shelf.drop(k.key); } s.busy--; }
         settle();

@@ -18,6 +18,7 @@ internal static class Games
 {
     public const string Wow = "wow";
     public const string Forever = "forever";
+    public const string Sc2 = "sc2";
 
     public static readonly Game[] All =
     [
@@ -42,6 +43,14 @@ internal static class Games
             ("Looked at", "", "What you looked at"),
             ("From Blizzard", "\uE789", "What Blizzard changed"),
         ]),
+        new(Sc2, "StarCraft II", "SC2", Color.FromArgb(63, 167, 245),
+            "Your replays, reviewed as each game ends.",
+            "Opens a review of each game when it ends. Your replays stay on this PC.", "Replays",
+        [
+            ("Replays", "\uE81C", "Your replays"),
+            ("Practise", "\uE7C1", "Your replays"),
+            ("Builds", "\uE8FD", "Builds"),
+        ]),
     ];
 
     public static Game Of(string tab) => All.FirstOrDefault(g => g.Tabs.Any(t => t.Name == tab)) ?? All[0];
@@ -61,9 +70,13 @@ internal static class Games
     public static bool Found(AppSettings s, string id)
     {
         if (id == Wow) return (s.WowLogsDir ??= AppSettings.DetectWowLogs()) is { } logs && Directory.Exists(logs);
+        if (id == Sc2) return (s.Sc2Dir ??= Replays.Detect()) is { } replays && Directory.Exists(replays);
         s.ForeverLogsDir ??= AppSettings.DetectForeverLogs(s.WowLogsDir);
         return s.ForeverLogsDir is { } dir && Directory.Exists(dir);
     }
+
+    /// <summary>The game that is open now, for what has to wait until it isn't (an update). WoW counts whether or not it's on.</summary>
+    public static string? Running(AppSettings s) => Syncer.WowRunning() ? "WoW" : s.Plays(Sc2) && Replays.GameRunning() ? "StarCraft II" : null;
 
     // ------------------------------------------------------------------ the badges (public/images/icons/badge-*.svg)
 
@@ -72,6 +85,7 @@ internal static class Games
     private static string Mark(string id) => id switch
     {
         Wow => "<path d=\"M-16,-18L16,-18L20,-8L0,22L-20,-8Z M-16,-18L0,-10L16,-18 M0,-10V22\"/>",
+        Sc2 => "<polygon points=\"8,-22 -6,-2 4,-2 -8,22 10,0 0,0 12,-22\"/>",
         _ => "<path d=\"M0,0C-6,-10 -20,-10 -20,0C-20,10 -6,10 0,0C6,-10 20,-10 20,0C20,10 6,10 0,0Z\"/>",
     };
 
@@ -95,6 +109,10 @@ internal static class Games
             g.DrawPolygon(pen, new PointF[] { new(-16, -18), new(16, -18), new(20, -8), new(0, 22), new(-20, -8) });
             g.DrawLines(pen, new PointF[] { new(-16, -18), new(0, -10), new(16, -18) });
             g.DrawLine(pen, 0, -10, 0, 22);
+        }
+        else if (id == Sc2)
+        {
+            g.DrawPolygon(pen, new PointF[] { new(8, -22), new(-6, -2), new(4, -2), new(-8, 22), new(10, 0), new(0, 0), new(12, -22) });
         }
         else
         {
@@ -120,9 +138,9 @@ internal static class Games
             <!doctype html><html lang="en"><head><meta charset="utf-8"><style>
             *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#121212;color:#fff;font-family:'Segoe UI',Arial,sans-serif}
             body{background:linear-gradient(180deg,#3a2d12 0,#1e1a12 240px,#121212 520px);background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;min-height:100vh}
-            main{text-align:center;padding:40px 28px;max-width:760px;width:100%}
+            main{text-align:center;padding:40px 28px;max-width:980px;width:100%}
             h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}p{font-size:15px;line-height:1.55;color:#b3b3b3;margin:0}
-            .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:30px 0;text-align:left}
+            .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:30px 0;text-align:left}
             button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:3px}
             .g{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#181818;border:2px solid #333;border-radius:14px;padding:20px}
             .g:hover{border-color:#666}.g[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#181818)}

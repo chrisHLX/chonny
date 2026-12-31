@@ -33,6 +33,7 @@ own browser** (`resources/js/sc2`): nothing is uploaded, the server only serves 
 | `order.js`, `orders.json` | The full order of each popular build, reading a build a player writes or pastes, and holding one against a game step by step |
 | `ui.js` | The page's look: our own drawn icons for units, buildings and upgrades (coloured by the job they do), race emblems, panels, pills, rings and folds |
 | `shelf.js` | Keeps the last 60 replay files in IndexedDB; walks a connected folder (Chrome and Edge) |
+| `host.js` | The desktop app's side of `/sc2/app` (docs/app-games.md) |
 | `page.js` | Draws it. Every name and map goes through `esc()` |
 | `units.json` | Costs, times and names: `node tools/sc2/replay-units.mjs` after the tech tree changes |
 
@@ -78,7 +79,7 @@ The folder a player connects is the same one the desktop app would watch.
 
 ## Release plan (2026-12-29, Chriso)
 
-**The website first; nothing about SC2 in the desktop app until this says so.** `/sc2` is a part of MindCollector
+**The website first; the desktop app from 0.9.0 (Chriso, 2026-12-31).** `/sc2` is a part of MindCollector
 beside WoW, with its own tab, pages and menu.
 
 | Stage | Where | Needs |
@@ -87,7 +88,7 @@ beside WoW, with its own tab, pages and menu.
 | Health, damage, range and speed on the unit page | Website | A new extraction from an installed game |
 | Replay reviews, your games together | Website, live 2026-12-31 | Nothing |
 | Against stronger players | Website | Replays from players a league or two up |
-| Replays picked up when a game ends | Desktop app | Reviews right on the website first, and Chriso's yes |
+| Replays picked up when a game ends | Desktop app 0.9.0 (docs/app-games.md) | Built 2026-12-31, not released |
 
 ## The card's picture (2026-12-29)
 

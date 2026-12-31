@@ -45,6 +45,7 @@ class PageUsage extends Component
         'sc2_quiz_play' => 'StarCraft II quiz (playing)',
         'sc2_diagnostic' => 'StarCraft II: How do you play? (/sc2/diagnostic; start: and done: are presses)',
         'sc2_review' => 'StarCraft II: Replay reviews (/sc2/review)',
+        'sc2_app' => 'StarCraft II in the desktop app (/sc2/app)',
         'lol_diagnostic' => 'League of Legends: How do you play? (/lol/diagnostic; start: and done: are presses)',
         'lol_home' => 'League of Legends, coming soon (/lol)',
         'home' => 'Home (signed-in landing)',

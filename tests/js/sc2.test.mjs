@@ -173,3 +173,16 @@ test('an opening saved from a game, held against that game, is on time all the w
         assert.ok(steps.length > 5); assert.equal(q.ok, q.judged, `${p.id}: ${q.ok} of ${q.judged}`);
     } }
 });
+
+test('in the desktop app a replay is asked for by its number, and the list is sent only when it changed', async () => {
+    const { default: host } = await import('../../resources/js/sc2/host.js'), sent = [], said = []; let hear;
+    globalThis.window = {}; assert.equal(host(() => {}), null);   // in a browser there is no app to talk to
+    globalThis.window = { chrome: { webview: { postMessage: m => sent.push(m), addEventListener: (_, f) => { hear = data => f({ data }); } } } };
+    const app = host(m => said.push(m.type)), { file, toon } = app.replay({ id: 7, name: 'a.SC2Replay', size: 3, at: 5, toon: '' });
+    const bytes = file.arrayBuffer(), gone = app.replay({ id: 8, name: 'b' }).file.arrayBuffer();
+    hear({ type: 'sc2-file', id: 8, data: null }); hear({ type: 'sc2-file', id: 7, data: btoa('\x01\x02\xff') }); hear({ type: 'sc2-show' });
+    assert.deepEqual([...new Uint8Array(await bytes)], [1, 2, 255]); assert.equal((await gone).byteLength, 0); assert.equal(toon, null);
+    app.list({ a: 1 }); app.list({ a: 1 }); app.list({ a: 2 });
+    assert.deepEqual(said, ['sc2-show']); assert.deepEqual(sent.map(m => m.type), ['sc2-file', 'sc2-file', 'sc2-list', 'sc2-list']);
+    delete globalThis.window;
+});

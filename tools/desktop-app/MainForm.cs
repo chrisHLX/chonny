@@ -139,6 +139,8 @@ internal sealed class MainForm : Form
 
     private bool InForever => Current.Id == Games.Forever;
 
+    private bool InSc2 => Current.Id == Games.Sc2;
+
     /// <summary>A new player hasn't picked their games yet (0.8.0): the first page asks, and nothing runs until then.</summary>
     private bool Picking => _settings.Games is not { Count: > 0 };
 
@@ -171,6 +173,7 @@ internal sealed class MainForm : Form
                 if (name == "This game") ShowThisGame();
                 else if (name == "Looked at") ShowLookedOverview();
                 else if (name == "From Blizzard") ShowBlizzardOverview();
+                else if (InSc2) ShowSc2();
             };
             _tabs[name] = item;
             nav.Controls.Add(item);
@@ -193,7 +196,8 @@ internal sealed class MainForm : Form
                 _filling = false;
                 return;
             }
-            if (file.StartsWith(SamplePrefix, StringComparison.Ordinal)) await ShowSampleAsync(file[SamplePrefix.Length..]);
+            if (file.StartsWith(Sc2Prefix, StringComparison.Ordinal)) ShowSc2(file[Sc2Prefix.Length..]);
+            else if (file.StartsWith(SamplePrefix, StringComparison.Ordinal)) await ShowSampleAsync(file[SamplePrefix.Length..]);
             else if (file.StartsWith(VideoPrefix, StringComparison.Ordinal)) ShowVideo(file[VideoPrefix.Length..]);
             else if (file.StartsWith(OpponentPrefix, StringComparison.Ordinal)) ShowOpponent(file[OpponentPrefix.Length..]);
             else if (file.StartsWith(GroupPrefix, StringComparison.Ordinal)) ShowGroup(file[GroupPrefix.Length..]);
@@ -341,8 +345,9 @@ internal sealed class MainForm : Form
         _view.CoreWebView2.WebMessageReceived += OnPageMessage;
         _pages = new PageHost(_view.CoreWebView2);
         MapVideos();
-        _view.CoreWebView2.NavigationCompleted += (_, _) => { if (_tab == "This game") { _sentVersion = -1; SendLiveState(); } };
+        _view.CoreWebView2.NavigationCompleted += (_, e) => { Sc2Loaded(e); if (_tab == "This game") { _sentVersion = -1; SendLiveState(); } };
         CheckAddon();
+        if (_settings.Plays(Games.Sc2)) { Games.Found(_settings, Games.Sc2); await CheckReplaysAsync(); }
         _notes.ImportDevNotes();
         _liveTimer.Tick += async (_, _) => await GuardedAsync(LiveTickAsync);
         _liveTimer.Start();
@@ -357,9 +362,9 @@ internal sealed class MainForm : Form
             Show(Games.PickPage(_settings));
             SetStatus(WatchingText());
         }
-        else if (InForever)
+        else if (InForever || InSc2)
         {
-            // Opened on the Forever side: its fights, and retail's games load behind it for the switch.
+            // Opened on another game's side: its own start, and Midnight's games load behind it for the switch.
             FillList();
             ShowSectionStart();
             await RefreshIndexAsync();
@@ -429,9 +434,10 @@ internal sealed class MainForm : Form
 
     private string WatchingText() =>
         (_offline ? "Offline. Your games will be sent when the connection is back. " : "")
-        + (_pendingUpdate is { } u ? $"MindCollector {u.Version} is downloaded and installs when WoW closes. " : "")
+        + (_pendingUpdate is { } u ? $"MindCollector {u.Version} is downloaded and installs when {Games.Running(_settings) ?? "your game"} closes. " : "")
         + (Picking ? "Pick the games you play to get started."
         : InForever ? ForeverText()
+        : InSc2 ? Sc2Text()
         : _settings.WowLogsDir == null
         ? "Couldn't find World of Warcraft. Set its folder in Settings."
         : "Watching your WoW logs for arena games");
@@ -578,11 +584,11 @@ internal sealed class MainForm : Form
             var path = _pendingUpdate is { } p && p.Version == newer && File.Exists(p.Path) ? p.Path
                 : await Updater.DownloadAsync(_settings.ServerUrl, newer, Log, CancellationToken.None);
             if (path == null) return;
-            if (Syncer.WowRunning())
+            if (Games.Running(_settings) is { } playing)
             {
                 if (_pendingUpdate?.Version != newer)
                 {
-                    Log($"MindCollector {newer} is downloaded. It installs the moment WoW closes; press Update to install it now.");
+                    Log($"MindCollector {newer} is downloaded. It installs the moment {playing} closes; press Update to install it now.");
                     SetStatus(WatchingText());
                 }
                 _pendingUpdate = (newer, path);
@@ -596,7 +602,7 @@ internal sealed class MainForm : Form
     /// <summary>Every tick: the version downloaded while WoW was open goes in once WoW has closed.</summary>
     private void InstallPendingUpdate()
     {
-        if (_pendingUpdate is not { } p || _busy || Syncer.WowRunning()) return;
+        if (_pendingUpdate is not { } p || _busy || Games.Running(_settings) != null) return;
         if (!File.Exists(p.Path)) { _pendingUpdate = null; return; }
         InstallDownloaded(p.Path, p.Version);
     }
@@ -743,7 +749,7 @@ internal sealed class MainForm : Form
             Log($"Found World of Warcraft's logs at {found}.");
             CheckAddon();
             SetStatus(WatchingText());
-            if (_list.SelectedFile == null) ShowWelcome();
+            if (Current.Id == Games.Wow && _list.SelectedFile == null) ShowWelcome();
         }
         if (_refreshesLeft > 0)
         {
@@ -819,7 +825,7 @@ internal sealed class MainForm : Form
             _index?.Dispose();
             _index = fresh;
             FillList();
-            if (InForever) return;   // retail's games refreshed behind the Forever side; its page stays
+            if (Current.Id != Games.Wow) return;   // Midnight's games refreshed behind another game's side; its page stays
             // No games yet: say what to do next. The first time there are games, open the newest.
             var hasGames = _list.Items.OfType<LibraryRow>().Any(r => r.File != null && !r.File.StartsWith(SamplePrefix, StringComparison.Ordinal));
             if (!hasGames && _list.SelectedFile == null) ShowWelcome();
@@ -847,6 +853,7 @@ internal sealed class MainForm : Form
 
         var root = _index?.RootElement;
         if (InForever) rows.AddRange(ForeverRows());
+        else if (InSc2) rows.AddRange(Sc2Rows());
         else if (root is not { } r || !r.TryGetProperty("built", out var built) || !built.GetBoolean())
         {
             rows.Add(new LibraryRow("Nothing here yet", "Play an arena game. It's sent to the website when it ends."));
@@ -973,7 +980,7 @@ internal sealed class MainForm : Form
         if (_nav != null) _nav.Height = 60 + (on.Count > 1 ? _section.Height : 0) + (Picking ? 0 : game.Tabs.Length * 42) + 10;
         // Forever sends its games by itself, so it has nothing to sync.
         if (_syncButton != null) _syncButton.Visible = !Picking && game.Id == Games.Wow;
-        _recLight.Visible = _settings.Plays(Games.Wow);
+        _recLight.Visible = _settings.Plays(Games.Wow) && game.Id != Games.Sc2;
         if (!Picking && _settings.Section != game.Id)
         {
             _settings.Section = game.Id;
@@ -992,9 +999,123 @@ internal sealed class MainForm : Form
             else ShowForeverOverview();
             return;
         }
+        if (InSc2) { SetStatus(WatchingText()); ShowSc2(); return; }
         SetStatus(_recording ? "Recording this game with OBS" : WatchingText());
         if (string.IsNullOrEmpty(_settings.Key)) ShowWelcome();
         else Blank("Pick a game to see who you played, how each death happened, and what to look at.");
+    }
+
+    // ------------------------------------------------------------------ StarCraft II (0.9.0, Replays; the website's /sc2/app)
+
+    private const string Sc2Prefix = "sc2:";
+    private readonly Replays _replays = new();
+    private bool _sc2Open;    // its page is showing, or on its way
+    private bool _sc2Ready;   // and has asked for the replays
+    private string? _sc2Key;  // the game or build to open once it has
+    private string? _sc2Looked;   // the folder last looked in
+    private JsonElement? _sc2List;   // what the page last said to list
+
+    private string Sc2Page => $"{_settings.ServerUrl.TrimEnd('/')}/sc2/app";
+
+    private bool IsSc2Page(string address) => address.Split('?', '#')[0].Equals(Sc2Page, StringComparison.OrdinalIgnoreCase);
+
+    private string Sc2Text() =>
+        _settings.Sc2Dir == null || !Directory.Exists(_settings.Sc2Dir) ? "Couldn't find your StarCraft II replays. Choose the folder in Settings."
+        : "Watching for new StarCraft II replays";
+
+    /// <summary>The open tab's page, on a game or build when one is given. The website draws it from the replays handed over here.</summary>
+    private void ShowSc2(string? key = null)
+    {
+        if (_view.CoreWebView2 == null) return;
+        _sc2Key = key;
+        if (_sc2Open) { if (_sc2Ready) Sc2Show(); return; }
+        _shown = _shownFile = _shownVideo = _shownGroup = null;
+        _sc2Open = true;
+        _sc2Ready = false;
+        _view.CoreWebView2.Navigate(Sc2Page);
+    }
+
+    private void Sc2Show() => PostToPage(new { type = "sc2-show", tab = _tab, key = _sc2Key });
+
+    private void Sc2Files(bool open) => PostToPage(new
+    {
+        type = "sc2-files",
+        found = _settings.Sc2Dir != null && Directory.Exists(_settings.Sc2Dir),
+        open,
+        files = _replays.Newest.Select(r => new { id = r.Id, name = r.Name, size = r.Size, at = new DateTimeOffset(r.At, TimeSpan.Zero).ToUnixTimeMilliseconds(), toon = r.Toon }),
+    });
+
+    /// <summary>The page didn't come: no connection, or the website is updating. The replays are still here.</summary>
+    private void Sc2Loaded(CoreWebView2NavigationCompletedEventArgs e)
+    {
+        if (!_sc2Open || _sc2Ready || e.IsSuccess || e.WebErrorStatus == CoreWebView2WebErrorStatus.OperationCanceled) return;
+        Blank("The review page couldn't be loaded. Your replays are still on this PC. Check your connection, then click Replays to try again.");
+    }
+
+    private async void OnSc2Message(JsonElement m)
+    {
+        try
+        {
+            switch (Str(m, "type"))
+            {
+                case "sc2-ready":
+                    _sc2Ready = true;
+                    Sc2Show();
+                    Sc2Files(open: true);
+                    break;
+                case "sc2-file":
+                    var id = Num(m, "id");
+                    var bytes = await _replays.ReadAsync(id);
+                    if (_sc2Open) PostToPage(new { type = "sc2-file", id, data = bytes == null ? null : Convert.ToBase64String(bytes) });
+                    break;
+                case "sc2-list":
+                    _sc2List = m;
+                    if (!InSc2) break;
+                    // A link inside the page can lead to another tab: the menu follows it.
+                    if (Str(m, "tab") is { } tab && Current.Tabs.Any(t => t.Name == tab)) _tab = tab;
+                    FillList();
+                    if (Str(m, "open") is { Length: > 0 } now) SelectQuietly(Sc2Prefix + now);
+                    else { _filling = true; _list.ClearSelected(); _filling = false; }
+                    break;
+            }
+        }
+        catch (Exception e) { Log($"StarCraft II's page: {e.Message}"); }
+    }
+
+    private IEnumerable<LibraryRow> Sc2Rows()
+    {
+        var builds = _tab == "Builds";
+        if (_sc2List is { } l && l.TryGetProperty(builds ? "builds" : "games", out var set) && set.ValueKind == JsonValueKind.Array && set.GetArrayLength() > 0)
+        {
+            foreach (var r in set.EnumerateArray().Take(200))
+                yield return new LibraryRow(Str(r, "title"), Str(r, "sub"), Num(r, "won") switch { 1 => "Won", -1 => "Lost", _ => null }, Num(r, "won"), Sc2Prefix + Str(r, "key"));
+            yield break;
+        }
+        if (builds) yield break;
+        yield return _replays.Newest.Count > 0 ? new LibraryRow("Reading your replays", $"{_replays.Newest.Count} to read")
+            : new LibraryRow("No replays yet", "Each game you play shows up here when it ends");
+    }
+
+    /// <summary>Every five seconds: a replay that wasn't there before is a game that just ended, and its review opens.</summary>
+    private async Task CheckReplaysAsync()
+    {
+        if (_lightTick % 60 == 0 && !Directory.Exists(_settings.Sc2Dir)) _settings.Sc2Dir = Replays.Detect() ?? _settings.Sc2Dir;
+        var dir = _settings.Sc2Dir;
+        var fresh = await _replays.LookAsync(dir);
+        if (_sc2Looked != (dir ?? ""))   // the first look at this folder: what is in it isn't new, and the page may be waiting for it
+        {
+            _sc2Looked = dir ?? "";
+            if (_sc2Ready) Sc2Files(open: false);
+            if (InSc2 && _sc2List == null) FillList();
+            return;
+        }
+        if (fresh.Count == 0) return;
+        Log(fresh.Count == 1 ? $"New StarCraft II replay: {fresh[0].Name}" : $"{fresh.Count} new StarCraft II replays.");
+        // One copied in from elsewhere keeps its old time; and nothing is taken off the screen during an arena.
+        var open = _settings.Sc2OpenNew && DateTime.UtcNow - fresh[0].At < TimeSpan.FromMinutes(10) && !_live.Active;
+        if (!InSc2 && open) { _tab = "Replays"; FillList(); SetStatus(WatchingText()); }
+        if (_sc2Ready) Sc2Files(open);
+        else if (open) ShowSc2();
     }
 
     // ------------------------------------------------------------------ WoW Forever (2026-11-06, ForeverPages)
@@ -1331,6 +1452,7 @@ internal sealed class MainForm : Form
     private async void OnNavigationStarting(object? sender, CoreWebView2NavigationStartingEventArgs e)
     {
         if (!Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri) || uri.Scheme is "data" or "about" || PageHost.Owns(uri)) return;
+        if (_sc2Open && IsSc2Page(e.Uri)) return;   // the one page shown straight from the website (ShowSc2)
 
         // The welcome page's buttons (ShowWelcome).
         if (uri.Scheme == "mc-app")
@@ -1340,7 +1462,8 @@ internal sealed class MainForm : Form
             {
                 case "connect": await ConnectAsync(); break;
                 case "open": if (_connectUrl != null) OpenUrl(_connectUrl); break;
-                case "settings": OpenSettings(uri.AbsolutePath.Trim('/') == "games" ? "Games" : InForever ? "WoW Forever" : _settings.WowLogsDir == null ? "Arena games" : "Account"); break;
+                case "settings": OpenSettings(uri.AbsolutePath.Trim('/') == "games" ? "Games" : InForever ? "WoW Forever" : InSc2 ? "StarCraft II" : _settings.WowLogsDir == null ? "Arena games" : "Account"); break;
+                case "sc2": _sc2Open = false; ShowSc2(); break;
                 case "games": await PickAsync(uri.AbsolutePath.Trim('/').Split(',')); break;
                 case "video": ShowVideo(Uri.UnescapeDataString(uri.AbsolutePath.Trim('/'))); break;
                 case "game": OpenGame(uri.AbsolutePath.Trim('/')); break;
@@ -1379,6 +1502,7 @@ internal sealed class MainForm : Form
         if (!html.Contains(VideoLibrary.Host, StringComparison.Ordinal)) _shownVideo = null;   // not a video's page
         _shownGroup = null;   // ShowGroup sets it again
         _shown = html;
+        _sc2Open = _sc2Ready = false;
         _pages.Show(html);
     }
 
@@ -1607,7 +1731,7 @@ internal sealed class MainForm : Form
         if (tool != null) _view.Focus();
         if (_shownGroup == first && _view.CoreWebView2 != null)
         {
-            if (tool != null) PostClip(new { type = "game-open", tool });
+            if (tool != null) PostToPage(new { type = "game-open", tool });
             return;
         }
         ShowGroup(first, tool);
@@ -1619,7 +1743,7 @@ internal sealed class MainForm : Form
         var first = Str(m, "first").Replace('/', '\\');
         if (first.Length == 0 || first != _shownGroup) return;
         var dir = Recorder.VideosDir(_settings);
-        if (GroupOf(first) is not { } group) { PostClip(new { type = "game-error", message = "That game's fights are no longer in the videos folder." }); return; }
+        if (GroupOf(first) is not { } group) { PostToPage(new { type = "game-error", message = "That game's fights are no longer in the videos folder." }); return; }
         var name = "\u201C" + (group.Select(v => v.GameTitle).FirstOrDefault(t => t != null) ?? group[0].Fight?.Zone ?? "the game") + "\u201D";
         try
         {
@@ -1647,7 +1771,7 @@ internal sealed class MainForm : Form
                     if (why != null)
                     {
                         Log($"Could not delete the game {first}: {why}");
-                        PostClip(new { type = "game-error", message = why });
+                        PostToPage(new { type = "game-error", message = why });
                         return;
                     }
                     Log($"Moved the {group.Count} fights of the game {first} to the Recycle Bin.");
@@ -1666,7 +1790,7 @@ internal sealed class MainForm : Form
         catch (Exception e)
         {
             Log($"Could not change the game {first}: {e.Message}");
-            PostClip(new { type = "game-error", message = e.Message });
+            PostToPage(new { type = "game-error", message = e.Message });
         }
     }
 
@@ -1681,7 +1805,7 @@ internal sealed class MainForm : Form
         if (tool != null) _view.Focus();
         if (_shownVideo == name && _view.CoreWebView2 != null)
         {
-            if (tool != null) PostClip(new { type = "clip-open", tool });
+            if (tool != null) PostToPage(new { type = "clip-open", tool });
             return;
         }
         ShowVideo(name, tool);
@@ -1706,7 +1830,7 @@ internal sealed class MainForm : Form
         try
         {
             ClipTools.SetStarred(Recorder.VideosDir(_settings), v.Name, on);
-            if (_shownVideo == v.Name) PostClip(new { type = "clip-star", on });
+            if (_shownVideo == v.Name) PostToPage(new { type = "clip-star", on });
             LoadVideos();
             FillList();
             SetStatus(on ? $"Starred {ClipName(v)}" : $"Took the star off {ClipName(v)}");
@@ -1723,7 +1847,7 @@ internal sealed class MainForm : Form
         if (name.Length == 0 || name != _shownVideo) return;
         var dir = Recorder.VideosDir(_settings);
         var v = LoadVideos().FirstOrDefault(x => x.Name == name);
-        if (v == null) { PostClip(new { type = "clip-error", message = "That clip is no longer in the videos folder." }); return; }
+        if (v == null) { PostToPage(new { type = "clip-error", message = "That clip is no longer in the videos folder." }); return; }
         try
         {
             switch (Str(m, "action"))
@@ -1754,14 +1878,14 @@ internal sealed class MainForm : Form
                             var pc = (int)p;
                             if (pc == lastSent) return;
                             lastSent = pc;
-                            BeginInvoke(() => { if (_shownVideo == name) PostClip(new { type = "clip-progress", p }); });
+                            BeginInvoke(() => { if (_shownVideo == name) PostToPage(new { type = "clip-progress", p }); });
                         });
                     }
                     finally { _clipBusy = false; }
                     if (why != null)
                     {
                         Log($"Could not trim {name}: {why}");
-                        PostClip(new { type = "clip-error", message = why });
+                        PostToPage(new { type = "clip-error", message = why });
                         return;
                     }
                     var after = LoadVideos().FirstOrDefault(x => x.Name == name);
@@ -1787,7 +1911,7 @@ internal sealed class MainForm : Form
                     if (why != null)
                     {
                         Log($"Could not delete {name}: {why}");
-                        PostClip(new { type = "clip-error", message = why });
+                        PostToPage(new { type = "clip-error", message = why });
                         return;
                     }
                     Log($"Moved {name} to the Recycle Bin.");
@@ -1820,11 +1944,11 @@ internal sealed class MainForm : Form
         catch (Exception e)
         {
             Log($"Could not change the clip {name}: {e.Message}");
-            PostClip(new { type = "clip-error", message = $"That didn't work: {e.Message}" });
+            PostToPage(new { type = "clip-error", message = $"That didn't work: {e.Message}" });
         }
     }
 
-    private void PostClip(object message)
+    private void PostToPage(object message)
     {
         try { _view.CoreWebView2?.PostWebMessageAsJson(JsonSerializer.Serialize(message)); } catch { }
     }
@@ -1865,6 +1989,7 @@ internal sealed class MainForm : Form
         if (++_lightTick % 5 == 0) UpdateRecordLight();
         // Forever's state (open, OBS's buffer) has no event of its own: look every five seconds.
         if (InForever && _lightTick % 5 == 0 && !_recording) SetStatus(WatchingText());
+        if (_settings.Plays(Games.Sc2) && _lightTick % 5 == 0) await CheckReplaysAsync();
         // The Observer addon's data changes at each /reload in game: redraw its list and page then.
         if (InForever && _tab == "Looked at" && _lightTick % 5 == 0 && ObserverChanged()) { FillList(); RedrawObserverPage(); }
         // Blizzard's posts from the website, at most once an hour while a page that shows them is open (ForeverContext).
@@ -1971,6 +2096,9 @@ internal sealed class MainForm : Form
             using var doc = JsonDocument.Parse(e.WebMessageAsJson);
             var m = doc.RootElement;
             var type = Str(m, "type");
+            // The website's own page may say what an SC2 page says and nothing else; the app's pages everything else.
+            var ours = Uri.TryCreate(e.Source, UriKind.Absolute, out var from) && PageHost.Owns(from);
+            if (!ours) { if (_sc2Open && IsSc2Page(e.Source)) OnSc2Message(m.Clone()); return; }
             if (type == "clip") { OnClipMessage(m.Clone()); return; }
             if (type == "game") { OnGameMessage(m.Clone()); return; }
             if (type == "mark") { AddMark(); return; }
@@ -2125,9 +2253,11 @@ internal sealed class MainForm : Form
     {
         var on = Games.On(_settings);
         Log($"Games: {string.Join(", ", on.Select(g => g.Name))}.");
-        foreach (var g in on.Except(before)) Games.Found(_settings, g.Id);   // where it is, for its addon and its logs
+        var added = on.Except(before).ToList();
+        foreach (var g in added) Games.Found(_settings, g.Id);   // where it is, for its addon and its logs
         _settings.Save();
-        if (!on.Contains(Current)) OpenGameSide(on[0]);
+        if (added.Count == 1) OpenGameSide(added[0]);   // just turned on: there it is
+        else if (!on.Contains(Current)) OpenGameSide(on[0]);
         else FillList();
     }
 
