@@ -88,7 +88,7 @@ beside WoW, with its own tab, pages and menu.
 | Health, damage, range and speed on the unit page | Website | A new extraction from an installed game |
 | Replay reviews, your games together | Website, live 2026-12-31 | Nothing |
 | Against stronger players | Website | Replays from players a league or two up |
-| Replays picked up when a game ends | Desktop app 0.9.0 (docs/app-games.md) | Built 2026-12-31, not released |
+| Replays picked up when a game ends | Desktop app 0.9.0 (docs/app-games.md) | Live 2026-12-31 |
 
 ## The card's picture (2026-12-29)
 
