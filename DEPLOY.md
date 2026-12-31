@@ -161,6 +161,23 @@ Battle.net and Google OAuth need their redirect URLs registered for **both** `mi
 `www.mindcollector.com` (both serve the site directly), plus the local `.test` host. Production does
 not cache config, so php-fpm sees a `.env` change at once; queue workers need `queue:restart`.
 
+## Other sites on the box
+
+Each site runs as its own account (2026-12-29), so a hole in one cannot read another:
+
+| Site | Account | PHP socket |
+|---|---|---|
+| MindCollector | `www-data` (workers `christian`) | `php8.5-fpm.sock` |
+| ZMS Trophies, `/var/www/zmstrophies` | `zms` | `zms.sock` |
+| Fitting trainer, `/var/www/hydraulic-id` | `fitting` | `fitting.sock` |
+| Family hub, `/var/www/family-hub` | `hub` | `hub.sock` |
+
+Nginx runs as `webserver`, never `www-data`: only it may open the sockets. Files a site writes belong to
+that site's account. Redis has a password, `REDIS_PASSWORD` in MindCollector's `.env` and `requirepass`
+in `/etc/redis/redis.conf`; change both together, then restart PHP-FPM and the workers. Restarting PHP-FPM
+restarts all four sites. The hub is at `https://45.76.116.44:8443`, not a mindcollector.com name; its six-day
+certificate is renewed by `hub-cert.timer`, apart from the other sites' certbot. Configs from before the change: `/root/backups/separate-*`.
+
 ## Nginx
 
 Its config is not in the repo: `/etc/nginx/nginx.conf` (real `gzip_types`, marked `MINDCOLLECTOR_GZIP`)
