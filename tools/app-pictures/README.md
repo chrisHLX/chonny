@@ -55,6 +55,7 @@ A page that has not been through `anon.py` never goes in `resources/sample/wow/`
 
 | Taken | 3v3 | Solo Shuffle | Improve | Comp |
 |---|---|---|---|---|
+| 2027-01-02 (plainer play names, Basics drawn) | the same four as below | the same | the same | the same |
 | 2026-12-29 (0.7 design) | `39fb62554c2f7ef6fe6880ea416d7adb` (29 Oct 13:48) | `8cbf035fbbfd1008106dcc135273dca1` | `improve-2140eee348` | `comp-85e8e98b65` |
 | 2026-10-12, sample again 2026-11-03 | `670ab495f9a3b601a5e0c13e8757e17f` | the same | the same | `comp-1990193cc4` |
 

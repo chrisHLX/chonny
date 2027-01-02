@@ -5,7 +5,7 @@
         {
             "key": "avoid-spell-reflection",
             "measure": "avoidCast",
-            "title": "Reflect the cast",
+            "title": "Crowd control avoided with Spell Reflection",
             "how": "Press Spell Reflection just before the cast ends.",
             "unit": "%",
             "cooldown": 25,
@@ -47,7 +47,7 @@
         {
             "key": "healer-goes",
             "measure": "healerInGoes",
-            "title": "Control their healer",
+            "title": "Crowd control on the healer during goes",
             "how": "Use Intimidating Shout on them as your team goes in.",
             "unit": "%",
             "strong": 48,
@@ -67,7 +67,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Pummel.",
             "unit": "%",
             "buttonCooldown": 15,
@@ -89,7 +89,7 @@
         {
             "key": "with-colossus-smash",
             "measure": "withCooldown",
-            "title": "Add Colossus Smash",
+            "title": "Colossus Smash with Avatar",
             "how": "Press it with Avatar when it's ready.",
             "unit": "%",
             "within": 5,

@@ -5,7 +5,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Counter Shot.",
             "unit": "%",
             "buttonCooldown": 24,
@@ -27,7 +27,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Trueshot runs.",
             "unit": "%",
             "cooldown": "Trueshot",
@@ -68,7 +68,7 @@
         {
             "key": "with-explosive-shot",
             "measure": "withCooldown",
-            "title": "Add Explosive Shot",
+            "title": "Explosive Shot with Trueshot",
             "how": "Press it with Trueshot when it's ready.",
             "unit": "%",
             "within": 5,
@@ -112,7 +112,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Trueshot runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,

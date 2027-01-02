@@ -5,7 +5,7 @@
         {
             "key": "dispel",
             "measure": "dispelControl",
-            "title": "Dispel your partner",
+            "title": "Crowd control dispelled",
             "how": "Take the control off them with Nature's Cure.",
             "unit": "%",
             "buttonCooldown": 8,
@@ -43,7 +43,7 @@
         {
             "key": "save-ironbark",
             "measure": "answerCooldown",
-            "title": "Save Ironbark",
+            "title": "Ironbark during their cooldowns",
             "how": "Keep it for these.",
             "unit": "%",
             "from": -1,

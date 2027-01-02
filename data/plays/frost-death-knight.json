@@ -5,7 +5,7 @@
         {
             "key": "stunned",
             "measure": "stunnedAtCooldown",
-            "title": "Stun first",
+            "title": "Target stunned",
             "how": "Frostwyrm's Fury, then Pillar of Frost.",
             "unit": "%",
             "cooldown": "Pillar of Frost",
@@ -47,7 +47,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Pillar of Frost runs.",
             "unit": "%",
             "cooldown": "Pillar of Frost",
@@ -88,7 +88,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Pillar of Frost runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,
@@ -132,7 +132,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Mind Freeze.",
             "unit": "%",
             "buttonCooldown": 15,

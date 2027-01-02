@@ -5,7 +5,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Incarnation runs.",
             "unit": "%",
             "cooldown": "Incarnation: Chosen of Elune",
@@ -46,7 +46,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Incarnation runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,
@@ -90,7 +90,7 @@
         {
             "key": "stunned",
             "measure": "stunnedAtCooldown",
-            "title": "Stun first",
+            "title": "Target stunned",
             "how": "Mighty Bash, then Incarnation.",
             "unit": "%",
             "cooldown": "Incarnation: Chosen of Elune",

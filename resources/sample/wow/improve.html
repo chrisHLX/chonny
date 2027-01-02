@@ -128,7 +128,12 @@
     .sw.ring { background: none; box-shadow: inset 0 0 0 2px #E8B84B; }
     .sw.crack { width: 3px; border-radius: 0; background: #fca5a5; }
     .star { display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: #E8B84B; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
-    #dt-tip { position: fixed; z-index: 50; max-width: 300px; padding: 6px 9px; border-radius: 6px; background: #000000; border: 1px solid #3E3E3E; color: #FFFFFF; font-size: 12px; line-height: 1.35; pointer-events: none; display: none; }
+    #dt-tip { position: fixed; z-index: 60; max-width: min(320px, calc(100vw - 32px)); box-sizing: border-box; padding: 6px 9px; border-radius: 6px; background: #000000; border: 1px solid #3E3E3E; color: #FFFFFF; font-size: 12px; line-height: 1.35; pointer-events: none; display: none; }
+    /* What an ability does: its name, its text, its cooldown. */
+    #dt-tip .n { font-size: 13px; font-weight: 700; }
+    #dt-tip .d { margin-top: 3px; color: #D0D0D0; }
+    #dt-tip .f { margin-top: 4px; color: #E8B84B; font-size: 11.5px; }
+    [data-sp] { cursor: help; }
 
     .hr-rows { margin-top: 12px; max-width: 820px; }
     .side-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -500,6 +505,15 @@
     .pl-m.heads b { display: block; font-size: 17px; color: #FFFFFF; font-variant-numeric: tabular-nums; }
     .pl-m time { color: #B3B3B3; font-variant-numeric: tabular-nums; }
     .pl .tile .k img { width: 20px; height: 20px; border-radius: 4px; vertical-align: -5px; margin-right: 6px; }
+    .pl-said { margin: -2px 0 14px; font-size: 15px; font-weight: 600; }
+    .pl-s b.no { color: #fcd34d; white-space: nowrap; }
+    .pl-not { display: flex; align-items: center; gap: 16px; }
+    .pl-not .pl-s img { width: 44px; height: 44px; border-radius: 8px; }
+    .pl-not h3 { margin: 0; font-size: 17px; font-weight: 700; } .pl-not p { margin: 2px 0 0; color: #B3B3B3; }
+    .pl-d { display: grid; grid-template-columns: 40px auto minmax(0, 1fr) 36px; gap: 16px; align-items: center; padding: 9px 0; border-top: 1px solid #2A2A2A; font-size: 13px; }
+    .kicker + .pl-d { border-top: 0; padding-top: 2px; }
+    .pl-d time { color: #B3B3B3; font-variant-numeric: tabular-nums; }
+    .pl .tile .pl-lost { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 8px; color: #B3B3B3; } .pl-lost b { color: #fcd34d; }
     .pl-all > summary, .pl-more > summary { cursor: pointer; color: #B3B3B3; padding: 10px 0 0; font-size: 13px; }
     .pl-more { margin-top: 28px; }
     .pl-more[open] > summary { margin-bottom: 14px; }
@@ -517,6 +531,28 @@
         .pl-m.heads { font-size: 11px; }
     }
 </style>
+<script>
+    (function () {
+        function tip(e) {
+            var el = e.target.closest ? e.target.closest('[data-tip],[data-sp]') : null, box = document.getElementById('dt-tip');
+            if (!el) { if (box) { box.style.display = 'none'; } return; }
+            if (!box) { box = document.createElement('div'); box.id = 'dt-tip'; box.setAttribute('role', 'tooltip'); document.body.appendChild(box); }
+            var name = el.getAttribute('data-sp'), said = el.getAttribute('data-tip'), t = name && window.mcTips ? window.mcTips[name] : null;
+            box.textContent = '';
+            function line(cls, text) { var d = document.createElement('div'); d.className = cls; d.textContent = text; box.appendChild(d); }
+            line(t ? 'n' : 'p', said || name);
+            if (t && t[0]) { line('d', t[0]); }
+            if (t && t[1]) { line('f', t[1]); }
+            box.style.display = 'block';
+            var r = el.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, up = r.top - h - 8, down = r.bottom + 8;
+            box.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px';
+            box.style.top = (up >= 4 ? up : down + h <= window.innerHeight - 4 ? down : Math.max(4, window.innerHeight - h - 4)) + 'px';
+        }
+        document.addEventListener('mouseover', tip);
+        document.addEventListener('click', tip);
+        document.addEventListener('scroll', function () { var b = document.getElementById('dt-tip'); if (b) { b.style.display = 'none'; } }, true);
+    })();
+</script>
 <style>
     .habit { margin-top: 12px; }
     .habit .ht { font-size: 15px; font-weight: 600; margin-right: 8px; vertical-align: middle; }
@@ -555,7 +591,7 @@
         <div class="side-stack">
             <div class="card">
                 <div class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Practise next</div>
-                <div class="pl-name"><img src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt=""><div><h2>Fade the cast</h2><p class="pl-how">Press Fade in the last second of the cast.</p></div></div>
+                <div class="pl-name"><img data-sp="Fade" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt=""><div><h2>Crowd control avoided with Fade</h2><p class="pl-how">Press Fade in the last second of the cast.</p></div></div>
                 <div class="pl-pic up" aria-hidden="true">
         <i class="b"></i><i class="z" style="left: 66.7%; width: 33.3%"></i>
         <img src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="" style="left: 81.7%"> <img src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="" style="left: 100%">         <span style="left: 0">Too early</span>        <span class="g" style="left: 83.3%">In time</span>
@@ -584,43 +620,43 @@
             <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior" title="Fury Warrior"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:51, round 6</span></div>
     <div class="pl-r heads"><span></span><span>They cast</span><span>You</span><span>Lowest</span><span></span></div>        <div class="pl-r">
     <time>1:13</time>
-    <span class="pl-ic"><span class="pl-s" title="Destruction Warlock"><img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock"></span><span class="pl-s " title="Fear"><img loading="lazy" src="/storage/spell-icons/136183.jpg" alt="Fear"> <b>1.1s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Destruction Warlock"><img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock"></span><span class="pl-s " data-sp="Fear" ><img loading="lazy" src="/storage/spell-icons/136183.jpg" alt="Fear"> <b>1.1s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Fade, not used"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Fade"  data-tip="Fade, not used" ><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">26%</span></span><span class="h"><i style="left: 26%; width: 4%; background: #C79C6E"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
     <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_demonhunter_specdps.jpg" alt="Havoc Demon Hunter" title="Havoc Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid" title="Balance Druid"> <span>25 Dec, 08:44</span></div>
             <div class="pl-r">
     <time>3:40</time>
-    <span class="pl-ic"><span class="pl-s" title="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " title="Cyclone"><img loading="lazy" src="/storage/spell-icons/spell_nature_earthbind.jpg" alt="Cyclone"> <b>5s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " data-sp="Cyclone" ><img loading="lazy" src="/storage/spell-icons/spell_nature_earthbind.jpg" alt="Cyclone"> <b>5s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Fade, not used"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Fade"  data-tip="Fade, not used" ><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Evoker"><span class="w" style="color: #33937F">Evoker</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 54%; background: #33937F"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
 <div class="pl-r">
     <time>3:47</time>
-    <span class="pl-ic"><span class="pl-s" title="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " title="Cyclone"><img loading="lazy" src="/storage/spell-icons/spell_nature_earthbind.jpg" alt="Cyclone"> <b>2.5s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " data-sp="Cyclone" ><img loading="lazy" src="/storage/spell-icons/spell_nature_earthbind.jpg" alt="Cyclone"> <b>2.5s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Fade, not used"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Fade"  data-tip="Fade, not used" ><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 73%; background: #C41F3B"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
     <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/classicon_demonhunter_void.jpg" alt="Devourer Demon Hunter" title="Devourer Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage" title="Frost Mage"> <span>25 Dec, 08:52</span></div>
             <div class="pl-r">
     <time>1:53</time>
-    <span class="pl-ic"><span class="pl-s" title="Frost Mage"><img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage"></span><span class="pl-s " title="Polymorph"><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>6s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Frost Mage"><img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage"></span><span class="pl-s " data-sp="Polymorph" ><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>6s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Fade, not used"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Fade"  data-tip="Fade, not used" ><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 98%; background: #C41F3B"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
 <div class="pl-r">
     <time>2:00</time>
-    <span class="pl-ic"><span class="pl-s" title="Frost Mage"><img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage"></span><span class="pl-s " title="Polymorph"><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> </span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Frost Mage"><img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage"></span><span class="pl-s " data-sp="Polymorph" ><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> </span>
 </span>
-    <span class="pl-ic"><span class="pl-s lit" title="Fade"><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade"> </span>
+    <span class="pl-ic"><span class="pl-s lit" data-sp="Fade" ><img loading="lazy" src="/storage/spell-icons/spell_magic_lesserinvisibilty.jpg" alt="Fade"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Evoker"><span class="w" style="color: #33937F">Evoker</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 71%; background: #33937F"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
@@ -631,7 +667,7 @@
             <div class="kicker"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10 10M14 18l4-4M16 16l4 4M20 4L10 14M6 14l4 4M8 16l-4 4"/></svg>Other plays</div>
                                             <details class="pl-o">
                     <summary>
-                        <img src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="">                        <span>Mind Blast <span class="chip warn" title="Well under stronger players">Rogue</span></span>
+                        <img data-sp="Mind Blast" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="">                        <span>Mind Blast <span class="chip warn" title="Well under stronger players">Rogue</span></span>
                         <span class="pl-tr"><i style="width: 58.2%"></i><em style="left: 83.3%"></em></span>
                         <span class="pl-n">1.0 <small>/ 1.4</small></span>
                     </summary>
@@ -656,7 +692,7 @@
                 </details>
                                             <details class="pl-o">
                     <summary>
-                        <img src="/storage/spell-icons/135894.jpg" alt="">                        <span>Dispel your partner</span>
+                        <img data-sp="Purify" src="/storage/spell-icons/135894.jpg" alt="">                        <span>Crowd control dispelled</span>
                         <span class="pl-tr"><i style="width: 74.8%"></i><em style="left: 83.3%"></em></span>
                         <span class="pl-n">61% <small>/ 68%</small></span>
                     </summary>
@@ -673,26 +709,26 @@
                         <div><div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/spell_holy_auraoflight.jpg" alt="Retribution Paladin" title="Retribution Paladin"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:38, round 2</span></div>
     <div class="pl-r heads"><span></span><span>Partner held</span><span>You</span><span>Lowest</span><span></span></div>        <div class="pl-r">
     <time>1:18</time>
-    <span class="pl-ic"><span class="pl-s" title="Arms Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_savageblow.jpg" alt="Arms Warrior"></span><span class="pl-s " title="Hammer of Justice"><img loading="lazy" src="/storage/spell-icons/spell_holy_sealofmight.jpg" alt="Hammer of Justice"> <b>5s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Arms Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_savageblow.jpg" alt="Arms Warrior"></span><span class="pl-s " data-sp="Hammer of Justice" ><img loading="lazy" src="/storage/spell-icons/spell_holy_sealofmight.jpg" alt="Hammer of Justice"> <b>5s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Purify, not used"><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Purify"  data-tip="Purify, not used" ><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Warrior 2"><span class="w" style="color: #C79C6E">Warrior 2</span><span class="v">44%</span></span><span class="h"><i style="left: 44%; width: 1%; background: #C79C6E"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
     <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/classicon_demonhunter_void.jpg" alt="Devourer Demon Hunter" title="Devourer Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/spell_frost_frostbolt02.jpg" alt="Frost Mage" title="Frost Mage"> <span>25 Dec, 08:52</span></div>
             <div class="pl-r">
     <time>0:08</time>
-    <span class="pl-ic"><span class="pl-s" title="Devastation Evoker"><img loading="lazy" src="/storage/spec-icons/classicon_evoker_devastation.jpg" alt="Devastation Evoker"></span><span class="pl-s " title="Polymorph"><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>6s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Devastation Evoker"><img loading="lazy" src="/storage/spec-icons/classicon_evoker_devastation.jpg" alt="Devastation Evoker"></span><span class="pl-s " data-sp="Polymorph" ><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>6s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Purify, not used"><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Purify"  data-tip="Purify, not used" ><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v">73%</span></span><span class="h"><i style="left: 73%; width: 21%; background: #C41F3B"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
 <div class="pl-r">
     <time>0:47</time>
-    <span class="pl-ic"><span class="pl-s" title="Unholy Death Knight"><img loading="lazy" src="/storage/spec-icons/spell_deathknight_unholypresence.jpg" alt="Unholy Death Knight"></span><span class="pl-s " title="Polymorph"><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>0.9s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Unholy Death Knight"><img loading="lazy" src="/storage/spec-icons/spell_deathknight_unholypresence.jpg" alt="Unholy Death Knight"></span><span class="pl-s " data-sp="Polymorph" ><img loading="lazy" src="/storage/spell-icons/spell_nature_polymorph.jpg" alt="Polymorph"> <b>0.9s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s lit" title="Purify"><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify"> </span>
+    <span class="pl-ic"><span class="pl-s lit" data-sp="Purify" ><img loading="lazy" src="/storage/spell-icons/135894.jpg" alt="Purify"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v">77%</span></span><span class="h"><i style="left: 77%; width: 15%; background: #C41F3B"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
@@ -701,7 +737,7 @@
                 </details>
                                             <details class="pl-o">
                     <summary>
-                        <img src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="">                        <span>Control their healer</span>
+                        <img data-sp="Psychic Scream" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="">                        <span>Crowd control on the healer during goes</span>
                         <span class="pl-tr"><i style="width: 83.3%"></i><em style="left: 77.2%"></em></span>
                         <span class="pl-n">48% <small>/ 44%</small></span>
                     </summary>
@@ -718,43 +754,43 @@
                         <div><div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/spell_holy_auraoflight.jpg" alt="Retribution Paladin" title="Retribution Paladin"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:38, round 2</span></div>
     <div class="pl-r heads"><span></span><span>Their healer</span><span>You</span><span>Lowest</span><span></span></div>        <div class="pl-r">
     <time>0:11</time>
-    <span class="pl-ic"><span class="pl-s" title="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span></span>
-    <span class="pl-ic"><span class="pl-s off" title="Psychic Scream, not used"><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span></span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Psychic Scream"  data-tip="Psychic Scream, not used" ><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Paladin"><span class="w" style="color: #F58CBA">Paladin</span><span class="v">41%</span></span><span class="h"><i style="left: 41%; width: 59%; background: #F58CBA"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
 <div class="pl-r">
     <time>0:51</time>
-    <span class="pl-ic"><span class="pl-s" title="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span></span>
-    <span class="pl-ic"><span class="pl-s off" title="Psychic Scream, not used"><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span></span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Psychic Scream"  data-tip="Psychic Scream, not used" ><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Paladin 2"><span class="w" style="color: #F58CBA">Paladin 2</span><span class="v">65%</span></span><span class="h"><i style="left: 65%; width: 33%; background: #F58CBA"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
     <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_savageblow.jpg" alt="Arms Warrior" title="Arms Warrior"> <span>25 Dec, 07:45, round 4</span></div>
             <div class="pl-r">
     <time>0:08</time>
-    <span class="pl-ic"><span class="pl-s" title="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span><span class="pl-s " title="Intimidating Shout"><img loading="lazy" src="/storage/spell-icons/ability_golemthunderclap.jpg" alt="Intimidating Shout"> <b>3.4s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span><span class="pl-s " data-sp="Intimidating Shout" ><img loading="lazy" src="/storage/spell-icons/ability_golemthunderclap.jpg" alt="Intimidating Shout"> <b>3.4s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Psychic Scream, not used"><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Psychic Scream"  data-tip="Psychic Scream, not used" ><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">52%</span></span><span class="h"><i style="left: 52%; width: 47%; background: #C79C6E"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
 <div class="pl-r">
     <time>1:40</time>
-    <span class="pl-ic"><span class="pl-s" title="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span><span class="pl-s " title="Blinding Light"><img loading="lazy" src="/storage/spell-icons/ability_paladin_blindinglight.jpg" alt="Blinding Light"> <b>4s</b></span>
-<span class="pl-s " title="Hammer of Justice"><img loading="lazy" src="/storage/spell-icons/spell_holy_sealofmight.jpg" alt="Hammer of Justice"> <b>4.5s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Holy Paladin"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin"></span><span class="pl-s " data-sp="Blinding Light" ><img loading="lazy" src="/storage/spell-icons/ability_paladin_blindinglight.jpg" alt="Blinding Light"> <b>4s</b></span>
+<span class="pl-s " data-sp="Hammer of Justice" ><img loading="lazy" src="/storage/spell-icons/spell_holy_sealofmight.jpg" alt="Hammer of Justice"> <b>4.5s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Psychic Scream, not used"><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Psychic Scream"  data-tip="Psychic Scream, not used" ><img loading="lazy" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="Psychic Scream, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">84%</span></span><span class="h"><i style="left: 84%; width: 5%; background: #C79C6E"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
     <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_demonhunter_specdps.jpg" alt="Havoc Demon Hunter" title="Havoc Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid" title="Balance Druid"> <span>25 Dec, 08:44</span></div>
             <div class="pl-r">
     <time>3:01</time>
-    <span class="pl-ic"><span class="pl-s" title="Discipline Priest"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest"></span><span class="pl-s " title="Terror of the Skies"><img loading="lazy" src="/storage/spell-icons/ability_evoker_terroroftheskies.jpg" alt="Terror of the Skies"> <b>4.5s</b></span>
-<span class="pl-s " title="Sleep Walk"><img loading="lazy" src="/storage/spell-icons/ability_xavius_dreamsimulacrum.jpg" alt="Sleep Walk"> <b>5.1s</b></span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Discipline Priest"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest"></span><span class="pl-s " data-sp="Terror of the Skies" ><img loading="lazy" src="/storage/spell-icons/ability_evoker_terroroftheskies.jpg" alt="Terror of the Skies"> <b>4.5s</b></span>
+<span class="pl-s " data-sp="Sleep Walk" ><img loading="lazy" src="/storage/spell-icons/ability_xavius_dreamsimulacrum.jpg" alt="Sleep Walk"> <b>5.1s</b></span>
 </span>
-    <span class="pl-ic"><span class="pl-s lit" title="Mind Control"><img loading="lazy" src="/storage/spell-icons/spell_shadow_shadowworddominate.jpg" alt="Mind Control"> <b>3s</b></span>
+    <span class="pl-ic"><span class="pl-s lit" data-sp="Mind Control" ><img loading="lazy" src="/storage/spell-icons/spell_shadow_shadowworddominate.jpg" alt="Mind Control"> <b>3s</b></span>
 </span>
     <span class="pl-hp"><span class="l" title="Druid"><span class="w" style="color: #FF7D0A">Druid</span><span class="v">7%</span></span><span class="h"><i style="left: 7%; width: 93%; background: #FF7D0A"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
@@ -763,7 +799,7 @@
                 </details>
                                             <details class="pl-o">
                     <summary>
-                        <img src="/storage/spell-icons/135924.jpg" alt="">                        <span>Damage casts</span>
+                        <img data-sp="Smite" src="/storage/spell-icons/135924.jpg" alt="">                        <span>Damage casts</span>
                         <span class="pl-tr"><i style="width: 74.6%"></i><em style="left: 83.3%"></em></span>
                         <span class="pl-n">9.3 <small>/ 10.4</small></span>
                     </summary>
@@ -788,7 +824,7 @@
                 </details>
                                             <details class="pl-o">
                     <summary>
-                        <img src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="">                        <span>Save Pain Suppression</span>
+                        <img data-sp="Pain Suppression" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="">                        <span>Pain Suppression during their cooldowns</span>
                         <span class="pl-tr"><i style="width: 83.3%"></i><em style="left: 82.1%"></em></span>
                         <span class="pl-n">33% <small>/ 32%</small></span>
                     </summary>
@@ -805,43 +841,43 @@
                         <div><div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_holybolt.jpg" alt="Holy Paladin" title="Holy Paladin"> <img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior" title="Fury Warrior"> <img loading="lazy" src="/storage/spec-icons/spell_shadow_rainoffire.jpg" alt="Destruction Warlock" title="Destruction Warlock"> <span>25 Dec, 07:51, round 6</span></div>
     <div class="pl-r heads"><span></span><span>They press</span><span>You</span><span>Lowest</span><span></span></div>        <div class="pl-r">
     <time>1:01</time>
-    <span class="pl-ic"><span class="pl-s" title="Fury Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior"></span><span class="pl-s " title="Recklessness"><img loading="lazy" src="/storage/spell-icons/warrior_talent_icon_innerrage.jpg" alt="Recklessness"> </span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Fury Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior"></span><span class="pl-s " data-sp="Recklessness" ><img loading="lazy" src="/storage/spell-icons/warrior_talent_icon_innerrage.jpg" alt="Recklessness"> </span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Pain Suppression, not used"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Pain Suppression"  data-tip="Pain Suppression, not used" ><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">6%</span></span><span class="h"><i style="left: 6%; width: 94%; background: #C79C6E"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
 <div class="pl-r">
     <time>1:52</time>
-    <span class="pl-ic"><span class="pl-s" title="Fury Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior"></span><span class="pl-s " title="Recklessness"><img loading="lazy" src="/storage/spell-icons/warrior_talent_icon_innerrage.jpg" alt="Recklessness"> </span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Fury Warrior"><img loading="lazy" src="/storage/spec-icons/ability_warrior_innerrage.jpg" alt="Fury Warrior"></span><span class="pl-s " data-sp="Recklessness" ><img loading="lazy" src="/storage/spell-icons/warrior_talent_icon_innerrage.jpg" alt="Recklessness"> </span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Pain Suppression, not used"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Pain Suppression"  data-tip="Pain Suppression, not used" ><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Warrior"><span class="w" style="color: #C79C6E">Warrior</span><span class="v">20%</span></span><span class="h"><i style="left: 20%; width: 43%; background: #C79C6E"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
     <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_nature_lightning.jpg" alt="Elemental Shaman" title="Elemental Shaman"> <img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_rogue_deadlybrew.jpg" alt="Assassination Rogue" title="Assassination Rogue"> <span>25 Dec, 08:16</span></div>
             <div class="pl-r">
     <time>2:47</time>
-    <span class="pl-ic"><span class="pl-s" title="Elemental Shaman"><img loading="lazy" src="/storage/spec-icons/spell_nature_lightning.jpg" alt="Elemental Shaman"></span><span class="pl-s " title="Ascendance"><img loading="lazy" src="/storage/spell-icons/8026697.jpg" alt="Ascendance"> </span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Elemental Shaman"><img loading="lazy" src="/storage/spec-icons/spell_nature_lightning.jpg" alt="Elemental Shaman"></span><span class="pl-s " data-sp="Ascendance" ><img loading="lazy" src="/storage/spell-icons/8026697.jpg" alt="Ascendance"> </span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Pain Suppression, not used"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Pain Suppression"  data-tip="Pain Suppression, not used" ><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Death Knight"><span class="w" style="color: #C41F3B">Death Knight</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 39%; background: #C41F3B"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
     <div class="pl-game"><img loading="lazy" src="/storage/spec-icons/spell_holy_powerwordshield.jpg" alt="Discipline Priest" title="Discipline Priest"> <img loading="lazy" src="/storage/spec-icons/ability_demonhunter_specdps.jpg" alt="Havoc Demon Hunter" title="Havoc Demon Hunter"> <img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid" title="Balance Druid"> <span>25 Dec, 08:44</span></div>
             <div class="pl-r">
     <time>0:51</time>
-    <span class="pl-ic"><span class="pl-s" title="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " title="Incarnation: Chosen of Elune"><img loading="lazy" src="/storage/spell-icons/571586.jpg" alt="Incarnation: Chosen of Elune"> </span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " data-sp="Incarnation: Chosen of Elune" ><img loading="lazy" src="/storage/spell-icons/571586.jpg" alt="Incarnation: Chosen of Elune"> </span>
 </span>
-    <span class="pl-ic"><span class="pl-s lit" title="Pain Suppression"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression"> </span>
+    <span class="pl-ic"><span class="pl-s lit" data-sp="Pain Suppression" ><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="Evoker"><span class="w" style="color: #33937F">Evoker</span><span class="v">37%</span></span><span class="h"><i style="left: 37%; width: 32%; background: #33937F"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
 <div class="pl-r">
     <time>4:03</time>
-    <span class="pl-ic"><span class="pl-s" title="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " title="Incarnation: Chosen of Elune"><img loading="lazy" src="/storage/spell-icons/571586.jpg" alt="Incarnation: Chosen of Elune"> </span>
+    <span class="pl-ic"><span class="pl-s" data-tip="Balance Druid"><img loading="lazy" src="/storage/spec-icons/spell_nature_starfall.jpg" alt="Balance Druid"></span><span class="pl-s " data-sp="Incarnation: Chosen of Elune" ><img loading="lazy" src="/storage/spell-icons/571586.jpg" alt="Incarnation: Chosen of Elune"> </span>
 </span>
-    <span class="pl-ic"><span class="pl-s off" title="Pain Suppression, not used"><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
+    <span class="pl-ic"><span class="pl-s off" data-sp="Pain Suppression"  data-tip="Pain Suppression, not used" ><img loading="lazy" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="Pain Suppression, not used"> </span>
 </span>
     <span class="pl-hp"><span class="l" title="You"><span class="w" style="color: #FFFFFF">You</span><span class="v"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4 3 5v3h8v-3c1.7-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></svg> died </span></span><span class="h"><i style="left: 0%; width: 49%; background: #FFFFFF"></i></span></span>
     <span class="pl-go" title="Opens the timeline at this moment in the app"><svg class="ico weak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></div>
@@ -893,10 +929,10 @@
                             </div>
                                     <div class="list">
                 <span class="small muted">Ready most often:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/1060982.jpg" alt="">Ultimate Penitence<span>79 of 230</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="">Pain Suppression<span>24 of 230</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_divineillumination.jpg" alt="">Evangelism<span>3 of 230</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_testoffaith.jpg" alt="">Desperate Prayer<span>1 of 230</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Ultimate Penitence" src="/storage/spell-icons/1060982.jpg" alt="">Ultimate Penitence<span>79 of 230</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Pain Suppression" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="">Pain Suppression<span>24 of 230</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Evangelism" src="/storage/spell-icons/spell_holy_divineillumination.jpg" alt="">Evangelism<span>3 of 230</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Desperate Prayer" src="/storage/spell-icons/spell_holy_testoffaith.jpg" alt="">Desperate Prayer<span>1 of 230</span></span>
                             </div>
                 <div class="caveat">It lists what was there, which isn&#039;t always what would have won: one kept for the go after can be the right hold. Each game card shows the go beside it.</div>
     </div>
@@ -988,8 +1024,8 @@
                             </div>
                                     <div class="list">
                 <span class="small muted">What you put on the enemy healer:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="">Psychic Scream<span>624×</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_shadowworddominate.jpg" alt="">Mind Control<span>57×</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Psychic Scream" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="">Psychic Scream<span>624×</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Mind Control" src="/storage/spell-icons/spell_shadow_shadowworddominate.jpg" alt="">Mind Control<span>57×</span></span>
                             </div>
                 <div class="caveat">A go converts when the burst lands while the enemy healer is locked out, not merely when they are CC&#039;d at some point in it.</div>
     </div>
@@ -1051,12 +1087,12 @@
                             </div>
                                     <div class="list">
                 <span class="small muted">What it is made of, against other Discipline Priests:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/458720.jpg" alt="">Atonement<span>31% · others 26%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="">Void Shield<span>19% · others 20%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Penance<span>16% · others 18%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/135940.jpg" alt="">Power Word: Shield<span>12% · others 12%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_priest_powerword.jpg" alt="">Power Word: Radiance<span>6% · others 6%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/5927641.jpg" alt="">Piety<span>4% · others 3%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Atonement" src="/storage/spell-icons/458720.jpg" alt="">Atonement<span>31% · others 26%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Void Shield" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="">Void Shield<span>19% · others 20%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Penance" src="/storage/spell-icons/237545.jpg" alt="">Penance<span>16% · others 18%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Power Word: Shield" src="/storage/spell-icons/135940.jpg" alt="">Power Word: Shield<span>12% · others 12%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Power Word: Radiance" src="/storage/spell-icons/spell_priest_powerword.jpg" alt="">Power Word: Radiance<span>6% · others 6%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Piety" src="/storage/spell-icons/5927641.jpg" alt="">Piety<span>4% · others 3%</span></span>
                             </div>
                 <div class="caveat">Over 100% is normal: healing lands on damage from before, and some damage taken is never meant to be healed.</div>
     </div>
@@ -1150,12 +1186,12 @@
                             </div>
                             <div class="list">
                 <span class="small muted">Left on your team most:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136207.jpg" alt="">Shadow Word: Pain<span>45s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/ability_creature_disease_02.jpg" alt="">Virulent Plague<span>28s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136096.jpg" alt="">Moonfire<span>24s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv_ability_hellcallerwarlock_wither.jpg" alt="">Wither<span>22s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Searing Light<span>22s a game</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/236255.jpg" alt="">Judgment of Justice<span>22s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Shadow Word: Pain" src="/storage/spell-icons/136207.jpg" alt="">Shadow Word: Pain<span>45s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Virulent Plague" src="/storage/spell-icons/ability_creature_disease_02.jpg" alt="">Virulent Plague<span>28s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Moonfire" src="/storage/spell-icons/136096.jpg" alt="">Moonfire<span>24s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Wither" src="/storage/spell-icons/inv_ability_hellcallerwarlock_wither.jpg" alt="">Wither<span>22s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Searing Light" src="/storage/spell-icons/237545.jpg" alt="">Searing Light<span>22s a game</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Judgment of Justice" src="/storage/spell-icons/236255.jpg" alt="">Judgment of Justice<span>22s a game</span></span>
                             </div>
                 <div class="caveat">Only a dispel counts, not a shapeshift or Phantasm breaking a slow. Whether a dispel is worth a global is your call: it costs a heal, and some debuffs punish the dispeller (Unstable Affliction).</div>
     </div>
@@ -1186,12 +1222,12 @@
                             </div>
                                     <div class="list">
                 <span class="small muted">What it is made of, against other Discipline Priests:</span><br>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Penance<span>35% · others 38%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136207.jpg" alt="">Shadow Word: Pain<span>27% · others 19%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/1060982.jpg" alt="">Ultimate Penitence<span>19% · others 17%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="">Searing Light<span>9% · others 7%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="">Void Shield<span>8% · others 10%</span></span>
-                                    <span class="def"><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="">Mind Blast<span>2% · others 2%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Penance" src="/storage/spell-icons/237545.jpg" alt="">Penance<span>35% · others 38%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Shadow Word: Pain" src="/storage/spell-icons/136207.jpg" alt="">Shadow Word: Pain<span>27% · others 19%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Ultimate Penitence" src="/storage/spell-icons/1060982.jpg" alt="">Ultimate Penitence<span>19% · others 17%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Searing Light" src="/storage/spell-icons/237545.jpg" alt="">Searing Light<span>9% · others 7%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Void Shield" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="">Void Shield<span>8% · others 10%</span></span>
+                                    <span class="def"><img loading="lazy" class="spell-ic" data-sp="Mind Blast" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="">Mind Blast<span>2% · others 2%</span></span>
                             </div>
                 <div class="caveat">Damage depends on your comp and on whom you play: per minute alive takes game length out, not those. A finishing blow counts in full.</div>
     </div>
@@ -1229,84 +1265,84 @@
         <table class="stats rot">
             <tr><td></td><td class="small muted">You</td><td class="small muted">In your games</td><td class="small muted">Every Discipline Priest</td><td></td></tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="" style="margin-right: 5px">Penance</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Penance" src="/storage/spell-icons/237545.jpg" alt="" style="margin-right: 5px">Penance</td>
                     <td><b>8.8</b></td>
                     <td class="muted">8.5</td>
                     <td class="muted">8.7</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/135940.jpg" alt="" style="margin-right: 5px">Power Word: Shield</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Power Word: Shield" src="/storage/spell-icons/135940.jpg" alt="" style="margin-right: 5px">Power Word: Shield</td>
                     <td><b>4.6</b></td>
                     <td class="muted">4.6</td>
                     <td class="muted">4.6</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136207.jpg" alt="" style="margin-right: 5px">Shadow Word: Pain</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Shadow Word: Pain" src="/storage/spell-icons/136207.jpg" alt="" style="margin-right: 5px">Shadow Word: Pain</td>
                     <td><b>4.4</b></td>
                     <td class="muted">3.5</td>
                     <td class="muted">3.9</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="" style="margin-right: 5px">Void Shield</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Void Shield" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="" style="margin-right: 5px">Void Shield</td>
                     <td><b>3.2</b></td>
                     <td class="muted">3.3</td>
                     <td class="muted">3.2</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_priest_powerword.jpg" alt="" style="margin-right: 5px">Power Word: Radiance</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Power Word: Radiance" src="/storage/spell-icons/spell_priest_powerword.jpg" alt="" style="margin-right: 5px">Power Word: Radiance</td>
                     <td><b>3.3</b></td>
                     <td class="muted">3.0</td>
                     <td class="muted">3.2</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="" style="margin-right: 5px">Mind Blast</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Mind Blast" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="" style="margin-right: 5px">Mind Blast</td>
                     <td><b>1.1</b></td>
                     <td class="muted">1.4</td>
                     <td class="muted">1.3</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_powerinfusion.jpg" alt="" style="margin-right: 5px">Power Infusion</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Power Infusion" src="/storage/spell-icons/spell_holy_powerinfusion.jpg" alt="" style="margin-right: 5px">Power Infusion</td>
                     <td><b>1.5</b></td>
                     <td class="muted">1.2</td>
                     <td class="muted">1.4</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_divineillumination.jpg" alt="" style="margin-right: 5px">Evangelism</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Evangelism" src="/storage/spell-icons/spell_holy_divineillumination.jpg" alt="" style="margin-right: 5px">Evangelism</td>
                     <td><b>1.3</b></td>
                     <td class="muted">1.2</td>
                     <td class="muted">1.3</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="" style="margin-right: 5px">Psychic Scream</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Psychic Scream" src="/storage/spell-icons/spell_shadow_psychicscream.jpg" alt="" style="margin-right: 5px">Psychic Scream</td>
                     <td><b>1.0</b></td>
                     <td class="muted">1.0</td>
                     <td class="muted">1.1</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136202.jpg" alt="" style="margin-right: 5px">Shadow Mend</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Shadow Mend" src="/storage/spell-icons/136202.jpg" alt="" style="margin-right: 5px">Shadow Mend</td>
                     <td><b>1.2</b></td>
                     <td class="muted">1.0</td>
                     <td class="muted">1.9</td>
                     <td></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136066.jpg" alt="" style="margin-right: 5px">Dispel Magic</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Dispel Magic" src="/storage/spell-icons/136066.jpg" alt="" style="margin-right: 5px">Dispel Magic</td>
                     <td><b>0.2</b></td>
                     <td class="muted">1.0</td>
                     <td class="muted">1.1</td>
                     <td><span class="chip warn">you press it less</span></td>
                 </tr>
                             <tr>
-                    <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="" style="margin-right: 5px">Pain Suppression</td>
+                    <td><img loading="lazy" class="spell-ic" data-sp="Pain Suppression" src="/storage/spell-icons/spell_holy_painsupression.jpg" alt="" style="margin-right: 5px">Pain Suppression</td>
                     <td><b>1.1</b></td>
                     <td class="muted">1.0</td>
                     <td class="muted">1.1</td>
@@ -1319,42 +1355,42 @@
             <table class="stats rot">
                 <tr><td></td><td class="small muted">You</td><td class="small muted">Other Discipline Priests</td></tr>
                                     <tr>
-                        <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/237545.jpg" alt="" style="margin-right: 5px">Penance</td>
+                        <td><img loading="lazy" class="spell-ic" data-sp="Penance" src="/storage/spell-icons/237545.jpg" alt="" style="margin-right: 5px">Penance</td>
                         <td><b>32%</b></td>
                         <td class="muted">33%</td>
                     </tr>
                                     <tr>
-                        <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/136207.jpg" alt="" style="margin-right: 5px">Shadow Word: Pain</td>
+                        <td><img loading="lazy" class="spell-ic" data-sp="Shadow Word: Pain" src="/storage/spell-icons/136207.jpg" alt="" style="margin-right: 5px">Shadow Word: Pain</td>
                         <td><b>20%</b></td>
                         <td class="muted">19%</td>
                     </tr>
                                     <tr>
-                        <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/135940.jpg" alt="" style="margin-right: 5px">Power Word: Shield</td>
+                        <td><img loading="lazy" class="spell-ic" data-sp="Power Word: Shield" src="/storage/spell-icons/135940.jpg" alt="" style="margin-right: 5px">Power Word: Shield</td>
                         <td><b>15%</b></td>
                         <td class="muted">17%</td>
                     </tr>
                                     <tr>
-                        <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="" style="margin-right: 5px">Void Shield</td>
+                        <td><img loading="lazy" class="spell-ic" data-sp="Void Shield" src="/storage/spell-icons/inv12_apextalent_priest_voidshield.jpg" alt="" style="margin-right: 5px">Void Shield</td>
                         <td><b>16%</b></td>
                         <td class="muted">16%</td>
                     </tr>
                                     <tr>
-                        <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_priest_powerword.jpg" alt="" style="margin-right: 5px">Power Word: Radiance</td>
+                        <td><img loading="lazy" class="spell-ic" data-sp="Power Word: Radiance" src="/storage/spell-icons/spell_priest_powerword.jpg" alt="" style="margin-right: 5px">Power Word: Radiance</td>
                         <td><b>7%</b></td>
                         <td class="muted">9%</td>
                     </tr>
                                     <tr>
-                        <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="" style="margin-right: 5px">Mind Blast</td>
+                        <td><img loading="lazy" class="spell-ic" data-sp="Mind Blast" src="/storage/spell-icons/spell_shadow_unholyfrenzy.jpg" alt="" style="margin-right: 5px">Mind Blast</td>
                         <td><b>7%</b></td>
                         <td class="muted">7%</td>
                     </tr>
                                     <tr>
-                        <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/135894.jpg" alt="" style="margin-right: 5px">Purify</td>
+                        <td><img loading="lazy" class="spell-ic" data-sp="Purify" src="/storage/spell-icons/135894.jpg" alt="" style="margin-right: 5px">Purify</td>
                         <td><b>6%</b></td>
                         <td class="muted">7%</td>
                     </tr>
                                     <tr>
-                        <td><img loading="lazy" class="spell-ic" src="/storage/spell-icons/spell_holy_powerinfusion.jpg" alt="" style="margin-right: 5px">Power Infusion</td>
+                        <td><img loading="lazy" class="spell-ic" data-sp="Power Infusion" src="/storage/spell-icons/spell_holy_powerinfusion.jpg" alt="" style="margin-right: 5px">Power Infusion</td>
                         <td><b>7%</b></td>
                         <td class="muted">5%</td>
                     </tr>
@@ -1364,5 +1400,6 @@
         </details>
 
 
+<script>window.mcTips={"Fade":["Fade out, removing all your threat and reducing enemies' detection range against you for 10 sec.","20s cooldown"],"Fear":["Strikes fear in the enemy, disorienting for 20 sec. Damage may cancel the effect. Limit 1. Increases the amount of damage required to break your fear effects by 60%.","lasts 6s in arena"],"Cyclone":["Tosses the enemy target into the air, disorienting them but making them invulnerable for up to 5 sec. Only one target can be affected by your Cyclone at a time.","lasts 5s in arena"],"Polymorph":["Transforms the enemy into a sheep, incapacitating them for 60 sec. Damage may interrupt the effect. Limit 1.","lasts 6s in arena"],"Mind Blast":["Blast the target's mind for ≈78.3% of Spell Power Shadow damage. Costs a high amount of mana.","28s cooldown"],"Purify":["Dispels harmful effects on the target, removing all Magic and Disease effects.","8s cooldown"],"Hammer of Justice":["Stuns the target for 6 sec.","30s cooldown · lasts 5s in arena"],"Psychic Scream":["Lets out a psychic scream, causing all enemies within 8 yards to flee, disorienting them for 8 sec. Damage may interrupt the effect.","30s cooldown · lasts 6s in arena"],"Intimidating Shout":["Causes the targeted enemy to cower in fear while all enemies flee from you and their movement speed is reduced by 70% for 8 sec. Damage may cancel the effect.","75s cooldown · lasts 6s in arena"],"Blinding Light":[null,"75s cooldown · lasts 4s in arena"],"Terror of the Skies":["Breath of Eons stuns enemies for 3 sec.",""],"Mind Control":["Controls a mind up to 1 level above yours for 30 sec. Does not work versus Demonic or Mechanical beings. Shares diminishing returns with other disorienting effects.","lasts 6s in arena"],"Smite":["Smites an enemy for ≈98.7% of Spell Power Holy damage.",""],"Pain Suppression":["Reduces all damage taken by a friendly target by 40% for 8 sec. Castable while stunned.","180s cooldown"],"Recklessness":["Go berserk, increasing all Player generation by 50% and granting your abilities 20% increased critical strike chance for 12 sec. Generates 0 Player.","90s cooldown"],"Ascendance":[null,"120s cooldown"],"Ultimate Penitence":["Ascend into the air and unleash a massive barrage of Penance bolts, causing Holy damage to enemies or healing to allies over 6 sec. While ascended, gain a shield for 100% of your health. In addition, you are unaffected by knockbacks or crowd control effects.","240s cooldown"],"Evangelism":["Immediately Power Word: Radiance your target at 150% effectiveness, and causes your next 2 casts of Power Word: Radiance to be instant cast with 40% reduced mana cost.","45s cooldown"],"Desperate Prayer":["Increases maximum health by 35% for 20 sec, and instantly heals you for that amount.","90s cooldown"],"Atonement":["Power Word: Shield, Flash Heal, Shadow Mend, Plea, and Power Word: Radiance apply Atonement to your target for 15 sec. Your spell damage heals all targets affected by Atonement for 46% of the damage done. Healing is reduced when healing more than 5 targets. Healing increased by 40% when not in a raid.",""],"Void Shield":["Shields 3 allies for 15 sec, absorbing ≈463.8% of Spell Power damage.","6s cooldown"],"Penance":["Launches a volley of holy light at the target, causing ≈279.6–975.3% of Spell Power Holy damage to an enemy or ≈1,203.3–3,650% of Spell Power healing to an ally over 2 sec. Castable while moving. When you heal with Penance, everyone with your Atonement is healed for ≈18.7% of Spell Power.","9s cooldown"],"Power Word: Shield":["Shields an ally for 15 sec, absorbing ≈463.8% of Spell Power damage.","6s cooldown"],"Power Word: Radiance":["A burst of light heals the target and 4 injured allies within 40 yards for ≈575% of Spell Power, and applies Atonement for 60% of its normal duration.","18s cooldown"],"Piety":["20% of overhealing done is redistributed to up to 4 nearby injured allies.",""],"Shadow Word: Pain":["A word of darkness that causes ≈19.3% of Spell Power Shadow damage instantly, and an additional ≈114.6% of Spell Power Shadow damage over 16 sec.",""],"Virulent Plague":["An infectious plague that spreads to all nearby enemies, dealing Shadow damage over 24 sec.",""],"Moonfire":["A quick beam of lunar light burns the enemy for ≈21.2% of Spell Power Arcane damage and then an additional ≈165.6% of Spell Power Arcane damage over 18 sec. Generates 0 Astral Power.","5s cooldown"],"Wither":["Bestows a vile malediction upon the target, burning the sinew and muscle of its host, dealing 445,468 Shadowflame damage immediately and an additional ≈370.7% of Spell Power Shadowflame damage over 18 sec. Replaces Corruption.",""],"Searing Light":["Your Penance bolts sear the enemy, dealing 20% of its damage over 8 sec.",""],"Judgment of Justice":["Judgment deals 10% increased damage and increases your movement speed by 10% for 5 sec. If you have Greater Judgment, Judgment slows enemies by 30% for 8 sec.","lasts 8s in arena"],"Power Infusion":["Infuses the target with power for 15 sec, increasing haste by 20%. Can only be cast on players.","120s cooldown"],"Shadow Mend":["Wraps an ally in shadows which heal for 2, but at a price. The ally will take ≈43.7% of Spell Power damage every 1 sec, until they have taken ≈437% of Spell Power total damage from all sources, or leave combat.",""],"Dispel Magic":["Dispels Magic on the enemy target, removing 1 beneficial Magic effect.","8s cooldown"]}</script>
 </body>
 </html>

@@ -5,7 +5,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Voidform runs.",
             "unit": "%",
             "cooldown": "Voidform",
@@ -46,7 +46,7 @@
         {
             "key": "avoid-fade",
             "measure": "avoidCast",
-            "title": "Fade the cast",
+            "title": "Crowd control avoided with Fade",
             "how": "Press Fade in the last second of the cast.",
             "unit": "%",
             "cooldown": 20,

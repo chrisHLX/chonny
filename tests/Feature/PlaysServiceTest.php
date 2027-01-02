@@ -144,7 +144,7 @@ class PlaysServiceTest extends TestCase
         $html = $built['html'];
 
         // 2 of 22, against 23% for the stronger players.
-        $this->assertSame('Fade the cast', $built['focus']['title']);
+        $this->assertSame('Crowd control avoided with Fade', $built['focus']['title']);
         $this->assertSame(['9%', '23%', 'stronger players'], [$built['focus']['you'], $built['focus']['others'], $built['focus']['against']]);
         $this->assertStringContainsString('Practise next', $html);
         $this->assertStringContainsString('2 of 4', $html);
@@ -163,19 +163,19 @@ class PlaysServiceTest extends TestCase
 
         // A mage and a druid cast control: Fade and the big cooldown come first, their healer last.
         $casters = $plays->against('Discipline Priest', ['Fire Mage', 'Assassination Rogue', 'Restoration Druid']);
-        $this->assertSame('Control their healer', end($casters)['title']);
-        $fade = collect($casters)->firstWhere('title', 'Fade the cast');
+        $this->assertSame('Crowd control on the healer during goes', end($casters)['title']);
+        $fade = collect($casters)->firstWhere('title', 'Crowd control avoided with Fade');
         $this->assertSame(['Polymorph', 'Cyclone'], array_column($fade['cues'], 'spell'));
         // Cyclone can't be dispelled, so only the Polymorph is a dispel.
-        $this->assertSame(['Polymorph'], array_column(collect($casters)->firstWhere('title', 'Dispel your partner')['cues'], 'spell'));
+        $this->assertSame(['Polymorph'], array_column(collect($casters)->firstWhere('title', 'Crowd control dispelled')['cues'], 'spell'));
 
         // Nothing to Fade and no big cooldown it saves for: neither play is listed.
         $melee = $titles(['Arms Warrior', 'Unholy Death Knight', 'Holy Paladin']);
-        $this->assertNotContains('Fade the cast', $melee);
-        $this->assertNotContains('Save Pain Suppression', $melee);
+        $this->assertNotContains('Crowd control avoided with Fade', $melee);
+        $this->assertNotContains('Pain Suppression during their cooldowns', $melee);
 
         // A 3v3 play stays out of a 2v2, and a spec with no plays gets none.
-        $this->assertNotContains('Dispel your partner', $titles(['Fire Mage', 'Restoration Druid']));
+        $this->assertNotContains('Crowd control dispelled', $titles(['Fire Mage', 'Restoration Druid']));
         $this->assertSame([], $plays->against('Outlaw Rogue', ['Fire Mage']));
     }
 

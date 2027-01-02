@@ -56,7 +56,10 @@ class PlaysService
     private const NOT_RATED = ['Skirmish', 'Rated BG'];
 
     /** What a missed chance under a cooldown says on the card (Chriso, 2 Jan: the icons alone were "a bit hard to understand"). */
-    private const MISSED = ['stunnedAtCooldown' => 'No stun', 'healerInCooldown' => 'Healer free', 'controlInCooldown' => 'Healer free', 'withCooldown' => 'Not pressed'];
+    private const MISSED = ['stunnedAtCooldown' => 'No stun', 'healerInCooldown' => 'No crowd control', 'controlInCooldown' => 'None of yours', 'withCooldown' => 'Not pressed'];
+
+    /** Plays that are crowd control while your cooldown runs: together they are headed "Crowd control during cooldowns" (Chriso's words, 2 Jan). */
+    private const CONTROL = ['stunnedAtCooldown', 'healerInCooldown', 'controlInCooldown'];
 
     /** A round this long with the main cooldown never pressed is worth saying. */
     private const TIME_TO_PRESS = 45;
@@ -833,7 +836,7 @@ class PlaysService
     private function about(array $def): array
     {
         return ['key' => $def['key'], 'title' => $def['title'], 'how' => $def['how'], 'unit' => $def['unit'], 'icon' => ['spell' => $def['icon']],
-            'heads' => $def['heads'] ?? null, 'during' => is_string($def['cooldown'] ?? null) ? $def['cooldown'] : null, 'perMinute' => $def['measure'] === 'perMinute',
+            'heads' => $def['heads'] ?? null, 'during' => is_string($def['cooldown'] ?? null) ? $def['cooldown'] : null, 'perMinute' => $def['measure'] === 'perMinute', 'control' => in_array($def['measure'], self::CONTROL, true),
             'picture' => $def['picture'] ?? null, 'keepFor' => array_map(fn ($s) => ['spell' => $s], array_values($def['cooldowns'] ?? [])), 'strong' => $def['strong'], 'weaker' => $def['weaker']];
     }
 

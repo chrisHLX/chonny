@@ -5,7 +5,7 @@
         {
             "key": "with-essence-break",
             "measure": "withCooldown",
-            "title": "Add Essence Break",
+            "title": "Essence Break with Metamorphosis",
             "how": "Press it with Metamorphosis when it's ready.",
             "unit": "%",
             "within": 5,
@@ -49,7 +49,7 @@
         {
             "key": "avoid-vengeful-retreat",
             "measure": "avoidCast",
-            "title": "Retreat from the cast",
+            "title": "Crowd control avoided with Vengeful Retreat",
             "how": "Press Vengeful Retreat in the last second of the cast.",
             "unit": "%",
             "cooldown": 25,
@@ -91,7 +91,7 @@
         {
             "key": "answer-go",
             "measure": "answerGo",
-            "title": "Answer their go",
+            "title": "Blur during their goes",
             "how": "Press Blur when they go on you.",
             "unit": "%",
             "buttons": {
@@ -114,7 +114,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Metamorphosis runs.",
             "unit": "%",
             "cooldown": "Metamorphosis",
@@ -155,7 +155,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Disrupt.",
             "unit": "%",
             "buttonCooldown": 15,

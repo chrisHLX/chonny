@@ -5,7 +5,7 @@
         {
             "key": "stunned",
             "measure": "stunnedAtCooldown",
-            "title": "Stun first",
+            "title": "Target stunned",
             "how": "Cheap Shot, then Shadow Blades.",
             "unit": "%",
             "cooldown": "Shadow Blades",
@@ -47,7 +47,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Shadow Blades runs.",
             "unit": "%",
             "cooldown": "Shadow Blades",
@@ -88,7 +88,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Shadow Blades runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,

@@ -5,7 +5,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Zenith runs.",
             "unit": "%",
             "cooldown": "Zenith",
@@ -46,7 +46,7 @@
         {
             "key": "stunned",
             "measure": "stunnedAtCooldown",
-            "title": "Stun first",
+            "title": "Target stunned",
             "how": "Leg Sweep, then Zenith.",
             "unit": "%",
             "cooldown": "Zenith",
@@ -88,7 +88,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Zenith runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,
@@ -132,7 +132,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Spear Hand Strike.",
             "unit": "%",
             "buttonCooldown": 15,

@@ -5,7 +5,7 @@
         {
             "key": "stunned",
             "measure": "stunnedAtCooldown",
-            "title": "Stun first",
+            "title": "Target stunned",
             "how": "Capacitor Totem, then Doom Winds.",
             "unit": "%",
             "cooldown": "Doom Winds",
@@ -47,7 +47,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Doom Winds runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,
@@ -91,7 +91,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Wind Shear.",
             "unit": "%",
             "buttonCooldown": 12,

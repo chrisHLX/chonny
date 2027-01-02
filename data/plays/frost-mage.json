@@ -5,7 +5,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Counterspell.",
             "unit": "%",
             "buttonCooldown": 23,
@@ -27,7 +27,7 @@
         {
             "key": "with-flurry",
             "measure": "withCooldown",
-            "title": "Add Flurry",
+            "title": "Flurry with Frozen Orb",
             "how": "Press it with Frozen Orb when it's ready.",
             "unit": "%",
             "within": 5,
@@ -71,7 +71,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Frozen Orb runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,
@@ -115,7 +115,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Frozen Orb runs.",
             "unit": "%",
             "cooldown": "Frozen Orb",

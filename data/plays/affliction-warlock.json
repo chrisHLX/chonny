@@ -5,7 +5,7 @@
         {
             "key": "avoid-nether-ward",
             "measure": "avoidCast",
-            "title": "Nether Ward the cast",
+            "title": "Crowd control avoided with Nether Ward",
             "how": "Press Nether Ward just before the cast ends.",
             "unit": "%",
             "cooldown": 45,
@@ -48,7 +48,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Summon Darkglare runs.",
             "unit": "%",
             "cooldown": "Summon Darkglare",
@@ -89,7 +89,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Summon Darkglare runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,
@@ -133,7 +133,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Spell Lock.",
             "unit": "%",
             "buttonCooldown": 24,

@@ -22,7 +22,7 @@ class WhatsNewPageTest extends TestCase
         $html = $this->get('/wow/whats-new')->assertOk()
             ->assertSee("Plays for {$specs} specs")
             ->assertSee('Try it: Fade the Polymorph')
-            ->assertSee(collect($disc['plays'])->firstWhere('title', 'Fade the cast')['strong'].'% of their chances')
+            ->assertSee(collect($disc['plays'])->firstWhere('title', 'Crowd control avoided with Fade')['strong'].'% of their chances')
             ->getContent();
 
         $this->assertSame($specs, substr_count($html, ':aria-pressed="cur ==='));

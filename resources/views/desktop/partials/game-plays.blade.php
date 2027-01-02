@@ -26,10 +26,8 @@
                 $at = fn ($f, $x) => collect($f['rows'])->first(fn ($y) => $y['r'] === $x['r'] && $y['t'] === $x['t']);
             @endphp
             <div class="card">
-                <div class="kicker">@include('desktop.partials.icon', ['n' => 'swords']){{ $cooldown }}</div>
-                {{-- The misses in words, since the icons alone took some working out. --}}
-                @php $said = $plays->filter(fn ($f) => $f['missed'] && $f['done'] < $f['n'])->map(fn ($f) => $f['missed'].' in '.($f['n'] - $f['done']).' of '.$f['n'])->implode('. '); @endphp
-                @if ($said)<div class="pl-said">{{ $said }}.</div>@endif
+                <div class="kicker">@include('desktop.partials.icon', ['n' => 'swords']){{ $plays->every('control', true) ? 'Crowd control during cooldowns' : 'During your cooldowns' }}</div>
+                <div class="pl-said">{{ $cooldown }}</div>
                 <div class="pl-m heads" style="--n: {{ $plays->count() }}"><span></span>@foreach ($plays as $f)<span><b>{{ $f['done'] }}/{{ $f['n'] }}</b>{{ $f['title'] }}</span>@endforeach<span class="pl-hp">Lowest</span><span></span></div>
                 @foreach ($presses as $x)
                     <div class="pl-m" style="--n: {{ $plays->count() }}">
@@ -80,11 +78,11 @@
 
         @if ($rates->isNotEmpty())
             <div class="card">
-                <div class="kicker">@include('desktop.partials.icon', ['n' => 'bolt'])A minute you were free to act</div>
+                <div class="kicker">@include('desktop.partials.icon', ['n' => 'bolt'])Casts a minute, while free to act</div>
                 <div class="tiles">
                     @foreach ($rates as $f)
                         <div class="tile"><div class="k">@if ($f['icon']['img'])<img src="{{ $f['icon']['img'] }}" alt="">@endif{{ $f['title'] }}</div><div class="v">{{ \App\Http\Services\PlaysService::show($f['you'], $f['unit']) }}</div>
-                            <span class="pl-tr" style="display: block; margin-top: 12px"><i style="width: {{ min(100, round(75 * $f['you'] / $f['strong'])) }}%"></i><em style="left: 75%"></em></span><div class="s" style="margin-top: 10px; color: #B3B3B3">Stronger {{ \App\Http\Services\PlaysService::show($f['strong'], $f['unit']) }}</div>
+                            <span class="pl-tr" style="display: block; margin-top: 12px"><i style="width: {{ min(100, round(75 * $f['you'] / $f['strong'])) }}%"></i><em style="left: 75%"></em></span><div class="s" style="margin-top: 10px; color: #B3B3B3">Stronger players {{ \App\Http\Services\PlaysService::show($f['strong'], $f['unit']) }}</div>
                             @if ($f['lost'])<div class="s pl-lost">@foreach ($f['lost'] as $why => $n)<span><b>{{ $n }}</b> {{ lcfirst($why) }}</span>@endforeach</div>@endif</div>
                     @endforeach
                 </div>

@@ -47,15 +47,19 @@ recuts every player's copies on the server. Pain Suppression's numbers are an ea
 
 Notes on six games from 1 and 2 January, and what changed:
 
-- "Hard to understand": a line in words over the cooldown's rows ("No stun in 1 of 2. Healer free in 1 of 2."), and the
-  missed icon says what was missing.
+- "Hard to understand": the cooldown's rows now sit under a plain heading, **"Crowd control during cooldowns"** (Chriso's
+  wording), with the cooldown's name under it, and the missed icon says what was missing ("No stun"). A spec whose list
+  also holds something else (Kingsbane with Deathmark) reads "During your cooldowns".
+- **Name a play by what happened, in full words**, never as an order in shorthand: "Healer in crowd control", "Crowd
+  control kicked", "Pain Suppression during their cooldowns", not "Lock their healer", "Kick their control", "Save Pain
+  Suppression". The names are the `title`s in `data/plays/*.json`.
 - A 90-second loss had one line on Improve. `PlaysService::missed()` adds the main cooldown never pressed (alive 45
   seconds or more, with how often it was tried while locked) and, at your death, the defensives that fit the damage
   (`DefensiveFit`) and were ready or pressed in the last 12 seconds. The Medallion counts only after 3 of the last 10
   seconds crowd controlled.
 - "Is a low count because I was snared or crowd controlled?" The count is already per minute free to act, so crowd control
   is out of it; a snare is not. The tile now gives the presses lost to range, line of sight and facing.
-- He read the two or three plays as a pick of the most important. They are all a spec has. More plays behind a scroller,
+- They read the two or three plays as a pick of the most important. They are all a spec has. More plays behind a scroller,
   perhaps paid, is an idea to talk through, not a decision.
 
 **Basics is drawn the same way** (`GameBasicsService` adds `short`, `cells`, `bars` and the like beside the sentences,

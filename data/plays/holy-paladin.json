@@ -5,7 +5,7 @@
         {
             "key": "dispel",
             "measure": "dispelControl",
-            "title": "Dispel your partner",
+            "title": "Crowd control dispelled",
             "how": "Take the control off them with Cleanse.",
             "unit": "%",
             "buttonCooldown": 8,
@@ -43,7 +43,7 @@
         {
             "key": "save-blessing-of-sacrifice",
             "measure": "answerCooldown",
-            "title": "Save Blessing of Sacrifice",
+            "title": "Blessing of Sacrifice during their cooldowns",
             "how": "Keep it for these.",
             "unit": "%",
             "from": -1,

@@ -5,7 +5,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Army of the Dead runs.",
             "unit": "%",
             "cooldown": "Army of the Dead",
@@ -46,7 +46,7 @@
         {
             "key": "avoid-anti-magic-shell",
             "measure": "avoidCast",
-            "title": "Shell the cast",
+            "title": "Crowd control avoided with Anti-Magic Shell",
             "how": "Press Anti-Magic Shell in the last second of the cast.",
             "unit": "%",
             "cooldown": 40,
@@ -88,7 +88,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Army of the Dead runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,
@@ -132,7 +132,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Mind Freeze.",
             "unit": "%",
             "buttonCooldown": 15,

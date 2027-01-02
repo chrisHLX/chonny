@@ -5,7 +5,7 @@
         {
             "key": "dispel",
             "measure": "dispelControl",
-            "title": "Dispel your partner",
+            "title": "Crowd control dispelled",
             "how": "Take the control off them with Naturalize.",
             "unit": "%",
             "buttonCooldown": 8,
@@ -43,7 +43,7 @@
         {
             "key": "save-time-dilation",
             "measure": "answerCooldown",
-            "title": "Save Time Dilation",
+            "title": "Time Dilation during their cooldowns",
             "how": "Keep it for these.",
             "unit": "%",
             "from": -1,
@@ -78,7 +78,7 @@
         {
             "key": "partner-control",
             "measure": "controlInPartner",
-            "title": "Control their healer",
+            "title": "Crowd control on the healer during partner cooldowns",
             "how": "Use Sleep Walk on them as a partner bursts.",
             "unit": "%",
             "sides": 3,

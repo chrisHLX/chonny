@@ -5,7 +5,7 @@
         {
             "key": "partner",
             "measure": "withPartner",
-            "title": "Go together",
+            "title": "Cooldowns with your partner",
             "how": "Press Recklessness within 5 seconds of your partner's big cooldown.",
             "unit": "%",
             "within": 5,
@@ -27,7 +27,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Recklessness runs.",
             "unit": "%",
             "cooldown": "Recklessness",
@@ -68,7 +68,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Recklessness runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,

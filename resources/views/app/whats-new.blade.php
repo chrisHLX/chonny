@@ -3,7 +3,7 @@
      Wording approved in the 0.7 review: plain sentences, no slogans. --}}
 @php
     $start = collect($specs)->search(fn ($s) => $s['name'] === 'Discipline Priest') ?: 0;
-    $fade = collect($specs[$start]['plays'] ?? [])->firstWhere('title', 'Fade the cast');
+    $fade = collect($specs[$start]['plays'] ?? [])->firstWhere('title', 'Crowd control avoided with Fade');
 @endphp
 <x-app-layout title="What's New in MindCollector 0.7: Practise What Better Players Do" description="The new Improve page compares your WoW arena games with Gladiators and 2400+ players on your spec, picks something to practise and shows you the times you missed it." og-image="/images/app/improve.webp">
 <div class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
@@ -47,7 +47,7 @@
 
     <section class="mt-12 grid md:grid-cols-2 gap-8 items-center">
         <img src="/images/app/improve.webp" width="1600" height="1045" loading="lazy" class="rounded-xl ring-1 ring-white/10 w-full h-auto"
-            alt="The new Improve page: Fade the cast, 17% against 23% for stronger players, with moments to watch">
+            alt="The new Improve page: Crowd control avoided with Fade, 17% against 23% for stronger players, with moments to watch">
         <div>
             <h2 class="text-[22px] font-bold text-ink">How it works</h2>
             <p class="text-[15px] text-ink-muted mt-3">We go through your games and count how often you had the chance to make a play, like using Fade on a Polymorph, and how often you made it. Then we show the same figure for players of your spec who have a Gladiator season or have reached 2400 in 3v3.</p>

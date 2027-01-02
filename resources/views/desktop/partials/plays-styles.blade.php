@@ -42,6 +42,7 @@
     .pl-dots i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #6F6F6F; }
     .pl-dots i.on { background: #E8B84B; border-color: #E8B84B; }
     .pl-dots.s i { width: 9px; height: 9px; }
+    .pl-h .pl-dots { flex: none; max-width: 45%; justify-content: flex-end; }   /* a long title wraps before its dots do */
     .pl-big { font-size: 26px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
     .pl-ses { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 28px; }
     .pl-ses > div:first-child { flex: 1 1 220px; min-width: 0; }

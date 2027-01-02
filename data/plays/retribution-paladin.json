@@ -5,7 +5,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Avenging Wrath runs. A partner's counts.",
             "unit": "%",
             "seconds": 8,
@@ -49,7 +49,7 @@
         {
             "key": "own-control",
             "measure": "controlInCooldown",
-            "title": "Control their healer",
+            "title": "Healer in your crowd control",
             "how": "Your own control on them while Avenging Wrath runs.",
             "unit": "%",
             "cooldown": "Avenging Wrath",
@@ -90,7 +90,7 @@
         {
             "key": "stunned",
             "measure": "stunnedAtCooldown",
-            "title": "Stun first",
+            "title": "Target stunned",
             "how": "Hammer of Justice, then Avenging Wrath.",
             "unit": "%",
             "cooldown": "Avenging Wrath",
@@ -132,7 +132,7 @@
         {
             "key": "kick",
             "measure": "kickControl",
-            "title": "Kick their control",
+            "title": "Crowd control kicked",
             "how": "Stop Polymorph, Fear, Cyclone and Hex with Rebuke.",
             "unit": "%",
             "buttonCooldown": 15,

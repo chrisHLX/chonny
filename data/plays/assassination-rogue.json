@@ -5,7 +5,7 @@
         {
             "key": "silence",
             "measure": "controlInCooldown",
-            "title": "Silence their healer",
+            "title": "Healer silenced",
             "how": "Deathmark, then Vanish and Garrote their healer.",
             "unit": "%",
             "cooldown": "Deathmark",
@@ -47,7 +47,7 @@
         {
             "key": "healer-locked",
             "measure": "healerInCooldown",
-            "title": "Lock their healer",
+            "title": "Healer in crowd control",
             "how": "2 seconds or more of control while Deathmark runs. A partner's counts.",
             "unit": "%",
             "cooldown": "Deathmark",
@@ -87,7 +87,7 @@
         {
             "key": "stunned",
             "measure": "stunnedAtCooldown",
-            "title": "Stun first",
+            "title": "Target stunned",
             "how": "Stun, then Deathmark.",
             "unit": "%",
             "cooldown": "Deathmark",
@@ -125,7 +125,7 @@
         {
             "key": "kingsbane",
             "measure": "withCooldown",
-            "title": "Add Kingsbane",
+            "title": "Kingsbane with Deathmark",
             "how": "Press it with Deathmark when it's ready.",
             "unit": "%",
             "cooldown": "Deathmark",
