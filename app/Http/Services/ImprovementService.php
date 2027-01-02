@@ -2,12 +2,15 @@
 
 namespace App\Http\Services;
 
+use App\Console\Commands\BuildPopulation;
 use App\Models\ArenaRound;
 use App\Models\Patch;
 use App\Models\Spell;
 use App\Models\User;
 use App\Support\ActiveTime;
+use App\Support\CardTips;
 use App\Support\DefensiveFit;
+use App\Support\DesktopAsset;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
@@ -170,7 +173,7 @@ class ImprovementService
                     $model['focus'] !== null => array_intersect_key($model['focus'], array_flip(['title', 'what', 'you', 'others'])),
                     default => null,
                 },
-                'html' => view('desktop.improve', ['m' => $model])->render(),
+                'html' => CardTips::into(view('desktop.improve', ['m' => $model])->render()),
             ];
         }
 
@@ -952,7 +955,7 @@ class ImprovementService
         };
         $a = $perFree($v10($mine));
         $b = $perFree($v10($others));
-        $norms = collect(json_decode((string) @file_get_contents(\App\Console\Commands\BuildPopulation::normsPath()), true)['specs'] ?? [])
+        $norms = collect(json_decode((string) @file_get_contents(BuildPopulation::normsPath()), true)['specs'] ?? [])
             ->firstWhere('label', $spec)['abilities'] ?? [];
         $enough = $v10($mine)->count() >= self::LEAD_BELOW && $v10($others)->count() >= self::LEAD_BELOW;
 
@@ -974,7 +977,7 @@ class ImprovementService
         })->sortByDesc('sort')->values()->all();
         $icons = $this->icons->for(array_column($rows, 'spell'));
         foreach ($rows as &$r) {
-            $r['icon'] = ($icons[$r['spell']] ?? null)?->icon_name ? \App\Support\DesktopAsset::icon($icons[$r['spell']]->icon_name) : null;
+            $r['icon'] = ($icons[$r['spell']] ?? null)?->icon_name ? DesktopAsset::icon($icons[$r['spell']]->icon_name) : null;
             unset($r['sort']);
         }
         unset($r);
@@ -1004,7 +1007,7 @@ class ImprovementService
                     'theirGoes' => $y['goes'],
                     'rows' => $spells->map(fn ($s) => [
                         'spell' => $s,
-                        'icon' => ($oIcons[$s] ?? null)?->icon_name ? \App\Support\DesktopAsset::icon($oIcons[$s]->icon_name) : null,
+                        'icon' => ($oIcons[$s] ?? null)?->icon_name ? DesktopAsset::icon($oIcons[$s]->icon_name) : null,
                         'you' => $this->pct(($x['casts'][$s] ?? 0) / max(1, $x['goes'])),
                         'others' => $y['goes'] > 0 ? $this->pct(($y['casts'][$s] ?? 0) / $y['goes']) : null,
                     ])->values()->all(),
@@ -1049,7 +1052,7 @@ class ImprovementService
      */
     private function evidence(string $key, bool $healer): ?string
     {
-        $this->norms ??= json_decode((string) @file_get_contents(\App\Console\Commands\BuildPopulation::normsPath()), true) ?: [];
+        $this->norms ??= json_decode((string) @file_get_contents(BuildPopulation::normsPath()), true) ?: [];
         $role = $healer ? 'healer' : 'dps';
         $who = $healer ? 'Healers' : 'Damage dealers';
         $split = function (string $metric, string $better) use ($role) {
@@ -1239,7 +1242,7 @@ class ImprovementService
         return ['label' => $label, 'rows' => collect($values)->map(fn ($v, $spell) => [
             'spell' => $spell,
             'value' => $v,
-            'icon' => \App\Support\DesktopAsset::icon(($icons[$spell] ?? null)?->icon_name),
+            'icon' => DesktopAsset::icon(($icons[$spell] ?? null)?->icon_name),
         ])->values()->all()];
     }
 

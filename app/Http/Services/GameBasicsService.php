@@ -28,6 +28,10 @@ use Illuminate\Support\Facades\File;
  *    46% against 53%.
  * Correlations, said as such: a lost round is also why a healer was locked.
  *
+ * Drawn since 2027-01-02 (Chriso: "redesigned too like the new tab we made so its more visual"): a section carries
+ * `key` and, where there is something to draw, `cols` (one a go) and on each row `short` with `cells` (a go each),
+ * `bar` (you against the usual) or `counts` (a spell and how often). The sentences are kept under the drawing.
+ *
  * Reads only the stored analysis (RoundAnalysisService version 10, `habits`) and the committed norms
  * (data/population/norms.json), so it runs where the raw log is gone (the website).
  */
@@ -55,6 +59,9 @@ class GameBasicsService
     /** Fewer enemy goes than this with a number of defensives down, and the player's own rate isn't said. */
     private const OWN_MIN = 10;
 
+    /** @var array<int, int> each analysis read => its round in the game, from 0, for the links into the replay */
+    private array $roundOf = [];
+
     /** The player's own record against enemy goes up to this game (forRounds()). */
     private ?array $own = null;
 
@@ -70,7 +77,9 @@ class GameBasicsService
     public function forRounds(array $analyses, ?array $own = null): ?array
     {
         $this->own = $own;
-        $analyses = array_values(array_filter($analyses, fn ($a) => ($a['version'] ?? 0) >= 10 && isset($a['habits'])));
+        $analyses = array_filter(array_values($analyses), fn ($a) => ($a['version'] ?? 0) >= 10 && isset($a['habits']));
+        $this->roundOf = array_keys($analyses);
+        $analyses = array_values($analyses);
         if ($analyses === []) {
             return null;
         }
@@ -93,6 +102,21 @@ class GameBasicsService
 
     // ------------------------------------------------------------------ coordination
 
+    /** One side's goes across the rounds, one column of the drawing each: when, in which round, and whether it killed. */
+    private function cols(array $analyses, string $side): array
+    {
+        $out = [];
+        foreach ($analyses as $i => $a) {
+            foreach ($a['goes'] as $g) {
+                if ($g['side'] === $side) {
+                    $out[] = ['r' => $this->roundOf[$i] ?? $i, 't' => (float) ($g['from'] ?? 0), 'kill' => (bool) (($g['kill'] ?? null) || ($g['killLater'] ?? false))];
+                }
+            }
+        }
+
+        return $out;
+    }
+
     private function coordination(array $analyses): ?array
     {
         $goes = collect($analyses)->flatMap(fn ($a) => array_values(array_filter($a['goes'], fn ($g) => $g['side'] === 'us')));
@@ -101,7 +125,8 @@ class GameBasicsService
         }
 
         $n = $goes->count();
-        $locked = $goes->filter(fn ($g) => ($g['peak']['healerLocked'] ?? 0) >= 2 || ($g['peak']['healerKicked'] ?? false))->count();
+        $wasLocked = fn ($g) => ($g['peak']['healerLocked'] ?? 0) >= 2 || ($g['peak']['healerKicked'] ?? false);
+        $locked = $goes->filter($wasLocked)->count();
         $healerCc = $goes->sum(fn ($g) => (int) ($g['healerCc'] ?? 0));
         $joint = $goes->filter(fn ($g) => $g['peak']['joint'] ?? false)->count();
         $jointLocked = $goes->filter(fn ($g) => ($g['peak']['joint'] ?? false) && (($g['peak']['healerLocked'] ?? 0) >= 2 || ($g['peak']['healerKicked'] ?? false)))->count();
@@ -116,9 +141,13 @@ class GameBasicsService
 
         return [
             'title' => 'Your team\'s goes',
+            'key' => 'goes',
+            'cols' => $this->cols($analyses, 'us'),
             'rows' => [
                 [
                     'label' => 'Enemy healer locked during your burst',
+                    'short' => 'Healer locked',
+                    'cells' => $goes->map($wasLocked)->all(),
                     'value' => "{$locked} of {$n}",
                     'tone' => $locked * 2 >= $n ? 'good' : 'warn',
                     'text' => ($mistimed
@@ -128,18 +157,24 @@ class GameBasicsService
                 ],
                 [
                     'label' => 'Crowd control on the enemy healer per go',
+                    'short' => 'Control on healer',
+                    'cells' => $goes->map(fn ($g) => (int) ($g['healerCc'] ?? 0))->all(),
                     'value' => $n ? number_format($healerCc / $n, 1) : '0',
                     'tone' => $healerCc / $n >= 3 ? 'good' : ($healerCc / $n >= 1.5 ? 'neutral' : 'warn'),
                     'text' => $this->evidence('healerControlDose', 'In the archive, goes with none killed {without}% of the time, with four or more {with}%.'),
                 ],
                 [
                     'label' => 'Goes started with enemy defensives already down',
+                    'short' => 'Their defensives down',
+                    'cells' => $goes->map(fn ($g) => ($g['drained'] ?? 0) >= 1)->all(),
                     'value' => "{$intoDown} of {$n}",
                     'tone' => $intoDown * 2 >= $n ? 'good' : 'neutral',
                     'text' => $this->evidence('theirDefensivesDown', 'In the archive, goes like that killed {with}% of the time, against {without}% into a full set, and it held at every stage of a game.'),
                 ],
                 [
                     'label' => 'Damage landed together, enemy healer locked',
+                    'short' => 'Damage together, healer locked',
+                    'cells' => $goes->map(fn ($g) => ($g['peak']['joint'] ?? false) && $wasLocked($g))->all(),
                     'value' => "{$jointLocked} of {$n}",
                     'tone' => $jointLocked * 2 >= $n ? 'good' : ($jointLocked > 0 || $joint > 0 ? 'neutral' : 'warn'),
                     'text' => $this->evidence('jointWithHealerLocked', 'Goes where the damage landed together with the healer locked killed {with}%, against {without}% with neither.')." Yours shared the peak in {$joint} of {$n}.",
@@ -196,6 +231,9 @@ class GameBasicsService
         if ($covered->isNotEmpty()) {
             $rows[] = [
                 'label' => 'Enemy goes that met two or more of your big defensives down',
+                'short' => 'Two big defensives down',
+                'cells' => $theirs->map(fn ($g) => $g['cover']['bigDown'] ?? null)->all(),
+                'high' => 2,
                 'value' => "{$twoDown} of {$covered->count()}",
                 'tone' => $twoDown === 0 ? 'good' : ($twoDown * 3 >= $covered->count() ? 'warn' : 'neutral'),
                 'text' => trim($this->ownCoverLine().$this->evidence('theirDefensivesDown', ' Across the archive, goes into defensives already down killed {with}% against {without}%.')),
@@ -204,12 +242,14 @@ class GameBasicsService
         array_push($rows, ...$this->decisionRows($analyses));
         $rows[] = [
             'label' => 'Answers your team spent per enemy go',
+            'short' => 'Answers pressed',
+            'cells' => $theirs->map(fn ($g) => (int) ($g['defs'] ?? 0))->all(),
             'value' => number_format($perGo, 1),
             'tone' => 'neutral',
             'text' => 'Not graded. At the same rating, the sides that spent more per go won less.',
         ];
 
-        return ['title' => 'Your answers to enemy goes', 'rows' => $rows];
+        return ['title' => 'Your answers to enemy goes', 'key' => 'answers', 'cols' => $this->cols($analyses, 'them'), 'rows' => $rows];
     }
 
     /**
@@ -254,6 +294,7 @@ class GameBasicsService
             $held = $drained->where('choice', 'none')->count();
             $rows[] = [
                 'label' => 'Heavy enemy goes met with nothing pressed, your big defensives already down',
+                'short' => 'Heavy goes with nothing pressed',
                 'value' => "{$held} of {$drained->count()}",
                 'tone' => $held === 0 ? 'good' : 'warn',
                 'text' => "The enemy go came with two or more of your big defensives on cooldown, and two of them pressing or your healer locked. Across every go like it, a defender died {$none}% of the time when nothing was pressed, against {$spent}% when two or more answers went out. What is left by then is usually the short ones, and in goes like this they were worth pressing.",
@@ -268,6 +309,7 @@ class GameBasicsService
             $over = $light->where('count', 2)->count();
             $rows[] = [
                 'label' => 'Light enemy goes that drew two or more answers',
+                'short' => 'Light goes that took two answers',
                 'value' => "{$over} of {$light->count()}",
                 'tone' => $over === 0 ? 'good' : 'neutral',
                 'text' => "A light go: one player's cooldowns, your healer free. Across every go like it, the side that pressed nothing won {$holdWon}% of rounds, against {$spendWon}% when two or more answers went out. A go that drew two may have hit harder than it looked, so check the replay before reading much into it.",
@@ -322,6 +364,8 @@ class GameBasicsService
         if (array_sum($roles) > 0) {
             $rows[] = [
                 'label' => 'Where your crowd control went in your goes',
+                'short' => 'Your crowd control',
+                'split' => ['Healer' => $roles['healer'], 'Kill target' => $roles['target'], 'Other' => $roles['cross']],
                 'value' => "{$roles['healer']} healer · {$roles['target']} kill target · {$roles['cross']} other",
                 'tone' => 'neutral',
                 'text' => '',
@@ -332,6 +376,8 @@ class GameBasicsService
             $top = collect($kicked)->take(3)->map(fn ($n, $s) => "{$s} ×{$n}")->implode(', ');
             $rows[] = [
                 'label' => 'Your casts that were kicked',
+                'short' => 'Your casts kicked',
+                'counts' => array_slice($kicked, 0, 6, true),
                 'value' => (string) $kickedTotal,
                 'tone' => $kickedTotal >= self::FAIL_MIN ? 'warn' : 'neutral',
                 'text' => "{$top}. Start the casts that matter when the enemy kicker has just used it, or start one and stop it to draw the kick out.".$this->evidence('castsInterrupted', ' Rounds with many casts interrupted won {with}% against {without}% in the archive.'),
@@ -345,6 +391,7 @@ class GameBasicsService
             $spell = $this->offTargetSpell($analyses, $me);
             $rows[] = [
                 'label' => 'Control and kicks on someone you were not hitting',
+                'short' => 'Control off your target',
                 'value' => "{$offTarget} of {$control}",
                 'tone' => 'neutral',
                 'text' => ''.$this->evidence('offTargetControl', ' Players who put most of their control on someone other than their target won {with}% of rounds against {without}%; a macro makes that one button.'),
@@ -352,7 +399,7 @@ class GameBasicsService
             ];
         }
 
-        return $rows ? ['title' => 'Your crowd control and casts', 'rows' => $rows] : null;
+        return $rows ? ['title' => 'Your crowd control and casts', 'key' => 'control', 'rows' => $rows] : null;
     }
 
     /**
@@ -381,6 +428,10 @@ class GameBasicsService
 
         return [
             'label' => 'Casts worth a kick while yours was ready',
+            'short' => 'Casts you could have kicked',
+            'dots' => [$prio['mine'], $prio['mine'] + $prio['landed']],
+            'counts' => array_slice($prio['through'], 0, 6, true),
+            'usual' => $norm && ($norm['n'] ?? 0) >= 20 && $norm['p50'] !== null && $norm['p50'] > 0 ? [round($norm['p50'] * 100), $label] : null,
             'value' => "{$prio['mine']} stopped · {$prio['landed']} went through",
             'tone' => $prio['landed'] >= self::FAIL_MIN && $prio['landed'] > $prio['mine'] ? 'warn' : ($prio['mine'] > 0 && $prio['landed'] === 0 ? 'good' : 'neutral'),
             'text' => $text,
@@ -453,6 +504,8 @@ class GameBasicsService
             if ($p50 !== null) {
                 $rows[] = [
                     'label' => 'Time you spent crowd controlled',
+                    'short' => 'Crowd controlled',
+                    'bar' => ['you' => $share, 'usual' => $p50, 'show' => round($share * 100).'%', 'usualShow' => round($p50 * 100).'%', 'less' => true],
                     'value' => round($share * 100).'% (most '.$label.'s '.round($p50 * 100).'%)',
                     'tone' => $share > ($norm['lockedShare']['p75'] ?? 1) ? 'warn' : ($share <= $p50 ? 'good' : 'neutral'),
                     'text' => $this->evidence('healerControlledLess', 'Across every healer in the archive, a healer controlled more than most of their spec won {without}% of rounds, less {with}%. ')
@@ -466,6 +519,8 @@ class GameBasicsService
                 $ratio = $dpm / $p50;
                 $rows[] = [
                     'label' => 'Damage per minute free to act',
+                    'short' => 'Damage a minute',
+                    'bar' => ['you' => $dpm, 'usual' => $p50, 'show' => $this->short($dpm), 'usualShow' => $this->short($p50)],
                     'value' => $this->short($dpm).' ('.round($ratio * 100).'% of the median '.$label.')',
                     'tone' => $ratio >= 1 ? 'good' : ($ratio < self::LOW_OUTPUT ? 'warn' : 'neutral'),
                     'text' => 'Counted only while you were alive and not controlled, so being stunned or kicked does not count against you.',
@@ -478,6 +533,8 @@ class GameBasicsService
         if (! $norm['healer'] && $idleP50 !== null && $idleShare > ($norm['idleShare']['p75'] ?? 1)) {
             $rows[] = [
                 'label' => 'Time not pressing anything',
+                'short' => 'Nothing pressed',
+                'bar' => ['you' => $idleShare, 'usual' => $idleP50, 'show' => round($idleShare * 100).'%', 'usualShow' => round($idleP50 * 100).'%', 'less' => true],
                 'value' => round($idleShare * 100).'% (most '.$label.'s '.round($idleP50 * 100).'%)',
                 'tone' => 'warn',
                 'text' => 'Gaps with nothing pressed while you were free to act.'.$this->evidence('dpsIdleLess', ' Damage dealers idle more than most of their spec won {without}% of rounds, against {with}%.'),
@@ -492,10 +549,11 @@ class GameBasicsService
                 'tone' => 'warn',
                 'text' => 'Per minute free to act, against the median player of your spec in the archive.',
                 'spells' => array_column($under, 'name'),
+                'bars' => array_map(fn ($u) => ['spell' => $u['name'], 'you' => $u['mine'], 'usual' => $u['p50'], 'show' => number_format($u['mine'], 1), 'usualShow' => number_format($u['p50'], 1)], $under),
             ];
         }
 
-        return $rows ? ['title' => 'Your output against every '.$label, 'rows' => $rows, 'source' => $norm['rounds'].' rounds of '.$label.'s, '.$norm['players'].' players'] : null;
+        return $rows ? ['title' => 'Your output against every '.$label, 'key' => 'output', 'who' => $label, 'rows' => $rows, 'source' => $norm['rounds'].' rounds of '.$label.'s, '.$norm['players'].' players'] : null;
     }
 
     /** Pressable buttons the spec presses in most rounds, that you pressed well under its median. */
@@ -551,6 +609,8 @@ class GameBasicsService
             $top = collect($f['spells'])->take(3)->map(fn ($n, $s) => "{$s} ×{$n}")->implode(', ');
             $rows[] = [
                 'label' => $label,
+                'short' => $label,
+                'counts' => array_slice($f['spells'], 0, 4, true),
                 'value' => (string) $f['n'],
                 'tone' => 'warn',
                 'text' => $top.'. '.$this->positionTip($why),
@@ -562,6 +622,8 @@ class GameBasicsService
         if ($trinket > 0) {
             $rows[] = [
                 'label' => 'Medallion pressed while it was down',
+                'short' => 'Medallion on cooldown',
+                'counts' => ["Gladiator's Medallion" => $trinket],
                 'value' => (string) $trinket,
                 'tone' => 'warn',
                 'text' => $this->evidence('trinketNotReady', ' Rounds with this won {with}% against {without}%, which is mostly the round going badly already.'),
@@ -571,13 +633,14 @@ class GameBasicsService
         if ($pet[1] >= 30 && $pet[0] / $pet[1] < 0.6) {
             $rows[] = [
                 'label' => 'Your pet on your target',
+                'short' => 'Pet on your target',
                 'value' => round($pet[0] / $pet[1] * 100).'% of its hits',
                 'tone' => 'neutral',
                 'text' => 'A pet left on another target is damage outside your go.',
             ];
         }
 
-        return $rows ? ['title' => 'Positioning and macros', 'rows' => $rows, 'source' => 'Failed casts as WoW logged them for you'] : null;
+        return $rows ? ['title' => 'Positioning and macros', 'key' => 'place', 'rows' => $rows, 'source' => 'Failed casts as WoW logged them for you'] : null;
     }
 
     private function positionTip(string $why): string

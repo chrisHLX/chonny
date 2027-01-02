@@ -60,7 +60,7 @@ class SpellTips
         $spell = Spell::query()
             ->where('patch_id', Patch::where('is_current', true)->value('id'))
             ->where('name', $name)
-            ->orderByRaw('description is null')->orderBy('is_passive')->orderBy('not_in_spellbook')
+            ->orderByRaw("description is null or description = ''")->orderBy('is_passive')->orderBy('not_in_spellbook')
             ->first();
         if (! $spell) {
             return null;
@@ -80,13 +80,7 @@ class SpellTips
                 $text = null;
             }
         }
-        $text = trim(preg_replace('/\s+/', ' ', strip_tags((string) $text)));
-        // A value the resolver could not work out reads "(varies)": the description is left out and
-        // the facts stand alone (2026-10-17, for the public spec guides: Lightning Lasso, Owlkin
-        // Adept, Hemotoxin and Mindgames among the PvP talents), as is any raw formula.
-        if ($text === '' || preg_match('/\$[\w{]|\(varies/', $text)) {
-            $text = null;
-        }
+        $text = self::plain((string) $text);
 
         $num = fn ($v) => rtrim(rtrim(number_format((float) $v, 1), '0'), '.');
         $cooldown = $kit['cd'] ?? $spell->cooldown_seconds;
@@ -94,10 +88,43 @@ class SpellTips
             $cooldown > 0 ? $num($cooldown).'s cooldown' : null,
             $spell->charges > 1 ? $spell->charges.' charges' : null,
             $spell->pvp_duration_seconds > 0 ? 'lasts '.$num($spell->pvp_duration_seconds).'s in arena'
-                : ($spell->duration_seconds > 0 && $spell->duration_seconds < 60 ? 'lasts '.$num($spell->duration_seconds).'s' : null),
+                // Said once: the text's own length is the buff's, the record's can be another copy's (Incarnation, 15 and 30).
+                : ($spell->duration_seconds > 0 && $spell->duration_seconds < 60 && ! str_contains((string) $text, ' sec') ? 'lasts '.$num($spell->duration_seconds).'s' : null),
         ]);
 
         return ($text === null && ! $facts) ? null : ['text' => $text, 'facts' => implode(' · ', $facts)];
+    }
+
+    /**
+     * A description fit to read. A value the resolver could not work out reads "(varies)" (2026-10-17, for the public
+     * spec guides): the number goes and the rest stays while it is still true without it (2027-01-02, for the cards'
+     * tooltips), else the sentence goes. Null when the first sentence, what the ability does, can't be kept.
+     */
+    public static function plain(string $text): ?string
+    {
+        $text = trim(preg_replace('/\s+/', ' ', strip_tags($text)));
+        // A finisher's table, a line a combo point: "Damage and duration increased per combo point" has said it.
+        $text = preg_replace('/[:.]?\s*1 point\s*:.*$/', '.', $text);
+        $text = preg_replace([
+            '/\s*\(varies by[^)]*\)/',
+            '/,? (?:and|or) [^,.]*(?:next \(varies\)|another \(varies\)|\(varies\)%)[^,.]*/',
+            '/ (?:by(?: up to)?|within) \(varies\)(?:%| yards)?/',
+            '/\(varies\) (?=(?:\w+ ){0,2}(?:damage|healing)\b)/',
+            // "reducing damage taken by (varies)%. for 6.": the data's own stray full stop.
+            '/\. (?=for \d)/',
+        ], ['', '', '', '', ' '], $text);
+        // The data gives a length as a bare number where the game adds the unit: "for 15, causing", "Lasts 8."
+        // "Healing an ally for 1.6" is an amount, so it is left alone.
+        $text = preg_replace_callback('/(\bheal(?:s|ing)?(?: \w+){0,4} )?\b(for|lasts|over|up to|every|after) (\d+(?:\.\d+)?)(?=[.,;:](?!\d)|$| (?:and|or|while|when|after|if|to)\b)/i',
+            fn ($m) => $m[1] !== '' && strtolower($m[2]) === 'for' ? $m[0] : $m[0].' sec', $text);
+
+        $sentences = preg_split('/(?<=[.!])\s+(?=[A-Z])/', trim($text));
+        $bad = fn (string $s) => (bool) preg_match('/\$[\w{]|\(varies/', $s);
+        if (trim($sentences[0], ' .') === '' || $bad($sentences[0])) {
+            return null;
+        }
+
+        return implode(' ', array_filter($sentences, fn ($s) => ! $bad($s)));
     }
 
     /**

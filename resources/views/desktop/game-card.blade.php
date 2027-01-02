@@ -51,18 +51,9 @@
         dt.classList.toggle('zoomed', z > 1);
         for (i = 0; i < seg.length; i++) { seg[i].className = seg[i] === link ? 'on' : ''; }
     }
-    // One tip for everything drawn: a hit, a span, a kit icon. A tap reaches it as a hover does.
-    document.addEventListener('mouseover', function (e) {
-        var el = e.target.closest ? e.target.closest('[data-tip]') : null, tip = document.getElementById('dt-tip');
-        if (!el) { if (tip) { tip.style.display = 'none'; } return; }
-        if (!tip) { tip = document.createElement('div'); tip.id = 'dt-tip'; document.body.appendChild(tip); }
-        tip.textContent = el.getAttribute('data-tip');
-        tip.style.display = 'block';
-        var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-        tip.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px';
-        tip.style.top = (r.top - h - 8 < 4 ? r.bottom + 8 : r.top - h - 8) + 'px';
-    });
 </script>
+@include('desktop.partials.tips')
+@include('desktop.partials.basics-styles')
 </head>
 {{-- Improve opens first (2026-12-29, Chriso): few players pressed a tab, so the one worth reading is the one
      already open. A game with nothing in it for Improve, and a pooled card, open on the Summary. --}}
@@ -175,7 +166,7 @@
             @if ($first)
                 <div class="t"><span style="color: {{ $first['color'] }}">{{ $first['name'] }}</span> died at {{ $first['clock'] }}</div>
                 <div class="line small">
-                    @if ($first['killingBlow'])Killing blow @if ($first['killingBlow']['icon'])<img loading="lazy" class="spell-ic" src="{{ $first['killingBlow']['icon'] }}" alt="">@endif<b style="color: #FFFFFF">{{ $first['killingBlow']['spell'] }}</b>. @endif
+                    @if ($first['killingBlow'])Killing blow @if ($first['killingBlow']['icon'])<img loading="lazy" class="spell-ic" data-sp="{{ $first['killingBlow']['spell'] }}" src="{{ $first['killingBlow']['icon'] }}" alt="">@endif<b style="color: #FFFFFF">{{ $first['killingBlow']['spell'] }}</b>. @endif
                     @if ($first['healer']){{ $first['healer']['whose'] }} <span class="chip {{ $first['healer']['tone'] }}">{{ $first['healer']['label'] }}</span>, {{ lcfirst($first['healer']['medallion']) }}. @endif
                     @if ($first['goStartedAgo'] !== null){{ $first['goWhose'] }} go had been running {{ $first['goStartedAgo'] }}s.@endif
                 </div>
@@ -251,11 +242,11 @@
 
     @if (empty($g['pool']))
     <div class="tab" id="t-basics">
-        @include('desktop.partials.basics', ['b' => $g['basics'] ?? null])
+        @include('desktop.partials.basics', ['b' => $g['basics'] ?? null, 'url' => $g['watch'] ?? null])
     </div>
 
     <div class="tab" id="t-moments">
-        @include('desktop.partials.game-plays', ['p' => $g['plays'] ?? null, 'watch' => $g['watch'] ?? null, 'm' => $g['moments'] ?? null])
+        @include('desktop.partials.game-plays', ['p' => $g['plays'] ?? null, 'missed' => $g['missed'] ?? null, 'watch' => $g['watch'] ?? null, 'm' => $g['moments'] ?? null])
     </div>
     @endif
 
@@ -410,11 +401,11 @@
     </div>
 
     <div class="tab" id="t-basics">
-        @include('desktop.partials.basics', ['b' => $g['basics'] ?? null])
+        @include('desktop.partials.basics', ['b' => $g['basics'] ?? null, 'url' => $g['watch'] ?? null])
     </div>
 
     <div class="tab" id="t-moments">
-        @include('desktop.partials.game-plays', ['p' => $g['plays'] ?? null, 'watch' => $g['watch'] ?? null, 'm' => $g['moments'] ?? null])
+        @include('desktop.partials.game-plays', ['p' => $g['plays'] ?? null, 'missed' => $g['missed'] ?? null, 'watch' => $g['watch'] ?? null, 'm' => $g['moments'] ?? null])
     </div>
 
     <div class="tab" id="t-damage">

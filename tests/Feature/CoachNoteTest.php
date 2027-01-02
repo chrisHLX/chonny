@@ -107,4 +107,19 @@ class CoachNoteTest extends TestCase
         $this->assertSame('lobby-abc', $rows[0]['game']);
         $this->assertSame('note', $rows[0]['kind']);
     }
+
+    public function test_an_idea_keeps_its_game_and_stays_off_the_cards(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $this->roundFor($user, 'lobby-abc');
+
+        $this->actingAs($user)->post(route('coach.note'), ['lobby' => 'lobby-abc', 'kind' => 'idea', 'body' => 'Show the stuns.'])
+            ->assertRedirect(route('coach'))->assertSessionHas('note_status', fn ($s) => str_starts_with($s, 'Sent'));
+
+        $this->assertSame(['idea', 'lobby-abc'], [ArenaNote::sole()->kind, ArenaNote::sole()->lobby_id]);
+        $this->assertSame([], ArenaNote::forCards($user->id));
+        Queue::assertNothingPushed();
+        $this->actingAs($user)->post(route('coach.note'), ['lobby' => 'lobby-abc', 'kind' => 'mark', 'body' => 'x'])->assertSessionHasErrors('kind');
+    }
 }

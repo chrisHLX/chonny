@@ -6,8 +6,9 @@ namespace MindCollector.Desktop;
 /// the window through WebView2's messages (window.chrome.webview), so typing is never interrupted:
 /// the page is drawn once and the window sends it the game's state as it changes (MainForm).
 ///
-/// Page to window: {type:"note", text, target:"live"|"next"|"game", lobby?, mark?} and {type:"mark"}.
-/// Window to page: {type:"state", ...} (LiveGame.Snapshot plus the notes) and {type:"saved"}.
+/// Page to window: {type:"note", text, target:"live"|"next"|"game"|"idea", lobby?, mark?} and {type:"mark"}.
+/// Window to page: {type:"state", ...} (LiveGame.Snapshot plus the notes) and {type:"saved", kind:"note"|"idea"}.
+/// An "idea" (0.10.0) is for MindCollector, kept apart from the player's own notes and on no card.
 /// </summary>
 internal static class ThisGamePage
 {
@@ -40,6 +41,7 @@ internal static class ThisGamePage
         button{border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer;background:#2A2A2A;color:#fff}
         button:hover{background:#3E3E3E}
         button.gold{background:#C8952C;color:#000}button.gold:hover{background:#E8B84B}
+        button.idea{background:none;box-shadow:inset 0 0 0 1px #C8952C;color:#E8B84B}button.idea:hover{background:#2A2A2A}
         .notes{margin:14px 0 0;padding:0;list-style:none}
         .notes li{padding:6px 8px;border-radius:6px;font-size:13.5px;cursor:default}
         .notes li.mark{cursor:pointer}.notes li.mark:hover,.notes li.on{background:#232323}
@@ -62,6 +64,7 @@ internal static class ThisGamePage
             <button class="gold" id="add">Add to this game</button>
             <button id="next">For next game</button>
             <button id="mark" title="Ctrl+Shift+M does this from inside WoW">Mark now</button>
+            <button class="idea" id="idea" title="Sends this to MindCollector as an idea for the app">Send as an idea</button>
             <span class="saved" id="saved"></span>
           </div>
           <ul class="notes" id="notes"></ul>
@@ -118,12 +121,13 @@ internal static class ThisGamePage
         }
         el('add').onclick=function(){send('live')};
         el('next').onclick=function(){send('next')};
+        el('idea').onclick=function(){send('idea')};
         el('mark').onclick=function(){window.chrome.webview.postMessage({type:'mark'})};
         el('text').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send('live');}});
         window.chrome.webview.addEventListener('message',function(e){
           var m=e.data;
           if(m.type==='state'){S=m;render();}
-          if(m.type==='saved'){el('saved').textContent='Saved';setTimeout(function(){el('saved').textContent=''},2500);}
+          if(m.type==='saved'){el('saved').textContent=m.kind==='idea'?'Sent to MindCollector. Thank you.':'Saved';setTimeout(function(){el('saved').textContent=''},2500);}
         });
         setInterval(tick,1000);
         </script></body></html>
@@ -132,7 +136,7 @@ internal static class ThisGamePage
     /// <summary>
     /// The note box put under a game's card: a note on that game, or one for the next game. The card
     /// is the website's page; this is added by the window only, so the website's own copy of the
-    /// page (on /wow/coach, with its own form) is unchanged.
+    /// page (on /wow/coach, with its own form) is unchanged. "Send as an idea" (0.10.0) goes to us, not the card.
     /// </summary>
     public static string NoteBar(string lobby) => $$$"""
         <style>
@@ -141,6 +145,7 @@ internal static class ThisGamePage
         #mc-notebar input:focus{outline:none;border-color:#C8952C}
         #mc-notebar button{border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#2A2A2A;color:#fff}
         #mc-notebar button.gold{background:#C8952C;color:#000}
+        #mc-notebar button.idea{background:none;box-shadow:inset 0 0 0 1px #C8952C;color:#E8B84B}
         #mc-notebar .ok{color:#86efac;font-size:12.5px;min-width:110px}
         body{padding-bottom:64px}
         </style>
@@ -148,6 +153,7 @@ internal static class ThisGamePage
           <input id="mc-note" placeholder="Write a note on this game" maxlength="4000">
           <button class="gold" id="mc-add">Add to this game</button>
           <button id="mc-next">For next game</button>
+          <button class="idea" id="mc-idea" title="Sends this to MindCollector as an idea for the app">Send as an idea</button>
           <span class="ok" id="mc-ok"></span>
         </div>
         <script>
@@ -156,8 +162,9 @@ internal static class ThisGamePage
           function send(target){var t=box.value.trim();if(!t)return;window.chrome.webview.postMessage({type:'note',text:t,target:target,lobby:'{{{lobby}}}'});box.value='';}
           document.getElementById('mc-add').onclick=function(){send('game')};
           document.getElementById('mc-next').onclick=function(){send('next')};
+          document.getElementById('mc-idea').onclick=function(){send('idea')};
           box.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send('game');}});
-          window.chrome.webview.addEventListener('message',function(e){if(e.data&&e.data.type==='saved'){ok.textContent='Saved. It shows in the card\'s notes in a minute.';setTimeout(function(){ok.textContent=''},5000);}});
+          window.chrome.webview.addEventListener('message',function(e){if(e.data&&e.data.type==='saved'){ok.textContent=e.data.kind==='idea'?'Sent to MindCollector. Thank you.':'Saved. It shows in the card\'s notes in a minute.';setTimeout(function(){ok.textContent=''},5000);}});
         })();
         </script>
         """;

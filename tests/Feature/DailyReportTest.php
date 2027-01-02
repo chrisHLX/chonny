@@ -6,6 +6,7 @@ use App\Console\Commands\ContextReport;
 use App\Console\Commands\SpellUpdateReport;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -178,5 +179,24 @@ class DailyReportTest extends TestCase
             ->expectsOutputToContain('Game cards: Muroto: 2 opened; tabs Basics 2, Improve 1; 1 timeline')
             ->expectsOutputToContain('Card tabs, last 7 days: Basics 2, Improve 1, Damage & healing 1 (2 cards opened, 1 timeline)')
             ->assertSuccessful();
+    }
+
+    public function test_ideas_from_players_are_listed_and_a_quiet_day_says_nothing(): void
+    {
+        $this->quietOtherwise();
+        $this->artisan('ops:daily-report', ['--dry-run' => true])->doesntExpectOutputToContain('Ideas from players')->assertSuccessful();
+
+        $user = User::factory()->create(['name' => 'Tester']);
+        DB::table('arena_notes')->insert([
+            ['user_id' => $user->id, 'kind' => 'idea', 'body' => 'Show <b>snares</b> too', 'created_at' => now()->subHour(), 'updated_at' => now()],
+            ['user_id' => $user->id, 'kind' => 'idea', 'body' => 'An old one', 'created_at' => now()->subDays(3), 'updated_at' => now()],
+            ['user_id' => $user->id, 'kind' => 'note', 'body' => 'My private note', 'created_at' => now()->subHour(), 'updated_at' => now()],
+        ]);
+        Artisan::call('ops:daily-report', ['--html' => true]);
+        $html = Artisan::output();
+        $this->assertStringContainsString('1 idea in the last 24 hours', $html);
+        $this->assertStringContainsString('Tester: Show &lt;b&gt;snares', $html);
+        $this->assertStringNotContainsString('An old one', $html);
+        $this->assertStringNotContainsString('My private note', $html, 'a personal note is nobody else\'s to read');
     }
 }

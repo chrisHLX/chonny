@@ -58,6 +58,11 @@ retired:
   note "for next game". **Ctrl+Shift+M** from inside WoW marks the moment with a sound; click the
   mark on "This game" afterwards to write what happened (Settings has no switch: `MarkHotkey` in
   settings.json turns it off). The tray menu has "Mark this moment" too.
+- **Ideas (0.10.0, 2027-01-02).** Two kinds of note: the player's own, on the card, and an idea for MindCollector,
+  which goes on no card and is listed in our morning check email (`docs/automation.md`). "Send as an idea" is beside
+  the note buttons, and **Ideas** at the bottom of the window (and in the tray menu) opens `IdeaForm` from any game's
+  side. Kind `idea`, sent and kept like any other note; the website refuses the kind before the 2027-01-02 deploy, so
+  deploy the site first.
 - **Where notes go:** `POST /api/coach/note` (CoachAppController) into `arena_notes`. A note during
   a game has no game yet, so it carries its time (and round) and the website files it by time when
   the cards are built, the rule the developer app's notes.json used (GameCardService::attachNotes).
@@ -691,6 +696,11 @@ Discord. Adding a tester, and what Google needs to open it to everyone: `docs/yo
 A Watch link on the Improve page or a game's Improve tab ends in `#r=ROUND&t=SECONDS`. The window draws pages from a string, so a page
 has no address to read that from: `AtMoment` passes it as `window.mcAt`, and `watch.blade.php` reads either. Older versions open the
 timeline at its start (`docs/plays.md`).
+
+## The page view in use at the start (0.10.0, 2027-01-02)
+
+One crash on the day 0.9.0 went out: "The requested resource is in use" (0x800700AA) as the app opened, most likely the
+old copy's browser still holding the folder after the update (not reproduced). `StartViewAsync` tries again for about ten seconds.
 
 ## Problem reports (0.6.50, 2026-12-24)
 

@@ -6,7 +6,7 @@ namespace MindCollector.Desktop;
 /// </summary>
 internal static class WhatsNew
 {
-    private static readonly Version For = new(0, 9, 0);
+    private static readonly Version For = new(0, 10, 0);
 
     /// <summary>Whether to show it now. Remembers this version either way.</summary>
     public static bool Due(AppSettings settings, bool newInstall)
@@ -27,9 +27,10 @@ internal static class WhatsNew
         p{font-size:14.5px;line-height:1.55;color:#b3b3b3;margin:0}
         .btn{display:inline-block;background:#C8952C;color:#000;font-weight:700;font-size:15px;padding:13px 30px;border-radius:999px;text-decoration:none;margin:16px 0 0}
         .btn:hover{background:#E8B84B}
-        </style></head><body><div class="wrap"><div class="in"><h1>What's new in 0.9</h1>
-        <div class="c"><h2>StarCraft II is in the app</h2><p>Turn it on under Games in Settings. The app finds your replays, and when a game ends its review opens here: what to practise next, every fight, and how close you were to your build. Your replays stay on your PC.</p></div>
-        <a class="btn" href="mc-app://settings/games">Choose your games</a>
+        </style></head><body><div class="wrap"><div class="in"><h1>What's new in 0.10</h1>
+        <div class="c"><h2>Basics is drawn now</h2><p>Each go is a column, and a gold dot shows what worked in it. Your damage and casts sit next to what your spec usually does.</p></div>
+        <div class="c"><h2>What does that ability do?</h2><p>Point at an ability on a game's page, or click it, to read its tooltip.</p></div>
+        <div class="c"><h2>Ideas</h2><p>The Ideas button at the bottom sends us what you would like the app to do. Under a game you can write a note for yourself or send it as an idea.</p></div>
         </div></div></body></html>
         """;
 }

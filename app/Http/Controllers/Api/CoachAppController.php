@@ -42,7 +42,7 @@ class CoachAppController extends Controller
 
         $v = Validator::make($request->all(), [
             'id' => ['required', 'string', 'max:64', 'regex:/^[A-Za-z0-9_-]+$/'],
-            'kind' => ['required', 'in:note,mark,next'],
+            'kind' => ['required', 'in:note,mark,next,idea'],
             'text' => ['nullable', 'string', 'max:4000'],
             'at' => ['required', 'date_format:Y-m-d H:i:s'],
             'roundStart' => ['nullable', 'date_format:Y-m-d H:i:s'],
@@ -75,8 +75,9 @@ class CoachAppController extends Controller
 
         // Redraw now only when the note is about a game already here. One written during a game,
         // or for the next one, lands when that game's upload builds the pages anyway.
-        $about = $lobby !== null || ($data['kind'] !== 'next' && ArenaRound::where('user_id', $user->id)
-            ->whereBetween('played_at', [now()->parse($data['at'])->subHours(3), $data['at']])->exists());
+        // An idea for MindCollector (2027-01-02) goes to us and is on no card.
+        $about = $data['kind'] !== 'idea' && ($lobby !== null || ($data['kind'] !== 'next' && ArenaRound::where('user_id', $user->id)
+            ->whereBetween('played_at', [now()->parse($data['at'])->subHours(3), $data['at']])->exists()));
         if ($about) {
             BuildCoachPages::dispatch($user->id, cardsOnly: true);
         }

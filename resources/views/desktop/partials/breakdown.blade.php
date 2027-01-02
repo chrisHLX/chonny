@@ -29,7 +29,7 @@
                                 <table class="ab">
                                     @foreach ($k['rows'] as $r)
                                         <tr>
-                                            <td class="sp">@if ($r['icon'])<img loading="lazy" class="spell-ic" src="{{ $r['icon'] }}">@else<span class="ph-s"></span>@endif{{ $r['spell'] }}</td>
+                                            <td class="sp">@if ($r['icon'])<img loading="lazy" class="spell-ic" data-sp="{{ $r['spell'] }}" src="{{ $r['icon'] }}">@else<span class="ph-s"></span>@endif{{ $r['spell'] }}</td>
                                             <td class="sh"><div class="bar"><span style="width: {{ max(1, $r['share']) }}%; background: {{ $p['color'] }}"></span></div></td>
                                             <td class="n">{{ $r['amount'] }}</td>
                                             <td class="n muted">{{ $r['share'] }}%</td>

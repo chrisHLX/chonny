@@ -260,7 +260,7 @@ internal sealed class MainForm : Form
 
         // Bottom: the status on the left, Sync in the middle, the rest on the right (Spotify's player bar).
         var bar = new TableLayoutPanel { Dock = DockStyle.Bottom, Height = 72, BackColor = Theme.Frame, ColumnCount = 3, RowCount = 1, Padding = new Padding(16, 0, 16, 0) };
-        // Three things only (0.7.0): Sync, the Recording light and Settings. Update, Website and Activity
+        // Few things only (0.7.0): Sync, the Recording light, Ideas (0.10.0) and Settings. Update, Website and Activity
         // are in Settings > About, and the status on the left has the room they took.
         bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
         bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
@@ -277,7 +277,10 @@ internal sealed class MainForm : Form
         var settings = Theme.Button("Settings");
         settings.Click += (_, _) => OpenSettings();
         _recLight.Click += (_, _) => OnRecordLightClick();
-        buttons.Controls.AddRange([settings, _recLight]);
+        var ideas = Theme.Button("Ideas");
+        ideas.AccessibleName = "Send an idea for MindCollector";
+        ideas.Click += (_, _) => AskIdea();
+        buttons.Controls.AddRange([settings, ideas, _recLight]);
         UpdateRecordLight();
         bar.Controls.Add(_status, 0, 0);
         bar.Controls.Add(sync, 1, 0);
@@ -313,6 +316,7 @@ internal sealed class MainForm : Form
             menu.Items.Add("Sync now", null, async (_, _) => await SyncAsync(manual: true)),
         ];
         menu.Opening += (_, _) => { foreach (var item in arena) item.Visible = _settings.Plays(Games.Wow); };
+        menu.Items.Add("Send an idea", null, (_, _) => AskIdea());
         menu.Items.Add("Update the app and addons", null, async (_, _) => await UpdateNowAsync());
         menu.Items.Add("-");
         menu.Items.Add("Exit", null, (_, _) => { _exiting = true; _tray.Visible = false; _recorder.Dispose(); _forever.Dispose(); _market.Dispose(); Application.Exit(); });
@@ -331,13 +335,34 @@ internal sealed class MainForm : Form
 
     private bool _started;
 
+    /// <summary>
+    /// The browser the pages are drawn in. Right after an update the old copy's browser can still hold the folder, and
+    /// starting then failed with "The requested resource is in use" (0x800700AA, 2026-12-31): tried again for about ten seconds.
+    /// </summary>
+    private async Task StartViewAsync()
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(AppSettings.Dir, "WebView2"));
+                await _view.EnsureCoreWebView2Async(env);
+                return;
+            }
+            catch (System.Runtime.InteropServices.COMException e) when (e.HResult == unchecked((int)0x800700AA) && attempt < 8)
+            {
+                Log($"The page view is still in use by the last copy of the app. Trying again ({attempt}).");
+                await Task.Delay(1500);
+            }
+        }
+    }
+
     private async Task StartAsync()
     {
         if (_started) return;
         _started = true;
 
-        var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(AppSettings.Dir, "WebView2"));
-        await _view.EnsureCoreWebView2Async(env);
+        await StartViewAsync();
         _view.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
         _view.CoreWebView2.Settings.AreDevToolsEnabled = false;
         _view.CoreWebView2.NavigationStarting += OnNavigationStarting;
@@ -2110,6 +2135,7 @@ internal sealed class MainForm : Form
             var markId = Str(m, "mark");
             if (target == "live" && markId != "") _notes.Write(markId, text);
             else if (target == "next") _notes.Add("next", text);
+            else if (target == "idea") { SendIdea(text, Str(m, "lobby") is { Length: 32 } on ? on : null); return; }
             else if (target == "game" && Str(m, "lobby") is { Length: 32 } lobby)
             {
                 _notes.Add("note", text, lobby: lobby);
@@ -2117,10 +2143,26 @@ internal sealed class MainForm : Form
             }
             else _notes.Add("note", text, live: _live.Active || _live.State == "ended" ? _live : null);
 
-            _view.CoreWebView2.PostWebMessageAsJson("{\"type\":\"saved\"}");
+            _view.CoreWebView2.PostWebMessageAsJson("{\"type\":\"saved\",\"kind\":\"note\"}");
             _ = FlushNotesAsync();
         }
         catch (Exception ex) { Log($"Could not save the note: {ex.Message}"); }
+    }
+
+    /// <summary>An idea for MindCollector (0.10.0): on no card, and kept here until the website has it, like any note.</summary>
+    private void SendIdea(string text, string? lobby = null)
+    {
+        _notes.Add("idea", text, lobby: lobby);
+        _view.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"saved\",\"kind\":\"idea\"}");
+        SetStatus(string.IsNullOrEmpty(_settings.Key) ? "Your idea is kept here, and goes once you connect." : "Your idea is on its way. Thank you.");
+        _ = FlushNotesAsync();
+    }
+
+    /// <summary>The suggestion box, from the Ideas button or the tray menu: for any game and any page.</summary>
+    private void AskIdea()
+    {
+        using var f = new IdeaForm();
+        if (f.ShowDialog(Visible ? this : null) == DialogResult.OK && f.Idea.Length > 0) SendIdea(f.Idea);
     }
 
     /// <summary>Ctrl+Shift+M (or the button): the moment, marked, with a sound and nothing else.</summary>

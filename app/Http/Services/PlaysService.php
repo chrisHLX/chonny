@@ -3,6 +3,7 @@
 namespace App\Http\Services;
 
 use App\Models\Specialization;
+use App\Support\DefensiveFit;
 use App\Support\DesktopAsset;
 use Illuminate\Support\Str;
 
@@ -53,6 +54,18 @@ class PlaysService
 
     /** Not played to win, or not an arena team: left out of every rate. */
     private const NOT_RATED = ['Skirmish', 'Rated BG'];
+
+    /** What a missed chance under a cooldown says on the card (Chriso, 2 Jan: the icons alone were "a bit hard to understand"). */
+    private const MISSED = ['stunnedAtCooldown' => 'No stun', 'healerInCooldown' => 'Healer free', 'controlInCooldown' => 'Healer free', 'withCooldown' => 'Not pressed'];
+
+    /** A round this long with the main cooldown never pressed is worth saying. */
+    private const TIME_TO_PRESS = 45;
+
+    /** A defensive pressed this long before you died was an answer to what killed you. */
+    private const ANSWERED = 12;
+
+    /** Failed casts that cost a button press and not a cast that was never tried. */
+    private const LOST_PRESSES = ['Out of range' => 'Out of range', 'Target not in line of sight' => 'No line of sight', 'Target needs to be in front of you.' => 'Not facing'];
 
     public function __construct(private SpellIconIndex $icons) {}
 
@@ -523,7 +536,7 @@ class PlaysService
     private function stunnedAtCooldown(array $r, array $play): ?array
     {
         return $this->chances(array_map(function ($c) use ($r, $play) {
-            $stun = collect($r['locks'][$c['target']] ?? [])->first(fn ($l) => $l['kind'] === 'Stun' && $l['from'] <= $c['t'] + 0.1 && $c['t'] + 0.3 < $l['to']);
+            $stun = collect($r['locks'][$c['target']] ?? [])->first(fn ($l) => $l['kind'] === 'Stun' && $l['from'] <= $c['t'] + 0.1 && $l['to'] > $c['t'] + 0.3);
 
             return $this->chance($c['t'], $stun !== null, $c['target'], [], [$this->spell($stun['spell'] ?? $play['button'], $stun ? $stun['to'] - $stun['from'] : null, $stun !== null)], $c['hp'], $c['cost']);
         }, $this->pressed($r, $play['cooldown'], false)));
@@ -869,7 +882,7 @@ class PlaysService
     public function forGame(array $rounds, ?string $bracket = null): ?array
     {
         $spec = null;
-        $found = [];
+        $found = $lost = [];
         foreach ($rounds as $i => [$label, $a]) {
             $spec ??= collect($a['players'] ?? [])->firstWhere('logger', true)['spec'] ?? null;
             foreach ($this->forRound($a, $bracket) as $key => $f) {
@@ -880,18 +893,88 @@ class PlaysService
                     $found[$key]['rates'][] = $f['rate'];
                 }
             }
+            $me = collect($a['players'] ?? [])->firstWhere('logger', true)['guid'] ?? null;
+            foreach (self::LOST_PRESSES as $why => $say) {
+                $lost[$say] = ($lost[$say] ?? 0) + (int) ($a['habits'][$me]['failed'][$why]['n'] ?? 0);
+            }
         }
         $out = [];
         foreach ($spec ? (self::definition($spec)['plays'] ?? []) : [] as $def) {
             if ($f = $found[$def['key']] ?? null) {
                 $rows = $f['rows'] ?? [];
                 $out[] = $this->about($def) + ['rows' => $rows, 'n' => count($rows), 'done' => count(array_filter(array_column($rows, 'done'))),
-                    'you' => isset($f['rates']) ? array_sum($f['rates']) / count($f['rates']) : null];
+                    'you' => isset($f['rates']) ? array_sum($f['rates']) / count($f['rates']) : null,
+                    'missed' => self::MISSED[$def['measure']] ?? null,
+                    // Presses that went nowhere, under a count of every cast on enemies: the part of a low count you can move for.
+                    'lost' => ($def['at'] ?? null) === 'enemy' && ($def['spells'] ?? null) === null ? array_filter($lost, fn ($n) => $n >= 3) : []];
             }
         }
 
         // Plays about one cooldown share a table on the card: a row a press, a column a play.
         return $out ? $this->dress($out) : null;
+    }
+
+    /**
+     * What the plays can't show in one game (2027-01-02, from Chriso's own notes on a 90-second loss where Improve had
+     * only one line): your main cooldown never pressed, and what was ready when you died. Null when there is neither.
+     *
+     * `cooldowns`: the spell, how long you were alive, and how often you tried it while you couldn't act.
+     * `deaths`: your defensives that could have helped (DefensiveFit), pressed in the last 12 seconds or ready, and
+     * the seconds of the last ten you were crowd controlled. The Medallion counts only when you were.
+     *
+     * @param  array<int, array{0: ?string, 1: array}>  $rounds  [label or null, analysis]
+     */
+    public function missed(array $rounds, ?string $bracket = null): ?array
+    {
+        $cooldowns = $deaths = [];
+        foreach ($rounds as $i => [$label, $a]) {
+            $me = collect($a['players'] ?? [])->firstWhere('logger', true);
+            if (! $me || ($a['version'] ?? 0) < 16 || empty($a['timeline']['casts'][$me['guid']]) || empty($me['kit']) || in_array($bracket, self::NOT_RATED, true)) {
+                continue;
+            }
+            $r = $this->read($a, $me);
+            $at = ['r' => $i, 'round' => $label];
+            $alive = (float) ($a['breakdown'][$me['guid']]['alive'] ?? 0);
+
+            $main = self::mains()[$me['spec']][0] ?? null;
+            if ($main && $alive >= self::TIME_TO_PRESS && collect($me['kit'])->contains('name', $main) && ! $this->times($r['mine'], $main)) {
+                $tried = collect($a['habits'][$me['guid']]['failed'] ?? [])->sum(fn ($f) => $f['spells'][$main] ?? 0);
+                $cooldowns[] = $at + ['alive' => $alive, 'tried' => (int) $tried, 'you' => $this->spell($main, null, false)];
+            }
+
+            $d = collect($a['deaths'] ?? [])->firstWhere('who', $me['guid']);
+            if ($d && ($row = $this->died($r, $me, $d))) {
+                $deaths[] = $at + $row;
+            }
+        }
+
+        return $cooldowns || $deaths ? $this->dress(['cooldowns' => $cooldowns, 'deaths' => $deaths]) : null;
+    }
+
+    /** @return ?array{t: float, locked: float, ready: array, pressed: array} */
+    private function died(array $r, array $me, array $d): ?array
+    {
+        $t = (float) $d['t'];
+        $locked = round($this->covered($r['locks'][$r['me']] ?? [], $t - 10, $t), 1);
+        $ready = $pressed = [];
+        foreach ($me['kit'] as $k) {
+            if ($k['kind'] !== 'answers') {
+                continue;
+            }
+            $medallion = $k['name'] === "Gladiator's Medallion";
+            if ($medallion ? $locked < 3 : DefensiveFit::judge($k['name'], true, $d['schools'] ?? null)['fit'] !== 'fits') {
+                continue;
+            }
+            $presses = array_filter($this->times($r['mine'], $k['name']), fn ($p) => $p <= $t);
+            $last = $presses ? max($presses) : null;
+            if ($last !== null && $t - $last <= self::ANSWERED) {
+                $pressed[] = $this->spell($k['name'], $t - $last);
+            } elseif (count(array_filter($presses, fn ($p) => $p > $t - $k['cd'])) < max(1, (int) ($k['charges'] ?? 1))) {
+                $ready[] = $this->spell($k['name'], null, false);
+            }
+        }
+
+        return $ready || $pressed ? ['t' => $t, 'locked' => $locked, 'ready' => $ready, 'pressed' => $pressed] : null;
     }
 
     // ------------------------------------------------------------------ how a number reads

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Console\Commands\BuildPopulation;
 use App\Http\Services\GameBasicsService;
+use App\Support\DefensiveDecisions;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use ReflectionMethod;
 use Tests\TestCase;
@@ -152,14 +153,14 @@ class GameBasicsTest extends TestCase
 
     public function test_each_enemy_go_is_read_as_situation_choice_and_outcome(): void
     {
-        $rows = \App\Support\DefensiveDecisions::goRows($this->decisionRound());
+        $rows = DefensiveDecisions::goRows($this->decisionRound());
 
         $this->assertCount(4, $rows, 'a go after the first death says nothing about what was pressed');
         $this->assertSame(['us', 2, 'heavy', 'none', 0, true], array_values(array_intersect_key($rows[0], array_flip(['defending', 'bigDown', 'pressure', 'choice', 'count', 'died']))));
         $this->assertSame('forced', $rows[1]['choice'], 'nothing pressable when the only answer\'s owner was locked out');
         $this->assertSame(['light', 'early', 2], [$rows[2]['pressure'], $rows[2]['choice'], $rows[2]['count']]);
         $this->assertSame(['late', 1], [$rows[3]['choice'], $rows[3]['count']], 'the Medallion answers control, not damage');
-        $this->assertSame([], \App\Support\DefensiveDecisions::goRows($this->analysis()), 'needs version 12');
+        $this->assertSame([], DefensiveDecisions::goRows($this->analysis()), 'needs version 12');
     }
 
     public function test_the_basics_set_your_answers_against_goes_like_them(): void
@@ -189,5 +190,16 @@ class GameBasicsTest extends TestCase
         $this->assertStringContainsString('killed 40% of the time with two or more big defensives down (12 of 30).', $row(['one' => [5, 1], 'two' => [30, 12]]), 'a side with too few goes is left out');
         $this->assertStringNotContainsString('In your games', $row(['one' => [5, 1], 'two' => [3, 1]]), "with too few goes on both sides it says nothing of the player's own");
         $this->assertStringNotContainsString('In your games', $row(null));
+    }
+
+    public function test_each_section_carries_what_the_page_draws(): void
+    {
+        $b = app(GameBasicsService::class)->forRounds([$this->analysis()]);
+        $s = collect($b['sections'])->keyBy('key');
+        $this->assertCount(2, $s['goes']['cols'], 'a column for each of your goes');
+        foreach ($s['goes']['rows'] as $row) {
+            $this->assertTrue(! isset($row['cells']) || count($row['cells']) === 2, $row['label'].' has a cell for each go');
+        }
+        $this->assertTrue(collect($b['sections'])->flatMap(fn ($x) => $x['rows'])->every(fn ($r) => isset($r['bars']) || ($r['short'] ?? '') !== ''), 'every row but the bars, which carry their spells, has the few words it is drawn with');
     }
 }

@@ -14,7 +14,7 @@
             @forelse ($cb[$side] as $r)
                 <div class="cb">
                     <span class="sp">
-                        @if ($r['icon'])<img loading="lazy" src="{{ $r['icon'] }}" alt="{{ $r['spell'] }}">@else<i class="ph">{{ mb_substr($r['spell'], 0, 2) }}</i>@endif
+                        @if ($r['icon'])<img loading="lazy" data-sp="{{ $r['spell'] }}" src="{{ $r['icon'] }}" alt="{{ $r['spell'] }}">@else<i class="ph">{{ mb_substr($r['spell'], 0, 2) }}</i>@endif
                         <b>{{ $r['spell'] }}</b>
                     </span>
                     <span class="dots">
@@ -23,7 +23,7 @@
                     </span>
                     <span class="ic">
                         @foreach ($r['by'] as $b)
-                            <span class="cc" data-tip="{{ $b['tip'] }}">@if ($b['icon'])<img loading="lazy" src="{{ $b['icon'] }}" alt="{{ $b['spell'] }}">@else<i>{{ mb_substr($b['spell'], 0, 2) }}</i>@endif<b>{{ $b['held'] }}s</b></span>
+                            <span class="cc" data-sp="{{ $b['spell'] }}" data-tip="{{ $b['tip'] }}">@if ($b['icon'])<img loading="lazy" src="{{ $b['icon'] }}" alt="{{ $b['spell'] }}">@else<i>{{ mb_substr($b['spell'], 0, 2) }}</i>@endif<b>{{ $b['held'] }}s</b></span>
                         @endforeach
                     </span>
                 </div>

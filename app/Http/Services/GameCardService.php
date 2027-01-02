@@ -2,12 +2,19 @@
 
 namespace App\Http\Services;
 
+use App\Console\Commands\BuildPopulation;
 use App\Models\ArenaRound;
 use App\Models\Specialization;
 use App\Models\User;
+use App\Models\YoutubeVideo;
+use App\Support\ActiveTime;
+use App\Support\CardTips;
 use App\Support\DefensiveFit;
+use App\Support\DesktopAsset;
+use App\Support\PlayerUrl;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 
 /**
  * One game, read for the desktop app (tools/log-manager): who you played and how experienced they
@@ -95,7 +102,7 @@ class GameCardService
 
         $code = $this->codeFingerprint();
         // Games the app uploaded to the player's YouTube channel (2026-10-28): the card and the list say so.
-        $videos = \App\Models\YoutubeVideo::where('user_id', $user->id)->pluck('video_id', 'lobby_id')->all();
+        $videos = YoutubeVideo::where('user_id', $user->id)->pluck('video_id', 'lobby_id')->all();
         $games = [];
         $draw = [];
         foreach ($lobbies as $lobby => $rounds) {
@@ -158,7 +165,7 @@ class GameCardService
             // The card says when it's opened and which tabs are pressed (TrackController::card).
             $vm['lobby'] = $lobby;
 
-            $games[$lobby]['html'] = view('desktop.game-card', ['g' => $vm])->render();
+            $games[$lobby]['html'] = CardTips::into(view('desktop.game-card', ['g' => $vm])->render());
             $this->payloads = [];
         }
 
@@ -196,7 +203,7 @@ class GameCardService
      *
      * @return array<string, array{one: array{0: int, 1: int}, two: array{0: int, 1: int}}> lobby => [goes, kills]
      */
-    private function ownCover(\Illuminate\Support\Collection $lobbies): array
+    private function ownCover(Collection $lobbies): array
     {
         $first = $lobbies->map(fn ($rounds) => (string) $rounds->min('played_at'))->sort();
         $one = [0, 0];
@@ -303,13 +310,14 @@ class GameCardService
         foreach ($names as $full) {
             $short = $this->short($full);
             if (mb_strlen($short) >= 3 && preg_match('/\b'.preg_quote($short, '/').'\b/u', $html)) {
-                \Illuminate\Support\Facades\Log::warning('Pooled game card held a name; not shown', ['round' => $round->id]);
+                Log::warning('Pooled game card held a name; not shown', ['round' => $round->id]);
 
                 return null;
             }
         }
 
-        return $html;
+        // After the check: an ability's text may hold a word that is someone's name.
+        return CardTips::into($html);
     }
 
     /** @var array<int, array> round id => its decoded payload, for one build */
@@ -355,7 +363,7 @@ class GameCardService
         // GameBasicsService and the norms it reads draw the Basics tab, so they redraw it too.
         // The defensive tags sort each death's ready defensives (DefensiveFit), so a tag change redraws.
         // PlaysService and GameMomentsService draw the Improve tab.
-        $files = array_merge([__FILE__, app_path('Http/Services/GameBasicsService.php'), app_path('Http/Services/GameMomentsService.php'), ...PlaysService::files(), \App\Console\Commands\BuildPopulation::normsPath(),
+        $files = array_merge([__FILE__, app_path('Http/Services/GameBasicsService.php'), app_path('Http/Services/GameMomentsService.php'), ...PlaysService::files(), BuildPopulation::normsPath(),
             app_path('Support/DefensiveFit.php'), DefensiveFit::path(), app_path('Http/Services/KillTargetService.php')],
             // The Watch page is a desktop view but no card draws it (2026-10-26: every change to it
             // redrew every player's cards, and the largest account's build timed out after deploys).
@@ -406,6 +414,7 @@ class GameCardService
             'notes' => $this->noteRows($notes[$round->id] ?? [], $round),
             'basics' => $this->pool ? null : $this->basicsModel([$a]),
             'plays' => $plays = $this->pool ? null : $this->plays->forGame([[null, $a]], $round->bracket),
+            'missed' => $this->pool ? null : $this->plays->missed([[null, $a]], $round->bracket),
             'moments' => $this->pool ? null : $this->momentsModel([[null, $a]], $plays),
             'tiles' => $this->tiles($a, $players),
             'killTargets' => $this->killTargetsModel($a, $players),
@@ -433,7 +442,7 @@ class GameCardService
             $path = base_path("data/arena-layouts/{$zone}.json");
             $this->layouts[$zone] = $zone !== '' && is_file($path) ? json_decode((string) file_get_contents($path), true) : null;
         }
-        $roundEnd = \App\Support\ActiveTime::roundEnd($a, $bracket);
+        $roundEnd = ActiveTime::roundEnd($a, $bracket);
         $end = min((float) ($metadata['durationInSeconds'] ?? 0) ?: INF, $roundEnd === INF ? INF : $roundEnd + 3);
         $end = $end === INF ? max(array_map(fn ($l) => end($l)[0], $a['positions'])) : $end;
 
@@ -722,6 +731,7 @@ class GameCardService
             'byRound' => $this->byRoundModel($rounds, $roster),
             'basics' => $this->basicsModel($rounds->map(fn (ArenaRound $r) => $this->payload($r)['analysis'])->all()),
             'plays' => $plays = $this->plays->forGame($labelled = $rounds->values()->map(fn (ArenaRound $r, $i) => ['Round '.($i + 1), $this->payload($r)['analysis']])->all(), $first->bracket),
+            'missed' => $this->plays->missed($labelled, $first->bracket),
             'moments' => $this->momentsModel($labelled, $plays),
         ];
     }
@@ -820,11 +830,15 @@ class GameCardService
             return null;
         }
 
-        $names = collect($b['sections'])->flatMap(fn ($s) => collect($s['rows'])->flatMap(fn ($r) => array_merge($r['spells'] ?? [], isset($r['macro']) ? [$r['macro']] : [])))->unique()->values()->all();
+        $names = collect($b['sections'])->flatMap(fn ($s) => collect($s['rows'])->flatMap(fn ($r) => array_merge($r['spells'] ?? [], array_keys($r['counts'] ?? []), isset($r['macro']) ? [$r['macro']] : [])))->unique()->values()->all();
         $icons = $names ? $this->icons->for($names) : [];
         foreach ($b['sections'] as &$section) {
             foreach ($section['rows'] as &$row) {
                 $row['icons'] = array_values(array_filter(array_map(fn ($n) => $this->spellIcon($icons, $n), $row['spells'] ?? [])));
+                $row['counts'] = collect($row['counts'] ?? [])->map(fn ($n, $spell) => ['spell' => $spell, 'n' => $n, 'img' => $this->spellIcon($icons, $spell)])->values()->all();
+                if (isset($row['bars'])) {
+                    $row['bars'] = array_map(fn ($x) => $x + ['img' => $this->spellIcon($icons, $x['spell'])], $row['bars']);
+                }
                 if (isset($row['macro'])) {
                     $row['macroIcon'] = $this->spellIcon($icons, $row['macro']);
                 }
@@ -980,7 +994,7 @@ class GameCardService
                 'full' => $p['name'],
                 // Their public page on the site (/wow/player/...), absolute: the app shows a card as a
                 // page of its own and opens any other link in the browser.
-                'url' => $this->pool ? null : \App\Support\PlayerUrl::fromLogName($p['name']),
+                'url' => $this->pool ? null : PlayerUrl::fromLogName($p['name']),
                 'spec' => $p['spec'],
                 'side' => $p['side'],
                 'healer' => $p['healer'],
@@ -1512,7 +1526,7 @@ class GameCardService
 
     private function fileUrl(string $relative): string
     {
-        return \App\Support\DesktopAsset::url($relative);
+        return DesktopAsset::url($relative);
     }
 
     private function clock(float $seconds): string

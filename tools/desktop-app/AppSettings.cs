@@ -452,7 +452,7 @@ public sealed class AppNote
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
 
-    /// <summary>note, mark (a moment, perhaps with no text yet) or next (for the next game).</summary>
+    /// <summary>note, mark (a moment, perhaps with no text yet), next (for the next game) or idea (for MindCollector).</summary>
     public string Kind { get; set; } = "note";
     public string Text { get; set; } = "";
     public string At { get; set; } = "";

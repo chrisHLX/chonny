@@ -9,7 +9,7 @@
         <div class="side-stack">
             <div class="card">
                 <div class="kicker">@include('desktop.partials.icon', ['n' => 'target']){{ ['next' => 'Practise next', 'level' => 'Level with stronger players', 'ahead' => 'Ahead of stronger players'][$f['status']] }}</div>
-                <div class="pl-name">@if ($f['icon']['img'])<img src="{{ $f['icon']['img'] }}" alt="">@endif<div><h2>{{ $f['title'] }}</h2><p class="pl-how">{{ $f['how'] }}</p></div></div>
+                <div class="pl-name">@if ($f['icon']['img'])<img data-sp="{{ $f['icon']['spell'] }}" src="{{ $f['icon']['img'] }}" alt="">@endif<div><h2>{{ $f['title'] }}</h2><p class="pl-how">{{ $f['how'] }}</p></div></div>
                 @include('desktop.partials.play-picture')
                 <div class="pl-bars">
                     {{-- No weaker bar where the study has too few of them. --}}
@@ -36,7 +36,7 @@
                 @php $w = max($o['you'], $o['strong']) * 1.2; @endphp
                 <details class="pl-o">
                     <summary>
-                        @if ($o['icon']['img'])<img src="{{ $o['icon']['img'] }}" alt="">@else<span></span>@endif
+                        @if ($o['icon']['img'])<img data-sp="{{ $o['icon']['spell'] }}" src="{{ $o['icon']['img'] }}" alt="">@else<span></span>@endif
                         <span>{{ $o['title'] }}@if ($o['status'] === 'next') <span class="chip warn" title="Well under stronger players">Behind</span>@elseif ($o['status'] === 'few') <span class="chip neutral">Too few</span>@endif</span>
                         <span class="pl-tr"><i style="width: {{ round(100 * $o['you'] / $w, 1) }}%"></i><em style="left: {{ round(100 * $o['strong'] / $w, 1) }}%"></em></span>
                         <span class="pl-n">{{ P::show($o['you'], $o['unit']) }} <small>/ {{ P::show($o['strong'], $o['unit']) }}</small></span>

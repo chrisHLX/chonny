@@ -130,7 +130,12 @@
     .sw.ring { background: none; box-shadow: inset 0 0 0 2px #E8B84B; }
     .sw.crack { width: 3px; border-radius: 0; background: #fca5a5; }
     .star { display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: #E8B84B; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
-    #dt-tip { position: fixed; z-index: 50; max-width: 300px; padding: 6px 9px; border-radius: 6px; background: #000000; border: 1px solid #3E3E3E; color: #FFFFFF; font-size: 12px; line-height: 1.35; pointer-events: none; display: none; }
+    #dt-tip { position: fixed; z-index: 60; max-width: min(320px, calc(100vw - 32px)); box-sizing: border-box; padding: 6px 9px; border-radius: 6px; background: #000000; border: 1px solid #3E3E3E; color: #FFFFFF; font-size: 12px; line-height: 1.35; pointer-events: none; display: none; }
+    /* What an ability does: its name, its text, its cooldown. */
+    #dt-tip .n { font-size: 13px; font-weight: 700; }
+    #dt-tip .d { margin-top: 3px; color: #D0D0D0; }
+    #dt-tip .f { margin-top: 4px; color: #E8B84B; font-size: 11.5px; }
+    [data-sp] { cursor: help; }
 
     .hr-rows { margin-top: 12px; max-width: 820px; }
     .side-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }

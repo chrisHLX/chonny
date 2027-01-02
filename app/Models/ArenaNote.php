@@ -14,6 +14,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * filed against the lobby outright. One from the app written during or before a game (a note, a
  * Ctrl+Shift+M mark, one for the next game) has only its time, and attachNotes() matches it to the
  * round it was written in, or the game after it.
+ *
+ * `kind` "idea" (2027-01-02, Chriso: "two types of notes personal and then ideas on what to improve for the app") is
+ * for us: it keeps the game it was written on, is never on a card, and is listed in the daily check email.
  */
 class ArenaNote extends Model
 {
@@ -43,6 +46,7 @@ class ArenaNote extends Model
     {
         return static::query()
             ->where('user_id', $userId)
+            ->where(fn ($q) => $q->whereNull('kind')->orWhere('kind', '!=', 'idea'))
             ->orderBy('created_at')
             ->get()
             ->map(fn (self $n) => $n->lobby_id !== null

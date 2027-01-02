@@ -29,7 +29,7 @@
                         <span class="at">{{ $go['clock'] }}</span>
                         <span class="ic" data-label="{{ $healerLabel }}">
                             @forelse ($go['healerCc'] as $c)
-                                <span class="cc" title="{{ $c['spell'] }}">@if ($c['icon'])<img loading="lazy" src="{{ $c['icon'] }}" alt="{{ $c['spell'] }}">@else<i>{{ mb_substr($c['spell'], 0, 2) }}</i>@endif<b>{{ $c['seconds'] }}s</b></span>
+                                <span class="cc" data-sp="{{ $c['spell'] }}">@if ($c['icon'])<img loading="lazy" src="{{ $c['icon'] }}" alt="{{ $c['spell'] }}">@else<i>{{ mb_substr($c['spell'], 0, 2) }}</i>@endif<b>{{ $c['seconds'] }}s</b></span>
                             @empty
                                 <span class="muted small">None</span>
                             @endforelse
@@ -40,7 +40,7 @@
                         </span>
                         <span class="ic" data-label="Cooldowns">
                             @forelse ($go['cooldowns'] as $c)
-                                <span class="cc" title="{{ $c['spell'] }}">@if ($c['icon'])<img loading="lazy" src="{{ $c['icon'] }}" alt="{{ $c['spell'] }}">@else<i>{{ mb_substr($c['spell'], 0, 2) }}</i>@endif</span>
+                                <span class="cc" data-sp="{{ $c['spell'] }}">@if ($c['icon'])<img loading="lazy" src="{{ $c['icon'] }}" alt="{{ $c['spell'] }}">@else<i>{{ mb_substr($c['spell'], 0, 2) }}</i>@endif</span>
                             @empty
                                 <span class="muted small">None</span>
                             @endforelse

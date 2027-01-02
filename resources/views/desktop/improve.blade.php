@@ -13,6 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 @include('desktop.partials.styles')
 @include('desktop.partials.plays-styles')
+@include('desktop.partials.tips')
 <style>
     .habit { margin-top: 12px; }
     .habit .ht { font-size: 15px; font-weight: 600; margin-right: 8px; vertical-align: middle; }

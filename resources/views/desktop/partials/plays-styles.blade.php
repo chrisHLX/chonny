@@ -107,6 +107,15 @@
     .pl-m.heads b { display: block; font-size: 17px; color: #FFFFFF; font-variant-numeric: tabular-nums; }
     .pl-m time { color: #B3B3B3; font-variant-numeric: tabular-nums; }
     .pl .tile .k img { width: 20px; height: 20px; border-radius: 4px; vertical-align: -5px; margin-right: 6px; }
+    .pl-said { margin: -2px 0 14px; font-size: 15px; font-weight: 600; }
+    .pl-s b.no { color: #fcd34d; white-space: nowrap; }
+    .pl-not { display: flex; align-items: center; gap: 16px; }
+    .pl-not .pl-s img { width: 44px; height: 44px; border-radius: 8px; }
+    .pl-not h3 { margin: 0; font-size: 17px; font-weight: 700; } .pl-not p { margin: 2px 0 0; color: #B3B3B3; }
+    .pl-d { display: grid; grid-template-columns: 40px auto minmax(0, 1fr) 36px; gap: 16px; align-items: center; padding: 9px 0; border-top: 1px solid #2A2A2A; font-size: 13px; }
+    .kicker + .pl-d { border-top: 0; padding-top: 2px; }
+    .pl-d time { color: #B3B3B3; font-variant-numeric: tabular-nums; }
+    .pl .tile .pl-lost { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 8px; color: #B3B3B3; } .pl-lost b { color: #fcd34d; }
     .pl-all > summary, .pl-more > summary { cursor: pointer; color: #B3B3B3; padding: 10px 0 0; font-size: 13px; }
     .pl-more { margin-top: 28px; }
     .pl-more[open] > summary { margin-bottom: 14px; }

@@ -148,7 +148,7 @@ class PlaysServiceTest extends TestCase
         $this->assertSame(['9%', '23%', 'stronger players'], [$built['focus']['you'], $built['focus']['others'], $built['focus']['against']]);
         $this->assertStringContainsString('Practise next', $html);
         $this->assertStringContainsString('2 of 4', $html);
-        $this->assertStringContainsString('title="Fade, not used"', $html);
+        $this->assertMatchesRegularExpression('/data-sp="Fade"\s+data-tip="Fade, not used"/', $html);
         $this->assertStringContainsString('<b>5s</b>', $html);
         // The second round of the last lobby, at 1:44.
         $this->assertStringContainsString('watch-'.md5('last').'.html#r=1&amp;t=104', $html);
@@ -190,5 +190,30 @@ class PlaysServiceTest extends TestCase
                 $this->assertGreaterThan($p['weaker'] ?? 0, $p['strong'], "{$p['key']}: stronger players do it more, or it is not a play");
             }
         }
+    }
+
+    public function test_a_short_loss_names_the_cooldown_never_pressed_and_what_was_ready_when_you_died(): void
+    {
+        $kit = [['name' => 'Deathmark', 'kind' => 'burst', 'cd' => 120, 'charges' => 1], ['name' => "Gladiator's Medallion", 'kind' => 'answers', 'cd' => 120, 'charges' => 1],
+            ['name' => 'Cloak of Shadows', 'kind' => 'answers', 'cd' => 120, 'charges' => 1], ['name' => 'Evasion', 'kind' => 'answers', 'cd' => 120, 'charges' => 1]];
+        $a = $this->round('Assassination Rogue', ['me' => [[5.0, 'Mutilate', 'mage'], [84.0, 'Evasion', null]]],
+            [['me', 'dru', 'Cyclone', 'Disorient', 80.0, 86.0]],
+            ['deaths' => [['who' => 'me', 't' => 88.0, 'schools' => null]], 'breakdown' => ['me' => ['alive' => 88]], 'habits' => ['me' => ['failed' => ['Stunned' => ['n' => 1, 'spells' => ['Deathmark' => 1]]]]]]);
+        $a['players'][0]['kit'] = $kit;
+        $plays = app(PlaysService::class);
+
+        $m = $plays->missed([[null, $a]], '3v3');
+        $this->assertSame([88.0, 1, 'Deathmark'], [$m['cooldowns'][0]['alive'], $m['cooldowns'][0]['tried'], $m['cooldowns'][0]['you']['spell']]);
+        $this->assertSame(['Evasion'], array_column($m['deaths'][0]['pressed'], 'spell'));
+        $this->assertContains("Gladiator's Medallion", array_column($m['deaths'][0]['ready'], 'spell'), 'you were controlled for 6 of the last 10 seconds');
+
+        // Free to act when you died: the Medallion would have done nothing.
+        $a['timeline']['control'] = [];
+        $this->assertNotContains("Gladiator's Medallion", array_column($plays->missed([[null, $a]], '3v3')['deaths'][0]['ready'] ?? [], 'spell'));
+        $this->assertNull($plays->missed([[null, $a]], 'Skirmish'));
+        // Pressed once and alive at the end: nothing to say.
+        $a['timeline']['casts']['me'][] = [30.0, 'Deathmark', 'mage'];
+        $a['deaths'] = [];
+        $this->assertNull($plays->missed([[null, $a]], '3v3'));
     }
 }

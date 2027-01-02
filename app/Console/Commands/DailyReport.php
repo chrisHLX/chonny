@@ -65,7 +65,7 @@ class DailyReport extends Command
     public function handle(): int
     {
         $names = ['site' => 'Website', 'queue' => 'Queue workers', 'failedJobs' => 'Failed jobs', 'leaderboards' => 'Leaderboards',
-            'errors' => 'Errors logged', 'disk' => 'Disk space', 'certificate' => 'HTTPS certificate', 'spellData' => 'Spell data', 'contextCheck' => 'Context', 'desktopApp' => 'Desktop app'];
+            'errors' => 'Errors logged', 'disk' => 'Disk space', 'certificate' => 'HTTPS certificate', 'spellData' => 'Spell data', 'contextCheck' => 'Context', 'desktopApp' => 'Desktop app', 'ideas' => 'Ideas from players'];
         foreach ($names as $check => $name) {
             try {
                 $this->{$check}();
@@ -438,6 +438,27 @@ class DailyReport extends Command
         $this->add('HTTPS certificate', $status, $status === 'OK'
             ? "{$days} days left. It renews itself at 30."
             : "Only {$days} days left, and it should have renewed itself at 30.", $status === 'OK' ? [] : ['On the server: certbot renew --dry-run']);
+    }
+
+    /**
+     * What players asked for (2027-01-02): ideas written in the app's note box or on a game's page (arena_notes, kind
+     * "idea"), and the site's feedback form. Quiet on a day with none. Their words, shown as text and acted on by nobody
+     * but the reader.
+     */
+    private function ideas(): void
+    {
+        $since = now()->subDay();
+        $rows = DB::table('arena_notes')->where('arena_notes.kind', 'idea')->where('arena_notes.created_at', '>=', $since)
+            ->leftJoin('users', 'users.id', '=', 'arena_notes.user_id')->orderBy('arena_notes.id')->get(['users.name', 'arena_notes.body'])
+            ->map(fn ($n) => [$n->name, $n->body])
+            ->concat(DB::table('feedback')->where('feedback.created_at', '>=', $since)
+                ->leftJoin('users', 'users.id', '=', 'feedback.user_id')->orderBy('feedback.id')->get(['users.name', 'feedback.category', 'feedback.message'])
+                ->map(fn ($f) => [$f->name, $f->category.': '.$f->message]));
+        if ($rows->isEmpty()) {
+            return;
+        }
+        $this->add('Ideas from players', 'OK', $this->counted($rows->count(), 'idea').' in the last 24 hours.',
+            $rows->take(20)->map(fn ($r) => ($r[0] ?: 'Someone').': '.Str::limit($this->clean((string) $r[1]), 600))->all());
     }
 
     /** What came in, for the feel of the day; never a pass or fail. */

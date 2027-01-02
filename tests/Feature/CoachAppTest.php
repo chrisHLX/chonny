@@ -116,4 +116,18 @@ class CoachAppTest extends TestCase
         $ask(['spec' => 'Discipline Priest', 'them' => 'x'])->assertStatus(422);
         $ask(['spec' => 'Spec 999', 'them' => ['Fire Mage']])->assertOk()->assertExactJson(['plays' => []]);
     }
+
+    public function test_an_idea_from_the_app_is_stored_and_redraws_nothing(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $key = $user->issueCoachToken();
+
+        $this->note($key, ['id' => 'idea1', 'kind' => 'idea', 'text' => 'A list of plays to scroll.', 'at' => now()->format('Y-m-d H:i:s')])
+            ->assertOk()->assertJson(['status' => 'stored']);
+
+        $this->assertSame('idea', ArenaNote::sole()->kind);
+        $this->assertSame([], ArenaNote::forCards($user->id));
+        Queue::assertNothingPushed();
+    }
 }

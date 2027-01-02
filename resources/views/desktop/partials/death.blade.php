@@ -6,7 +6,7 @@
     <span><span class="name" style="color: {{ $d['color'] }}">{{ $d['name'] }}</span> died</span>
     <span class="chip {{ $d['ours'] ? 'bad' : 'good' }}">{{ $d['ours'] ? 'yours' : 'enemy' }}</span>
     @if ($d['killingBlow'])
-        <span class="dt-blow"><span class="muted">Killing blow</span> @if ($d['killingBlow']['icon'])<img loading="lazy" class="spell-ic" src="{{ $d['killingBlow']['icon'] }}">@endif<b>{{ $d['killingBlow']['spell'] }}</b></span>
+        <span class="dt-blow"><span class="muted">Killing blow</span> @if ($d['killingBlow']['icon'])<img loading="lazy" class="spell-ic" data-sp="{{ $d['killingBlow']['spell'] }}" src="{{ $d['killingBlow']['icon'] }}">@endif<b>{{ $d['killingBlow']['spell'] }}</b></span>
     @endif
     @if ($d['healer'])
         <span class="dt-blow"><span class="muted">{{ $d['healer']['whose'] }}</span> <span class="chip {{ $d['healer']['tone'] }}">{{ $d['healer']['label'] }}</span> <span class="small muted">{{ $d['healer']['medallion'] }}</span></span>
@@ -55,7 +55,7 @@
                         @foreach ($c['hits'] as $h)
                             <i class="dt-hit{{ $h['crit'] ? ' crit' : '' }}" style="left: {{ $h['left'] }}%; height: {{ $h['height'] }}%; background: linear-gradient(to top, {{ $h['color'] }} {{ $h['solid'] }}%, {{ $h['color'] }}4D {{ $h['solid'] }}%)" data-tip="{{ $h['tip'] }}"></i>
                             @if ($h['pin'])
-                                <span class="dt-pin {{ $h['pin'] }}" style="left: {{ $h['left'] }}%; bottom: {{ $h['height'] }}%" data-tip="{{ $h['tip'] }}">@if ($h['icon'])<img loading="lazy" src="{{ $h['icon'] }}" alt="{{ $h['spell'] }}">@else<b>{{ mb_substr($h['spell'], 0, 2) }}</b>@endif</span>
+                                <span class="dt-pin {{ $h['pin'] }}" style="left: {{ $h['left'] }}%; bottom: {{ $h['height'] }}%" data-sp="{{ $h['spell'] }}" data-tip="{{ $h['tip'] }}">@if ($h['icon'])<img loading="lazy" src="{{ $h['icon'] }}" alt="{{ $h['spell'] }}">@else<b>{{ mb_substr($h['spell'], 0, 2) }}</b>@endif</span>
                             @endif
                         @endforeach
                     </div>
@@ -102,7 +102,7 @@
         @foreach ($d['hitRows']['rows'] as $r)
             <div class="hr">
                 <span class="sp">
-                    @if ($r['icon'])<img loading="lazy" src="{{ $r['icon'] }}" alt="{{ $r['spell'] }}">@else<i class="ph">{{ mb_substr($r['spell'], 0, 2) }}</i>@endif
+                    @if ($r['icon'])<img loading="lazy" data-sp="{{ $r['spell'] }}" src="{{ $r['icon'] }}" alt="{{ $r['spell'] }}">@else<i class="ph">{{ mb_substr($r['spell'], 0, 2) }}</i>@endif
                     <span class="nm"><b>{{ $r['spell'] }}</b> <span class="by"><i class="sw" style="background: {{ $r['color'] }}"></i>{{ $r['name'] }}</span></span>
                 </span>
                 <span class="dmg">
@@ -111,7 +111,7 @@
                 </span>
                 <span class="up">
                     @foreach ($r['up'] as $u)
-                        @if ($u['icon'])<img loading="lazy" src="{{ $u['icon'] }}" alt="{{ $u['spell'] }}" title="{{ $u['spell'] }} up for most of these hits">@else<i class="ph" title="{{ $u['spell'] }} up for most of these hits">{{ mb_substr($u['spell'], 0, 2) }}</i>@endif
+                        @if ($u['icon'])<img loading="lazy" src="{{ $u['icon'] }}" alt="{{ $u['spell'] }}" data-sp="{{ $u['spell'] }}" data-tip="{{ $u['spell'] }} up for most of these hits">@else<i class="ph" title="{{ $u['spell'] }} up for most of these hits">{{ mb_substr($u['spell'], 0, 2) }}</i>@endif
                     @endforeach
                 </span>
                 <b class="pct">{{ $r['pct'] }}%</b>
@@ -122,7 +122,7 @@
     <table class="ab" style="margin-top: 8px">
         @foreach ($d['abilities'] as $a)
             <tr>
-                <td class="sp">@if ($a['icon'])<img loading="lazy" class="spell-ic" src="{{ $a['icon'] }}">@else<span class="ph-s"></span>@endif<b>{{ $a['spell'] }}</b> <span class="small" style="color: {{ $a['color'] }}">{{ $a['name'] }}</span></td>
+                <td class="sp">@if ($a['icon'])<img loading="lazy" class="spell-ic" data-sp="{{ $a['spell'] }}" src="{{ $a['icon'] }}">@else<span class="ph-s"></span>@endif<b>{{ $a['spell'] }}</b> <span class="small" style="color: {{ $a['color'] }}">{{ $a['name'] }}</span></td>
                 <td class="sh"><div class="bar" style="margin:0"><span style="width: {{ $a['pct'] }}%; background: {{ $a['color'] }}"></span></div></td>
                 <td class="n small muted">{{ $a['pct'] }}%</td>
             </tr>
@@ -142,7 +142,7 @@
                     <div class="dt-lab" style="color: {{ $p['color'] }}">{{ $p['name'] }}</div>
                     <div class="kit-icons">
                         @foreach ($p['items'] as $x)
-                            <span class="cc {{ $x['state'] }}" data-tip="{{ $x['tip'] }}">@if ($x['icon'])<img loading="lazy" src="{{ $x['icon'] }}" alt="{{ $x['spell'] }}">@else<i>{{ mb_substr($x['spell'], 0, 2) }}</i>@endif<b>{{ $x['cap'] }}</b></span>
+                            <span class="cc {{ $x['state'] }}" data-sp="{{ $x['spell'] }}" data-tip="{{ $x['tip'] }}">@if ($x['icon'])<img loading="lazy" src="{{ $x['icon'] }}" alt="{{ $x['spell'] }}">@else<i>{{ mb_substr($x['spell'], 0, 2) }}</i>@endif<b>{{ $x['cap'] }}</b></span>
                         @endforeach
                     </div>
                 </div>

@@ -42,3 +42,24 @@ gates open, so This game can't show it in the prep room.
 
 **Left out, and why.** Mass Dispel on Ice Block and Deathmark into a defensive need the defensive uptimes, which `RoundSlim` drops; adding them
 recuts every player's copies on the server. Pain Suppression's numbers are an early sign (44 weaker players), and Assassination has 19 weaker players.
+
+## From Chriso's first night with it (2027-01-02)
+
+Notes on six games from 1 and 2 January, and what changed:
+
+- "Hard to understand": a line in words over the cooldown's rows ("No stun in 1 of 2. Healer free in 1 of 2."), and the
+  missed icon says what was missing.
+- A 90-second loss had one line on Improve. `PlaysService::missed()` adds the main cooldown never pressed (alive 45
+  seconds or more, with how often it was tried while locked) and, at your death, the defensives that fit the damage
+  (`DefensiveFit`) and were ready or pressed in the last 12 seconds. The Medallion counts only after 3 of the last 10
+  seconds crowd controlled.
+- "Is a low count because I was snared or crowd controlled?" The count is already per minute free to act, so crowd control
+  is out of it; a snare is not. The tile now gives the presses lost to range, line of sight and facing.
+- He read the two or three plays as a pick of the most important. They are all a spec has. More plays behind a scroller,
+  perhaps paid, is an idea to talk through, not a decision.
+
+**Basics is drawn the same way** (`GameBasicsService` adds `short`, `cells`, `bars` and the like beside the sentences,
+`desktop.partials.basics`): a column for each go, tiles against the usual for the spec, and the sentences folded under "What
+these mean". **Tooltips** (`App\Support\CardTips`, `desktop.partials.tips`): an icon names its ability in `data-sp`, and the
+page carries the text of the ones on it (about 90, 17 KB), so a hover asks the server for nothing. `SpellTips::plain()`
+makes the descriptions fit to read.

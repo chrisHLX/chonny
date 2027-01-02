@@ -3,8 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Http\Services\LobbyReviewService;
+use App\Http\Services\WatchPageService;
+use App\Http\Services\YouTubeService;
+use App\Http\Services\YouTubeVideoService;
 use App\Jobs\BuildCoachPages;
+use App\Jobs\RefreshPopulationNorms;
+use App\Models\ArenaNote;
+use App\Models\ArenaRound;
 use App\Models\PageViewEvent;
+use App\Models\YoutubeVideo;
+use App\Support\V2;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 
@@ -41,8 +49,8 @@ class CoachController extends Controller
             ->sortByDesc('playedAt')->values()->all();
         $comps = collect($index['comps'] ?? [])->map(fn ($c, $key) => $c + ['key' => $key])->sortByDesc('games')->values();
         // The games the app uploaded to YouTube (2026-10-28), with who can watch each and its views.
-        $videos = \App\Models\YoutubeVideo::where('user_id', $user->id)->latest()->get();
-        $service = app(\App\Http\Services\YouTubeVideoService::class);
+        $videos = YoutubeVideo::where('user_id', $user->id)->latest()->get();
+        $service = app(YouTubeVideoService::class);
         $service->refresh($videos);
         $videos->each(fn ($v) => $service->ensureSummary($v));
 
@@ -65,17 +73,17 @@ class CoachController extends Controller
             'pooled' => $user->pool_opt_out_at === null,
             // Linking YouTube for the app's uploads (2026-10-26); hidden until the site has its client.
             // 'invite': set up, but only for testers so far, and this player is not one (2026-10-29).
-            'youtube' => ['configured' => app(\App\Http\Services\YouTubeService::class)->availableTo($user), 'linked' => $user->youtube_linked_at !== null && $user->youtube_token !== null,
-                'invite' => app(\App\Http\Services\YouTubeService::class)->testersOnly($user)],
+            'youtube' => ['configured' => app(YouTubeService::class)->availableTo($user), 'linked' => $user->youtube_linked_at !== null && $user->youtube_token !== null,
+                'invite' => app(YouTubeService::class)->testersOnly($user)],
             'videos' => $videos,
         ];
 
         // V2, on Chriso's PC only (App\Support\V2, docs/tools.md): the same data in three tabs, Your
         // games, Players and Tools, instead of nine.
-        if (\App\Support\V2::on()) {
+        if (V2::on()) {
             return view('v2.index', $data + [
                 'allComps' => $comps->all(),
-                'people' => \App\Support\V2::people($index),
+                'people' => V2::people($index),
                 'mine' => $index['characters'] ?? [],
                 'sameSpec' => collect($data['mirrors'])->filter(fn ($m) => ($m['mirrors'] ?? 0) > 0)->pluck('id')->flip()->all(),
             ]);
@@ -89,7 +97,7 @@ class CoachController extends Controller
     {
         // A game's timeline (2026-10-26), built from the stored rounds when asked.
         if (preg_match('/^watch-([0-9a-f]{32})\.html$/', $file, $m)) {
-            $html = app(\App\Http\Services\WatchPageService::class)->html($request->user()->id, $m[1], null, ['game' => $m[1].'.html', 'folder' => null]);
+            $html = app(WatchPageService::class)->html($request->user()->id, $m[1], null, ['game' => $m[1].'.html', 'folder' => null]);
             abort_if($html === null, 404);
 
             return response($html, 200, ['Content-Type' => 'text/html; charset=UTF-8', 'Cache-Control' => 'private, no-cache']);
@@ -109,7 +117,7 @@ class CoachController extends Controller
     {
         $user = $request->user();
         $user->forceFill(['pool_opt_out_at' => $request->boolean('share') ? null : now()])->save();
-        \App\Jobs\RefreshPopulationNorms::dispatch()->delay(now()->addSeconds(\App\Jobs\RefreshPopulationNorms::DELAY_SECONDS));
+        RefreshPopulationNorms::dispatch()->delay(now()->addSeconds(RefreshPopulationNorms::DELAY_SECONDS));
 
         return redirect()->route('coach')->with('pool_status', $user->pool_opt_out_at
             ? 'Done. Your games are out of the shared averages.'
@@ -145,19 +153,25 @@ class CoachController extends Controller
         $data = $request->validate([
             'lobby' => ['required', 'string', 'max:191'],
             'body' => ['required', 'string', 'max:4000'],
+            'kind' => ['nullable', 'in:note,idea'],
         ]);
 
         $user = $request->user();
         abort_unless(
-            \App\Models\ArenaRound::where('user_id', $user->id)->where('lobby_id', $data['lobby'])->exists(),
+            ArenaRound::where('user_id', $user->id)->where('lobby_id', $data['lobby'])->exists(),
             404,
         );
 
-        \App\Models\ArenaNote::create([
+        ArenaNote::create([
             'user_id' => $user->id,
             'lobby_id' => $data['lobby'],
             'body' => trim($data['body']),
+            'kind' => $data['kind'] ?? 'note',
         ]);
+
+        if (($data['kind'] ?? 'note') === 'idea') {
+            return redirect()->route('coach')->with('note_status', 'Sent. Thank you, we read every one.');
+        }
 
         // The card embeds its notes, and a note changes the game's signature, so the page is
         // redrawn rather than patched. Cards first: that queue is the one the workers take first.
